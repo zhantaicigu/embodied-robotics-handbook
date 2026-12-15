@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2601.21998</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="lingbot-va-causal-world-modeling-for-robot-control">LingBot-VA · Causal World Modeling for Robot Control</h1>
+<p>Causal World Modeling for Robot Control</p>
+<p><a href="https://arxiv.org/abs/2601.21998v2">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>视频—动作模型如果必须等清晰视频完成再解动作会慢；直接异步又会以过时预测作起点。LingBot-VA同时研究联合表征、低去噪等待和真实反馈对齐。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>因果chunk视频与动作双流MoT；动作根据未来视频latent解出，视觉可在较少去噪步、未完全收敛时供动作使用。视频/动作网络统一不意味着采样时没有先后依赖。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>动作窄流约350M、宽度768，视频流基于Wan2.2-5B、宽度3072；共享attention而保留模态特定参数。论文§3.3对每个降采样视频帧安排τ=4个连续动作；原RGB、VAE时间压缩和控制点不是同一时钟。RoboTwin示例视频50→12.5Hz，动作50Hz。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>联合flow目标，训练加入Noisy History Augmentation，让动作在带噪历史/视觉条件下也学习；降低从未完整未来读动作的条件失配。视频Euler少步与动作更多步是具体调度，不是所有模型通用截断规则。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>视频/动作Mixture-of-Transformers：chunk间因果、chunk内可并行，层内联合注意力交换信息，投影及FFN分模态。</p>
+<p>v2 §3.2—3.4和Algorithm2进一步给出FDM-grounded async：最新真实观察加正在执行的动作，预测接段起点状态，再生成后续。其前向外推依赖动作执行吻合，碰撞/打滑仍可能失配。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>论文报告约16,000小时、1.4T tokens的多源机器人数据规模；数据、token计数和底座先验不能与别文示范条数直接相除。RoboTwin、LIBERO和真实任务适配/训练协议不同，不是一个成功率覆盖全部。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>先获取可用的未来latent，再解动作并与执行重叠。通过FDM对齐即将消费动作的起始状态，区别于只拿旧观察算下一块的naive async，也区别于纯粹在KV追加新帧。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>Table3 RoboTwin Easy长时序Horizon3：同步baseline93.2、grounded async85.6、naive async32.9；总体分别92.9、90.4、74.3。不能将85.6误叫同步结果。论文另报RoboTwin92.9/91.6、LIBERO98.5等，须保留各训练与任务条件，不能跨预算排第一。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>视频少步与动作并行/异步降低等待，任务完成时间改善与模型调用延迟不是同一指标。论文未给出能直接与DreamZero150ms、Fast-WAM190ms统一比较的整栈硬件测评；训练GPU时数亦未完整公开，本报告未实测。</p>
+<h2 id="局限">局限</h2>
+<p>真实观察回写与噪声增强只缓解曝光偏差，不让训练/测试分布理论相同。FDM外推以命令估计状态，接触失败时不等于实测。动作/视频帧配比、异步队列与归一化错配会影响复现。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>官方Robbyant/lingbot-va现有训练/后训练与RoboTwin、LIBERO-LONG入口，HF集合列LingBot-VA 1.0 base与适配权重。仓库已收VA2论文不代表VA2代码权重也发布；也不能与LingBot-VLA系列混同。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>与DreamZero共同依赖现实约束，但LingBot更明确地用FDM处理异步接段时间。与Fast-WAM相比，低层动作依赖未来视觉仍在，后者针对能否删除这条测试依赖提出受控反证。MoT模态分流与VA2稀疏MoE路由是不同机制。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>建议固定权重、动作消费长度与网络延迟，比较同步、naive async、FDM-grounded async；记录任务完成时间和成功率，并人为注入抓取打滑，比较命令/实测末端偏差如何影响下一块。注意同时报告整体与长时序分组，未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>v2 §3.2 Causal WAM、§3.3 Interleaved Video-Action、§3.4 FDM-grounded Async、Algorithm2；Table3异步消融；附录RoboTwin配置与flow采样。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>主用arXiv v2（2026-03-22），不把早期笔记版本的数字和错误标签合并；入口核查截至2026-12-10。</p>
+<p><a href="https://arxiv.org/abs/2601.21998">来源1</a> · <a href="https://arxiv.org/html/2601.21998v2">来源2</a> · <a href="https://github.com/Robbyant/lingbot-va">来源3</a> · <a href="https://huggingface.co/collections/robbyant/lingbot-va">来源4</a></p></main></body></html>

@@ -1,0 +1,263 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>README</title><link rel="stylesheet" href="../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-50-期-真机部署方法总结上">第 50 期 · 真机部署方法总结（上）</h1>
+<p><strong>视频标题</strong>：真机部署方法总结（上）</p>
+<p>「真机部署方法总结」上集：模型不重训（最多微调一下），部署时就能改的 19 招。开场是 Dream Machines 的例子：同一份 π0.5 权重，只改两个部署参数，产线双臂插装成功率 53% → 93%。三段：<strong>边做边想</strong>（异步推理、RTC、训练时 RTC、VLASH、A2C2、FASTER，以及 RTC 上真机的两个旋钮怎么调）；<strong>算得快</strong>（一次看 → 想 → 动的时间账、推理放在有线局域网的 GPU 上、realtime-vla 用 CUDA Graph 和算子融合把 π0 一次推理从 106 毫秒压到 27 毫秒、bf16 + 编译、TensorRT 和低比特、少走几步去噪）；<strong>送到电机</strong>（位置目标 + 阻抗、插值升频、速度前馈、比示范跑得快、安全兜底），最后是上真机的排查顺序和开关清单。每一招讲出自哪篇、怎么做、开没开源。</p>
+<h2 id="这期的材料从哪来">这期的材料从哪来</h2>
+<p>这期讲部署时就能改的 19 招。下表是 deck 里用到的论文（arXiv 链接）、官方博客和开源代码，每页数字的出处在 <code>notes/技术事实核查.md</code>。deck 里的 6 段视频来自 Physical Intelligence 的 RTC 研究页和 VLASH 的官方 demo，仓库里不放，视频页换成了片段的一帧。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>材料</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>钩子 · 第 2、20 页</td>
+<td>Dream Machines 博客：在一条真实产线上微调 π0.5（同一份权重只改两个部署参数，53% → 93%）</td>
+<td><a href="https://dream-machines.eu/blog/pi05-fine-tuning">https://dream-machines.eu/blog/pi05-fine-tuning</a></td>
+</tr>
+<tr>
+<td>背景 · 第 4 页</td>
+<td>ACT: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</td>
+<td><a href="https://arxiv.org/abs/2304.13705">arXiv:2304.13705</a></td>
+</tr>
+<tr>
+<td>背景 · 第 4 页</td>
+<td>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</td>
+<td><a href="https://arxiv.org/abs/2303.04137">arXiv:2303.04137</a></td>
+</tr>
+<tr>
+<td>背景 · 第 4 页</td>
+<td>What Makes a VLA Reactive? A Study of Execution Strategies for Dynamic Manipulation</td>
+<td><a href="https://arxiv.org/abs/2611.15491">arXiv:2611.15491</a></td>
+</tr>
+<tr>
+<td>背景 · 第 4 页</td>
+<td>π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities</td>
+<td><a href="https://arxiv.org/abs/2604.15483">arXiv:2604.15483</a></td>
+</tr>
+<tr>
+<td>异步推理 · 第 6–7 页</td>
+<td>SmolVLA（LeRobot 的异步推理）</td>
+<td><a href="https://arxiv.org/abs/2506.01844">arXiv:2506.01844</a></td>
+</tr>
+<tr>
+<td>RTC · 第 8–10 页</td>
+<td>Real-Time Execution of Action Chunking Flow Policies（RTC）</td>
+<td><a href="https://arxiv.org/abs/2506.07339">arXiv:2506.07339</a></td>
+</tr>
+<tr>
+<td>RTC · 视频</td>
+<td>Physical Intelligence 的 RTC 研究页（第 2、6、8 页的视频来自这里）</td>
+<td><a href="https://www.pi.website/research/real_time_chunking">https://www.pi.website/research/real_time_chunking</a></td>
+</tr>
+<tr>
+<td>训练时 RTC · 第 11–12 页</td>
+<td>Training-Time Action Conditioning for Efficient Real-Time Chunking</td>
+<td><a href="https://arxiv.org/abs/2512.05964">arXiv:2512.05964</a></td>
+</tr>
+<tr>
+<td>VLASH · 第 14–16 页</td>
+<td>VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference</td>
+<td><a href="https://arxiv.org/abs/2512.01031">arXiv:2512.01031</a></td>
+</tr>
+<tr>
+<td>VLASH · 代码</td>
+<td>mit-han-lab/vlash</td>
+<td><a href="https://github.com/mit-han-lab/vlash">https://github.com/mit-han-lab/vlash</a></td>
+</tr>
+<tr>
+<td>VLASH · 视频</td>
+<td>VLASH 官方 demo 视频（第 14 页的乒乓球、打地鼠来自这里）</td>
+<td><a href="https://www.youtube.com/watch?v=IgN7CNicJS8">https://www.youtube.com/watch?v=IgN7CNicJS8</a></td>
+</tr>
+<tr>
+<td>VLASH · 第 16 页</td>
+<td>Understanding Asynchronous Inference Methods for Vision-Language-Action Models</td>
+<td><a href="https://arxiv.org/abs/2605.08168">arXiv:2605.08168</a></td>
+</tr>
+<tr>
+<td>A2C2 · 第 17 页</td>
+<td>Leave No Observation Behind: Real-time Correction for VLA Action Chunks（A2C2）</td>
+<td><a href="https://arxiv.org/abs/2509.23224">arXiv:2509.23224</a></td>
+</tr>
+<tr>
+<td>FASTER · 第 18 页</td>
+<td>FASTER: Rethinking Real-Time Flow VLAs</td>
+<td><a href="https://arxiv.org/abs/2603.19199">arXiv:2603.19199</a></td>
+</tr>
+<tr>
+<td>RTC 怎么调 · 第 20–21 页</td>
+<td>Alexander Soare：Smooth-As-Butter Robot Policies（RTC 上真机调参）</td>
+<td><a href="https://alexander-soare.github.io/robotics/2025/08/05/smooth-as-butter-robot-policies.html">https://alexander-soare.github.io/robotics/2025/08/05/smooth-as-butter-robot-policies.html</a></td>
+</tr>
+<tr>
+<td>RTC 怎么调 · 第 21 页</td>
+<td>LeRobot《Unfolding Robotics》叠衣服实验</td>
+<td><a href="https://huggingface.co/spaces/lerobot/robot-folding">https://huggingface.co/spaces/lerobot/robot-folding</a></td>
+</tr>
+<tr>
+<td>同一层的其他做法 · 第 22 页</td>
+<td>Bidirectional Decoding（BID）</td>
+<td><a href="https://arxiv.org/abs/2408.17355">arXiv:2408.17355</a></td>
+</tr>
+<tr>
+<td>同一层的其他做法 · 第 22 页</td>
+<td>Learning Native Continuation for Action Chunking Flow Policies</td>
+<td><a href="https://arxiv.org/abs/2602.12978">arXiv:2602.12978</a></td>
+</tr>
+<tr>
+<td>同一层的其他做法 · 第 22 页</td>
+<td>Barrier-Constrained Guidance For Real-time Asynchronous VLA Execution</td>
+<td><a href="https://arxiv.org/abs/2610.14997">arXiv:2610.14997</a></td>
+</tr>
+<tr>
+<td>同一层的其他做法 · 第 22 页</td>
+<td>DiscreteRTC</td>
+<td><a href="https://arxiv.org/abs/2604.25050">arXiv:2604.25050</a></td>
+</tr>
+<tr>
+<td>同一层的其他做法 · 第 22 页</td>
+<td>ACG: Action Coherence Guidance for Flow-based VLA Models</td>
+<td><a href="https://arxiv.org/abs/2510.22201">arXiv:2510.22201</a></td>
+</tr>
+<tr>
+<td>同一层的其他做法 · 第 22 页</td>
+<td>ABPolicy: Asynchronous B-Spline Flow Policy</td>
+<td><a href="https://arxiv.org/abs/2602.23901">arXiv:2602.23901</a></td>
+</tr>
+<tr>
+<td>同一层的其他做法 · 第 22 页</td>
+<td>REACT: Rolling Denoising and Dual Decoupling</td>
+<td><a href="https://arxiv.org/abs/2610.12007">arXiv:2610.12007</a></td>
+</tr>
+<tr>
+<td>同一层的其他做法 · 第 22 页</td>
+<td>FlashVLA: Streaming Action Decoding</td>
+<td><a href="https://arxiv.org/abs/2608.27384">arXiv:2608.27384</a></td>
+</tr>
+<tr>
+<td>同一层的其他做法 · 第 22 页</td>
+<td>RAVEL: Asynchronous Rolling Inference</td>
+<td><a href="https://arxiv.org/abs/2609.34170">arXiv:2609.34170</a></td>
+</tr>
+<tr>
+<td>同一层的其他做法 · 第 22 页</td>
+<td>PACT-VLA: Speculative Action-Chunk Verification</td>
+<td><a href="https://arxiv.org/abs/2610.28019">arXiv:2610.28019</a></td>
+</tr>
+<tr>
+<td>时间花在哪 · 第 25 页</td>
+<td>Fast-WAM: Do World Action Models Need Test-time Future Imagination?</td>
+<td><a href="https://arxiv.org/abs/2603.16666">arXiv:2603.16666</a></td>
+</tr>
+<tr>
+<td>时间花在哪 · 第 25 页</td>
+<td>World Action Models are Zero-shot Policies（DreamZero）</td>
+<td><a href="https://arxiv.org/abs/2602.15922">arXiv:2602.15922</a></td>
+</tr>
+<tr>
+<td>时间花在哪 · 第 25、41 页</td>
+<td>Realtime-VLA V2: Learning to Run VLAs Fast, Smooth, and Accurate</td>
+<td><a href="https://arxiv.org/abs/2603.26360">arXiv:2603.26360</a></td>
+</tr>
+<tr>
+<td>有线局域网 GPU · 第 26–27 页</td>
+<td>π0: A Vision-Language-Action Flow Model for General Robot Control</td>
+<td><a href="https://arxiv.org/abs/2410.24164">arXiv:2410.24164</a></td>
+</tr>
+<tr>
+<td>有线局域网 GPU · 第 26 页</td>
+<td>RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies</td>
+<td><a href="https://arxiv.org/abs/2506.18123">arXiv:2506.18123</a></td>
+</tr>
+<tr>
+<td>有线局域网 GPU · 第 27、31 页</td>
+<td>VLA-HWBench: Where the Time Goes When VLA Models Run on Edge Hardware</td>
+<td><a href="https://arxiv.org/abs/2610.34717">arXiv:2610.34717</a></td>
+</tr>
+<tr>
+<td>realtime-vla · 第 28–29 页</td>
+<td>Running VLAs at Real-time Speed</td>
+<td><a href="https://arxiv.org/abs/2510.26742">arXiv:2510.26742</a></td>
+</tr>
+<tr>
+<td>realtime-vla · 代码</td>
+<td>Dexmal/realtime-vla</td>
+<td><a href="https://github.com/Dexmal/realtime-vla">https://github.com/Dexmal/realtime-vla</a></td>
+</tr>
+<tr>
+<td>机载 · 第 31 页</td>
+<td>OpenVLA: An Open-Source Vision-Language-Action Model</td>
+<td><a href="https://arxiv.org/abs/2406.09246">arXiv:2406.09246</a></td>
+</tr>
+<tr>
+<td>少走几步去噪 · 第 32 页</td>
+<td>OpenVLA-OFT: Fine-Tuning Vision-Language-Action Models</td>
+<td><a href="https://arxiv.org/abs/2502.19645">arXiv:2502.19645</a></td>
+</tr>
+<tr>
+<td>快慢双系统 · 第 33 页</td>
+<td>GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</td>
+<td><a href="https://arxiv.org/abs/2503.14734">arXiv:2503.14734</a></td>
+</tr>
+<tr>
+<td>快慢双系统 · 第 33 页</td>
+<td>Gemini Robotics: Bringing AI into the Physical World</td>
+<td><a href="https://arxiv.org/abs/2503.20020">arXiv:2503.20020</a></td>
+</tr>
+<tr>
+<td>阻抗 · 第 35–36 页</td>
+<td>π0.5: a Vision-Language-Action Model with Open-World Generalization</td>
+<td><a href="https://arxiv.org/abs/2504.16054">arXiv:2504.16054</a></td>
+</tr>
+<tr>
+<td>阻抗 · 第 35–36 页</td>
+<td>Adaptive Compliance Policy</td>
+<td><a href="https://arxiv.org/abs/2410.09309">arXiv:2410.09309</a></td>
+</tr>
+<tr>
+<td>阻抗 · 第 35–36 页</td>
+<td>Enabling Dynamic Tracking in VLA Models via Time-Discrete and Time-Continuous Velocity</td>
+<td><a href="https://arxiv.org/abs/2603.16218">arXiv:2603.16218</a></td>
+</tr>
+<tr>
+<td>阻抗 · 代码</td>
+<td>CRISP controllers（ROS 2 的阻抗控制器）</td>
+<td><a href="https://github.com/learnsyslab/crisp_controllers">https://github.com/learnsyslab/crisp_controllers</a></td>
+</tr>
+<tr>
+<td>插值升频 · 第 37–38 页</td>
+<td>LiPo: A Lightweight Post-optimization Framework for Smoothing Action Chunks</td>
+<td><a href="https://arxiv.org/abs/2506.05165">arXiv:2506.05165</a></td>
+</tr>
+<tr>
+<td>插值升频 · 第 38 页</td>
+<td>Ruckig: Jerk-limited Real-time Trajectory Generation with Arbitrary Target States</td>
+<td><a href="https://arxiv.org/abs/2105.04830">arXiv:2105.04830</a></td>
+</tr>
+<tr>
+<td>比示范跑得快 · 第 42 页</td>
+<td>DemoSpeedup: Accelerating Visuomotor Policies via Entropy-Guided Demonstration Acceleration</td>
+<td><a href="https://arxiv.org/abs/2506.05064">arXiv:2506.05064</a></td>
+</tr>
+<tr>
+<td>比示范跑得快 · 第 42 页</td>
+<td>SAIL: Faster-than-Demonstration Execution of Imitation Learning Policies</td>
+<td><a href="https://arxiv.org/abs/2506.11948">arXiv:2506.11948</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="笔记">笔记</h2>
+<ul>
+<li><a href="notes/%E6%8A%80%E6%9C%AF%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5.md.html"><code>notes/技术事实核查.md</code></a>：每页数字的出处（论文版本、章节、表号、图号、开源代码行号），每条标「已核 / 推算 / 判断 / 估读 / 示意」；标「示意」的数是为了一步步算给你看编的。</li>
+</ul>
+<h2 id="slides">Slides</h2>
+<ul>
+<li><a href="slides/deck.html"><code>slides/deck.html</code></a>：视频里用的 PPT，HTML 格式，下载后用 Chrome 打开即可，方向键翻页（快捷键和每页讲什么见 <a href="slides/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md.html"><code>slides/使用说明.md</code></a>）</li>
+<li><a href="slides/%E9%A2%84%E8%A7%88-%E5%85%A8%E9%83%A8%E9%A1%B5%E9%9D%A2.png"><code>slides/预览-全部页面.png</code></a>：全部页面缩略图，不想下载时先看这张</li>
+</ul>
+<blockquote>
+<p>这期 deck 里有 6 段视频（第 2、6、8、14 页），仓库里不放视频文件，视频页换成了片段的一帧，原片在 Physical Intelligence 的 RTC 研究页和 VLASH 的官方 demo 视频，链接见上表。分步页（第 3、7、9、10、12、15、16、20、21、25、27、29、35、36、38、45 页）在这一页按 <code>G</code> 或 <code>J</code> 走一步、<code>K</code> 退一步。</p>
+</blockquote></main></body></html>

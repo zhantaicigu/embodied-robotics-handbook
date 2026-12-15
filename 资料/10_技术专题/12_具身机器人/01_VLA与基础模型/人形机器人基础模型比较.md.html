@@ -1,0 +1,225 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>人形机器人基础模型比较</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>宇树VLA-0</th>
+<th>GR00T</th>
+<th>LingBot-2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机械臂</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>双臂</td>
+<td>★★★</td>
+<td>★★★★</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>人形机器人</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>腿部运动</td>
+<td>★★★★★</td>
+<td>★★★★</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td>灵巧手</td>
+<td>★★</td>
+<td>★★★★</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>跨机器人</td>
+<td>★★</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>家庭机器人</td>
+<td>★★★</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>公司</th>
+<th>首次公开时间</th>
+<th>类型</th>
+<th>是否开源</th>
+<th>是否可本地部署</th>
+<th>支持机器人类型（重点G1）</th>
+<th>是否可以后训练</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unitree VLA-0</strong></td>
+<td>宇树 Unitree</td>
+<td><strong>2025年1月</strong></td>
+<td>VLA</td>
+<td>✅ 部分开源</td>
+<td>✅ 可以</td>
+<td>✅ <strong>Unitree G1原生支持</strong>；H1；Go2；其他机器人需Adapter</td>
+<td>✅ <strong>强支持</strong>（推荐）</td>
+</tr>
+<tr>
+<td><strong>NVIDIA GR00T N1.5</strong></td>
+<td>NVIDIA</td>
+<td><strong>2025年6月左右</strong></td>
+<td>Humanoid VLA Foundation Model</td>
+<td>⚠️ 部分开放</td>
+<td>⚠️ 可以（依赖Isaac生态）</td>
+<td>⚠️ G1可适配；主要面向人形机器人（Humanoid）</td>
+<td>✅ 支持（需要Isaac Lab/数据）</td>
+</tr>
+<tr>
+<td><strong>NVIDIA GR00T N1.7</strong></td>
+<td>NVIDIA</td>
+<td><strong>2026年前后</strong></td>
+<td>下一代Humanoid Foundation Model</td>
+<td>⚠️ 开放程度较低</td>
+<td>⚠️ 主要面向合作伙伴</td>
+<td>⚠️ 理论支持G1，但需要机器人接口适配</td>
+<td>✅ 支持，但训练资源要求高</td>
+</tr>
+<tr>
+<td><strong>LingBot-VLA 2.0</strong></td>
+<td>蚂蚁灵波 LingBot</td>
+<td><strong>2026年前后</strong></td>
+<td>通用VLA</td>
+<td>✅ 较开放</td>
+<td>✅ 可以</td>
+<td>⚠️ G1可适配；双臂、人形、移动机器人、灵巧手</td>
+<td>✅ <strong>强支持</strong></td>
+</tr>
+<tr>
+<td><strong>LingBot-World 2.0</strong></td>
+<td>蚂蚁灵波 LingBot</td>
+<td><strong>2026年前后</strong></td>
+<td>世界模型</td>
+<td>⚠️ 部分开放</td>
+<td>⚠️ 推理可，本地训练困难</td>
+<td>⚠️ 不直接控制G1，需要与VLA结合</td>
+<td>⚠️ 可以训练/微调，但数据要求极高</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>末端相机输入</th>
+<th>RGB支持</th>
+<th>Depth支持</th>
+<th>推荐配置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unitree VLA-0</strong></td>
+<td>主要RGB视觉</td>
+<td>✅ 原生</td>
+<td>⚠️可扩展</td>
+<td>RGB优先</td>
+</tr>
+<tr>
+<td><strong>NVIDIA GR00T N1.7</strong></td>
+<td>RGB + Depth + 多模态视觉</td>
+<td>✅ 原生</td>
+<td>⚠️强支持</td>
+<td>RGB-D推荐</td>
+</tr>
+<tr>
+<td><strong>LingBot-VLA 2.0</strong></td>
+<td>RGB为主，多模态扩展</td>
+<td>✅ 原生</td>
+<td>⚠️支持</td>
+<td>RGB优先，Depth增强</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<table>
+<thead>
+<tr>
+<th>对比项目</th>
+<th><strong>Unitree VLA-0</strong></th>
+<th><strong>NVIDIA GR00T N1.7</strong></th>
+<th><strong>LingBot-VLA 2.0</strong></th>
+<th><strong>π0.7</strong></th>
+<th><strong>Unitree WLA-1.0</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>公司</strong></td>
+<td>宇树科技 Unitree 2026年1月</td>
+<td>NVIDIA 2026年3月</td>
+<td>蚂蚁灵波 LingBot <strong>2026年7月</strong></td>
+<td>Physical Intelligence 2026年4月</td>
+<td>宇树科技 Unitree 2026年9月</td>
+</tr>
+<tr>
+<td><strong>主要适配末端</strong></td>
+<td><strong>二指夹爪 + 灵巧手</strong>，包括 G1 / Dex3-1 体系</td>
+<td><strong>灵巧手为主，同时支持夹爪等多种末端</strong></td>
+<td><strong>五指灵巧手 + 三指手 + 夹爪等多种末端</strong></td>
+<td><strong>跨机器人、跨末端设计</strong>；官方展示包括双臂 UR5e + Robotiq 平行夹爪等多种机器人平台 <a href="https://www.pi.website/blog/pi07?utm_source=chatgpt.com">Pi</a></td>
+<td><strong>二指夹爪 + 多种五指灵巧手</strong> <a href="https://www.unitree.com/cn/mobile/opensource/?utm_source=chatgpt.com">Unitree</a></td>
+</tr>
+<tr>
+<td><strong>G1 支持情况</strong></td>
+<td>✅ <strong>官方 G1 体系</strong></td>
+<td>⚠️ <strong>可适配，需要 G1 embodiment/action mapping</strong></td>
+<td>⚠️ <strong>可适配，需要 G1 动作空间映射</strong></td>
+<td>⚠️ <strong>未见官方 G1 适配</strong>，需要自行建立 G1 embodiment/action mapping</td>
+<td>✅ <strong>宇树人形机器人体系</strong>，但具体 G1 控制接口仍需结合开源代码确认</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>模型组成</strong></th>
+<th><strong>Qwen2.5-VL 类 VLM Backbone + Robot State + Flow-Matching / DiT Action Head + Action Chunking</strong> (<a href="https://github.com/sou350121/VLA-Handbook/blob/main/theory/vla-core/unifolm_vla_0_unitree_2026.md?utm_source=chatgpt.com" title="VLA-Handbook/theory/vla-core/unifolm_vla_0_unitree_2026.md at main · sou350121/VLA-Handbook · GitHub">GitHub</a>)</th>
+<th><strong>Cosmos-Reason2-2B（Qwen3-VL架构）VLM + State Encoder + Flow-Matching DiT Action Head</strong> (<a href="https://developer.nvidia.com/blog/develop-humanoid-robot-policies-end-to-end-with-nvidia-isaac-gr00t/?utm_source=chatgpt.com" title="Develop Humanoid Robot Policies End-to-End with NVIDIA Isaac GR00T | NVIDIA Technical Blog">NVIDIA Developer</a>)</th>
+<th><strong>Qwen3-VL 系 VLM + MoE Action Expert + Dual-Query Distillation + Depth/DINO-Video 时空先验</strong> (<a href="https://github.com/Robbyant/lingbot-vla-v2/blob/main/README.md?utm_source=chatgpt.com" title="lingbot-vla-v2/README.md at main · Robbyant/lingbot-vla-v2 · GitHub">GitHub</a>)</th>
+<th><strong>Gemma 3 4B VLM + π0.6-MEM Memory + 多模态 Context + Flow-Matching Action Expert + Knowledge Insulation</strong> (<a href="https://www.pi.website/download/pi07.pdf?utm_source=chatgpt.com" title="scratch [1–6], but are more commonly initialized using pre-trained vision-language models [7–23] or pre-trained video generation models [24–28]. Various works have developed architectural components of VLAs such as memory [29–37], hierarchy for long-horizon planning [13, 14, 38–40], and goal image conditioning [41]. We develop a VLA model that incorporates all three of these components in a single model, building on top of the π0.6-MEM architecture [37, 42]. While generalist policies are most often trained on robot demonstration data, prior works have shown how to derive benefits from incorporating web data [7], egocentric videos of humans [25, 43–49], and autonomous robot experience [50–52] into pretraining. We incorporate all of these data sources and find that the combination of diverse data with detailed prompting yields a model with strong signs of compositional generalization and performant out-of-the-box behavior.">Pi</a>)</th>
+<th><strong>6B UnifoLM 多模态/世界建模基础模型 + UnifoLM-ER Backbone + Action Expert</strong>；(<a href="https://github.com/unitreerobotics/unifolm-wla?utm_source=chatgpt.com" title="GitHub - unitreerobotics/unifolm-wla · GitHub">GitHub</a>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>输出运动结构</strong></td>
+<td><strong>Action Chunk</strong>。针对当前官方 G1 Stack Block 配置：<strong>25步 × 23维 Action</strong>；另有 G1 joint 配置 16维、G1 EE-6D 配置23维。不是直接输出电机力矩。 (<a href="https://github.com/unitreerobotics/unifolm-vla/blob/main/src/unifolm_vla/rlds_dataloader/constants.py" title="unifolm-vla/src/unifolm_vla/rlds_dataloader/constants.py at main · unitreerobotics/unifolm-vla · GitHub">GitHub</a>)</td>
+<td><strong>连续 Action Chunk</strong>；N1.7 强调 <strong>Relative EEF Action Space</strong>，即末端相对位姿增量，同时通过 embodiment 配置映射到对应机器人控制空间；模型内部最大 state/action 空间扩展至132维。 (<a href="https://github.com/NVIDIA/Isaac-GR00T?utm_source=chatgpt.com" title="GitHub - NVIDIA/Isaac-GR00T: NVIDIA Isaac GR00T N1.7 - A Foundation Model for Generalist Robots. · GitHub">GitHub</a>)</td>
+<td><strong>统一55维 canonical state/action</strong>：14维手臂关节 + 14维末端Pose + <strong>2维夹爪 + 12维灵巧手</strong> + 4维腰部 + 2维头部 + 3维移动 + 4维保留。 (<a href="https://github.com/Robbyant/lingbot-vla-v2/blob/main/README.md?utm_source=chatgpt.com" title="lingbot-vla-v2/README.md at main · Robbyant/lingbot-vla-v2 · GitHub">GitHub</a>)</td>
+<td>输出<strong>未来 H 步连续 Action Chunk</strong>，通过 Flow-Matching Action Expert生成；动作维度/控制含义随具体 robot embodiment 定义，<strong>不是固定G1关节格式</strong>。 (<a href="https://www.pi.website/download/pi07.pdf?utm_source=chatgpt.com" title="scratch [1–6], but are more commonly initialized using pre-trained vision-language models [7–23] or pre-trained video generation models [24–28]. Various works have developed architectural components of VLAs such as memory [29–37], hierarchy for long-horizon planning [13, 14, 38–40], and goal image conditioning [41]. We develop a VLA model that incorporates all three of these components in a single model, building on top of the π0.6-MEM architecture [37, 42]. While generalist policies are most often trained on robot demonstration data, prior works have shown how to derive benefits from incorporating web data [7], egocentric videos of humans [25, 43–49], and autonomous robot experience [50–52] into pretraining. We incorporate all of these data sources and find that the combination of diverse data with detailed prompting yields a model with strong signs of compositional generalization and performant out-of-the-box behavior.">Pi</a>)</td>
+<td><strong>统一54维 Action</strong>：左右EE相对位姿12、<strong>夹爪2、灵巧手12</strong>、腰部3、躯干3、底盘3、腿部等组成；其中EE/底盘位姿采用相对 SE(3) 表示。 (<a href="https://github.com/unitreerobotics/unifolm-wla/blob/main/docs/robot_action_state_processing.md?utm_source=chatgpt.com" title="unifolm-wla/docs/robot_action_state_processing.md at main · unitreerobotics/unifolm-wla · GitHub">GitHub</a>)</td>
+</tr>
+</tbody>
+</table></main></body></html>

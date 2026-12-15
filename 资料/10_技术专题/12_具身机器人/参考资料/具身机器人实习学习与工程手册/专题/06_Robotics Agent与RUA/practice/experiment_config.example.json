@@ -1,0 +1,39 @@
+{
+  "template_only": true,
+  "experiment_id": "fill_before_formal_test",
+  "question": "incremental benefit of agent scheduling over a frozen VLA and rule recovery",
+  "robot": null,
+  "vla_checkpoint": null,
+  "vla_checkpoint_sha256": null,
+  "shared_observations_and_tools": [],
+  "action_frame_and_units": null,
+  "evaluation_criteria_version": null,
+  "online_feedback_version": null,
+  "development_split": null,
+  "validation_split": null,
+  "test_split": null,
+  "conditions": {
+    "B0": {
+      "scheduler": "vla_only",
+      "checkpoint_frozen": true
+    },
+    "B1": {
+      "scheduler": "predefined_state_machine",
+      "rule_version": null
+    },
+    "B2": {
+      "scheduler": "agent",
+      "model_id": null,
+      "prompt_version": null
+    }
+  },
+  "shared_limits": {
+    "episode_wall_time_seconds": null,
+    "retry_limit": null,
+    "environment_pauses_during_reasoning": null
+  },
+  "cross_episode_test_memory_updates": false,
+  "frozen_configuration_at": null,
+  "formal_sample_size_and_rationale": null,
+  "formal_results": null
+}

@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>核查记录</title><link rel="stylesheet" href="../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="检索与核查记录">检索与核查记录</h1>
+<p>日期：2026-12-09；方法：围绕用户线索的定向文献检索与追踪，不是穷尽系统综述。</p>
+<h2 id="范围与检索">范围与检索</h2>
+<p>主窗口2026-09-09—2026-12-09。首轮20篇主窗口论文、2篇前置；第53期资料补强后为29篇主窗口论文、7篇前置，共36篇PDF。另列Astranomy与Robocurve网页报告、Isola观点博客。Claude Plays Robotics为7/9前置背景，不计入36篇PDF。</p>
+<p>检索渠道：web搜索与arXiv原始元数据/全文；NVIDIA、Anthropic、OpenAI原始页面；作者项目及GitHub。社区Awesome Robot Use Agent仅作发现线索。</p>
+<p>代表查询：<code>robotics SOLVE ZAP PEAR</code>、<code>AURIGA robot agent</code>、<code>Harness VLA ForceHarness</code>、<code>An Unexpected Robot Policy</code>、<code>Robot Manipulation with GPT-6 Astra</code>、<code>Astranomy robotics NVIDIA</code>、<code>Show-Harness robotics arxiv</code>、<code>SOLVE robot 2026 agent</code>。其后按准确标题、arXiv ID和作者项目继续追踪。</p>
+<p>去重按arXiv ID和原文标题；未调用Semantic Scholar程序化去重，故S2状态为未查询，不伪造已解析ID。版本由arXiv提交历史记录；下载清单保留原始版本历史和文件哈希。未做全库命中数统计，不提供虚假的PRISMA流程数。</p>
+<h2 id="批判性核查">批判性核查</h2>
+<p>范围核查：任务对象清楚，研究的是动作/技能/代码三条路线及VLA关系；不将“Agent替代VLA”作为预设结论。</p>
+<p>综合核查：保留Hybrid不总优于Direct的反例；区分SR/Score、任务子集/全集、零微调/零经验/零训练、暂停仿真/真实墙钟。没有用跨论文最高数字建立排行榜。</p>
+<p>最终核查：对Harness VLA、Galbot、OpenRUA、COAP、ForceHarness的数字、版本和引用另做只读复核，未发现新增待修问题。其他条目按原文方法、结果和局限抽取。该复核来自同一模型体系，不构成实验复现或独立跨模型评审。</p>
+<h2 id="重要证据限制">重要证据限制</h2>
+<ul>
+<li>最初时间戳命名的相对路径图片未逐一对应；本轮新增资料含50页deck文字、逐页核查笔记与本地方法图。已查看并复制6图，图源与哈希可追溯；示意与图中的旧版本数字不作为当前统计。</li>
+<li>Harness VLA旧摘要和v5内部不同位置存在取整/数值差异，采用有试验计数的Appendix H，并保留差异说明。</li>
+<li>ForceHarness开发种子与held-out结果分开保留，不混为同批试验。</li>
+<li>Auriga的76.2%为特权对象移动诊断，非可实现机械臂成功率；诊断与正式评测数字分开。</li>
+<li>论文成绩均为作者报告，未本地复现；无明确录用信息时不自动称已同行评审。</li>
+<li>代码入口未确认不等于确定未公开。论文/网页和代码链接以检索日可见资料为准。</li>
+<li>PDF抽取有字体编码警告，数学符号、表格和页码应以原始PDF视觉阅读为准。下载验证不将机器抽取文本视为无误全文。</li>
+</ul>
+<h2 id="本轮明确纠正">本轮明确纠正</h2>
+<p>SOLVE的5个默认keyposes与8条规则；ZAP无复杂技能宏库；PEAR与ZAP底座版本不同；COAP离线/在线分工；ASPIRE与Harness VLA首发日期；OpenRUA主实验仿真；ForceHarness的关节力矩传感前提；GPT-6官方发布日期与第三方9/6展示的区别；Claude Plays Robotics的7月时间归属。</p>
+<h2 id="第53期资料补强核验">第53期资料补强核验</h2>
+<p>VIA、JustRUA、Embo-Harness、AMP1、CaP-X、RESET、URAI、SEAR、X-Harness、Criteria Exposure与PyRUA-REAL按本轮原文和项目核验。SayCan、Code as Policies、Gemini Robotics1.5为概念/架构背景阅读，不冒称本轮复核其所有实验数字。代码链接不意味着已安装或运行。</p>
+<p>官网Agent Track规则和计分从当前公开静态JS核对，快照为sources/RoboDojo_20261209_official.js，原始来源https://robodojo-benchmark.com/assets/index-Bdp1IYmn.js。Q0的四能力Score73.20/SR67.34按官网分项等权重算，其余当前四能力值取官网对应分项聚合。主张官方更新日期，不声称保存有11/14当日完整规则历史。</p>
+<p>具体更正、版本边界和阅读体验变化见<a href="%E6%9B%B4%E6%96%B0%E8%AF%B4%E6%98%8E.md.html">更新说明</a>。</p>
+<h2 id="vlarl系统基础补充">VLA/RL系统基础补充</h2>
+<p>新增05系统基础、06最小实验，属于教学与实验设计建议，不是新增实证成果。ROS2 Action与tf2以jazzy官方文档仓库为依据；Options以Sutton/Precup/Singh1999论文为理论来源；原始文件与SHA-256另存sources/basics/supporting_sources.json，不混入36篇论文清单。</p>
+<p>状态名、JSON字段、坐标算术和练习代码均明确标为教学示意。练习只操作内存变量，无网络、模型或机器人调用；检查通过不构成真实机器人可靠性或Agent性能证据。实验模板保留未测值为null，未生成虚构成功率。</p></main></body></html>

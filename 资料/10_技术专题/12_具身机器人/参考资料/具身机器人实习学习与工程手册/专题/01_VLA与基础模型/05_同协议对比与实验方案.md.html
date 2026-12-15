@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>05_同协议对比与实验方案</title><link rel="stylesheet" href="../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="同协议真机对比robocolosseum">同协议真机对比：RoboColosseum</h1>
+<p>Fine‑tune Track 由四种机器人构成，每种五项任务。每模型每任务给同样 100 条示范，保留各自适配超参数，使用 25 个真机评估名额。下表为论文 Table 2 的完整成功率 SR，按同本体五任务等权平均。加粗标示每行显示的最高点估计。原表另有进度 PS 与标准误，遇安全停止后余下名额按 0 计分。 <a href="https://arxiv.org/abs/2611.02497">论文 Table 2 与 Appendix B</a></p>
+<table>
+<thead>
+<tr>
+<th>本体</th>
+<th style="text-align: right;">GR00T N1.7</th>
+<th style="text-align: right;">π0.5</th>
+<th style="text-align: right;">MolmoAct2</th>
+<th style="text-align: right;">Galaxea G0.5</th>
+<th style="text-align: right;">LingBot‑VLA v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SO‑101</td>
+<td style="text-align: right;"><strong>82.4%</strong></td>
+<td style="text-align: right;">77.6%</td>
+<td style="text-align: right;">59.2%</td>
+<td style="text-align: right;">40.0%</td>
+<td style="text-align: right;">36.8%</td>
+</tr>
+<tr>
+<td>DROID Franka</td>
+<td style="text-align: right;">42.4%</td>
+<td style="text-align: right;"><strong>84.0%</strong></td>
+<td style="text-align: right;">54.4%</td>
+<td style="text-align: right;">16.0%</td>
+<td style="text-align: right;">40.8%</td>
+</tr>
+<tr>
+<td>Bimanual YAM</td>
+<td style="text-align: right;">20.0%</td>
+<td style="text-align: right;"><strong>93.6%</strong></td>
+<td style="text-align: right;">49.6%</td>
+<td style="text-align: right;">75.2%</td>
+<td style="text-align: right;">30.4%</td>
+</tr>
+<tr>
+<td>Unitree G1</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+</tbody>
+</table>
+<p>YAM 抽屉任务 LingBot‑VLA v2 在 1 次后停止，N1.7 的 YAM 微波炉任务在 9 次后停止。给 G1 的五项任务有部分进度，但所有五个适配策略的严格完成均为零。GR00T 2 的 G1 Factory 用另一组仿真任务、模型与评估流程。RoboColosseum 的 G1 结果应和它的真机协议一起引用。</p>
+<p>Open Track 在 124 站点收集 5,699 场成对对照，评估发起者在现场定义新任务。VLA 使用已适配该本体的 checkpoint，开放任务采用相对排序和进度。DCR 分数带不确定性，和上表成功百分数属于不同指标。同名的 RoboColiseum 是另一套模拟评测。比较 checkpoint 时应记录数据/赛道/快照。</p>
+<p><img alt="RoboColosseum 原文第 13 页：Fine‑tune Track Table 2" src="assets/2611.02497-p13.png"/></p>
+<h2 id="可以放在一起读的三组定量结果">可以放在一起读的三组定量结果</h2>
+<table>
+<thead>
+<tr>
+<th>来源与设置</th>
+<th>结果</th>
+<th>读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LingBot‑VLA 2.0 Table 5，同文跨本体各九任务设定，Agilex 平台</td>
+<td>进度/成功 66.2/34.4，π0.5 59.1/32.2，N1.7 36.3/17.8</td>
+<td>与 v1 的多本体 100 项任务实验分别记录。与 RoboColosseum 的 Franka/YAM 结果结合看，任务与机器人改变会改变比较结果。</td>
+</tr>
+<tr>
+<td>GR00T 2 Table 34，G1 Factory，9 项模拟任务、每项训练 100 示范、评估 100 局</td>
+<td>GR00T 2 84.7%，N1.7 69.4%，差 15.3 个百分点</td>
+<td>作者同协议代际对照。用来判断该配置迁移改进，另看白皮书的真机章节。</td>
+</tr>
+<tr>
+<td>RoVLA Table 1、Fig. 5，同第三人称 RGB 与语言</td>
+<td>LIBERO‑10 93.8%，π0.5 RGB 76.6%，ViPRA 73.8%。四项真机任务每方法共 120 次：RoVLA 61.7% 完全成功，π0.5 RGB 30.0%</td>
+<td>固定观察输入后比较后训练。π0.5 原输入配置也有对照，仿真 89.2%，真机 42.5%。</td>
+</tr>
+</tbody>
+</table>
+<p>来源：<a href="https://arxiv.org/abs/2607.06403">LingBot‑VLA 2.0</a> · <a href="https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf">GR00T 2 白皮书</a> · <a href="https://arxiv.org/abs/2612.08606">RoVLA</a></p>
+<h2 id="复现实验可以从哪一层开始">复现实验可以从哪一层开始</h2>
+<p>先固定一个有数据积累的本体。对 SO‑101 做基线时可用 SmolVLA、公开 N1.7 checkpoint 和同数据微调的 π0.5，对 YAM/Franka 可加 MolmoAct2 或 LingBot‑VLA 2.0 等可适配的实现。每个 checkpoint 记录权重来源、数据训练史、本体标签、相机、状态输入、动作坐标系、控制频率和归一化文件。按 episode 与场景分 train/test，保留同一初始化清单，对每个模型按同样顺序配对执行。</p>
+<table>
+<thead>
+<tr>
+<th>研究问题</th>
+<th>能对照的实验</th>
+<th>记录什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型会听指令还是偏向常见物体</td>
+<td>同一画面交换颜色/方位和目标名称</td>
+<td>首次伸向、错抓率与终局成功</td>
+</tr>
+<tr>
+<td>本体适配要多少数据</td>
+<td>10/30/100 条示范，固定增广和评估预算</td>
+<td>全成功、阶段进度、训练成本和样本区间</td>
+</tr>
+<tr>
+<td>历史输入帮助在哪</td>
+<td>相同模型关闭历史、保持短历史、加稀疏长历史</td>
+<td>遮挡或中断后的恢复率，推理和显存增加</td>
+</tr>
+<tr>
+<td>动作更新能否跟上真实环境</td>
+<td>固定控制器，改变执行前缀以及同步/异步调度</td>
+<td>动作年龄、相机到执行 p50/p95、等待、峰值 jerk</td>
+</tr>
+<tr>
+<td>需要哪类 RL</td>
+<td>BC 与离线标签条件、冻结 VLA 的在线小头分次比较</td>
+<td>环境交互次数、人工接管、失败类型、完成周期</td>
+</tr>
+</tbody>
+</table>
+<p>报告中各论文的条件可在逐篇卡或两篇对照中打开。比较时先决定你正在研究数据泛化、本体适配、任务完成，还是部署延迟。</p></main></body></html>

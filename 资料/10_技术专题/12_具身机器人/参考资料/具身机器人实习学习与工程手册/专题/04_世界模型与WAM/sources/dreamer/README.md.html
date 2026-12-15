@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>README</title><link rel="stylesheet" href="../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-27-期-世界模型一">第 27 期 · 世界模型（一）</h1>
+<p><strong>视频标题</strong>：世界模型第1期 · 梦的开始：从 World Models 到 DayDreamer，让策略在梦里练，机器狗真机 1 小时学会走路</p>
+<p>世界模型系列第一期，讲「在模型的梦里训练策略」这条线的起点：2018 年的 World Models（V、M、C 三个模块，h 为什么记得住历史，策略怎么钻世界模型的漏洞）和 2022 年把 Dreamer 搬上四台真机的 DayDreamer（四足机器狗真机 1 小时学会走路）；中间 PlaNet 的 RSSM、Dreamer v1 的想象中 actor-critic 和训练循环、v2 的离散 latent、v3 的一套超参只讲改进的思路。</p>
+<h2 id="这期讲了哪些论文">这期讲了哪些论文</h2>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>论文</th>
+<th>原文</th>
+<th>我的笔记</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本期主讲</td>
+<td>World Models（Ha &amp; Schmidhuber）</td>
+<td><a href="https://arxiv.org/abs/1803.10122">arXiv:1803.10122</a></td>
+<td><a href="notes/World-Models-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/World-Models-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>本期主讲</td>
+<td>DayDreamer: World Models for Physical Robot Learning</td>
+<td><a href="https://arxiv.org/abs/2206.14176">arXiv:2206.14176</a></td>
+<td><a href="notes/DayDreamer-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/DayDreamer-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>本期略讲（改进思路）</td>
+<td>Learning Latent Dynamics for Planning from Pixels（PlaNet，RSSM）</td>
+<td><a href="https://arxiv.org/abs/1811.04551">arXiv:1811.04551</a></td>
+<td><a href="notes/PlaNet-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/PlaNet-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>本期略讲（改进思路）</td>
+<td>Dream to Control: Learning Behaviors by Latent Imagination（Dreamer v1）</td>
+<td><a href="https://arxiv.org/abs/1912.01603">arXiv:1912.01603</a></td>
+<td><a href="notes/Dreamer-v1-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/Dreamer-v1-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>本期略讲（改进思路）</td>
+<td>Mastering Atari with Discrete World Models（Dreamer v2）</td>
+<td><a href="https://arxiv.org/abs/2010.02193">arXiv:2010.02193</a></td>
+<td><a href="notes/Dreamer-v2-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/Dreamer-v2-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>本期略讲（改进思路）</td>
+<td>Mastering Diverse Domains through World Models（Dreamer v3）</td>
+<td><a href="https://arxiv.org/abs/2301.04104">arXiv:2301.04104</a></td>
+<td><a href="notes/Dreamer-v3-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/Dreamer-v3-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>补充</td>
+<td>口播里每个数字的出处（哪些是论文原数、哪些是从曲线估读、哪些是我的判断）</td>
+<td>—</td>
+<td><a href="notes/%E6%8A%80%E6%9C%AF%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5.md.html"><code>notes/技术事实核查.md</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>World Models 和 DayDreamer 是这期展开讲的两篇；PlaNet、Dreamer v1/v2/v3 只讲各自改了什么（RSSM、想象里训 actor-critic、离散 latent、一套超参），笔记都是完整的。</p>
+<h2 id="slides">Slides</h2>
+<ul>
+<li><a href="slides/deck.html"><code>slides/deck.html</code></a>：视频里用的 PPT，HTML 格式，下载后用 Chrome 打开即可，方向键翻页（快捷键见 <a href="slides/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md.html"><code>slides/使用说明.md</code></a>，那里还有每一页对应讲什么的表）</li>
+<li><a href="slides/%E9%A2%84%E8%A7%88-%E5%85%A8%E9%83%A8%E9%A1%B5%E9%9D%A2.png"><code>slides/预览-全部页面.png</code></a>：全部页面缩略图，不想下载时先看这张</li>
+</ul></main></body></html>

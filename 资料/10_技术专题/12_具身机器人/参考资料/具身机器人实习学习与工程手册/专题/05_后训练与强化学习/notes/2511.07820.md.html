@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2511.07820</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="sonic大规模跟踪与统一运动token接口">SONIC：大规模跟踪与统一运动token接口</h1>
+<p>SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control</p>
+<p>首发：2025/11/11；主PDF：v4；覆盖：核心方法与关键结果核验。</p>
+<p><a href="https://arxiv.org/abs/2511.07820">arXiv来源</a> · <a href="https://arxiv.org/abs/2511.07820v4">本地主PDF</a></p>
+<h2 id="1-要解决什么">1. 要解决什么</h2>
+<p>人形运动策略怎样沿数据、模型和算力扩展，同时对接机器人参考、人体姿态、VR和VLA，而非每种上层输入重新做一套控制器？</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>SONIC用多种编码器将不同参考输入映射到共享潜在token空间，再由统一控制策略生成全身动作；配合运动规划器和多模态动作生成，可用于交互控制与上层VLA驱动。<a href="https://arxiv.org/html/2511.07820v4">SONIC v4，§2、§3.2—3.6</a>。</p>
+<p>主线是把motion tracking作为可扩展基础任务，而非直接在语言token上训练42M的小脑。参考输入、表示容量与编码器对齐是方法的一部分；接VLA时，任务正确和身体跟得好仍是两级指标。论文中的缩放、动作跟踪、遥操作和任务成功也应分开读。</p>
+<h2 id="3-数据观察与动作">3. 数据、观察与动作</h2>
+<p>源动捕约700小时，重定向/过滤后训练611小时；test-content隔离未见动作子类别，test-repetition是已知类别的新表演。公开BONES-SEED只是其数据的一部分，不要把288小时公开库、611小时训练和700小时原始数据当成互相冲突的数字。</p>
+<h2 id="4-更新谁训练与工程成本">4. 更新谁、训练与工程成本</h2>
+<p>PPO大规模训练；论文比较1.2M至42M参数和约21k GPU小时等设置。与其他方法比较需统一训练集合与资源口径；预训练策略、运动生成器和上层VLA各有成本，不能只算下层前向。</p>
+<h2 id="5-结果与对照条件">5. 结果与对照条件</h2>
+<p>v4论文报告特定仿真test-content下最大模型99.6%跟踪成功，并同时给出局部姿态误差。课件引用GR00T N1.5五个全身操作任务平均75%属于另一任务协议，不能与99.6%混同，也不能拿它直接对比SuperMimic训练动作覆盖表。</p>
+<h2 id="6-结论边界与失败条件">6. 结论边界与失败条件</h2>
+<p>跟踪成功不等于语义任务成功或长期实机可靠性。参考生成、输入前视、潜变量对齐和硬件控制均影响最终系统；公开模型版本不同，不能把SONIC论文版本v4、模型v1.1和SuperMimic评测的原始checkpoint视为同一编号。</p>
+<h2 id="7-代码与当前入口">7. 代码与当前入口</h2>
+<p><a href="https://github.com/NVlabs/GR00T-WholeBodyControl">GR00T-WholeBodyControl</a>已含SONIC训练、部署与模型入口，有default、low-latency、v1.1等配套文件。需成套使用encoder/decoder/observation config；本轮仅核公开范围和版本说明，未运行。</p>
+<h2 id="8-针对你的最小实验">8. 针对你的最小实验</h2>
+<p>在固定数据划分下分别扫参数量和训练GPU小时，报告OOD类别及新表演的成功与姿态误差。若接VLA，固定上层任务与数据，比较显式姿态和统一token接口，同时记录任务成功、跟踪误差、延迟与不可达指令比例，避免只看平均跟踪分数。</p>
+<h2 id="9-精读定位">9. 精读定位</h2>
+<p>SONIC v4：§2.1 Metrics/Evaluation/Scaling，§2.5 VLA，§3.1数据及Table2，§3.2与§3.6、Table3；官方代码Model Card；课件第31—32页。</p>
+<p>实验条目是本报告建议，不代表已经运行训练、代码或真机。</p></main></body></html>

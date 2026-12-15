@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1803.10122</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="world-models压缩记忆与模型内控制器进化">World Models：压缩、记忆与模型内控制器进化</h1>
+<p>World Models</p>
+<p><a href="https://arxiv.org/abs/1803.10122v4">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>如何让大感知/记忆模型提供可控制的状态，把任务回报归因集中在小控制器上，并检验策略能否只在学习模型中训练后转回原环境。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>VAE的latent z及MDN-RNN下一z分布；Doom模型还预测死亡。不是任务通用的可执行视频API，也不是精确刚体状态预测。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>CarRacing连续转向/油门/刹车控制；Doom Take Cover为其游戏行动。a与z进入RNN，C读取当前z和h出动作；游戏“actual environment”不指物理真机。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>先用随机交互数据训练VAE的重建/KL，再对latent序列训练MDN-RNN似然；V/M不靠任务累计回报训练，但Doom含死亡预测标签。冻结表征/动态后，用CMA-ES根据任务回报搜索C参数。<a href="https://arxiv.org/html/1803.10122v4">§2、§3.2、附录A</a></p>
+<p>CarRacing的C评价仍在原游戏中进行；Doom才展示C在DoomRNN想象环境内训练。作者第5节讨论的持续采集—重训循环是后续设想，不能当该论文已完成的统一在线算法；它也不是Dreamer式可微actor-critic。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>V为视觉VAE，M为带混合密度输出的循环网络，C为极小控制器。CarRacing配置z为32维，控制器用z+h；h让过去观察/动作影响当前决策，而不是把单帧特征当完整Markov状态。<a href="https://arxiv.org/html/1803.10122v4">§2，Fig.4/8</a></p>
+<p>M前向输出分布以表达多种可能后果；控制可以只使用记忆h而不显式展开未来。Doom想象时直接推进latent，不运行游戏引擎或逐步解码像素。V、M、C不同角色与后续RSSM联合先验/后验架构应分开。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>原文每任务先用随机策略收集10,000 episodes再学V/M；小C优化又有其候选评价开销。CarRacing真实游戏rollout、Doom随机采集和想象rollout三者不能合并成“零真实交互”。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>C直接输出动作，无CEM/MPC在线搜索；Doom将梦中训练的C转回原游戏评测。控制器用latent/记忆，不需每步生成完整未来视频。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>CarRacing Table1：100个随机轨道评测906±21；z-only为632±251，带额外隐藏层为788±141。此±为环境试验分布，不是训练seed统计。Doom Table2 τ=1.15原游戏1092±556，梦中约918；低温梦内高分不保证原游戏高分。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>模型监督学习与CMA-ES评估成本分开；C很小并不等于整套训练免费。本文未重核每阶段硬件墙钟与独立训练seed，不补造GPU小时或推理延迟。</p>
+<h2 id="局限">局限</h2>
+<p>模型漏洞可被策略利用：Doom怪物不发火球的作弊行为。提高采样温度只是鲁棒性折中，非一致性保证。两游戏证据不能外推真实接触控制或开放世界任务。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>原作者互动论文/补充实验与代码入口可访问；本轮以论文v4与官方项目机制为准，没有安装旧环境或确认全部历史依赖可运行。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>比PlaNet更清晰地分开表征训练与小控制器搜索；没有RSSM在线后验过滤+CEM，也没有Dreamer的价值尾项和actor路径导数。两种环境的实验目的不同，不能简写成所有任务都纯梦训练。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>固定随机采集数据与V/M，比较z-only与z+h控制器；再在Doom扫少量温度，同时报梦内和原模拟器回报。保留相同控制器评价预算与独立随机轨道，分析预测偏差被控制器放大的情况。这是建议，未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>World Models v4 §2—4、Table1/2、§4.5 Cheating the World Model、§5及附录A。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>arXiv1803.10122v4（2018-05-09）与作者互动论文；不把后续扩展实现或愿景当本文实验。</p>
+<p><a href="https://arxiv.org/abs/1803.10122v4">来源1</a> · <a href="https://arxiv.org/html/1803.10122v4">来源2</a> · <a href="https://worldmodels.github.io/">来源3</a></p></main></body></html>

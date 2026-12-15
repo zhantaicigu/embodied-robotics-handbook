@@ -1,0 +1,3222 @@
+[
+  {
+    "file": "https://arxiv.org/abs/1011.0686v3",
+    "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+    "identifier": "1011.0686v3",
+    "arxiv": "1011.0686",
+    "version": "v3",
+    "sha256": "12b032cfd451b8ace4b18145dbe24382d2cbe2eda6b562331bc86799bbaafd5e",
+    "bytes": 551229,
+    "pages": 9,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1502.05477v5",
+    "title": "Trust Region Policy Optimization",
+    "identifier": "1502.05477v5",
+    "arxiv": "1502.05477",
+    "version": "v5",
+    "sha256": "c228ad36d9d46972b898c96d58b5929c51b54cc43fd42f01d751b36f434bfa4a",
+    "bytes": 1026237,
+    "pages": 16,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1506.02438v6",
+    "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+    "identifier": "1506.02438v6",
+    "arxiv": "1506.02438",
+    "version": "v6",
+    "sha256": "5aa736ccf3517a1f36d0ca8146982e69beaf9a2bdccac2ae324f780743bc045e",
+    "bytes": 1798117,
+    "pages": 14,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1707.06347v2",
+    "title": "Proximal Policy Optimization Algorithms",
+    "identifier": "1707.06347v2",
+    "arxiv": "1707.06347",
+    "version": "v2",
+    "sha256": "e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+    "bytes": 2923532,
+    "pages": 12,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1801.01290v2",
+    "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+    "identifier": "1801.01290v2",
+    "arxiv": "1801.01290",
+    "version": "v2",
+    "sha256": "5c33fae017d02f7025730f05198d4a6b103402822c8bbf48cbc5d8a0474c336a",
+    "bytes": 4388102,
+    "pages": 14,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1803.10122v4",
+    "title": "World Models",
+    "identifier": "1803.10122v4",
+    "arxiv": "1803.10122",
+    "version": "v4",
+    "sha256": "b0c1e30aab53efd28ddf61d661f680150918d4d03b77bae62bc52d62dbd76cce",
+    "bytes": 3147467,
+    "pages": 21,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1804.02717v3",
+    "title": "DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills",
+    "identifier": "1804.02717v3",
+    "arxiv": "1804.02717",
+    "version": "v3",
+    "sha256": "4bd4cc353bd2dc19da99bb21a254cbfdb9840e49940ce69d484eb6d45bfa348f",
+    "bytes": 7770304,
+    "pages": 18,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1804.10332v2",
+    "title": "Sim-to-Real: Learning Agile Locomotion For Quadruped Robots",
+    "identifier": "1804.10332v2",
+    "arxiv": "1804.10332",
+    "version": "v2",
+    "sha256": "455ea9154d6c5e905601f91e71ec9f8fd0a348e7be639e1019ffe1d941b7ff76",
+    "bytes": 1062958,
+    "pages": 11,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1806.10293v3",
+    "title": "QT-Opt: Scalable Deep Reinforcement Learning for Vision-Based Robotic Manipulation",
+    "identifier": "1806.10293v3",
+    "arxiv": "1806.10293",
+    "version": "v3",
+    "sha256": "1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+    "bytes": 5491270,
+    "pages": 23,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1808.00177v5",
+    "title": "Learning Dexterous In-Hand Manipulation",
+    "identifier": "1808.00177v5",
+    "arxiv": "1808.00177",
+    "version": "v5",
+    "sha256": "da6ec44dd0941d674ec58334ff630f83d7bd19e6062ab2837ccfa0b3b94f6f73",
+    "bytes": 4590851,
+    "pages": 27,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1810.02890v2",
+    "title": "HG-DAgger: Interactive Imitation Learning with Human Experts",
+    "identifier": "1810.02890v2",
+    "arxiv": "1810.02890",
+    "version": "v2",
+    "sha256": "5e3aefda8fa803c4bbd5c6760cc468a9ce926f0d2b38da24834069c3fdadbbd0",
+    "bytes": 3848133,
+    "pages": 7,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1811.04551v5",
+    "title": "Learning Latent Dynamics for Planning from Pixels",
+    "identifier": "1811.04551v5",
+    "arxiv": "1811.04551",
+    "version": "v5",
+    "sha256": "abac727526e6a45669d3ab9957126587e22aacf4dc9bcd60ffe5c853108e5bcc",
+    "bytes": 3146899,
+    "pages": 20,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1901.08652v1",
+    "title": "Learning agile and dynamic motor skills for legged robots",
+    "identifier": "1901.08652v1",
+    "arxiv": "1901.08652",
+    "version": "v1",
+    "sha256": "c69eda2f422866925c3567ead246be231928af51dcdfa97f849222118d75ae45",
+    "bytes": 7975310,
+    "pages": 20,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/1912.01603v3",
+    "title": "Dream to Control: Learning Behaviors by Latent Imagination",
+    "identifier": "1912.01603v3",
+    "arxiv": "1912.01603",
+    "version": "v3",
+    "sha256": "318891d59ba0065f57eb0e735735700e5eb528f53bf08b81c773437385586c64",
+    "bytes": 1999946,
+    "pages": 20,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2010.02193v4",
+    "title": "Mastering Atari with Discrete World Models",
+    "identifier": "2010.02193v4",
+    "arxiv": "2010.02193",
+    "version": "v4",
+    "sha256": "037dce26de328dd86ce4ab71dfb54f44513fef49a02f2995a1c05848ccef158f",
+    "bytes": 5261247,
+    "pages": 26,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2010.11251v1",
+    "title": "Learning Quadrupedal Locomotion over Challenging Terrain",
+    "identifier": "2010.11251v1",
+    "arxiv": "2010.11251",
+    "version": "v1",
+    "sha256": "07c5607c708ffe0b33e9c02792c699b7084895bac0e296c6895e31b18da83af3",
+    "bytes": 2112594,
+    "pages": 22,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2010.14876v1",
+    "title": "Fighting Copycat Agents in Behavioral Cloning from Observation Histories",
+    "identifier": "2010.14876v1",
+    "arxiv": "2010.14876",
+    "version": "v1",
+    "sha256": "e2f1a182076dd92d379c452527a721501c5730890a07c500d202f8b71257760e",
+    "bytes": 3155387,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2105.04830v2",
+    "title": "Jerk-limited Real-time Trajectory Generation with Arbitrary Target States",
+    "identifier": "2105.04830v2",
+    "arxiv": "2105.04830",
+    "version": "v2",
+    "sha256": "6a91d1f505e7b842ca25f50df3f54e0ff6c8a43525a2ae4800a6b74cd62d3cff",
+    "bytes": 241901,
+    "pages": 9,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2108.03298v2",
+    "title": "What Matters in Learning from Offline Human Demonstrations for Robot Manipulation",
+    "identifier": "2108.03298v2",
+    "arxiv": "2108.03298",
+    "version": "v2",
+    "sha256": "18283ff9cbb9645de4ccf32ca2de472f452e89761287e7ed578e3a1066bea5f1",
+    "bytes": 10782355,
+    "pages": 36,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2109.11978v3",
+    "title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
+    "identifier": "2109.11978v3",
+    "arxiv": "2109.11978",
+    "version": "v3",
+    "sha256": "48014ee8af3e5a7fc26de2a5aac0de9ad593725075627c1a210d9d0f1e4ee62a",
+    "bytes": 38462407,
+    "pages": 14,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2201.08117v1",
+    "title": "Learning robust perceptive locomotion for quadrupedal robots in the wild",
+    "identifier": "2201.08117v1",
+    "arxiv": "2201.08117",
+    "version": "v1",
+    "sha256": "f54ecada187bd0599dad0452d63f462399d1df64a7713f5d1ad744eada3710c9",
+    "bytes": 38674018,
+    "pages": 22,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2203.12677v1",
+    "title": "Vision-Based Manipulators Need to Also See from Their Hands",
+    "identifier": "2203.12677v1",
+    "arxiv": "2203.12677",
+    "version": "v1",
+    "sha256": "cbb651a57777c6f60d2a8de8dde114fc727bcbc304e96c700b9987b887053ac4",
+    "bytes": 38454199,
+    "pages": 30,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2204.01691v2",
+    "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+    "identifier": "2204.01691v2",
+    "arxiv": "2204.01691",
+    "version": "v2",
+    "sha256": "48c22d36a044bbbd34e640beb1db4fb4ba57e74d97fefa0fb121d55c31282312",
+    "bytes": 12827088,
+    "pages": 34,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2205.02824v1",
+    "title": "Rapid Locomotion via Reinforcement Learning",
+    "identifier": "2205.02824v1",
+    "arxiv": "2205.02824",
+    "version": "v1",
+    "sha256": "c45358dd69d4eb117487bb17fa5463ab93e0d5ce9203ccceb46ba233d3deb830",
+    "bytes": 13460034,
+    "pages": 12,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2206.14176v1",
+    "title": "DayDreamer: World Models for Physical Robot Learning",
+    "identifier": "2206.14176v1",
+    "arxiv": "2206.14176",
+    "version": "v1",
+    "sha256": "2ee10ae0961bef97ca522bb7ee5b7514e7a918a637dedad569b572b18bccb35e",
+    "bytes": 3126052,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2209.07753v4",
+    "title": "Code as Policies: Language Model Programs for Embodied Control",
+    "identifier": "2209.07753v4",
+    "arxiv": "2209.07753",
+    "version": "v4",
+    "sha256": "e36857fa13746da031444ec59549e61204ca92d599b1d048ac1c55aaf1f6d0a3",
+    "bytes": 3200561,
+    "pages": 16,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2210.06063v1",
+    "title": "ControlVAE: Model-Based Learning of Generative Controllers for Physics-Based Characters",
+    "identifier": "2210.06063v1",
+    "arxiv": "2210.06063",
+    "version": "v1",
+    "sha256": "e25f4cbf4d4106c981ae37443ea5bfada403dcd06bf5dd9ac909409700587b96",
+    "bytes": 12086938,
+    "pages": 16,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2301.04104v2",
+    "title": "Mastering Diverse Domains through World Models",
+    "identifier": "2301.04104v2",
+    "arxiv": "2301.04104",
+    "version": "v2",
+    "sha256": "d0385798e8bada8e81b915c1743be81d9ce8776f12ed937e09351995e099ce37",
+    "bytes": 2874717,
+    "pages": 40,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2301.08243v3",
+    "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+    "identifier": "2301.08243v3",
+    "arxiv": "2301.08243",
+    "version": "v3",
+    "sha256": "eddbdc093eb4d48662bcf4fbd1c6735ccd606205cc9070977ce317d68aff3941",
+    "bytes": 3571832,
+    "pages": 17,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2302.00111v3",
+    "title": "Learning Universal Policies via Text-Guided Video Generation",
+    "identifier": "2302.00111v3",
+    "arxiv": "2302.00111",
+    "version": "v3",
+    "sha256": "5ded462cfcad30a6317610a4f991d3c1eca7826cbe208dbd9929c3837529708e",
+    "bytes": 6171147,
+    "pages": 17,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2303.03381v2",
+    "title": "Real-World Humanoid Locomotion with Reinforcement Learning",
+    "identifier": "2303.03381v2",
+    "arxiv": "2303.03381",
+    "version": "v2",
+    "sha256": "9b310e368242b5d3856bcbe55990261fdd2072fba966c5f9887cc896c5e5ee5a",
+    "bytes": 9586709,
+    "pages": 32,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2303.04137v5",
+    "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+    "identifier": "2303.04137v5",
+    "arxiv": "2303.04137",
+    "version": "v5",
+    "sha256": "b65c474b696a4802d8f1457d86b637ce2c5521412570d3aa928cd54563babc8f",
+    "bytes": 6192199,
+    "pages": 19,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2304.13705v1",
+    "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+    "identifier": "2304.13705v1",
+    "arxiv": "2304.13705",
+    "version": "v1",
+    "sha256": "2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+    "bytes": 5353485,
+    "pages": 18,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2306.03310v2",
+    "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+    "identifier": "2306.03310v2",
+    "arxiv": "2306.03310",
+    "version": "v2",
+    "sha256": "ff7d943e2eb37760df684f3ae2931a5a35ef8ea465bd387e62afe49507b8e414",
+    "bytes": 37420885,
+    "pages": 44,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2306.14874v1",
+    "title": "ANYmal Parkour: Learning Agile Navigation for Quadrupedal Robots",
+    "identifier": "2306.14874v1",
+    "arxiv": "2306.14874",
+    "version": "v1",
+    "sha256": "10196a89a951eb8fb700264c5c26725ba7fd3c10ed72cca8c1d608ae8a1e4b48",
+    "bytes": 37506867,
+    "pages": 19,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2307.00595v2",
+    "title": "RH20T: A Comprehensive Robotic Dataset for Learning Diverse Skills in One-Shot",
+    "identifier": "2307.00595v2",
+    "arxiv": "2307.00595",
+    "version": "v2",
+    "sha256": "6156500a1340a2e976681f0f8deea8ce493fb4af227d8a5b2696cb3c384bb755",
+    "bytes": 5022182,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "02_机器人数据与评估"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2307.15818v1",
+    "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+    "identifier": "2307.15818v1",
+    "arxiv": "2307.15818",
+    "version": "v1",
+    "sha256": "0a62dc36bbbfdea232ad45a0ab75c82e9cf535b55333ff22c02d5da1897ccac3",
+    "bytes": 15668163,
+    "pages": 26,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2308.12952v3",
+    "title": "BridgeData V2: A Dataset for Robot Learning at Scale",
+    "identifier": "2308.12952v3",
+    "arxiv": "2308.12952",
+    "version": "v3",
+    "sha256": "aa5fdac48bf9122b22f88150d45575cb0685f2a2f761ca6fc570be743022819b",
+    "bytes": 3258884,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "02_机器人数据与评估"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2310.08864v9",
+    "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+    "identifier": "2310.08864v9",
+    "arxiv": "2310.08864",
+    "version": "v9",
+    "sha256": "13f16aff5afdee583dc25b3c570e9bb0cf6baefb59b539928d919588cd8d9246",
+    "bytes": 4011306,
+    "pages": 12,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "02_机器人数据与评估"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2310.10198v3",
+    "title": "MoConVQ: Unified Physics-Based Motion Control via Scalable Discrete Representations",
+    "identifier": "2310.10198v3",
+    "arxiv": "2310.10198",
+    "version": "v3",
+    "sha256": "579f794563c8c905a7d643856cd133187d561881eb631de4fe96a35f52931663",
+    "bytes": 14931181,
+    "pages": 19,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2310.12931v2",
+    "title": "Eureka: Human-Level Reward Design via Coding Large Language Models",
+    "identifier": "2310.12931v2",
+    "arxiv": "2310.12931",
+    "version": "v2",
+    "sha256": "aa3b6350a92e4e8b1d894d0879d0af72df2fe76b3fe5d9341151924cb5884f74",
+    "bytes": 3896844,
+    "pages": 45,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2312.13139v2",
+    "title": "Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation",
+    "identifier": "2312.13139v2",
+    "arxiv": "2312.13139",
+    "version": "v2",
+    "sha256": "9a623a395e4eb6229e125f9b037603084421fbec775069e13eda71c941599ae5",
+    "bytes": 9571426,
+    "pages": 22,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2402.03300v3",
+    "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+    "identifier": "2402.03300v3",
+    "arxiv": "2402.03300",
+    "version": "v3",
+    "sha256": "6cc20b3c5b8d25b8b53868fc4ec1792c144f07d67bdf7395138efd4422197e7b",
+    "bytes": 1844642,
+    "pages": 30,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2402.10329v3",
+    "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+    "identifier": "2402.10329v3",
+    "arxiv": "2402.10329",
+    "version": "v3",
+    "sha256": "a9452cbaf9f5d2a77d5f8b631632fa7f45ae4bbc32400be1cc939b91a36e1609",
+    "bytes": 7570839,
+    "pages": 18,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "02_机器人数据与评估",
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2402.15391v1",
+    "title": "Genie: Generative Interactive Environments",
+    "identifier": "2402.15391v1",
+    "arxiv": "2402.15391",
+    "version": "v1",
+    "sha256": "94c63a5ced89355326706c88236591c2972ced12f3dece4f8982f020110c81f3",
+    "bytes": 42346194,
+    "pages": 27,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2403.12945v2",
+    "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+    "identifier": "2403.12945v2",
+    "arxiv": "2403.12945",
+    "version": "v2",
+    "sha256": "9e40a9c934ce78ea315d2c05593d60f9e18edf6dcd3785cd66439518965c3b07",
+    "bytes": 9707714,
+    "pages": 26,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "02_机器人数据与评估",
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2404.08471v1",
+    "title": "Revisiting Feature Prediction for Learning Visual Representations from Video",
+    "identifier": "2404.08471v1",
+    "arxiv": "2404.08471",
+    "version": "v1",
+    "sha256": "fb84f79be128e7425263e8674fbc3f2ec991575c4b5880556cfb8f5fa9fd91ba",
+    "bytes": 4601259,
+    "pages": 23,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2405.12213v2",
+    "title": "Octo: An Open-Source Generalist Robot Policy",
+    "identifier": "2405.12213v2",
+    "arxiv": "2405.12213",
+    "version": "v2",
+    "sha256": "73bff297cfafe523319162124e6b7f96919c0930e0a380f307255c4c7464ac93",
+    "bytes": 3675649,
+    "pages": 17,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2406.09246v3",
+    "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+    "identifier": "2406.09246v3",
+    "arxiv": "2406.09246",
+    "version": "v3",
+    "sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+    "bytes": 13240309,
+    "pages": 37,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "03_控制接口与真机部署",
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2408.03539v3",
+    "title": "Deep Reinforcement Learning for Robotics: A Survey of Real-World Successes",
+    "identifier": "2408.03539v3",
+    "arxiv": "2408.03539",
+    "version": "v3",
+    "sha256": "61e9e3dba24c9c90d3908cb627a4efab15bffe89fc486667ad85679fa2d1517b",
+    "bytes": 4550170,
+    "pages": 48,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2408.17355v4",
+    "title": "Bidirectional Decoding: Improving Action Chunking via Guided Test-Time Sampling",
+    "identifier": "2408.17355v4",
+    "arxiv": "2408.17355",
+    "version": "v4",
+    "sha256": "9a7ee32458adca16b8f3877ca1a4302e39bdcc10793424a0ae7be4db94bd7f48",
+    "bytes": 4295709,
+    "pages": 34,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2409.00588v3",
+    "title": "Diffusion Policy Policy Optimization",
+    "identifier": "2409.00588v3",
+    "arxiv": "2409.00588",
+    "version": "v3",
+    "sha256": "4b81907b0a8ea7118e4922720f2e7d269d5cf00d3725e44fc6d25f49d02413f3",
+    "bytes": 19770513,
+    "pages": 46,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2409.17731v2",
+    "title": "Robust Ladder Climbing with a Quadrupedal Robot",
+    "identifier": "2409.17731v2",
+    "arxiv": "2409.17731",
+    "version": "v2",
+    "sha256": "72ca46d5a6cf274c25fc791cce7170ed81da0e4a5f2c21106eb32f9ff94549c3",
+    "bytes": 6420802,
+    "pages": 6,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2410.00425v2",
+    "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI",
+    "identifier": "2410.00425v2",
+    "arxiv": "2410.00425",
+    "version": "v2",
+    "sha256": "0482cef460af5ca0dd09d2b1d0f499b996287d9dadec31b13ca60377a49ee80c",
+    "bytes": 24411426,
+    "pages": 30,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2410.01971v1",
+    "title": "Run-time Observation Interventions Make Vision-Language-Action Models More Visually Robust",
+    "identifier": "2410.01971v1",
+    "arxiv": "2410.01971",
+    "version": "v1",
+    "sha256": "f613039701b75d88fcc6e443dd758172f7aac2621ef81e3c4869a918eb15d7d2",
+    "bytes": 4937994,
+    "pages": 10,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2410.07864v2",
+    "title": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation",
+    "identifier": "2410.07864v2",
+    "arxiv": "2410.07864",
+    "version": "v2",
+    "sha256": "fabfa885b63f2d68b8e7868549563c346d4323a596d24ee3e43d0a62b4ef9667",
+    "bytes": 9699239,
+    "pages": 28,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2410.09309v2",
+    "title": "Adaptive Compliance Policy: Learning Approximate Compliance for Diffusion Guided Control",
+    "identifier": "2410.09309v2",
+    "arxiv": "2410.09309",
+    "version": "v2",
+    "sha256": "79871d41eba042447af678baaebe3449565d5d4e1a22aa5d8e2b45ca477456b7",
+    "bytes": 3528969,
+    "pages": 8,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2410.13126v1",
+    "title": "ALOHA Unleashed: A Simple Recipe for Robot Dexterity",
+    "identifier": "2410.13126v1",
+    "arxiv": "2410.13126",
+    "version": "v1",
+    "sha256": "ac2d8a899accbe07cfe895a30116596d188b1d449729223e97e7f6aa598ed3dc",
+    "bytes": 6484073,
+    "pages": 17,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2410.18647v4",
+    "title": "Data Scaling Laws in Imitation Learning for Robotic Manipulation",
+    "identifier": "2410.18647v4",
+    "arxiv": "2410.18647",
+    "version": "v4",
+    "sha256": "e3ee296bdf1b34dde4816d36207a0b2b496c66ab352299702e9efc8187e7ec07",
+    "bytes": 28557000,
+    "pages": 34,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2410.21845v3",
+    "title": "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning",
+    "identifier": "2410.21845v3",
+    "arxiv": "2410.21845",
+    "version": "v3",
+    "sha256": "547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526",
+    "bytes": 23020066,
+    "pages": 54,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署",
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2410.24164v4",
+    "title": "$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control",
+    "identifier": "2410.24164v4",
+    "arxiv": "2410.24164",
+    "version": "v4",
+    "sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+    "bytes": 7893845,
+    "pages": 17,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "03_控制接口与真机部署",
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2411.04983v2",
+    "title": "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning",
+    "identifier": "2411.04983v2",
+    "arxiv": "2411.04983",
+    "version": "v2",
+    "sha256": "7683c366109c091a47b7ae8a3d6520131edd3db1a5aa594d74c7636d2f9745d6",
+    "bytes": 6891479,
+    "pages": 21,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2411.19309v2",
+    "title": "GRAPE: Generalizing Robot Policy via Preference Alignment",
+    "identifier": "2411.19309v2",
+    "arxiv": "2411.19309",
+    "version": "v2",
+    "sha256": "f0e18325495322fed41f66313aef5d7865210631e45a39cfe7a3c0f3ba40ade2",
+    "bytes": 8988109,
+    "pages": 27,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2412.14803v2",
+    "title": "Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations",
+    "identifier": "2412.14803v2",
+    "arxiv": "2412.14803",
+    "version": "v2",
+    "sha256": "7a6d966b78a205efe0943e9188f16ec33e470526da1066df5406922fafb4f0d6",
+    "bytes": 18264569,
+    "pages": 18,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2501.03575v3",
+    "title": "Cosmos World Foundation Model Platform for Physical AI",
+    "identifier": "2501.03575v3",
+    "arxiv": "2501.03575",
+    "version": "v3",
+    "sha256": "c3c61f0a6f9a32700fc47d9898db573628d72bdea07562ca319ceba046e95c84",
+    "bytes": 43473963,
+    "pages": 75,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2501.09747v1",
+    "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+    "identifier": "2501.09747v1",
+    "arxiv": "2501.09747",
+    "version": "v1",
+    "sha256": "3739b31f5fecdde371509ff5bb13619979734e894a255a9b264253f4cc53934a",
+    "bytes": 7468382,
+    "pages": 19,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2501.12948v2",
+    "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "identifier": "2501.12948v2",
+    "arxiv": "2501.12948",
+    "version": "v2",
+    "sha256": "b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+    "bytes": 5034998,
+    "pages": 86,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2501.16664v1",
+    "title": "Improving Vision-Language-Action Model with Online Reinforcement Learning",
+    "identifier": "2501.16664v1",
+    "arxiv": "2501.16664",
+    "version": "v1",
+    "sha256": "8e370aeae996a21c68e6587eb4fc64cbe4effb09d1dfddba2a1bc396b4c54ba8",
+    "bytes": 1321910,
+    "pages": 8,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2502.01143v3",
+    "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
+    "identifier": "2502.01143v3",
+    "arxiv": "2502.01143",
+    "version": "v3",
+    "sha256": "8ca60229d7e560769ceece6cb5571d8e6f528c6c485f631b7fd5162d503b7db0",
+    "bytes": 36214501,
+    "pages": 18,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2502.19417v2",
+    "title": "Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models",
+    "identifier": "2502.19417v2",
+    "arxiv": "2502.19417",
+    "version": "v2",
+    "sha256": "a6400a0353705ae3974dec493bb21867885159133586d53da98bacf055fa4333",
+    "bytes": 11395915,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2502.19645v2",
+    "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+    "identifier": "2502.19645v2",
+    "arxiv": "2502.19645",
+    "version": "v2",
+    "sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+    "bytes": 26994977,
+    "pages": 24,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "03_控制接口与真机部署",
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2503.06669v5",
+    "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
+    "identifier": "2503.06669v5",
+    "arxiv": "2503.06669",
+    "version": "v5",
+    "sha256": "68336fa33a45f57ee5f077915684594fe7cc079187c06e881f9bea477b337df4",
+    "bytes": 2685924,
+    "pages": 9,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "02_机器人数据与评估",
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2503.14476v2",
+    "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+    "identifier": "2503.14476v2",
+    "arxiv": "2503.14476",
+    "version": "v2",
+    "sha256": "f01e4fd347530cadd68e5c36b1998532a6d1adb272c817e73b927453c26e9d79",
+    "bytes": 826801,
+    "pages": 16,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2503.14734v2",
+    "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+    "identifier": "2503.14734v2",
+    "arxiv": "2503.14734",
+    "version": "v2",
+    "sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+    "bytes": 21021950,
+    "pages": 36,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "03_控制接口与真机部署",
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2503.15558v3",
+    "title": "Cosmos-Reason1: From Physical Common Sense To Embodied Reasoning",
+    "identifier": "2503.15558v3",
+    "arxiv": "2503.15558",
+    "version": "v3",
+    "sha256": "cd88d0a653bd4979ffa9dbd2e290c55a0ad3260d8647f6cfd3c96e2ff8cf7972",
+    "bytes": 12856982,
+    "pages": 36,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2503.20020v1",
+    "title": "Gemini Robotics: Bringing AI into the Physical World",
+    "identifier": "2503.20020v1",
+    "arxiv": "2503.20020",
+    "version": "v1",
+    "sha256": "f2c1ab4e73a76013b9ebf5a4ff90bb3d291eee0730304d3ebf4531256a204b78",
+    "bytes": 18895907,
+    "pages": 64,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2504.02792v3",
+    "title": "Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets",
+    "identifier": "2504.02792v3",
+    "arxiv": "2504.02792",
+    "version": "v3",
+    "sha256": "00412b2405481445df0dfc43dbc1037f7af63b9eb66fa25280844d9d5add2b88",
+    "bytes": 16420408,
+    "pages": 17,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2504.16054v1",
+    "title": "$\\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+    "identifier": "2504.16054v1",
+    "arxiv": "2504.16054",
+    "version": "v1",
+    "sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+    "bytes": 16213397,
+    "pages": 19,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "03_控制接口与真机部署",
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2505.02833v1",
+    "title": "TWIST: Teleoperated Whole-Body Imitation System",
+    "identifier": "2505.02833v1",
+    "arxiv": "2505.02833",
+    "version": "v1",
+    "sha256": "cfcaed7ebf12a119f48b1b79ecb13ff23c1838d7dd058ca536bfed21ed273264",
+    "bytes": 14040203,
+    "pages": 12,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2505.05470v5",
+    "title": "Flow-GRPO: Training Flow Matching Models via Online RL",
+    "identifier": "2505.05470v5",
+    "arxiv": "2505.05470",
+    "version": "v5",
+    "sha256": "30cf4c2638cf6ab85ccae4737c5c9fd5c1fc2b42e082b70e26635c8c39a71139",
+    "bytes": 9396130,
+    "pages": 29,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2505.11164v1",
+    "title": "Parkour in the Wild: Learning a General and Extensible Agile Locomotion Policy Using Multi-expert Distillation and RL Fine-tuning",
+    "identifier": "2505.11164v1",
+    "arxiv": "2505.11164",
+    "version": "v1",
+    "sha256": "50abf308bee47228468551960d8d0fa57cd18d9ca818d4ec34a0b9e79c8efefb",
+    "bytes": 58984128,
+    "pages": 14,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2505.17016v1",
+    "title": "Interactive Post-Training for Vision-Language-Action Models",
+    "identifier": "2505.17016v1",
+    "arxiv": "2505.17016",
+    "version": "v1",
+    "sha256": "721ec5b84b87575b08781db401c4f43b7e64f01e2771a1c195b85495a4ab8ef9",
+    "bytes": 4973942,
+    "pages": 14,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2505.18719v1",
+    "title": "VLA-RL: Towards Masterful and General Robotic Manipulation with Scalable Reinforcement Learning",
+    "identifier": "2505.18719v1",
+    "arxiv": "2505.18719",
+    "version": "v1",
+    "sha256": "8016399c5af6084fde140d8744df0a49248f69e4af207b15f5b90049f06c056a",
+    "bytes": 2007068,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2505.18793v2",
+    "title": "Genie Centurion: Accelerating Scalable Real-World Robot Training with Human Rewind-and-Refine Guidance",
+    "identifier": "2505.18793v2",
+    "arxiv": "2505.18793",
+    "version": "v2",
+    "sha256": "35699ed68d969613eefb5e291b9c56db4883f7c369c49e14c66901b2029f26dc",
+    "bytes": 6176504,
+    "pages": 8,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2505.19789v4",
+    "title": "What Can RL Bring to VLA Generalization? An Empirical Study",
+    "identifier": "2505.19789v4",
+    "arxiv": "2505.19789",
+    "version": "v4",
+    "sha256": "2dc2c73ab51cf2a97f6e3223cf5dd229632afd599a38a9b515f39d46c2e411a9",
+    "bytes": 12642573,
+    "pages": 24,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2505.22094v7",
+    "title": "ReinFlow: Fine-tuning Flow Matching Policy with Online Reinforcement Learning",
+    "identifier": "2505.22094v7",
+    "arxiv": "2505.22094",
+    "version": "v7",
+    "sha256": "dff2f6406cb7b07fb18efdbffda74b46d8ca5cfea0548a09176d38ecd8141994",
+    "bytes": 1294906,
+    "pages": 38,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2505.22642v3",
+    "title": "FastTD3: Simple, Fast, and Capable Reinforcement Learning for Humanoid Control",
+    "identifier": "2505.22642v3",
+    "arxiv": "2505.22642",
+    "version": "v3",
+    "sha256": "19a40811f254bdc930d34407ca5151ce5c07bf3f62d253cb098ce4003a7c36fe",
+    "bytes": 4292309,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2505.22974v2",
+    "title": "Learning coordinated badminton skills for legged manipulators",
+    "identifier": "2505.22974v2",
+    "arxiv": "2505.22974",
+    "version": "v2",
+    "sha256": "66d331022fa8f13736cb6d0248d40585c1e4bfbffaffdb0cf3c804d82d9ede21",
+    "bytes": 34534655,
+    "pages": 20,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2505.23705v1",
+    "title": "Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, Generalize Better",
+    "identifier": "2505.23705v1",
+    "arxiv": "2505.23705",
+    "version": "v1",
+    "sha256": "105da140f08f71c2e896bfabe7a016e485e519c4f7ebdbfb29199831b37ea071",
+    "bytes": 7305955,
+    "pages": 18,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.01844v1",
+    "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+    "identifier": "2506.01844v1",
+    "arxiv": "2506.01844",
+    "version": "v1",
+    "sha256": "cb1bb9a8f824187fcdc32af8c290214487c524f139a3c2def1c6d97adb1fa40c",
+    "bytes": 8921356,
+    "pages": 24,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.05064v2",
+    "title": "DemoSpeedup: Accelerating Visuomotor Policies via Entropy-Guided Demonstration Acceleration",
+    "identifier": "2506.05064v2",
+    "arxiv": "2506.05064",
+    "version": "v2",
+    "sha256": "302fd41f1be5efba61f8e9231cbacd56b711b7bf32f99e242d561cf7f1e4bc3d",
+    "bytes": 10056242,
+    "pages": 16,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.05165v1",
+    "title": "LiPo: A Lightweight Post-optimization Framework for Smoothing Action Chunks Generated by Learned Policies",
+    "identifier": "2506.05165v1",
+    "arxiv": "2506.05165",
+    "version": "v1",
+    "sha256": "815d2339c674c8dfbc5d8dbf699376ae0ad8b161f953c8c41a241b9afce5296d",
+    "bytes": 2115033,
+    "pages": 6,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.07339v2",
+    "title": "Real-Time Execution of Action Chunking Flow Policies",
+    "identifier": "2506.07339v2",
+    "arxiv": "2506.07339",
+    "version": "v2",
+    "sha256": "dd6d602be1f50b894d88517bf68916c4272885b2e29d96cffc426dacff41898f",
+    "bytes": 9502903,
+    "pages": 25,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.08440v3",
+    "title": "TGRPO :Fine-tuning Vision-Language-Action Model via Trajectory-wise Group Relative Policy Optimization",
+    "identifier": "2506.08440v3",
+    "arxiv": "2506.08440",
+    "version": "v3",
+    "sha256": "5a2bd5bb6f830612acb24b80eed69696022c1a7d7cc7b7d4dd2c151704afe00d",
+    "bytes": 2969235,
+    "pages": 8,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.09985v1",
+    "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+    "identifier": "2506.09985v1",
+    "arxiv": "2506.09985",
+    "version": "v1",
+    "sha256": "9cfcfde5fb0d9730637da5b9e7317825c3f3d09e91f3553e22eeba42c74d2226",
+    "bytes": 20240380,
+    "pages": 48,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.11948v2",
+    "title": "SAIL: Faster-than-Demonstration Execution of Imitation Learning Policies",
+    "identifier": "2506.11948v2",
+    "arxiv": "2506.11948",
+    "version": "v2",
+    "sha256": "9a0c337eae3159d87447f41a2dd6f92ec154e33ddcdea0e82d5f0d88f1e9fe85",
+    "bytes": 5341496,
+    "pages": 29,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.12851v3",
+    "title": "KungfuBot: Physics-Based Humanoid Whole-Body Control for Learning Highly-Dynamic Skills",
+    "identifier": "2506.12851v3",
+    "arxiv": "2506.12851",
+    "version": "v3",
+    "sha256": "7923130fa60005719fb75aabcce763686c6010515e1a6abbe93fd2dd8c06490c",
+    "bytes": 15374840,
+    "pages": 28,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.14770v2",
+    "title": "GMT: General Motion Tracking for Humanoid Whole-Body Control",
+    "identifier": "2506.14770v2",
+    "arxiv": "2506.14770",
+    "version": "v2",
+    "sha256": "25713a055147abfa7b885af3ad775cfe42f4f42df95210d2413bc0da56ffddee",
+    "bytes": 14832255,
+    "pages": 14,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.15799v2",
+    "title": "Steering Your Diffusion Policy with Latent Space Reinforcement Learning",
+    "identifier": "2506.15799v2",
+    "arxiv": "2506.15799",
+    "version": "v2",
+    "sha256": "f28ff79694d21fd4a90b292632203f579411486e8cfc42ced00556b7eb6f6866",
+    "bytes": 32216293,
+    "pages": 26,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.16685v5",
+    "title": "Compliant Residual DAgger: Improving Real-World Contact-Rich Manipulation with Human Corrections",
+    "identifier": "2506.16685v5",
+    "arxiv": "2506.16685",
+    "version": "v5",
+    "sha256": "a85efeda601ee62d42d724714997afe4066e21644f3cfb6006060a31370e553b",
+    "bytes": 5766417,
+    "pages": 14,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.18088v2",
+    "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+    "identifier": "2506.18088v2",
+    "arxiv": "2506.18088",
+    "version": "v2",
+    "sha256": "316ae82a97968e1a2d88540665401645a190d2699d7d8652e8fc0053ba609bda",
+    "bytes": 7993708,
+    "pages": 24,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.18123v2",
+    "title": "RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies",
+    "identifier": "2506.18123v2",
+    "arxiv": "2506.18123",
+    "version": "v2",
+    "sha256": "0f793633ba5767b6e93f01056dcd5c3357dabcaf70844cd0a157a364fa843698",
+    "bytes": 12267206,
+    "pages": 29,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2506.19121v2",
+    "title": "CUPID: Curating Data your Robot Loves with Influence Functions",
+    "identifier": "2506.19121v2",
+    "arxiv": "2506.19121",
+    "version": "v2",
+    "sha256": "ecc67dcdf296c39f14162e30dc29e8d490df4319236dddb2a93c30dd28c86b3c",
+    "bytes": 12350326,
+    "pages": 27,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2507.06219v2",
+    "title": "Is Diversity All You Need for Scalable Robotic Manipulation?",
+    "identifier": "2507.06219v2",
+    "arxiv": "2507.06219",
+    "version": "v2",
+    "sha256": "609956e716ed3d160dc6367e454b26e7025c164b31053e86e8fa84e48cfc9212",
+    "bytes": 11764174,
+    "pages": 19,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2508.08241v4",
+    "title": "BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
+    "identifier": "2508.08241v4",
+    "arxiv": "2508.08241",
+    "version": "v4",
+    "sha256": "6219a2b66ccdab4233a1043439bceaaea3252dadbb037b470671584fc1487db1",
+    "bytes": 12502471,
+    "pages": 59,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2508.13998v2",
+    "title": "Embodied-R1: Reinforced Embodied Reasoning for General Robotic Manipulation",
+    "identifier": "2508.13998v2",
+    "arxiv": "2508.13998",
+    "version": "v2",
+    "sha256": "a9f7abaad8fbc6ddd772c49d13ba7ad7937ef29bafc661f3d58ca34772191470",
+    "bytes": 19658082,
+    "pages": 31,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2509.00576v1",
+    "title": "Galaxea Open-World Dataset and G0 Dual-System VLA Model",
+    "identifier": "2509.00576v1",
+    "arxiv": "2509.00576",
+    "version": "v1",
+    "sha256": "151aa3493bcf6c52a62a30e0f84a1ba686dd22a84fc7de602a92abd5e49639c1",
+    "bytes": 9620564,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2509.07953v1",
+    "title": "RaC: Robot Learning for Long-Horizon Tasks by Scaling Recovery and Correction",
+    "identifier": "2509.07953v1",
+    "arxiv": "2509.07953",
+    "version": "v1",
+    "sha256": "2fa0412dbc744b32b76f4a13b75de1eda3ec91dd01c850a64488f3bc5d639e12",
+    "bytes": 27500243,
+    "pages": 26,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2509.09674",
+    "title": "SimpleVLA-RL · ICLR2026会议版",
+    "identifier": "2509.09674",
+    "arxiv": "2509.09674",
+    "version": "",
+    "sha256": "41580d8dea64f8ba34e0a6a3246a37464271d34e87e8b1432770f83cda0761fd",
+    "bytes": 3012415,
+    "pages": 24,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2509.09674v1",
+    "title": "SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning",
+    "identifier": "2509.09674v1",
+    "arxiv": "2509.09674",
+    "version": "v1",
+    "sha256": "c3f9c608ba58bb274dc6d093e78836603edfe3475278be19ff96b91b0654a3e5",
+    "bytes": 1423807,
+    "pages": 24,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2509.18644v2",
+    "title": "Do You Need Proprioceptive States in Visuomotor Policies?",
+    "identifier": "2509.18644v2",
+    "arxiv": "2509.18644",
+    "version": "v2",
+    "sha256": "53074dbe652540e6eee19312dc1cf8b5e447f1de9b1bee0aef75acc04f49015e",
+    "bytes": 2350227,
+    "pages": 9,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2509.23224v1",
+    "title": "Leave No Observation Behind: Real-time Correction for VLA Action Chunks",
+    "identifier": "2509.23224v1",
+    "arxiv": "2509.23224",
+    "version": "v1",
+    "sha256": "9f6b485d08378a4c78d01efcbc80dd534c4f9db486aa4c52faf180acb9df95a9",
+    "bytes": 1729156,
+    "pages": 17,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2510.03342v3",
+    "title": "Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer",
+    "identifier": "2510.03342v3",
+    "arxiv": "2510.03342",
+    "version": "v3",
+    "sha256": "771398d4d6dd458b137ae362de1d3434a7ff259cd8d7249b54f2fd7ebefcff45",
+    "bytes": 18561206,
+    "pages": 62,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2510.06710v3",
+    "title": "RLinf-VLA: A Unified and Efficient Framework for Reinforcement Learning of Vision-Language-Action Models",
+    "identifier": "2510.06710v3",
+    "arxiv": "2510.06710",
+    "version": "v3",
+    "sha256": "94cfba7349722afb9aeb34571593e8179381b8ba5e3a37859a850474e19f7818",
+    "bytes": 6705961,
+    "pages": 19,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2510.22201v2",
+    "title": "ACG: Action Coherence Guidance for Flow-based Vision-Language-Action models",
+    "identifier": "2510.22201v2",
+    "arxiv": "2510.22201",
+    "version": "v2",
+    "sha256": "3dce488a14f293c6ecb6b5de294016bdf101b2028626c5448f7b5dcfc48d43fb",
+    "bytes": 1490342,
+    "pages": 8,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2510.25889v3",
+    "title": "$\\pi_\\texttt{RL}$: Online RL Fine-tuning for Flow-based Vision-Language-Action Models",
+    "identifier": "2510.25889v3",
+    "arxiv": "2510.25889",
+    "version": "v3",
+    "sha256": "484e9f8be118be4f7adfd18470abc330e29b1b4cf457d316dc85a63e65299d36",
+    "bytes": 4156275,
+    "pages": 24,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2510.26742v1",
+    "title": "Running VLAs at Real-time Speed",
+    "identifier": "2510.26742v1",
+    "arxiv": "2510.26742",
+    "version": "v1",
+    "sha256": "c9e97418bb7ede18c58a8ad1715060d8af21e0a00e6ffe158feb0a8a81f3571a",
+    "bytes": 1681218,
+    "pages": 11,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2511.00062v2",
+    "title": "World Simulation with Video Foundation Models for Physical AI",
+    "identifier": "2511.00062v2",
+    "arxiv": "2511.00062",
+    "version": "v2",
+    "sha256": "2597170ef9e8128c1ec3c87aa1eaf321cd599268451da1f61aead325eca576fe",
+    "bytes": 35004944,
+    "pages": 44,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2511.07820v4",
+    "title": "SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control",
+    "identifier": "2511.07820v4",
+    "arxiv": "2511.07820",
+    "version": "v4",
+    "sha256": "6580f9223b504c6420eb409bca849bdd968cec17af5c2e7e3c395bb9e1df4267",
+    "bytes": 22106987,
+    "pages": 39,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2511.09515v1",
+    "title": "WMPO: World Model-based Policy Optimization for Vision-Language-Action Models",
+    "identifier": "2511.09515v1",
+    "arxiv": "2511.09515",
+    "version": "v1",
+    "sha256": "1f3e88874bcb716ad0417347f9c6a73f1dd70c873e7872d3ceed6c57af2b7598",
+    "bytes": 1426795,
+    "pages": 16,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2511.14759v2",
+    "title": "$\\pi^{*}_{0.6}$: a VLA That Learns From Experience",
+    "identifier": "2511.14759v2",
+    "arxiv": "2511.14759",
+    "version": "v2",
+    "sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+    "bytes": 25075375,
+    "pages": 18,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "03_控制接口与真机部署",
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2512.01031v2",
+    "title": "VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference",
+    "identifier": "2512.01031v2",
+    "arxiv": "2512.01031",
+    "version": "v2",
+    "sha256": "3393d84dfc9679a382e11a78b7ad5f3925ea2bfbbddb1a8521dc405f0578fa8c",
+    "bytes": 5598269,
+    "pages": 10,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2512.01801v3",
+    "title": "GR-RL: Going Dexterous and Precise for Long-Horizon Robotic Manipulation",
+    "identifier": "2512.01801v3",
+    "arxiv": "2512.01801",
+    "version": "v3",
+    "sha256": "8b94f6cc63f6f7d2a36448015583b27573dd90a8313e6ba8aaacbfd0e7b79f07",
+    "bytes": 8305263,
+    "pages": 16,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2512.01996v1",
+    "title": "Learning Sim-to-Real Humanoid Locomotion in 15 Minutes",
+    "identifier": "2512.01996v1",
+    "arxiv": "2512.01996",
+    "version": "v1",
+    "sha256": "9c8bcf509b6973af2a42c7f8ab4dd3adb53ca876bf76ffec7441316b7f467114",
+    "bytes": 5517553,
+    "pages": 12,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2512.05964v2",
+    "title": "Training-Time Action Conditioning for Efficient Real-Time Chunking",
+    "identifier": "2512.05964v2",
+    "arxiv": "2512.05964",
+    "version": "v2",
+    "sha256": "02963d5ae4e060e2be3cc8299f5e63046cdeafcb72127242c79fcb3331fa0108",
+    "bytes": 3476416,
+    "pages": 6,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2601.03044v1",
+    "title": "SOP: A Scalable Online Post-Training System for Vision-Language-Action Models",
+    "identifier": "2601.03044v1",
+    "arxiv": "2601.03044",
+    "version": "v1",
+    "sha256": "48b3cdedb4fc0fdded8f104cddb70c36f16d518f6eefa4e73c63a47b63c8add7",
+    "bytes": 20940271,
+    "pages": 13,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2601.16163v1",
+    "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
+    "identifier": "2601.16163v1",
+    "arxiv": "2601.16163",
+    "version": "v1",
+    "sha256": "05696475c9b5481afbf88673a65f80a46cf3fb87a5755c1410e83d0f468cc6e0",
+    "bytes": 21715508,
+    "pages": 22,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2601.18692v4",
+    "title": "A Pragmatic VLA Foundation Model",
+    "identifier": "2601.18692v4",
+    "arxiv": "2601.18692",
+    "version": "v4",
+    "sha256": "4c3a330ec97de773802a2d64799cee4226026b11863f7542b6e612a905cb505d",
+    "bytes": 7087253,
+    "pages": 20,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2601.21998v2",
+    "title": "Causal World Modeling for Robot Control",
+    "identifier": "2601.21998v2",
+    "arxiv": "2601.21998",
+    "version": "v2",
+    "sha256": "57bd993b298765c005fc143e2550243cecb1e76c0682653634a85d34045b0442",
+    "bytes": 7846557,
+    "pages": 31,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2602.06949v1",
+    "title": "DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos",
+    "identifier": "2602.06949v1",
+    "arxiv": "2602.06949",
+    "version": "v1",
+    "sha256": "c8f02e22c8fbe98e0b50215e10e1f6baf2f589b1987e5c6dc07175bfe6fe8587",
+    "bytes": 10175581,
+    "pages": 33,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2602.10098v2",
+    "title": "VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model",
+    "identifier": "2602.10098v2",
+    "arxiv": "2602.10098",
+    "version": "v2",
+    "sha256": "5deec841d5a7da63e5bab3593798e1741d44d354507586bec8a2f9b576f12677",
+    "bytes": 1375265,
+    "pages": 18,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2602.11075v2",
+    "title": "RISE: Self-Improving Robot Policy with Compositional World Model",
+    "identifier": "2602.11075v2",
+    "arxiv": "2602.11075",
+    "version": "v2",
+    "sha256": "727d8112b18f0ff1ec796716c99b7b93597b3d4e79a157209b28550f71a97435",
+    "bytes": 13398492,
+    "pages": 21,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2602.12978v2",
+    "title": "Learning Native Continuation for Action Chunking Flow Policies",
+    "identifier": "2602.12978v2",
+    "arxiv": "2602.12978",
+    "version": "v2",
+    "sha256": "f6363ffbdf77874687ccd2d730989ed3e9a648852a9136e4aa845fddd4cbbd2a",
+    "bytes": 5472978,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2602.13977v3",
+    "title": "WoVR: World Models as Reliable Simulators for Post-Training VLA Policies with RL",
+    "identifier": "2602.13977v3",
+    "arxiv": "2602.13977",
+    "version": "v3",
+    "sha256": "266d747f3a27ddb00ae4ca3172dc353774f4fd1b798046b2442771dc9eb6800b",
+    "bytes": 8469122,
+    "pages": 26,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2602.15922v1",
+    "title": "World Action Models are Zero-shot Policies",
+    "identifier": "2602.15922v1",
+    "arxiv": "2602.15922",
+    "version": "v1",
+    "sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+    "bytes": 9094847,
+    "pages": 36,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "03_控制接口与真机部署",
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2602.16710v1",
+    "title": "EgoScale: Scaling Dexterous Manipulation with Diverse Egocentric Human Data",
+    "identifier": "2602.16710v1",
+    "arxiv": "2602.16710",
+    "version": "v1",
+    "sha256": "39c691baf374a154e26ffc0098b97037875909495013d4017d97761716ff2735",
+    "bytes": 15019546,
+    "pages": 22,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2602.23901v1",
+    "title": "ABPolicy: Asynchronous B-Spline Flow Policy for Real-Time and Smooth Robotic Manipulation",
+    "identifier": "2602.23901v1",
+    "arxiv": "2602.23901",
+    "version": "v1",
+    "sha256": "1c83a9ec205bc8ee0769ca66fa9f1090ca0e3449dd70ab6a8936842cec0002df",
+    "bytes": 953495,
+    "pages": 8,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2603.03596v2",
+    "title": "MEM: Multi-Scale Embodied Memory for Vision Language Action Models",
+    "identifier": "2603.03596v2",
+    "arxiv": "2603.03596",
+    "version": "v2",
+    "sha256": "213bbe173026561d1ca4b9aaa626e51991bcfb49d343516ed7fd6658709e5475",
+    "bytes": 9142431,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2603.14482v3",
+    "title": "V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning",
+    "identifier": "2603.14482v3",
+    "arxiv": "2603.14482",
+    "version": "v3",
+    "sha256": "b40580916242ade00e2ac177cb01473d511f021d5a25f7552fd17512b3a72bbb",
+    "bytes": 37389706,
+    "pages": 37,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2603.16218v1",
+    "title": "Enabling Dynamic Tracking in Vision-Language-Action Models via Time-Discrete and Time-Continuous Velocity Feedforward",
+    "identifier": "2603.16218v1",
+    "arxiv": "2603.16218",
+    "version": "v1",
+    "sha256": "83172b7397bb489420ee4689f12982c8fa1b200fb39e16e639769dce1628cf80",
+    "bytes": 5886514,
+    "pages": 6,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2603.16666v2",
+    "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
+    "identifier": "2603.16666v2",
+    "arxiv": "2603.16666",
+    "version": "v2",
+    "sha256": "4eea24883dcc4d8a5c0f760870f501baabb07db4eb65e5fd6c3b4b500601be8d",
+    "bytes": 2715028,
+    "pages": 13,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署",
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2603.19199v3",
+    "title": "FASTER: Rethinking Real-Time Flow VLAs",
+    "identifier": "2603.19199v3",
+    "arxiv": "2603.19199",
+    "version": "v3",
+    "sha256": "926478f1e8ffb4fefdefdbeb4782f19310349a950af03fe8ba04a1ffaa850c3c",
+    "bytes": 25005447,
+    "pages": 30,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2603.19312v3",
+    "title": "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels",
+    "identifier": "2603.19312v3",
+    "arxiv": "2603.19312",
+    "version": "v3",
+    "sha256": "553a01501ac74ec56721cfdb936d3825ac941734133a1fd761f614c01b6887e9",
+    "bytes": 5661568,
+    "pages": 28,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2603.22435v2",
+    "title": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
+    "identifier": "2603.22435v2",
+    "arxiv": "2603.22435",
+    "version": "v2",
+    "sha256": "fe177f46cdbfd7fdd605aacfaea8399269cd7a9075b6425e9d0257620ee2baa6",
+    "bytes": 34458893,
+    "pages": 58,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2603.26360v1",
+    "title": "Realtime-VLA V2: Learning to Run VLAs Fast, Smooth, and Accurate",
+    "identifier": "2603.26360v1",
+    "arxiv": "2603.26360",
+    "version": "v1",
+    "sha256": "51402064b0fa1dbde1ad013d77939cabc30dace221fbe63a1acf2cb10110a55a",
+    "bytes": 11446954,
+    "pages": 9,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2604.15483v2",
+    "title": "${\\pi}_{0.7}$: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+    "identifier": "2604.15483v2",
+    "arxiv": "2604.15483",
+    "version": "v2",
+    "sha256": "54843c88fbabf6bce53ab2ee94cafc9a55c3d5639f7b74c5e8ad24485fe6863b",
+    "bytes": 15587236,
+    "pages": 25,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2604.23000v1",
+    "title": "Learning from the Best: Smoothness-Driven Metrics for Data Quality in Imitation Learning",
+    "identifier": "2604.23000v1",
+    "arxiv": "2604.23000",
+    "version": "v1",
+    "sha256": "e89bf8ac0687c4b3a0133c3d3f5ab7b5de5dfe0c18bb6a33d04e09ad80c355c1",
+    "bytes": 5299033,
+    "pages": 8,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2604.23073v2",
+    "title": "RL Token: Bootstrapping Online RL with Vision-Language-Action Models",
+    "identifier": "2604.23073v2",
+    "arxiv": "2604.23073",
+    "version": "v2",
+    "sha256": "a64c94a365332756ee45c5762a630bae9bfa13fdba80bd626744883032ac4c8b",
+    "bytes": 13810193,
+    "pages": 13,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2604.25050v3",
+    "title": "DiscreteRTC: Discrete Diffusion Policies are Natural Asynchronous Executors",
+    "identifier": "2604.25050v3",
+    "arxiv": "2604.25050",
+    "version": "v3",
+    "sha256": "dcef790bc92fd221f7138d98613564f5db04c900adbd7b4614a46dd6b669d831",
+    "bytes": 4097560,
+    "pages": 17,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2605.02881v2",
+    "title": "MolmoAct2: Action Reasoning Models for Real-world Deployment",
+    "identifier": "2605.02881v2",
+    "arxiv": "2605.02881",
+    "version": "v2",
+    "sha256": "3029bc601e4d71ebc2e45ce996cbe35649b24eeb26b5925a73c83cb83e7fadad",
+    "bytes": 27724182,
+    "pages": 51,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2605.08168v1",
+    "title": "Understanding Asynchronous Inference Methods for Vision-Language-Action Models",
+    "identifier": "2605.08168v1",
+    "arxiv": "2605.08168",
+    "version": "v1",
+    "sha256": "51658f3582cabbb1740a95a977197b0a00496c6abf57db45d35b5dc33d15f23d",
+    "bytes": 955565,
+    "pages": 21,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2606.02800v4",
+    "title": "Cosmos 3: Omnimodal World Models for Physical AI",
+    "identifier": "2606.02800v4",
+    "arxiv": "2606.02800",
+    "version": "v4",
+    "sha256": "df058bd2447fbdd83d13fd63be60a8b0aceb00ef6e50ba428b0a6bdbbed64b8d",
+    "bytes": 29956210,
+    "pages": 139,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2607.00272v2",
+    "title": "ASPIRE: Agentic /Skills Discovery for Robotics",
+    "identifier": "2607.00272v2",
+    "arxiv": "2607.00272",
+    "version": "v2",
+    "sha256": "16571c0cca96fca633483c532d563d5297f7794d2813f1461c9dcbe0c09fe5ae",
+    "bytes": 13286891,
+    "pages": 41,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2607.00836v8",
+    "title": "From World Models to World Action Models: A Concise Tutorial for Robotics",
+    "identifier": "2607.00836v8",
+    "arxiv": "2607.00836",
+    "version": "v8",
+    "sha256": "ac202d7149afca1296cd4a66bffb585314c7c107806400269a2fbd8a6975b13b",
+    "bytes": 2540871,
+    "pages": 10,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2607.06403v1",
+    "title": "From Foundation to Application: Improving VLA Models in Practice",
+    "identifier": "2607.06403v1",
+    "arxiv": "2607.06403",
+    "version": "v1",
+    "sha256": "4d15ccc778af7ce315a1efe81a403a7611b5e659f0ddec5570f7b7973302dda1",
+    "bytes": 8211422,
+    "pages": 20,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2607.07534v1",
+    "title": "Infinite Worlds with Versatile Interactions",
+    "identifier": "2607.07534v1",
+    "arxiv": "2607.07534",
+    "version": "v1",
+    "sha256": "e38f60f0a520a4ba6461797d4ce7f3b45a60d54586cd264a2eda9e2d5f4648e9",
+    "bytes": 33920199,
+    "pages": 19,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2607.08448v5",
+    "title": "Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents",
+    "identifier": "2607.08448v5",
+    "arxiv": "2607.08448",
+    "version": "v5",
+    "sha256": "42a29e94c3db58e2a26dcd8bd50e3b0271db0e261556b11c35118882dca8e169",
+    "bytes": 15418507,
+    "pages": 42,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2607.08639v2",
+    "title": "Native Video-Action Pretraining for Generalizable Robot Control",
+    "identifier": "2607.08639v2",
+    "arxiv": "2607.08639",
+    "version": "v2",
+    "sha256": "d0de54d1e931c29a7f079a96f87d6b883f87c20415573a552e7878ce752dbdbd",
+    "bytes": 11000071,
+    "pages": 30,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2607.11119v2",
+    "title": "VIA: Visual Interface Agent for Robot Control",
+    "identifier": "2607.11119v2",
+    "arxiv": "2607.11119",
+    "version": "v2",
+    "sha256": "66b482a20bb9354fc649b686890474c2120fc3472e70933d4f04761b01a7270b",
+    "bytes": 6849412,
+    "pages": 35,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2607.15330v2",
+    "title": "Xiaomi-Robotics-1: Scaling Vision-Language-Action Models with over 100K Hours of Real-World Trajectories",
+    "identifier": "2607.15330v2",
+    "arxiv": "2607.15330",
+    "version": "v2",
+    "sha256": "bcb3b91fb198479ab2bb1500b578254f1a1abcae09adfec9bc23c5269b215709",
+    "bytes": 16793600,
+    "pages": 26,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2608.27384v1",
+    "title": "FlashVLA: Streaming Action Decoding for Fast and Asynchronous VLA Inference",
+    "identifier": "2608.27384v1",
+    "arxiv": "2608.27384",
+    "version": "v1",
+    "sha256": "74d35658a10c7a57fdf06a59e4bc021bb8de1bb4ea9b882f38f45e94b3abfa66",
+    "bytes": 4875032,
+    "pages": 17,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2608.29769v1",
+    "title": "Learning Agile Perceptive Traversal of Sparse 3D Structures for Humanoids",
+    "identifier": "2608.29769v1",
+    "arxiv": "2608.29769",
+    "version": "v1",
+    "sha256": "0247870b644e539f52443851b49a44db68fc64295cfe914a0ad3a0642569cdda",
+    "bytes": 16072997,
+    "pages": 8,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2609.03591v1",
+    "title": "Scaling Bimanual Household Manipulation from 1,500 hours of Demonstrations to On-Policy Corrections",
+    "identifier": "2609.03591v1",
+    "arxiv": "2609.03591",
+    "version": "v1",
+    "sha256": "9be5729580e8761de9c06aabe17b27180f309d83fd3e854f70a94caddc4289b5",
+    "bytes": 16930635,
+    "pages": 9,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2609.10522v1",
+    "title": "Show-Harness: Just a VLM Agent Can Play Robots",
+    "identifier": "2609.10522v1",
+    "arxiv": "2609.10522",
+    "version": "v1",
+    "sha256": "383f91ed602bbe1bbba46e49dfa146ea20fa40f7555e576a17bfd081e7d357f6",
+    "bytes": 9526969,
+    "pages": 30,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2609.14973v1",
+    "title": "PhysBrain 1.5: From Vision-Language Models to Physical Foundation Models",
+    "identifier": "2609.14973v1",
+    "arxiv": "2609.14973",
+    "version": "v1",
+    "sha256": "6b52678c76f9bc54885e4aae3537eb9ac65c6f9d573bb3f5018bcb73499f3ccc",
+    "bytes": 32938700,
+    "pages": 37,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2609.18108v1",
+    "title": "Technical Report: One-Step Drifting Action Heads for GR00T N1.7",
+    "identifier": "2609.18108v1",
+    "arxiv": "2609.18108",
+    "version": "v1",
+    "sha256": "07477b66f511e8dd74803ac92addb58f7b9fe3bf6994e6a27e886edeb9d91f16",
+    "bytes": 1795810,
+    "pages": 8,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2609.24170v2",
+    "title": "An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond",
+    "identifier": "2609.24170v2",
+    "arxiv": "2609.24170",
+    "version": "v2",
+    "sha256": "6e7752e61ff06a6e951b46602267778116bd2e5ff91f25095aaedcb2151a44a5",
+    "bytes": 4193279,
+    "pages": 24,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2609.27308v2",
+    "title": "EmbodiedSWE: Coding Agents for Long Horizon Dexterous Robotics",
+    "identifier": "2609.27308v2",
+    "arxiv": "2609.27308",
+    "version": "v2",
+    "sha256": "453b6d51d2a03f082448acf262c04b3b431b2dbdeb8ba36143818e0fbb6a3d8b",
+    "bytes": 27395669,
+    "pages": 61,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2609.31770v1",
+    "title": "Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer",
+    "identifier": "2609.31770v1",
+    "arxiv": "2609.31770",
+    "version": "v1",
+    "sha256": "a1d3c4829aac88671b9c2ecbf16000c10206e673bc4b3640615b65873e99f517",
+    "bytes": 7836796,
+    "pages": 23,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2609.34170v2",
+    "title": "RAVEL: Asynchronous Rolling Inference for Flow-Based Vision-Language-Action Models",
+    "identifier": "2609.34170v2",
+    "arxiv": "2609.34170",
+    "version": "v2",
+    "sha256": "a16f13d10806e6a971fe4bf148817a7245a7778c84203c40c902d68c55c81e32",
+    "bytes": 7114103,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2609.36413v4",
+    "title": "One from Infinity: Actualizing Futures from Pretrained World Models into Robot Actions",
+    "identifier": "2609.36413v4",
+    "arxiv": "2609.36413",
+    "version": "v4",
+    "sha256": "dbf853ed4178e5f604f7deb20441b1a04d26f17989ed4dc7c55c03182f044381",
+    "bytes": 2380068,
+    "pages": 20,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2609.38537v1",
+    "title": "Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies",
+    "identifier": "2609.38537v1",
+    "arxiv": "2609.38537",
+    "version": "v1",
+    "sha256": "b26bb4f42b6b207926d8d634edbdfdad741b3db1edd8a960eff3f1bd1805ea5a",
+    "bytes": 35445248,
+    "pages": 46,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2609.39018v1",
+    "title": "Make Code as Policy Great Again: Frontier Agents Write, Call, and Evolve Robot Tools",
+    "identifier": "2609.39018v1",
+    "arxiv": "2609.39018",
+    "version": "v1",
+    "sha256": "8a50b51e426a6ac1700bdd5ec66df71d9bfccc7b05fae4922599fdf9ed5f949b",
+    "bytes": 1761864,
+    "pages": 20,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.02459v1",
+    "title": "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies",
+    "identifier": "2610.02459v1",
+    "arxiv": "2610.02459",
+    "version": "v1",
+    "sha256": "c01bd82f6a3ee4f4e9d6d88c4f48abba48c7678b70d1623f6f01c889dc0044d2",
+    "bytes": 9104506,
+    "pages": 57,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.10515v1",
+    "title": "RoboJEPA: Scaling Robotic Latent World Models",
+    "identifier": "2610.10515v1",
+    "arxiv": "2610.10515",
+    "version": "v1",
+    "sha256": "78a0772ca15fd68f7970c3c6f66f3abfa89d12ff1ef345af5c5b699278d5794c",
+    "bytes": 45367651,
+    "pages": 73,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.12007v1",
+    "title": "REACT: Rolling Denoising and Dual Decoupling for Reactive Robot Control with VLA Models",
+    "identifier": "2610.12007v1",
+    "arxiv": "2610.12007",
+    "version": "v1",
+    "sha256": "e0fc287904044202d55a8e15520d6e8e02cd0418b81fc1f84f16b8a06137be55",
+    "bytes": 18610516,
+    "pages": 28,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.12369v1",
+    "title": "Embodied Turing Machines: Stateful Code for Robot Recursive Self-Improvement",
+    "identifier": "2610.12369v1",
+    "arxiv": "2610.12369",
+    "version": "v1",
+    "sha256": "bc96bd7de710f593b49a703d66d54515030000d7beef75a5e4d007524618f4e7",
+    "bytes": 20690464,
+    "pages": 31,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.12457v2",
+    "title": "SpatialHarness: Augmenting Spatial Observability for Precise Robotic Manipulation",
+    "identifier": "2610.12457v2",
+    "arxiv": "2610.12457",
+    "version": "v2",
+    "sha256": "eca69f3bc81787fcca826de1bfcd8b0d7a2927638bee18a058763c728aad4ab8",
+    "bytes": 38610722,
+    "pages": 21,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.14117v2",
+    "title": "PICA: Make $\\pi_{0.5}$ Learn to Call Astra for Reliable and Efficient Robot Manipulation",
+    "identifier": "2610.14117v2",
+    "arxiv": "2610.14117",
+    "version": "v2",
+    "sha256": "338f5026d92eaa0554bd57196fc560a7e3b23dcc06a08d92b9424de39f176297",
+    "bytes": 1339850,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.14997v1",
+    "title": "Barrier-Constrained Guidance For Real-time Asynchronous VLA Execution",
+    "identifier": "2610.14997v1",
+    "arxiv": "2610.14997",
+    "version": "v1",
+    "sha256": "0f710fe1a70425b34656ad51584baea0e89f450f8cdd13581797b3c2d367de4a",
+    "bytes": 5815072,
+    "pages": 19,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.18792v2",
+    "title": "SEAR: Self-Evolving Agentic Robotics",
+    "identifier": "2610.18792v2",
+    "arxiv": "2610.18792",
+    "version": "v2",
+    "sha256": "0231736fc34dbea403a3cc0f5dc3d2a4a20f5249a05371c8ce384dea25d7a3d0",
+    "bytes": 20994540,
+    "pages": 59,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.20750v1",
+    "title": "Causal Analysis of Robot Foundation Models Enables Efficiency Gains",
+    "identifier": "2610.20750v1",
+    "arxiv": "2610.20750",
+    "version": "v1",
+    "sha256": "74a14a581cd8adc5025ec8b11c06559c7e67da4439122d95e952ddc29134b089",
+    "bytes": 6503404,
+    "pages": 20,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.27865v1",
+    "title": "Frontier LLMs Enter the World of Robotics: A Cross-Model Evaluation on RoboColiseum",
+    "identifier": "2610.27865v1",
+    "arxiv": "2610.27865",
+    "version": "v1",
+    "sha256": "77611bb607aae6d4c78a072abf5a8ca3810eefac05a1daf7f48a3ae63a1830e7",
+    "bytes": 31247342,
+    "pages": 12,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.28019v1",
+    "title": "PACT-VLA: Speculative Action-Chunk Verification with Pre-Commit Observations",
+    "identifier": "2610.28019v1",
+    "arxiv": "2610.28019",
+    "version": "v1",
+    "sha256": "fd72120cf3fd30248e35fbf4be4959f10b029d8b11a917c6396c35cc885a293b",
+    "bytes": 3566328,
+    "pages": 16,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.28480v1",
+    "title": "SuperMimic · 课件引用v1",
+    "identifier": "2610.28480v1",
+    "arxiv": "2610.28480",
+    "version": "v1",
+    "sha256": "fe213017ab062f4acc3965da89abd3c29969163e144a2628a662b8ce46691009",
+    "bytes": 3524904,
+    "pages": 19,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.28480v3",
+    "title": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",
+    "identifier": "2610.28480v3",
+    "arxiv": "2610.28480",
+    "version": "v3",
+    "sha256": "a9786a045ba2d0b102f68b7d8095666ce96e2daaf84aa81206fbf92afa82f0d0",
+    "bytes": 3528762,
+    "pages": 19,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.34717v2",
+    "title": "VLA-HWBench: Where the Time Goes When VLA Models Run on Edge Hardware",
+    "identifier": "2610.34717v2",
+    "arxiv": "2610.34717",
+    "version": "v2",
+    "sha256": "1d0446a11bc0d8382dbffaff163aaa392d5733f0443dcc280aac4fbef52273c2",
+    "bytes": 730353,
+    "pages": 21,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2610.35817v3",
+    "title": "Pretraining Knows What, Simulation Teaches How: Compositional Generalization for Agentic Robotics",
+    "identifier": "2610.35817v3",
+    "arxiv": "2610.35817",
+    "version": "v3",
+    "sha256": "9985d660574428d426496c8140e5f753e4c0c0f9a9acd9b7b9120b3bc0ee9390",
+    "bytes": 7048231,
+    "pages": 26,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.01112v1",
+    "title": "Auriga Technical Report: A Task-Agnostic Agent Harness for Zero-Shot Embodied Manipulation",
+    "identifier": "2611.01112v1",
+    "arxiv": "2611.01112",
+    "version": "v1",
+    "sha256": "c28cb24a5a67556d70c370dfe1c9746daf3b4885848b85b732baaa3c0428ef3b",
+    "bytes": 7618387,
+    "pages": 51,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.02497v1",
+    "title": "RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild",
+    "identifier": "2611.02497v1",
+    "arxiv": "2611.02497",
+    "version": "v1",
+    "sha256": "6a1d567b54e5171b0bf2a3e8342cd813c0cc1e1843c37059c3483886aadb265c",
+    "bytes": 14596521,
+    "pages": 34,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.04368v1",
+    "title": "RAFT: Reasoning-Aligned Fine-Tuning Improves Robustness of VLA Post-Training",
+    "identifier": "2611.04368v1",
+    "arxiv": "2611.04368",
+    "version": "v1",
+    "sha256": "1563bba4c84f32f3ee8184cc17f6fb45fcaa587697b16102849b29af63c1f96b",
+    "bytes": 25066506,
+    "pages": 25,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.06627v1",
+    "title": "Interactive World Simulation with Cosmos for Physical AI",
+    "identifier": "2611.06627v1",
+    "arxiv": "2611.06627",
+    "version": "v1",
+    "sha256": "a43ef4e3539280e5267ad4738c2663b81a4775f6791bfc7400bfebe7060f429a",
+    "bytes": 49786524,
+    "pages": 119,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.06768v1",
+    "title": "PyRUA-REAL: Robot Exploration and Adaptive Learning through RSI in the Real World",
+    "identifier": "2611.06768v1",
+    "arxiv": "2611.06768",
+    "version": "v1",
+    "sha256": "174bff6dbaee4ce86a017ca30dbb4a36cd0107882d763516e24ac26be52b663f",
+    "bytes": 19132785,
+    "pages": 25,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.08318v1",
+    "title": "Learning the Task or Learning the Verifier? Rethinking Criteria Exposure in Embodied Self-Improvement",
+    "identifier": "2611.08318v1",
+    "arxiv": "2611.08318",
+    "version": "v1",
+    "sha256": "4860b1de3b219ecdd0320e40644c35521196581fd6172b405c8024d2a6905141",
+    "bytes": 3182400,
+    "pages": 22,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.08577v3",
+    "title": "Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation",
+    "identifier": "2611.08577v3",
+    "arxiv": "2611.08577",
+    "version": "v3",
+    "sha256": "f397d6f6e29039fa6832fb40aa1333fb79aa6a71eddb338baf795060edc4a26e",
+    "bytes": 9440981,
+    "pages": 24,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.09030v1",
+    "title": "A Controlled Study of Models, Skills, Feedback, and Curriculum in Agentic Robotics",
+    "identifier": "2611.09030v1",
+    "arxiv": "2611.09030",
+    "version": "v1",
+    "sha256": "3944878af251327f4ad64075efb635da98d5ba5a82ceed17128443846a40f22e",
+    "bytes": 7838753,
+    "pages": 50,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.09892v4",
+    "title": "On Agentic Manipulation Policies",
+    "identifier": "2611.09892v4",
+    "arxiv": "2611.09892",
+    "version": "v4",
+    "sha256": "8789af111fc84484bbc3226d55533842d170ef6efd48b1ad77947e73c89f0611",
+    "bytes": 31287462,
+    "pages": 31,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.12732v1",
+    "title": "$\\Sigma$-LeWM: Learning World Models via S-Information for Robot Control",
+    "identifier": "2611.12732v1",
+    "arxiv": "2611.12732",
+    "version": "v1",
+    "sha256": "961930631b714dd2b27443196a02d1ea965eee01108b38ff41d1169dd4c19e6b",
+    "bytes": 1761627,
+    "pages": 15,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.14048v1",
+    "title": "LaST0.5: A Generalist World Action Model with Interaction-Centric Latent Reasoning",
+    "identifier": "2611.14048v1",
+    "arxiv": "2611.14048",
+    "version": "v1",
+    "sha256": "f8949a1e4d1d40fef4075d5c00612010531ff9179339ef7fa31f8f0bcf86459a",
+    "bytes": 6874379,
+    "pages": 16,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.14115v1",
+    "title": "LEASH: Stay Safe in Agentic Robotics",
+    "identifier": "2611.14115v1",
+    "arxiv": "2611.14115",
+    "version": "v1",
+    "sha256": "d55c93b4b4d5bf59effb22c33e31baccd01d8c45e5633b62a4dcea6de8cb4bac",
+    "bytes": 2318741,
+    "pages": 18,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.15491v1",
+    "title": "What Makes a VLA Reactive? A Study of Execution Strategies for Dynamic Manipulation",
+    "identifier": "2611.15491v1",
+    "arxiv": "2611.15491",
+    "version": "v1",
+    "sha256": "62beb63a3a523a9e5a4b2986990dd0b7e039580048b7cc2f08c6ef08a871d582",
+    "bytes": 14435281,
+    "pages": 13,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.16009v1",
+    "title": "JustRUA: A Controlled Study of GPT-6 Robot-Use Agents",
+    "identifier": "2611.16009v1",
+    "arxiv": "2611.16009",
+    "version": "v1",
+    "sha256": "0f0ac3727ea5517c00af34a3f7bcd2b2ffc98c15d36e1352a34e3809dfeb751a",
+    "bytes": 5175934,
+    "pages": 30,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.18359v3",
+    "title": "Envisioning Agentic Robotics: A New Era of Robotic Systems",
+    "identifier": "2611.18359v3",
+    "arxiv": "2611.18359",
+    "version": "v3",
+    "sha256": "7e089aac60b85c8fc9ab4e3824b325cc68d5d9b133748c18fa0d6c3a422280d8",
+    "bytes": 7701255,
+    "pages": 95,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.18372v2",
+    "title": "Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment",
+    "identifier": "2611.18372v2",
+    "arxiv": "2611.18372",
+    "version": "v2",
+    "sha256": "2149dfbec98198e5a089bc849d57ced0a2bbaa538c4e4740dd9df9e6d5420ac6",
+    "bytes": 739803,
+    "pages": 44,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.18562v2",
+    "title": "Training Reasoning Models in Simulation to Natively Use Real Robots",
+    "identifier": "2611.18562v2",
+    "arxiv": "2611.18562",
+    "version": "v2",
+    "sha256": "463e52385b88091abfd60d34fc8ad6e1b4af9b147c89053fb1a003e1149babb5",
+    "bytes": 2532245,
+    "pages": 21,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.21099v1",
+    "title": "ForceHarness: Turning Force into Action and Physics for Frozen Frontier Models",
+    "identifier": "2611.21099v1",
+    "arxiv": "2611.21099",
+    "version": "v1",
+    "sha256": "537a3fa45e298710b51f6720e37f4bd2357d02b7bdc1182360b006b1e5403426",
+    "bytes": 14358957,
+    "pages": 31,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.22388v1",
+    "title": "Hidden Variables Behind Real-Robot Data Quality: Lessons from Hundreds of Thousands of Hours",
+    "identifier": "2611.22388v1",
+    "arxiv": "2611.22388",
+    "version": "v1",
+    "sha256": "370a074bb146ba1fb30659180647220b5f566156a1f30342a2941ded0a205555",
+    "bytes": 14186641,
+    "pages": 26,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "03_控制接口与真机部署"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.30898v1",
+    "title": "World Models as Native Latent Action Models",
+    "identifier": "2611.30898v1",
+    "arxiv": "2611.30898",
+    "version": "v1",
+    "sha256": "b8c2d3de6d58128b01d44bb633615437a7fd2753be988cf3362d880900f2d098",
+    "bytes": 3863521,
+    "pages": 19,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.31201v1",
+    "title": "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness",
+    "identifier": "2611.31201v1",
+    "arxiv": "2611.31201",
+    "version": "v1",
+    "sha256": "804df049659363737755cda62db50ae9ac4e522cff14a951b89282a9e2f654d6",
+    "bytes": 9504746,
+    "pages": 16,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.31452v1",
+    "title": "Ground, Guide, Act: Improving VLA Spatial Generalization with Multimodal Foundation Models",
+    "identifier": "2611.31452v1",
+    "arxiv": "2611.31452",
+    "version": "v1",
+    "sha256": "bfc98482381ccd1118f9d11510024cd5df48472fb1739e0607146ad4edee4b1b",
+    "bytes": 42367048,
+    "pages": 18,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.31822v2",
+    "title": "G0.7: Scaling Up a Fast World Action Model with Long Context",
+    "identifier": "2611.31822v2",
+    "arxiv": "2611.31822",
+    "version": "v2",
+    "sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+    "bytes": 3280407,
+    "pages": 13,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.31894v3",
+    "title": "RESET: One Demonstration, One Verified World, Self-Improved Skills Across Embodiments",
+    "identifier": "2611.31894v3",
+    "arxiv": "2611.31894",
+    "version": "v3",
+    "sha256": "0fe5262e23b4fbf646e7730de6385ecb29da1c24abdb496b4a0bfcac2c0c002b",
+    "bytes": 24686268,
+    "pages": 16,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.34750v1",
+    "title": "SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator",
+    "identifier": "2611.34750v1",
+    "arxiv": "2611.34750",
+    "version": "v1",
+    "sha256": "da6e40cf3fd196b4d44e3c4e5b0d3f1f2f80d9342d1604f5ff1403c8e5a82308",
+    "bytes": 17792478,
+    "pages": 23,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.34778v2",
+    "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+    "identifier": "2611.34778v2",
+    "arxiv": "2611.34778",
+    "version": "v2",
+    "sha256": "c9c0e33e90b4a0fa5bcb06c004c9cb337e9299a4c21fa7be3ca38a326ac180f5",
+    "bytes": 15390718,
+    "pages": 37,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.39809v2",
+    "title": "Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds",
+    "identifier": "2611.39809v2",
+    "arxiv": "2611.39809",
+    "version": "v2",
+    "sha256": "5b4b0f8f17620f7bdafd7197e60182a61e9fe6691b6e26c325d2d30b2fb5db2a",
+    "bytes": 17363542,
+    "pages": 74,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2611.41640v1",
+    "title": "Says Left, Reaches Right: Language and Action Diverge in a Hybrid VLA",
+    "identifier": "2611.41640v1",
+    "arxiv": "2611.41640",
+    "version": "v1",
+    "sha256": "94a77d69210bda40d8cee01772c0132271620d67e72cbdd055155eaafe0f28cc",
+    "bytes": 474288,
+    "pages": 11,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2612.04352v1",
+    "title": "Praxis-1: From Video Pretraining to Robot Control",
+    "identifier": "2612.04352v1",
+    "arxiv": "2612.04352",
+    "version": "v1",
+    "sha256": "a2adf2013439f423fd099c1da66cf6c66cf0c9f314fd67c131dd0e875798bb52",
+    "bytes": 1329743,
+    "pages": 47,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型",
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2612.05720v1",
+    "title": "ARISE: Understanding Failure Modes and Improving the Performance of RLT in Practice",
+    "identifier": "2612.05720v1",
+    "arxiv": "2612.05720",
+    "version": "v1",
+    "sha256": "d779c73cd07ffbd80110fc1448de289220dd075bd39d8af9bcae4d2f892ade6d",
+    "bytes": 1530790,
+    "pages": 17,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2612.08606v1",
+    "title": "RoVLA: Hierarchical Ground-and-Align Post-Training for Video-Pretrained VLAs",
+    "identifier": "2612.08606v1",
+    "arxiv": "2612.08606",
+    "version": "v1",
+    "sha256": "03a22b4e932a24654077b8b4ccc1a91d32b255567389e5c9a3b2b652b97c5909",
+    "bytes": 26004519,
+    "pages": 9,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2612.10533v1",
+    "title": "ToaSt: Touch as a State for Agentic Robot Manipulation",
+    "identifier": "2612.10533v1",
+    "arxiv": "2612.10533",
+    "version": "v1",
+    "sha256": "ec2f9a20732e7f8d146ea956a4350d66fba9d2bffbebcf0a0204605854447586",
+    "bytes": 19427798,
+    "pages": 28,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "https://arxiv.org/abs/2612.12474v1",
+    "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+    "identifier": "2612.12474v1",
+    "arxiv": "2612.12474",
+    "version": "v1",
+    "sha256": "453c9179c1fc677dc9ea9362816830e16a3cbb9ee3715fced5396a1ebe8d4bfe",
+    "bytes": 27925314,
+    "pages": 73,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "../../../../../%E8%AF%B4%E6%98%8E.html#papers",
+    "title": "Between MDPs and Semi-MDPs: A Framework for Temporal Abstraction in Reinforcement Learning",
+    "identifier": "Options1999",
+    "arxiv": "",
+    "version": "",
+    "sha256": "93fd8ffa98c44636a42b84ab34dbce2572d8237860f4e18b86daaaeae0443568",
+    "bytes": 1376485,
+    "pages": 31,
+    "original_url": "",
+    "topics": [
+      "06_Robotics Agent与RUA"
+    ]
+  },
+  {
+    "file": "../../../../../%E8%AF%B4%E6%98%8E.html#papers",
+    "title": "NIST workcell · Use Case Timeline",
+    "identifier": "UseCaseTimeline",
+    "arxiv": "",
+    "version": "",
+    "sha256": "e709e6f17e3fc41c632d95bb4391ba20d674befe2005c2eb597a4bb7ac430a6d",
+    "bytes": 204581,
+    "pages": 1,
+    "original_url": "",
+    "topics": [
+      "02_机器人数据与评估"
+    ]
+  },
+  {
+    "file": "https://cs224r.stanford.edu/slides/17_cs224r_rl_vlas_2026.pdf",
+    "title": "Stanford CS224R 2026 · RL for Robot Foundation Models",
+    "identifier": "cs224r2026-vla-rl",
+    "arxiv": "",
+    "version": "",
+    "sha256": "236614267f599f93c86b6fd04beeab4bc0159e2f7e632602905fffecc6ef9e59",
+    "bytes": 7258915,
+    "pages": 34,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "05_后训练与强化学习"
+    ]
+  },
+  {
+    "file": "https://deepmind.google/models/model-cards/",
+    "title": "Genie 4 Model Card",
+    "identifier": "genie4_model_card",
+    "arxiv": "",
+    "version": "",
+    "sha256": "d774538803d32931647bdeee3b70ddf755e649ad5df24864d4c0fb722d94dbbc",
+    "bytes": 172167,
+    "pages": 6,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://research.nvidia.com/labs/gear/gr00t-2/",
+    "title": "GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation",
+    "identifier": "groot2",
+    "arxiv": "",
+    "version": "",
+    "sha256": "a7316845d53aa61db023de15ca4f4fad422ed071f256d9fa7e8801aa7376dd50",
+    "bytes": 23457173,
+    "pages": 135,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  },
+  {
+    "file": "https://openreview.net/forum?id=BZ5a1r-kVsf",
+    "title": "A Path Towards Autonomous Machine Intelligence",
+    "identifier": "lecun2022",
+    "arxiv": "",
+    "version": "",
+    "sha256": "5dda279009beae358f08b18b2a4374bfbe65f8c9ed773ea0b9b49f9068566022",
+    "bytes": 1641225,
+    "pages": 62,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "04_世界模型与WAM"
+    ]
+  },
+  {
+    "file": "https://www.pi.website/blog/pistar06",
+    "title": "π0.6 Model Card",
+    "identifier": "pi06-model-card",
+    "arxiv": "",
+    "version": "",
+    "sha256": "39b67dafdd0e96576f7cb68bd6208bb92965f4b1c1bcf31c17f6121866a43ce5",
+    "bytes": 1219570,
+    "pages": 4,
+    "original_url": "[本地路径已移除]",
+    "topics": [
+      "01_VLA与基础模型"
+    ]
+  }
+]

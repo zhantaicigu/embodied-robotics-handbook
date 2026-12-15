@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2611.30898</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="native-lam-pawlicy把视频世界模型变成动态教师">Native LAM / PAWlicy：把视频世界模型变成动态教师</h1>
+<p>World Models as Native Latent Action Models</p>
+<p><a href="https://arxiv.org/abs/2611.30898v1">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>动作缺失且机器人接口不统一，如何从已有视频模型中抽取可迁移的动态latent，再监督VLA，避免重新训练一套LAM或部署重视频生成器？</p>
+<h2 id="预测对象">预测对象</h2>
+<p>Native LAM生成/重建未来以训练紧凑latent；PAWlicy学习latent dynamics并输出动作，policy训练与部署均不生成视频。须分清教师构建与policy两个阶段。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>32个128维native latent action tokens描述运动；这些不是物理命令。PAWlicy再用实际机器人示范落地到控制空间。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>同一个预训练video DiT运行IDM/FDM，registers作为两模式间唯一因果桥，原flow matching重建未来；反事实temporal pairs共享首帧、只改变运动，抑制忽略latent。随后以该动态教师预训练VLA。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>复用视频DiT而非另建encoder/decoder；从3456×2560视频hidden tokens压缩到32×128动态latent。PAWlicy为3.8B policy，不能把教师全流程的成本算成只有3.8B。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>大规模无动作human/异构robot视频供教师与policy预训练，控制微调另用标注示范。RoboTwin2 clean每任务50条；randomized配置再加500条，必须区分c2c/c2r/r2c/r2r。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>部署VLA直接从观察/任务预测动作，不实时生成未来视频。世界模型可以是训练教师，policy仍可归类VLA；两者不是互斥标签。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>LARY Table2平均分类71.77%、控制回归归一化MSE0.25。RoboTwin2随机示范配置报告93.6%；仅clean的均值74.02%，不可混用。Table4真机每任务100示范、30试验：叠三块76.7%、鞋入盒90.0%；同past+aug基线66.7%、80.0%。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>教师视频训练与policy训练、部署成本需分账；“policy不生成视频”不是教师完全没有视频生成。未取得统一设备下全链延迟时不补写毫秒优势。</p>
+<h2 id="局限">局限</h2>
+<p>counterfactual pairs的覆盖与质量决定动作瓶颈是否真编码可迁移动态；latent在新scene可重放不意味着任意机器人可无监督执行。真机仅两任务、30试验，统计与广泛性有限。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>以论文原链接与本地固定PDF作为机制证据；本轮未运行教师训练/策略。开源情况在来源日期下描述，避免永久化判断。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>比Genie更强调复用预训练视频模型和动作瓶颈可识别性；比WAM保留runtime future不同，它将世界模型价值主要带入VLA训练。与Fast-WAM可共同研究训练辅助未来是否足够。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>等视频/控制数据比较普通LAM、无反事实配对、Native LAM教师；最后用同一VLA架构和预算评价，避免把更强视觉预训练误归因latent动作。建议未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>v1 §3 Native LAM/PAWlicy、Fig.1、§4.2/Table2、§4.3/Table3—4。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>arXiv2611.30898v1，2026-11-23；近期首发。</p>
+<p><a href="https://arxiv.org/abs/2611.30898">来源1</a></p></main></body></html>

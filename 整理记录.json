@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "text_sanitized": 450,
+    "private_or_out_of_scope": 34,
+    "missing_source": 3,
+    "pdf_omitted": 13,
+    "pdf_external": 1487,
+    "private_line_removed": 1
+  },
+  "missing_sources": [
+    {
+      "source": "10_技术专题/12_具身机器人/01_VLA与基础模型/π0.7可控模型.md",
+      "target": "steerable_context_demo.py"
+    },
+    {
+      "source": "10_技术专题/12_具身机器人/参考资料/具身机器人实习学习与工程手册/专题/06_Robotics Agent与RUA/sources/basics/supporting_sources.json",
+      "target": "Options1999.pdf"
+    }
+  ],
+  "policy": "个人信息入口不记录原始目标；PDF 改为来源链接；未上传发布"
+}

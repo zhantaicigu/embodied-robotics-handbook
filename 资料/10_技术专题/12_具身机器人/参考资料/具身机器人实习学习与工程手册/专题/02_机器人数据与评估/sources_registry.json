@@ -1,0 +1,3287 @@
+[
+  {
+    "id": "std-gbz2181",
+    "title": "GB/Z 218.1-2026 具身智能真实数据质量规范 · 官方条目",
+    "url": "[本地路径已移除]",
+    "organization": "国家市场监督管理总局 / 全国标准信息公共服务平台",
+    "source_type": "官方标准目录",
+    "verified_date": "2026-12-09",
+    "claims": "2026-08-27发布；目录显示现行；性质为指导性技术文件，不将GB/Z写成强制性GB。",
+    "coverage": "目录、发布日期、状态、归口；未读取标准全部正文，不提供条款级符合性认证。",
+    "aliases": [
+      "std-gbz2181"
+    ],
+    "records": [
+      {
+        "claims": "2026-08-27发布；目录显示现行；性质为指导性技术文件，不将GB/Z写成强制性GB。",
+        "coverage": "目录、发布日期、状态、归口；未读取标准全部正文，不提供条款级符合性认证。",
+        "source_type": "官方标准目录",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S001",
+    "snapshot_attempt_utc": "2026-12-09T15:30:16.785186+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S001.source",
+    "snapshot_bytes": 89420,
+    "snapshot_sha256": "ed0e327e9e1465ff4cfbcc4cecac3a3be2afd7984f46b10ea1bcb1c50ffb7c16",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S001.txt"
+  },
+  {
+    "id": "std-yd6771",
+    "title": "YD/T 6771—2026 具身智能数据集质量要求及评价方法 · 官方条目",
+    "url": "[本地路径已移除]",
+    "organization": "全国标准信息公共服务平台",
+    "source_type": "官方行业标准目录",
+    "verified_date": "2026-12-09",
+    "claims": "2026-07-15发布、2026-11-01实施；公开适用范围含数据生产操作、组织机制、质量评价。",
+    "coverage": "官方目录、日期及公开适用范围；未获取全文所有阈值或逐条审查。",
+    "aliases": [
+      "std-yd6771"
+    ],
+    "records": [
+      {
+        "claims": "2026-07-15发布、2026-11-01实施；公开适用范围含数据生产操作、组织机制、质量评价。",
+        "coverage": "官方目录、日期及公开适用范围；未获取全文所有阈值或逐条审查。",
+        "source_type": "官方行业标准目录",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S002",
+    "snapshot_attempt_utc": "2026-12-09T15:30:16.785950+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S002.source",
+    "snapshot_bytes": 106749,
+    "snapshot_sha256": "4fbd5ad556382e9bf93aee59898758b2930750bf46517599743f6e25062de767",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S002.txt"
+  },
+  {
+    "id": "std-plan-trainingbase",
+    "title": "20262584-Z-907 面向训练基地的数据采集与模型训练规范 · 国家标准计划",
+    "url": "[本地路径已移除]",
+    "organization": "全国标准信息公共服务平台 / TC609",
+    "source_type": "官方标准计划",
+    "verified_date": "2026-12-09",
+    "claims": "2026-04-24下达；页面是国家标准计划，不能直接报为已发布实施标准。",
+    "coverage": "计划编号、名称、下达日期、归口与页面性质；未推断当前具体审查阶段。",
+    "aliases": [
+      "std-plan-trainingbase"
+    ],
+    "records": [
+      {
+        "claims": "2026-04-24下达；页面是国家标准计划，不能直接报为已发布实施标准。",
+        "coverage": "计划编号、名称、下达日期、归口与页面性质；未推断当前具体审查阶段。",
+        "source_type": "官方标准计划",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S003",
+    "snapshot_attempt_utc": "2026-12-09T15:30:16.786480+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S003.source",
+    "snapshot_bytes": 29705,
+    "snapshot_sha256": "d08d468753be1aab88bc59177a6c6f841e69081dbf9a5830eacf55fb4d40cdcd",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S003.txt"
+  },
+  {
+    "id": "iso5259-overview",
+    "title": "ISO/IEC 5259-1:2024 · 数据质量生命周期概览",
+    "url": "[本地路径已移除]",
+    "organization": "ISO / IEC",
+    "source_type": "标准发布方公开说明",
+    "verified_date": "2026-12-09",
+    "claims": "2024-07出版的基础部分，提供数据质量术语和生命周期框架。",
+    "coverage": "公开出版记录与概览，非付费标准全文。",
+    "aliases": [
+      "iso5259-overview"
+    ],
+    "records": [
+      {
+        "claims": "2024-07出版的基础部分，提供数据质量术语和生命周期框架。",
+        "coverage": "公开出版记录与概览，非付费标准全文。",
+        "source_type": "标准发布方公开说明",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S004",
+    "snapshot_attempt_utc": "2026-12-09T15:30:18.037789+00:00",
+    "snapshot_status": "unavailable",
+    "snapshot_error": "curl: (22) The requested URL returned error: 403"
+  },
+  {
+    "id": "iso5259-measures",
+    "title": "ISO/IEC 5259-2:2024 · 数据质量模型与度量",
+    "url": "[本地路径已移除]",
+    "organization": "ISO / IEC",
+    "source_type": "标准发布方公开说明",
+    "verified_date": "2026-12-09",
+    "claims": "2024-11出版；说明数据质量模型、可度量特征与报告用途。",
+    "coverage": "官方摘要/FAQ/出版状态，不据此编造机器人通用同步或标定阈值。",
+    "aliases": [
+      "iso5259-measures"
+    ],
+    "records": [
+      {
+        "claims": "2024-11出版；说明数据质量模型、可度量特征与报告用途。",
+        "coverage": "官方摘要/FAQ/出版状态，不据此编造机器人通用同步或标定阈值。",
+        "source_type": "标准发布方公开说明",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S005",
+    "snapshot_attempt_utc": "2026-12-09T15:30:18.256467+00:00",
+    "snapshot_status": "unavailable",
+    "snapshot_error": "curl: (22) The requested URL returned error: 403"
+  },
+  {
+    "id": "nist-physical-ai",
+    "title": "NIST Physical AI and Data Generation for Robotics",
+    "url": "[本地路径已移除]",
+    "organization": "NIST",
+    "source_type": "官方研究与测量项目",
+    "verified_date": "2026-12-09",
+    "claims": "制造机器人评估需联系算法、系统与任务，并统计从采集到部署的成本/产出。",
+    "coverage": "Summary、Description、Research Plan；页面更新2026-04-24。项目计划不当作已经发布的统一工业验收标准。",
+    "aliases": [
+      "nist-physical-ai"
+    ],
+    "records": [
+      {
+        "claims": "制造机器人评估需联系算法、系统与任务，并统计从采集到部署的成本/产出。",
+        "coverage": "Summary、Description、Research Plan；页面更新2026-04-24。项目计划不当作已经发布的统一工业验收标准。",
+        "source_type": "官方研究与测量项目",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S006",
+    "snapshot_attempt_utc": "2026-12-09T15:30:18.290815+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S006.source",
+    "snapshot_bytes": 94909,
+    "snapshot_sha256": "eadc7d4d6b9bbcf97fb460f48b18546c1d2aa233f2086a354fc764fcdfc6c1d3",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S006.txt"
+  },
+  {
+    "id": "nist-workcell-catalog",
+    "title": "NIST双机器人制造工作单元数据 · 官方目录",
+    "url": "[本地路径已移除]",
+    "organization": "NIST / data.gov",
+    "source_type": "公开工业试验台数据目录",
+    "verified_date": "2026-12-09",
+    "claims": "正常工况两臂工作单元，记录PLC/机器人事件与各自时钟；并非新VLA示教集，也不是含故障标签的量产数据。",
+    "coverage": "数据说明、时钟/工件字段、资源链接、发布日期/更新日期；目录最近检查日不当作数据产生日期。",
+    "aliases": [
+      "nist-workcell-catalog"
+    ],
+    "records": [
+      {
+        "claims": "正常工况两臂工作单元，记录PLC/机器人事件与各自时钟；并非新VLA示教集，也不是含故障标签的量产数据。",
+        "coverage": "数据说明、时钟/工件字段、资源链接、发布日期/更新日期；目录最近检查日不当作数据产生日期。",
+        "source_type": "公开工业试验台数据目录",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S007",
+    "snapshot_attempt_utc": "2026-12-09T15:30:20.128517+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S007.source",
+    "snapshot_bytes": 192416,
+    "snapshot_sha256": "495b1b2e5838e9597135f8d1592070a685fd547251ea59de73e4242ac5043018",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S007.txt"
+  },
+  {
+    "id": "nist-workcell-setup",
+    "title": "NIST workcell · Setup and Testplan.txt",
+    "url": "[本地路径已移除]",
+    "organization": "NIST",
+    "source_type": "实际采集试验计划",
+    "verified_date": "2026-12-09",
+    "claims": "记录脚本版本、工件编号/顺序、预运行、采集启停及配置归档；说明60件采集的操作上下文。",
+    "coverage": "50行公开原始文本；非当代量产工厂SOP，更不主张其中参数是行业默认。",
+    "aliases": [
+      "nist-workcell-setup"
+    ],
+    "records": [
+      {
+        "claims": "记录脚本版本、工件编号/顺序、预运行、采集启停及配置归档；说明60件采集的操作上下文。",
+        "coverage": "50行公开原始文本；非当代量产工厂SOP，更不主张其中参数是行业默认。",
+        "source_type": "实际采集试验计划",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S008",
+    "snapshot_attempt_utc": "2026-12-09T15:30:20.327426+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S008.source",
+    "snapshot_bytes": 1437,
+    "snapshot_sha256": "75c0ecdc4543d9aedc0cd60988bbca09f24f321e8abc39d65f3f4164eee21d75",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S008.txt"
+  },
+  {
+    "id": "nist-workcell-readme",
+    "title": "NIST workcell · README.txt",
+    "url": "[本地路径已移除]",
+    "organization": "NIST",
+    "source_type": "真实数据说明文件",
+    "verified_date": "2026-12-09",
+    "claims": "将工艺事件、PLC和RTDE数据区分；部分时间单位说明存在缺失/笔误，不能机械猜测换算。",
+    "coverage": "全文23行，发现PartData说明中10^指数缺失；不把其他字段的指数直接补作已核事实。",
+    "aliases": [
+      "nist-workcell-readme"
+    ],
+    "records": [
+      {
+        "claims": "将工艺事件、PLC和RTDE数据区分；部分时间单位说明存在缺失/笔误，不能机械猜测换算。",
+        "coverage": "全文23行，发现PartData说明中10^指数缺失；不把其他字段的指数直接补作已核事实。",
+        "source_type": "真实数据说明文件",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S009",
+    "snapshot_attempt_utc": "2026-12-09T15:30:21.457575+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S009.source",
+    "snapshot_bytes": 3302,
+    "snapshot_sha256": "36bdf2466a7a42cf8a83580465aaa872fb8e08aafcab797cf2f8bba3f5edd0cc",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S009.txt"
+  },
+  {
+    "id": "nist-workcell-timeline",
+    "title": "NIST workcell · 14个工件状态事件时间线",
+    "url": "[本地路径已移除]",
+    "organization": "NIST",
+    "source_type": "工艺事件时序图",
+    "verified_date": "2026-12-09",
+    "claims": "将进站、分配、作业开始/完成、出站等14状态事件与触发来源相连。",
+    "coverage": "单页图表，供工艺事件与机器人时间语义理解；不证明硬件时钟已经全局同步。",
+    "aliases": [
+      "nist-workcell-timeline"
+    ],
+    "records": [
+      {
+        "claims": "将进站、分配、作业开始/完成、出站等14状态事件与触发来源相连。",
+        "coverage": "单页图表，供工艺事件与机器人时间语义理解；不证明硬件时钟已经全局同步。",
+        "source_type": "工艺事件时序图",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S010",
+    "snapshot_attempt_utc": "2026-12-09T15:30:22.714368+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S010.source",
+    "snapshot_bytes": 204581,
+    "snapshot_sha256": "e709e6f17e3fc41c632d95bb4391ba20d674befe2005c2eb597a4bb7ac430a6d",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_format": "pdf bytes; see original source"
+  },
+  {
+    "id": "bridge_site",
+    "title": "BridgeData V2官方项目",
+    "url": "[本地路径已移除]",
+    "organization": "UC Berkeley RAIL及项目合作者",
+    "source_type": "official_project",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "60,096轨迹与人工/脚本来源分开",
+      "WidowX/5Hz/多视角覆盖不齐",
+      "数据CC BY 4.0"
+    ],
+    "coverage": "阅读组成、Usage、System Setup及数据许可；未下载示范",
+    "aliases": [
+      "bridge_site"
+    ],
+    "records": [
+      {
+        "claims": [
+          "60,096轨迹与人工/脚本来源分开",
+          "WidowX/5Hz/多视角覆盖不齐",
+          "数据CC BY 4.0"
+        ],
+        "coverage": "阅读组成、Usage、System Setup及数据许可；未下载示范",
+        "source_type": "official_project",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S011",
+    "snapshot_attempt_utc": "2026-12-09T15:30:22.861677+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S011.source",
+    "snapshot_bytes": 31252,
+    "snapshot_sha256": "9be7a758ab24782955a6fa4145bbed80527671939e4f40dff70e22ee9b69c580",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S011.txt"
+  },
+  {
+    "id": "bridge_code_license",
+    "title": "Bridge训练代码LICENSE",
+    "url": "[本地路径已移除]",
+    "organization": "UC Berkeley RAIL",
+    "source_type": "official_code_license",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "bridge_data_v2软件MIT"
+    ],
+    "coverage": "实际读LICENSE；不外推到数据/权重",
+    "aliases": [
+      "bridge_code_license"
+    ],
+    "records": [
+      {
+        "claims": [
+          "bridge_data_v2软件MIT"
+        ],
+        "coverage": "实际读LICENSE；不外推到数据/权重",
+        "source_type": "official_code_license",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S012",
+    "snapshot_attempt_utc": "2026-12-09T15:30:23.561158+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S012.source",
+    "snapshot_bytes": 1091,
+    "snapshot_sha256": "8c891a7dd06fdaa873aa011ff0b2773a3ccfe6d123f6b9a9fc589db718aec1d1",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S012.txt"
+  },
+  {
+    "id": "droid_site",
+    "title": "DROID项目与更新",
+    "url": "[本地路径已移除]",
+    "organization": "DROID Team",
+    "source_type": "official_project",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "76k/350h/564场景/86任务为当前页面口径",
+      "2025-04 36k改进标定及2024-12语言更新"
+    ],
+    "coverage": "阅读摘要、更新、平台、quickstart；未运行Colab",
+    "aliases": [
+      "droid_site",
+      "industry_droid_overview"
+    ],
+    "records": [
+      {
+        "claims": [
+          "76k/350h/564场景/86任务为当前页面口径",
+          "2025-04 36k改进标定及2024-12语言更新"
+        ],
+        "coverage": "阅读摘要、更新、平台、quickstart；未运行Colab",
+        "source_type": "official_project",
+        "verified_date": "2026-12-09"
+      },
+      {
+        "claims": [
+          "作者报告76k轨迹/350小时、50采集者/12个月、564场景/86任务；13机构平台一致性",
+          "更新记录说明后续标定和语言标注修订"
+        ],
+        "coverage": "已读项目页；规模为作者自报，未清点全库或审计人时。",
+        "source_type": "official_project_page",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S013",
+    "snapshot_attempt_utc": "2026-12-09T15:30:23.789074+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S013.source",
+    "snapshot_bytes": 45213,
+    "snapshot_sha256": "48e7283e8fa77441818ac74f833e7b2529b78ba750cd3808750fc63a45e84b20",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S013.txt"
+  },
+  {
+    "id": "droid_docs",
+    "title": "DROID数据下载与schema",
+    "url": "[本地路径已移除]",
+    "organization": "DROID Team",
+    "source_type": "official_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "RLDS约1.7TB、100ep约2GB、raw约8.7TB",
+      "RLDS与raw用途分开"
+    ],
+    "coverage": "阅读下载、RLDS schema、raw结构与旧缺失提示；未审计云桶文件数",
+    "aliases": [
+      "droid_docs"
+    ],
+    "records": [
+      {
+        "claims": [
+          "RLDS约1.7TB、100ep约2GB、raw约8.7TB",
+          "RLDS与raw用途分开"
+        ],
+        "coverage": "阅读下载、RLDS schema、raw结构与旧缺失提示；未审计云桶文件数",
+        "source_type": "official_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S014",
+    "snapshot_attempt_utc": "2026-12-09T15:30:24.555923+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S014.source",
+    "snapshot_bytes": 26932,
+    "snapshot_sha256": "afa654fc395a9de7263af838e33e00f2a9b1e8387ae17c6a23611bd469af1102",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S014.txt"
+  },
+  {
+    "id": "droid_release_license",
+    "title": "DROID v2数据发布说明",
+    "url": "[本地路径已移除]",
+    "organization": "DROID作者",
+    "source_type": "primary_release_paper",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "引言及§III明确full dataset CC BY 4.0"
+    ],
+    "coverage": "只核数据发布许可、数据平台与计数定义，不作为本章论文性能综述",
+    "aliases": [
+      "droid_release_license"
+    ],
+    "records": [
+      {
+        "claims": [
+          "引言及§III明确full dataset CC BY 4.0"
+        ],
+        "coverage": "只核数据发布许可、数据平台与计数定义，不作为本章论文性能综述",
+        "source_type": "primary_release_paper",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S015",
+    "snapshot_attempt_utc": "2026-12-09T15:30:24.655660+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S015.source",
+    "snapshot_bytes": 258370,
+    "snapshot_sha256": "dc5f9f9f4a2c128b647d8447602b12379ff75ee291ffd9cd45a1127bd8616897",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S015.txt"
+  },
+  {
+    "id": "oxe_repo",
+    "title": "OXE官方README",
+    "url": "[本地路径已移除]",
+    "organization": "Google DeepMind及OXE贡献者",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "RLDS与官方目录入口",
+      "动作可为absolute/delta/velocity",
+      "仓库软件许可与贡献数据分开"
+    ],
+    "coverage": "读取访问、action解释和License段；未重新统计目录",
+    "aliases": [
+      "oxe_repo"
+    ],
+    "records": [
+      {
+        "claims": [
+          "RLDS与官方目录入口",
+          "动作可为absolute/delta/velocity",
+          "仓库软件许可与贡献数据分开"
+        ],
+        "coverage": "读取访问、action解释和License段；未重新统计目录",
+        "source_type": "official_repository",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S016",
+    "snapshot_attempt_utc": "2026-12-09T15:30:25.548113+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S016.source",
+    "snapshot_bytes": 4719,
+    "snapshot_sha256": "e7dbf6bb04559e981b7eab2e0f4510579bf82b09948a0fe6471ba1794f86ae59",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S016.txt"
+  },
+  {
+    "id": "openvla_mixture",
+    "title": "OpenVLA数据mixtures.py",
+    "url": "[本地路径已移除]",
+    "organization": "OpenVLA Team",
+    "source_type": "official_training_recipe",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "具名mixture和采样权重",
+      "bridge_orig/bridge_oxe区分",
+      "部分来源有版本限制注释"
+    ],
+    "coverage": "实际读配置列表与注释；没有运行训练或断言所有checkpoint沿用当前main",
+    "aliases": [
+      "openvla_mixture"
+    ],
+    "records": [
+      {
+        "claims": [
+          "具名mixture和采样权重",
+          "bridge_orig/bridge_oxe区分",
+          "部分来源有版本限制注释"
+        ],
+        "coverage": "实际读配置列表与注释；没有运行训练或断言所有checkpoint沿用当前main",
+        "source_type": "official_training_recipe",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S017",
+    "snapshot_attempt_utc": "2026-12-09T15:30:25.705119+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S017.source",
+    "snapshot_bytes": 9188,
+    "snapshot_sha256": "caf43be2b691e6a1c8dd9dcd5edfb0477c30b5d2f57437a2ecf7096af38f31df",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S017.txt"
+  },
+  {
+    "id": "octo_repo",
+    "title": "Octo预训练与loader说明",
+    "url": "[本地路径已移除]",
+    "organization": "Octo Team",
+    "source_type": "official_training_recipe",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "800k机器人轨迹",
+      "oxe_magic_soup预训练入口和独立数据loader"
+    ],
+    "coverage": "读pretraining/examples，作为使用证据，不当市场占有率",
+    "aliases": [
+      "octo_repo"
+    ],
+    "records": [
+      {
+        "claims": [
+          "800k机器人轨迹",
+          "oxe_magic_soup预训练入口和独立数据loader"
+        ],
+        "coverage": "读pretraining/examples，作为使用证据，不当市场占有率",
+        "source_type": "official_training_recipe",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S018",
+    "snapshot_attempt_utc": "2026-12-09T15:30:26.544825+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S018.source",
+    "snapshot_bytes": 11627,
+    "snapshot_sha256": "057e41b4866d4c1c19eaf8882c5f1551594476f1b2193f52ec626833381de262",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S018.txt"
+  },
+  {
+    "id": "openpi_repo",
+    "title": "openpi模型与数据接口",
+    "url": "[本地路径已移除]",
+    "organization": "Physical Intelligence",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "pi0-FAST-DROID/pi0-DROID",
+      "DROID训练为近似开源管线",
+      "ALOHA/LIBERO相关示例与专家checkpoint"
+    ],
+    "coverage": "阅读模型表及DROID更新；不重构私有基础模型全部数据配方",
+    "aliases": [
+      "openpi_repo"
+    ],
+    "records": [
+      {
+        "claims": [
+          "pi0-FAST-DROID/pi0-DROID",
+          "DROID训练为近似开源管线",
+          "ALOHA/LIBERO相关示例与专家checkpoint"
+        ],
+        "coverage": "阅读模型表及DROID更新；不重构私有基础模型全部数据配方",
+        "source_type": "official_repository",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S019",
+    "snapshot_attempt_utc": "2026-12-09T15:30:27.781488+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S019.source",
+    "snapshot_bytes": 23254,
+    "snapshot_sha256": "567fc57766bd736664f50126cab8145af4071ca16cc5e238f2b11e369169c3b5",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S019.txt"
+  },
+  {
+    "id": "agibot_repo",
+    "title": "AgiBot-World/GO-1当前README",
+    "url": "[本地路径已移除]",
+    "organization": "AgiBot/OpenDriveLab",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "Alpha92,214/Beta1,003,672轨迹，Alpha为Beta子集",
+      "GO-1/GO-1 Air及微调/评测入口",
+      "数据代码社区许可CC BY-NC-SA4.0"
+    ],
+    "coverage": "阅读发布列表、数据使用、GO1、License；未下载大型数据",
+    "aliases": [
+      "agibot_repo"
+    ],
+    "records": [
+      {
+        "claims": [
+          "Alpha92,214/Beta1,003,672轨迹，Alpha为Beta子集",
+          "GO-1/GO-1 Air及微调/评测入口",
+          "数据代码社区许可CC BY-NC-SA4.0"
+        ],
+        "coverage": "阅读发布列表、数据使用、GO1、License；未下载大型数据",
+        "source_type": "official_repository",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S020",
+    "snapshot_attempt_utc": "2026-12-09T15:30:28.240420+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S020.source",
+    "snapshot_bytes": 19254,
+    "snapshot_sha256": "4ee72fc2161e3c66d93638f99ece0479c90bda996abe54f7070e4e08208b1acc",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S020.txt"
+  },
+  {
+    "id": "agibot_alpha_card",
+    "title": "AgiBotWorld-Alpha当前HF卡",
+    "url": "[本地路径已移除]",
+    "organization": "AgiBot World",
+    "source_type": "official_dataset_card",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "当前gated并需接受条件",
+      "删丢帧/外参修正通知与时长更新",
+      "同页历史规模口径不一"
+    ],
+    "coverage": "通过正常公开页面读卡片；raw/API匿名401，未过gate；未消解全部历史数字",
+    "aliases": [
+      "agibot_alpha_card"
+    ],
+    "records": [
+      {
+        "claims": [
+          "当前gated并需接受条件",
+          "删丢帧/外参修正通知与时长更新",
+          "同页历史规模口径不一"
+        ],
+        "coverage": "通过正常公开页面读卡片；raw/API匿名401，未过gate；未消解全部历史数字",
+        "source_type": "official_dataset_card",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S021",
+    "snapshot_attempt_utc": "2026-12-09T15:30:29.131086+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S021.source",
+    "snapshot_bytes": 201433,
+    "snapshot_sha256": "f964b57c40d99fb31a62163a25ecff1e64d867a8dc9cbc3cd043aca066ba181c",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S021.txt"
+  },
+  {
+    "id": "agibot_beta_card",
+    "title": "AgiBotWorld-Beta当前HF卡",
+    "url": "[本地路径已移除]",
+    "organization": "AgiBot World",
+    "source_type": "official_dataset_card",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "gated和CC BY-NC-SA4.0社区协议",
+      "2976.4h/200+任务/87原子技能为页面口径",
+      "部分示例命令仍指Alpha repo"
+    ],
+    "coverage": "读公开卡访问、feature、结构与示例；未执行命令，未确认门后文件",
+    "aliases": [
+      "agibot_beta_card"
+    ],
+    "records": [
+      {
+        "claims": [
+          "gated和CC BY-NC-SA4.0社区协议",
+          "2976.4h/200+任务/87原子技能为页面口径",
+          "部分示例命令仍指Alpha repo"
+        ],
+        "coverage": "读公开卡访问、feature、结构与示例；未执行命令，未确认门后文件",
+        "source_type": "official_dataset_card",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S022",
+    "snapshot_attempt_utc": "2026-12-09T15:30:29.390492+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S022.source",
+    "snapshot_bytes": 201088,
+    "snapshot_sha256": "c91fa09455ca9c50636c593787795d8a7931c9b4f65fc0ca37e28d3d46307257",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S022.txt"
+  },
+  {
+    "id": "agibot2026_card",
+    "title": "AgiBotWorld2026 schema与标注",
+    "url": "[本地路径已移除]",
+    "organization": "AgiBot World",
+    "source_type": "official_dataset_card",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "G2真实数据，LeRobot v2.1",
+      "20260315任务路径与约7GB样本",
+      "任务段/框/skill和takeover相关字段是可选扩展"
+    ],
+    "coverage": "读完整公开raw卡；不是全目录episode累计",
+    "aliases": [
+      "agibot2026_card"
+    ],
+    "records": [
+      {
+        "claims": [
+          "G2真实数据，LeRobot v2.1",
+          "20260315任务路径与约7GB样本",
+          "任务段/框/skill和takeover相关字段是可选扩展"
+        ],
+        "coverage": "读完整公开raw卡；不是全目录episode累计",
+        "source_type": "official_dataset_card",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S023",
+    "snapshot_attempt_utc": "2026-12-09T15:30:30.855638+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S023.source",
+    "snapshot_bytes": 16711,
+    "snapshot_sha256": "31d00119dc85a58b43bd44ffccfab87d2c9cecd7b483aed737b81995d1e0219b",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S023.txt"
+  },
+  {
+    "id": "agibot2026_meta",
+    "title": "AgiBotWorld2026 Hub元数据快照",
+    "url": "[本地路径已移除]",
+    "organization": "AgiBot World/Hugging Face",
+    "source_type": "official_metadata_api",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "sha95b159a10305a0385f369aba5d4b16242526d17b",
+      "lastModified2026-10-24，gated=false"
+    ],
+    "coverage": "只查公开repo元数据，不读取大文件",
+    "aliases": [
+      "agibot2026_meta"
+    ],
+    "records": [
+      {
+        "claims": [
+          "sha95b159a10305a0385f369aba5d4b16242526d17b",
+          "lastModified2026-10-24，gated=false"
+        ],
+        "coverage": "只查公开repo元数据，不读取大文件",
+        "source_type": "official_metadata_api",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S024",
+    "snapshot_attempt_utc": "2026-12-09T15:30:31.122120+00:00",
+    "snapshot_status": "unavailable",
+    "snapshot_error": "curl: (63) Maximum file size exceeded"
+  },
+  {
+    "id": "robomind_site",
+    "title": "RoboMIND项目与V2公告",
+    "url": "[本地路径已移除]",
+    "organization": "RoboMIND Team",
+    "source_type": "official_project",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "已公告V2并指向ModelScope",
+      "V1统一规程、多本体、失败及语言信息",
+      "ACT/RDT/OpenVLA的官方内部实验"
+    ],
+    "coverage": "阅读公告、hardware、data analysis与experiments；不将V1数字当V2",
+    "aliases": [
+      "robomind_site"
+    ],
+    "records": [
+      {
+        "claims": [
+          "已公告V2并指向ModelScope",
+          "V1统一规程、多本体、失败及语言信息",
+          "ACT/RDT/OpenVLA的官方内部实验"
+        ],
+        "coverage": "阅读公告、hardware、data analysis与experiments；不将V1数字当V2",
+        "source_type": "official_project",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S025",
+    "snapshot_attempt_utc": "2026-12-09T15:30:31.304960+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S025.source",
+    "snapshot_bytes": 32374,
+    "snapshot_sha256": "dcea492f77e1a176dc773beed805d61b482dc07ca207e5fd4aa2600efa2c841c",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S025.txt"
+  },
+  {
+    "id": "robomind_card",
+    "title": "RoboMIND HF数据卡",
+    "url": "[本地路径已移除]",
+    "organization": "RoboMIND Team",
+    "source_type": "official_dataset_card",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "gated、Apache2.0字段",
+      "V2公告、V1数字与HDF5段落",
+      "不同来源真实/仿真口径须分开"
+    ],
+    "coverage": "阅读公开卡；raw/API匿名401，未接受条件，未检查门后数据",
+    "aliases": [
+      "robomind_card"
+    ],
+    "records": [
+      {
+        "claims": [
+          "gated、Apache2.0字段",
+          "V2公告、V1数字与HDF5段落",
+          "不同来源真实/仿真口径须分开"
+        ],
+        "coverage": "阅读公开卡；raw/API匿名401，未接受条件，未检查门后数据",
+        "source_type": "official_dataset_card",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S026",
+    "snapshot_attempt_utc": "2026-12-09T15:30:31.705329+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S026.source",
+    "snapshot_bytes": 158686,
+    "snapshot_sha256": "05d78a8b88b52add31217244eff5d054d70cd4afe3e5cb7acd8fe16f2efe17a7",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S026.txt"
+  },
+  {
+    "id": "robomind_v2_entry",
+    "title": "RoboMIND2.0合集入口",
+    "url": "[本地路径已移除]",
+    "organization": "X-Humanoid",
+    "source_type": "official_collection_unparsed",
+    "verified_date": "2026-12-09",
+    "claims": [],
+    "coverage": "从项目官方链接实际打开，但本轮返回空正文；V2规模/许可/文件内容未核",
+    "aliases": [
+      "robomind_v2_entry"
+    ],
+    "records": [
+      {
+        "claims": [],
+        "coverage": "从项目官方链接实际打开，但本轮返回空正文；V2规模/许可/文件内容未核",
+        "source_type": "official_collection_unparsed",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S027",
+    "snapshot_attempt_utc": "2026-12-09T15:30:32.084089+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S027.source",
+    "snapshot_bytes": 7600,
+    "snapshot_sha256": "c18ef2942b276607bb062718638f250b5fac0d03243f089b52ddb9022dfb7329",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S027.txt"
+  },
+  {
+    "id": "rh20t_site",
+    "title": "RH20T模态、下载与许可",
+    "url": "[本地路径已移除]",
+    "organization": "上海交通大学MVIG/RH20T Team",
+    "source_type": "official_project",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "110k+sequences与不同频率模态",
+      "指尖触觉仅Cfg7",
+      "分辨率/深度压缩版本及C/NC子集许可"
+    ],
+    "coverage": "读数据细节、下载说明、License；未验证每个镜像或下载压缩包",
+    "aliases": [
+      "rh20t_site"
+    ],
+    "records": [
+      {
+        "claims": [
+          "110k+sequences与不同频率模态",
+          "指尖触觉仅Cfg7",
+          "分辨率/深度压缩版本及C/NC子集许可"
+        ],
+        "coverage": "读数据细节、下载说明、License；未验证每个镜像或下载压缩包",
+        "source_type": "official_project",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S028",
+    "snapshot_attempt_utc": "2026-12-09T15:30:32.323565+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S028.source",
+    "snapshot_bytes": 36335,
+    "snapshot_sha256": "fdf50f33b3ad379232530e4216e4d1343e446cecb30c0ab58ffc5fb73b3e256a",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S028.txt"
+  },
+  {
+    "id": "galaxea_project",
+    "title": "G0迁移后的GalaxeaVLA项目",
+    "url": "[本地路径已移除]",
+    "organization": "Galaxea Team",
+    "source_type": "official_project",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "R1-Lite及11地点",
+      "G0分阶段训练，本数据用于单本体阶段"
+    ],
+    "coverage": "实际经过旧G0页跳转后读取abstract/dataset/training；网站模板许可不替代数据许可",
+    "aliases": [
+      "galaxea_project"
+    ],
+    "records": [
+      {
+        "claims": [
+          "R1-Lite及11地点",
+          "G0分阶段训练，本数据用于单本体阶段"
+        ],
+        "coverage": "实际经过旧G0页跳转后读取abstract/dataset/training；网站模板许可不替代数据许可",
+        "source_type": "official_project",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S029",
+    "snapshot_attempt_utc": "2026-12-09T15:30:33.168086+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S029.source",
+    "snapshot_bytes": 23312,
+    "snapshot_sha256": "f600d3bc90eb488542c94312f196e78d019d2ed8c23c7ad7b68c9a86c24e3723",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S029.txt"
+  },
+  {
+    "id": "galaxea_card",
+    "title": "Galaxea Open-World数据卡",
+    "url": "[本地路径已移除]",
+    "organization": "OpenGalaxea",
+    "source_type": "official_dataset_card",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "500+h/227任务归档/v2.1",
+      "底盘/躯干/IMU/末端schema",
+      "gated与CC BY-NC-SA4.0"
+    ],
+    "coverage": "读公开卡key features/schema/access；raw/API401，不访问门后文件",
+    "aliases": [
+      "galaxea_card"
+    ],
+    "records": [
+      {
+        "claims": [
+          "500+h/227任务归档/v2.1",
+          "底盘/躯干/IMU/末端schema",
+          "gated与CC BY-NC-SA4.0"
+        ],
+        "coverage": "读公开卡key features/schema/access；raw/API401，不访问门后文件",
+        "source_type": "official_dataset_card",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S030",
+    "snapshot_attempt_utc": "2026-12-09T15:30:33.180955+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S030.source",
+    "snapshot_bytes": 161260,
+    "snapshot_sha256": "0804e2e6f9c5b6b6c7a30e1db70175d0b2250a3629c0dff5d10cd7e324f2407b",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S030.txt"
+  },
+  {
+    "id": "robocoin_manager",
+    "title": "RoboCOIN DataManager v1.1",
+    "url": "[本地路径已移除]",
+    "organization": "FlagOpen/RoboCOIN",
+    "source_type": "official_tool_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "按标签筛选并导出下载清单",
+      "申请一个子集后项目范围授权，官方称自动批准"
+    ],
+    "coverage": "读README访问规则与选择/下载流程；未替用户提交申请，未确认实际获批",
+    "aliases": [
+      "robocoin_manager"
+    ],
+    "records": [
+      {
+        "claims": [
+          "按标签筛选并导出下载清单",
+          "申请一个子集后项目范围授权，官方称自动批准"
+        ],
+        "coverage": "读README访问规则与选择/下载流程；未替用户提交申请，未确认实际获批",
+        "source_type": "official_tool_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S031",
+    "snapshot_attempt_utc": "2026-12-09T15:30:33.363727+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S031.source",
+    "snapshot_bytes": 249239,
+    "snapshot_sha256": "f857aaaf36842adf4a4b002ac7b76aeed22718450825c046790505e03852507c",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S031.txt"
+  },
+  {
+    "id": "robocoin_repo",
+    "title": "RoboCOIN工程接口",
+    "url": "[本地路径已移除]",
+    "organization": "FlagOpen/RoboCOIN",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "LeRobot特征/单位/动作控制模式",
+      "回放、teleop、OpenPI推理工程入口"
+    ],
+    "coverage": "读取overview/配置/单位/推理相关段，不把接口兼容认作数据训练采用证据",
+    "aliases": [
+      "robocoin_repo"
+    ],
+    "records": [
+      {
+        "claims": [
+          "LeRobot特征/单位/动作控制模式",
+          "回放、teleop、OpenPI推理工程入口"
+        ],
+        "coverage": "读取overview/配置/单位/推理相关段，不把接口兼容认作数据训练采用证据",
+        "source_type": "official_repository",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S032",
+    "snapshot_attempt_utc": "2026-12-09T15:30:34.088131+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S032.source",
+    "snapshot_bytes": 58281,
+    "snapshot_sha256": "68f5a3fb3883a92e842d2df8f8ec270697dfc0a74fd4fe7cb060ada61931e249",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S032.txt"
+  },
+  {
+    "id": "robocoin_code_license",
+    "title": "RoboCOIN软件LICENSE",
+    "url": "[本地路径已移除]",
+    "organization": "FlagOpen及软件贡献者",
+    "source_type": "official_code_license",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "仓库软件Apache2.0"
+    ],
+    "coverage": "只确认软件许可证，不外推所有数据子集",
+    "aliases": [
+      "robocoin_code_license"
+    ],
+    "records": [
+      {
+        "claims": [
+          "仓库软件Apache2.0"
+        ],
+        "coverage": "只确认软件许可证，不外推所有数据子集",
+        "source_type": "official_code_license",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S033",
+    "snapshot_attempt_utc": "2026-12-09T15:30:34.551246+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S033.source",
+    "snapshot_bytes": 27627,
+    "snapshot_sha256": "0583375a0ec642ec79c447781f34322b0cfa66baff31258214d040f1f6d86d7c",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S033.txt"
+  },
+  {
+    "id": "molmo_data_card",
+    "title": "MolmoAct2-BimanualYAM merged卡",
+    "url": "[本地路径已移除]",
+    "organization": "Allen Institute for AI",
+    "source_type": "official_dataset_card",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "v3.0/32,246ep/76,046,658帧/30Hz/14维",
+      "增强语言按episode读取",
+      "训练custom多源loader和加权分位数近似"
+    ],
+    "coverage": "读卡概述、语言、normalization与info schema；未取Parquet/视频",
+    "aliases": [
+      "molmo_data_card"
+    ],
+    "records": [
+      {
+        "claims": [
+          "v3.0/32,246ep/76,046,658帧/30Hz/14维",
+          "增强语言按episode读取",
+          "训练custom多源loader和加权分位数近似"
+        ],
+        "coverage": "读卡概述、语言、normalization与info schema；未取Parquet/视频",
+        "source_type": "official_dataset_card",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S034",
+    "snapshot_attempt_utc": "2026-12-09T15:30:35.133751+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S034.source",
+    "snapshot_bytes": 7904,
+    "snapshot_sha256": "0b76347d570bbbe1c959b55801ea7bb49f9237a53352181cdd043799c53cb0c8",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S034.txt"
+  },
+  {
+    "id": "molmo_repo",
+    "title": "MolmoAct2实际工程发布",
+    "url": "[本地路径已移除]",
+    "organization": "Allen Institute for AI",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "预训练/后训练代码和LeRobot集成",
+      "DROID/YAM等部署与推理入口"
+    ],
+    "coverage": "读updates/目录说明；不宣称已安装与复现",
+    "aliases": [
+      "molmo_repo"
+    ],
+    "records": [
+      {
+        "claims": [
+          "预训练/后训练代码和LeRobot集成",
+          "DROID/YAM等部署与推理入口"
+        ],
+        "coverage": "读updates/目录说明；不宣称已安装与复现",
+        "source_type": "official_repository",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S035",
+    "snapshot_attempt_utc": "2026-12-09T15:30:35.354706+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S035.source",
+    "snapshot_bytes": 19456,
+    "snapshot_sha256": "5b3cc2e6780938fbbf5d5f72f43368ff210b69b8d6cc0ff6daff8bfbdeef5909",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S035.txt"
+  },
+  {
+    "id": "molmo_code_license",
+    "title": "MolmoAct2代码LICENSE",
+    "url": "[本地路径已移除]",
+    "organization": "Allen Institute for AI",
+    "source_type": "official_code_license",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "软件Apache2.0"
+    ],
+    "coverage": "实际读LICENSE，与该数据卡字段分别核",
+    "aliases": [
+      "molmo_code_license"
+    ],
+    "records": [
+      {
+        "claims": [
+          "软件Apache2.0"
+        ],
+        "coverage": "实际读LICENSE，与该数据卡字段分别核",
+        "source_type": "official_code_license",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S036",
+    "snapshot_attempt_utc": "2026-12-09T15:30:35.590180+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S036.source",
+    "snapshot_bytes": 11357,
+    "snapshot_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S036.txt"
+  },
+  {
+    "id": "molmo_meta",
+    "title": "MolmoAct2 YAM Hub元数据快照",
+    "url": "[本地路径已移除]",
+    "organization": "Allen Institute for AI/Hugging Face",
+    "source_type": "official_metadata_api",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "shae9f21ae15074330839f2ac25ed4b49d76dfa1f9c",
+      "lastModified2026-06-11，gated=false"
+    ],
+    "coverage": "只查repo元数据，不验证整个合并文件树",
+    "aliases": [
+      "molmo_meta"
+    ],
+    "records": [
+      {
+        "claims": [
+          "shae9f21ae15074330839f2ac25ed4b49d76dfa1f9c",
+          "lastModified2026-06-11，gated=false"
+        ],
+        "coverage": "只查repo元数据，不验证整个合并文件树",
+        "source_type": "official_metadata_api",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S037",
+    "snapshot_attempt_utc": "2026-12-09T15:30:35.949084+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S037.source",
+    "snapshot_bytes": 582687,
+    "snapshot_sha256": "b03fc6f75af07a508829e9edceee971262a707cee86f36a45c15cd4a4b842a32",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S037.txt"
+  },
+  {
+    "id": "unitree_collection",
+    "title": "UnifoLM-WBT当前集合",
+    "url": "[本地路径已移除]",
+    "organization": "Unitree Robotics",
+    "source_type": "official_collection",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "当前55items与多种手型任务",
+      "可见10月14日增加/更新的任务"
+    ],
+    "coverage": "阅读集合条目和更新时间；未累计全体ep/h，不视为固定版本全集",
+    "aliases": [
+      "unitree_collection"
+    ],
+    "records": [
+      {
+        "claims": [
+          "当前55items与多种手型任务",
+          "可见10月14日增加/更新的任务"
+        ],
+        "coverage": "阅读集合条目和更新时间；未累计全体ep/h，不视为固定版本全集",
+        "source_type": "official_collection",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S038",
+    "snapshot_attempt_utc": "2026-12-09T15:30:36.365982+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S038.source",
+    "snapshot_bytes": 507969,
+    "snapshot_sha256": "5ebb01afdb2aaeba067ebdec1f8440c7c89af9fdf1c9c73ac3871704362e51bd",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S038.txt"
+  },
+  {
+    "id": "unitree_task",
+    "title": "G1 WBT洗碗机任务卡",
+    "url": "[本地路径已移除]",
+    "organization": "Unitree Robotics",
+    "source_type": "official_dataset_card",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "300ep/30fps/4相机/v3.0",
+      "全身/末端/base与三手型映射",
+      "数据Apache2.0"
+    ],
+    "coverage": "详读任务schema/hand convention/license，仅代表该任务卡，不代表整个集合",
+    "aliases": [
+      "unitree_task"
+    ],
+    "records": [
+      {
+        "claims": [
+          "300ep/30fps/4相机/v3.0",
+          "全身/末端/base与三手型映射",
+          "数据Apache2.0"
+        ],
+        "coverage": "详读任务schema/hand convention/license，仅代表该任务卡，不代表整个集合",
+        "source_type": "official_dataset_card",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S039",
+    "snapshot_attempt_utc": "2026-12-09T15:30:36.491274+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S039.source",
+    "snapshot_bytes": 180040,
+    "snapshot_sha256": "47244bb9c35bdf059a44e0930ee04bac067502cc47b766fb39756a9b1dc9f5fc",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S039.txt"
+  },
+  {
+    "id": "unitree_meta",
+    "title": "WBT详核任务Hub快照",
+    "url": "[本地路径已移除]",
+    "organization": "Unitree Robotics/Hugging Face",
+    "source_type": "official_metadata_api",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "shafa3ebd465e861388ab5f0a8ea1435f38ff66c989",
+      "lastModified2026-09-30，gated=false"
+    ],
+    "coverage": "只查公开metadata，无数据下载",
+    "aliases": [
+      "unitree_meta"
+    ],
+    "records": [
+      {
+        "claims": [
+          "shafa3ebd465e861388ab5f0a8ea1435f38ff66c989",
+          "lastModified2026-09-30，gated=false"
+        ],
+        "coverage": "只查公开metadata，无数据下载",
+        "source_type": "official_metadata_api",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S040",
+    "snapshot_attempt_utc": "2026-12-09T15:30:37.304613+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S040.source",
+    "snapshot_bytes": 10240,
+    "snapshot_sha256": "28cb97c2affa5c30ac859a13b96fb53719cba6b65f55c86f2a3eb4cf1ccb942f",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S040.txt"
+  },
+  {
+    "id": "habit_card",
+    "title": "HABIT当前数据卡",
+    "url": "[本地路径已移除]",
+    "organization": "Config/KAIST HABIT Team",
+    "source_type": "official_dataset_card",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "10,563ep/164.19h/60任务/v2.0",
+      "五视角/双FR3/人机子任务与workflow",
+      "数据CC BY4.0与full/sample入口"
+    ],
+    "coverage": "读取README正文与卡字段；未运行数据loader",
+    "aliases": [
+      "habit_card"
+    ],
+    "records": [
+      {
+        "claims": [
+          "10,563ep/164.19h/60任务/v2.0",
+          "五视角/双FR3/人机子任务与workflow",
+          "数据CC BY4.0与full/sample入口"
+        ],
+        "coverage": "读取README正文与卡字段；未运行数据loader",
+        "source_type": "official_dataset_card",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S041",
+    "snapshot_attempt_utc": "2026-12-09T15:30:37.821536+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S041.source",
+    "snapshot_bytes": 2728409,
+    "snapshot_sha256": "3b892f9c2cc27915f13716dfa72519980215efe10f79cb16ba3114184e3ef216",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S041.txt"
+  },
+  {
+    "id": "habit_protocol",
+    "title": "HABIT采集协议",
+    "url": "[本地路径已移除]",
+    "organization": "Config/KAIST HABIT Team",
+    "source_type": "official_project",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "两操作员和三种人机角色",
+      "不得依赖观察不到的协调线索",
+      "让路、节奏和随机手势延时的采集设计"
+    ],
+    "coverage": "阅读setup/workflow/reactive/behavior；不将其当安全认证",
+    "aliases": [
+      "habit_protocol"
+    ],
+    "records": [
+      {
+        "claims": [
+          "两操作员和三种人机角色",
+          "不得依赖观察不到的协调线索",
+          "让路、节奏和随机手势延时的采集设计"
+        ],
+        "coverage": "阅读setup/workflow/reactive/behavior；不将其当安全认证",
+        "source_type": "official_project",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S042",
+    "snapshot_attempt_utc": "2026-12-09T15:30:37.836937+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S042.source",
+    "snapshot_bytes": 66378,
+    "snapshot_sha256": "56c512f6ce7647695dccba89cbaef65049b2386e44d261e32e3932b5d57e351e",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S042.txt"
+  },
+  {
+    "id": "habit_meta",
+    "title": "HABIT Hub快照",
+    "url": "[本地路径已移除]",
+    "organization": "Config/Hugging Face",
+    "source_type": "official_metadata_api",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "shabae97d251907743f8fb6db7e70c61d361df4dc1e",
+      "lastModified2026-07-01，gated=false"
+    ],
+    "coverage": "只查公开metadata，无视频/轨迹下载",
+    "aliases": [
+      "habit_meta"
+    ],
+    "records": [
+      {
+        "claims": [
+          "shabae97d251907743f8fb6db7e70c61d361df4dc1e",
+          "lastModified2026-07-01，gated=false"
+        ],
+        "coverage": "只查公开metadata，无视频/轨迹下载",
+        "source_type": "official_metadata_api",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S043",
+    "snapshot_attempt_utc": "2026-12-09T15:30:38.076001+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S043.source",
+    "snapshot_bytes": 5415509,
+    "snapshot_sha256": "1df05b89a6fbaa6a98bf34c7adc8c709858b08d5076edf2c04d68fb2c7950f47",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S043.txt"
+  },
+  {
+    "id": "abc_site",
+    "title": "ABC数据与生产闭环",
+    "url": "[本地路径已移除]",
+    "organization": "UC Berkeley/Amazon FAR/XDOF/MIT等ABC Team",
+    "source_type": "official_project",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "134,806ep/3,553h/195任务为项目页口径",
+      "sim/real eval/模型/采集/接管分层发布",
+      "独立时间流与loader工程价值"
+    ],
+    "coverage": "阅读Data/Infrastructure/Model/Evaluation；未抓取视频，不用成功率组织本章",
+    "aliases": [
+      "abc_site"
+    ],
+    "records": [
+      {
+        "claims": [
+          "134,806ep/3,553h/195任务为项目页口径",
+          "sim/real eval/模型/采集/接管分层发布",
+          "独立时间流与loader工程价值"
+        ],
+        "coverage": "阅读Data/Infrastructure/Model/Evaluation；未抓取视频，不用成功率组织本章",
+        "source_type": "official_project",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S044",
+    "snapshot_attempt_utc": "2026-12-09T15:30:38.949638+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S044.source",
+    "snapshot_bytes": 418295,
+    "snapshot_sha256": "52dceef2f29130b0e55898eff1a8268b1b98f907d495b89e301fd58e0d3b2c24",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S044.txt"
+  },
+  {
+    "id": "abc_card",
+    "title": "ABC-130k当前原始数据卡",
+    "url": "[本地路径已移除]",
+    "organization": "XDOF/ABC Team",
+    "source_type": "official_dataset_card",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "yam130,703ep/3,590.7h与42,980标注ep",
+      "MCAP与独立annotation、时间戳匹配",
+      "gated与Apache2.0"
+    ],
+    "coverage": "阅读公开卡结构、format、timestamp、license；未接受gate；与项目统计冲突保持并列",
+    "aliases": [
+      "abc_card"
+    ],
+    "records": [
+      {
+        "claims": [
+          "yam130,703ep/3,590.7h与42,980标注ep",
+          "MCAP与独立annotation、时间戳匹配",
+          "gated与Apache2.0"
+        ],
+        "coverage": "阅读公开卡结构、format、timestamp、license；未接受gate；与项目统计冲突保持并列",
+        "source_type": "official_dataset_card",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S045",
+    "snapshot_attempt_utc": "2026-12-09T15:30:40.357619+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S045.source",
+    "snapshot_bytes": 154911,
+    "snapshot_sha256": "18dd5ca2b628cb0a9a14b82d5ddfdd9498aec0315b1b9ac41beb32e33a49b38e",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S045.txt"
+  },
+  {
+    "id": "abc_repo",
+    "title": "ABC训练/部署当前README",
+    "url": "[本地路径已移除]",
+    "organization": "Amazon FAR/ABC Team",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "代码发布状态、preview/单任务/cache",
+      "ABC-DiT/VLA训练与sim/real deployment工具"
+    ],
+    "coverage": "阅读release/setup/training/cache及preview；未下载130MB或checkpoint",
+    "aliases": [
+      "abc_repo"
+    ],
+    "records": [
+      {
+        "claims": [
+          "代码发布状态、preview/单任务/cache",
+          "ABC-DiT/VLA训练与sim/real deployment工具"
+        ],
+        "coverage": "阅读release/setup/training/cache及preview；未下载130MB或checkpoint",
+        "source_type": "official_repository",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S046",
+    "snapshot_attempt_utc": "2026-12-09T15:30:40.835710+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S046.source",
+    "snapshot_bytes": 21566,
+    "snapshot_sha256": "fad7e34efdd78790fe90232cfd1009c7ac4f56bb02231f9ae802ddf9fcf4d740",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S046.txt"
+  },
+  {
+    "id": "abc_code_license",
+    "title": "ABC代码LICENSE",
+    "url": "[本地路径已移除]",
+    "organization": "ABC Contributors",
+    "source_type": "official_code_license",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "软件Apache2.0"
+    ],
+    "coverage": "独立确认代码许可，不依赖HF数据字段",
+    "aliases": [
+      "abc_code_license"
+    ],
+    "records": [
+      {
+        "claims": [
+          "软件Apache2.0"
+        ],
+        "coverage": "独立确认代码许可，不依赖HF数据字段",
+        "source_type": "official_code_license",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S047",
+    "snapshot_attempt_utc": "2026-12-09T15:30:41.902005+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S047.source",
+    "snapshot_bytes": 10142,
+    "snapshot_sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S047.txt"
+  },
+  {
+    "id": "libero_repo",
+    "title": "LIBERO当前README",
+    "url": "[本地路径已移除]",
+    "organization": "LIBERO Team",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "130任务与90/10拆分",
+      "官方HF下载选项",
+      "代码MIT、数据CC BY4.0分列"
+    ],
+    "coverage": "读任务、下载、example和license；未运行或下载示教",
+    "aliases": [
+      "libero_repo"
+    ],
+    "records": [
+      {
+        "claims": [
+          "130任务与90/10拆分",
+          "官方HF下载选项",
+          "代码MIT、数据CC BY4.0分列"
+        ],
+        "coverage": "读任务、下载、example和license；未运行或下载示教",
+        "source_type": "official_repository",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S048",
+    "snapshot_attempt_utc": "2026-12-09T15:30:42.136956+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S048.source",
+    "snapshot_bytes": 8128,
+    "snapshot_sha256": "e87d5b284da3d7c127e1bc8282ea80b5da02aad3e9272c13adc96c4eca0eaa41",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S048.txt"
+  },
+  {
+    "id": "calvin_repo",
+    "title": "CALVIN读取/评测与修正说明",
+    "url": "[本地路径已移除]",
+    "organization": "CALVIN Team",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "D/ABC/ABCD/debug入口",
+      "可配置视觉/动作输入",
+      "历史语言和scene_info错误修正"
+    ],
+    "coverage": "读下载/观察/配置/changelog；代码MIT badge不能当数据许可",
+    "aliases": [
+      "calvin_repo"
+    ],
+    "records": [
+      {
+        "claims": [
+          "D/ABC/ABCD/debug入口",
+          "可配置视觉/动作输入",
+          "历史语言和scene_info错误修正"
+        ],
+        "coverage": "读下载/观察/配置/changelog；代码MIT badge不能当数据许可",
+        "source_type": "official_repository",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S049",
+    "snapshot_attempt_utc": "2026-12-09T15:30:42.524178+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S049.source",
+    "snapshot_bytes": 21081,
+    "snapshot_sha256": "ade3f2d224f5f299be858681ab117524b6457e371963718518718529b2fd12f2",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S049.txt"
+  },
+  {
+    "id": "robotwin_repo",
+    "title": "RoboTwin2.0当前main",
+    "url": "[本地路径已移除]",
+    "organization": "RoboTwin Team",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "main为2.0，legacy分支单列",
+      "XPolicyLab/StarVLA/RLinf工程支持",
+      "仓库MIT"
+    ],
+    "coverage": "读overview/updates/branch/license，未检查所有预采集包资产条款",
+    "aliases": [
+      "robotwin_repo"
+    ],
+    "records": [
+      {
+        "claims": [
+          "main为2.0，legacy分支单列",
+          "XPolicyLab/StarVLA/RLinf工程支持",
+          "仓库MIT"
+        ],
+        "coverage": "读overview/updates/branch/license，未检查所有预采集包资产条款",
+        "source_type": "official_repository",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S050",
+    "snapshot_attempt_utc": "2026-12-09T15:30:42.880843+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S050.source",
+    "snapshot_bytes": 18509,
+    "snapshot_sha256": "08bd114a0de29a5b797a80cd993b6689211df86531612e4121fc057a9a8f3114",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S050.txt"
+  },
+  {
+    "id": "robocasa_repo",
+    "title": "RoboCasa365当前更新与许可",
+    "url": "[本地路径已移除]",
+    "organization": "RoboCasa Team",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "365任务/2500+场景/600h人工+1600h自动均为sim",
+      "10-14子任务标注pipeline与10-28 agentic提交",
+      "代码MIT、资产数据CC BY4.0"
+    ],
+    "coverage": "读updates/features/license/use cases；未安装场景或核榜单每个模型",
+    "aliases": [
+      "robocasa_repo"
+    ],
+    "records": [
+      {
+        "claims": [
+          "365任务/2500+场景/600h人工+1600h自动均为sim",
+          "10-14子任务标注pipeline与10-28 agentic提交",
+          "代码MIT、资产数据CC BY4.0"
+        ],
+        "coverage": "读updates/features/license/use cases；未安装场景或核榜单每个模型",
+        "source_type": "official_repository",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S051",
+    "snapshot_attempt_utc": "2026-12-09T15:30:43.011051+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S051.source",
+    "snapshot_bytes": 7410,
+    "snapshot_sha256": "0c9f7b27e8993f17b40ed750f49c144f860ba47551ba7994e0b98f4baf5538eb",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S051.txt"
+  },
+  {
+    "id": "aloha_site",
+    "title": "ALOHA系统与ACT算法",
+    "url": "[本地路径已移除]",
+    "organization": "Stanford/UC Berkeley/Meta项目作者",
+    "source_type": "official_project",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "ALOHA为双臂遥操作硬件、ACT为学习方法",
+      "多相机与leader-follower系统入口"
+    ],
+    "coverage": "读系统/算法说明；不把2023价格当当前采购报价，不统计统一数据量",
+    "aliases": [
+      "aloha_site"
+    ],
+    "records": [
+      {
+        "claims": [
+          "ALOHA为双臂遥操作硬件、ACT为学习方法",
+          "多相机与leader-follower系统入口"
+        ],
+        "coverage": "读系统/算法说明；不把2023价格当当前采购报价，不统计统一数据量",
+        "source_type": "official_project",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S052",
+    "snapshot_attempt_utc": "2026-12-09T15:30:43.348382+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S052.source",
+    "snapshot_bytes": 24358,
+    "snapshot_sha256": "61caeeef121e9a5d114a9b22cfe382452c8d9b0eac9afaf7ab4cf447c3d74eec",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S052.txt"
+  },
+  {
+    "id": "umi_site",
+    "title": "UMI采集与接口",
+    "url": "[本地路径已移除]",
+    "organization": "Stanford/Columbia/TRI UMI Team",
+    "source_type": "official_project",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "手持夹爪+GoPro与部署接口",
+      "时延匹配/相对轨迹/可达性检查",
+      "不是普通无标签人类视频"
+    ],
+    "coverage": "读abstract/hardware/tutorial入口；未重审全部代码/数据许可，未看视频",
+    "aliases": [
+      "umi_site"
+    ],
+    "records": [
+      {
+        "claims": [
+          "手持夹爪+GoPro与部署接口",
+          "时延匹配/相对轨迹/可达性检查",
+          "不是普通无标签人类视频"
+        ],
+        "coverage": "读abstract/hardware/tutorial入口；未重审全部代码/数据许可，未看视频",
+        "source_type": "official_project",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S053",
+    "snapshot_attempt_utc": "2026-12-09T15:30:43.815014+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S053.source",
+    "snapshot_bytes": 34874,
+    "snapshot_sha256": "108010d8e70d6ef11ec59b05b118f91f1a86996be19938151cffb18d61de5315",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S053.txt"
+  },
+  {
+    "id": "rlds_repo",
+    "title": "RLDS组织规范",
+    "url": "[本地路径已移除]",
+    "organization": "Google Research/RLDS Contributors",
+    "source_type": "official_format_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "episode/step与元数据组织",
+      "用于RL/IL/offline RL；不是内容数据集"
+    ],
+    "coverage": "读overview/format，未把格式统一说成动作语义统一",
+    "aliases": [
+      "rlds_repo"
+    ],
+    "records": [
+      {
+        "claims": [
+          "episode/step与元数据组织",
+          "用于RL/IL/offline RL；不是内容数据集"
+        ],
+        "coverage": "读overview/format，未把格式统一说成动作语义统一",
+        "source_type": "official_format_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S054",
+    "snapshot_attempt_utc": "2026-12-09T15:30:43.964762+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S054.source",
+    "snapshot_bytes": 15281,
+    "snapshot_sha256": "f354dac2afe6cf9412a674a47c9e2cab9a2624199ed38d69df82604d3aa398e0",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S054.txt"
+  },
+  {
+    "id": "lerobot_v3_docs",
+    "title": "LeRobotDataset v3.0格式文档",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face LeRobot",
+    "source_type": "official_format_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "多个episode共享Parquet/MP4分片",
+      "metadata恢复边界、streaming和v2.1迁移",
+      "格式/工具不代替每数据集许可"
+    ],
+    "coverage": "读v3新设计、目录与读取示例；未执行record/迁移或streaming",
+    "aliases": [
+      "lerobot_v3_docs"
+    ],
+    "records": [
+      {
+        "claims": [
+          "多个episode共享Parquet/MP4分片",
+          "metadata恢复边界、streaming和v2.1迁移",
+          "格式/工具不代替每数据集许可"
+        ],
+        "coverage": "读v3新设计、目录与读取示例；未执行record/迁移或streaming",
+        "source_type": "official_format_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S055",
+    "snapshot_attempt_utc": "2026-12-09T15:30:44.317356+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S055.source",
+    "snapshot_bytes": 208477,
+    "snapshot_sha256": "3dc70293ccfcab013008df94b43b359aca083535181ecd7eca7be68e906f2338",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S055.txt"
+  },
+  {
+    "id": "industry_droid_collect",
+    "title": "DROID Docs: Collecting Data",
+    "url": "[本地路径已移除]",
+    "organization": "DROID Dataset Team",
+    "source_type": "official_operator_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "GUI身份与任务配置、可采任务列表与重采请求",
+      "Practice不保存；移动相机后重标定；结尾便于重置"
+    ],
+    "coverage": "已读公开操作步骤；不是采集员内部考核/绩效制度。",
+    "aliases": [
+      "industry_droid_collect"
+    ],
+    "records": [
+      {
+        "claims": [
+          "GUI身份与任务配置、可采任务列表与重采请求",
+          "Practice不保存；移动相机后重标定；结尾便于重置"
+        ],
+        "coverage": "已读公开操作步骤；不是采集员内部考核/绩效制度。",
+        "source_type": "official_operator_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S056",
+    "snapshot_attempt_utc": "2026-12-09T15:30:44.834720+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S056.source",
+    "snapshot_bytes": 15404,
+    "snapshot_sha256": "ec55d1a91a79c3b71989cfae275038e9cf3e3c3dd0c561dd4ce1aaa80ae49495",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S056.txt"
+  },
+  {
+    "id": "industry_droid_calib",
+    "title": "DROID Docs: Calibrating Cameras",
+    "url": "[本地路径已移除]",
+    "organization": "DROID Dataset Team",
+    "source_type": "official_operator_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "GUI未标定/过期提醒与成功失败反馈",
+      "可观察标记板位姿稳定性，支持重试"
+    ],
+    "coverage": "已读标定操作说明；未执行标定。",
+    "aliases": [
+      "industry_droid_calib"
+    ],
+    "records": [
+      {
+        "claims": [
+          "GUI未标定/过期提醒与成功失败反馈",
+          "可观察标记板位姿稳定性，支持重试"
+        ],
+        "coverage": "已读标定操作说明；未执行标定。",
+        "source_type": "official_operator_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S057",
+    "snapshot_attempt_utc": "2026-12-09T15:30:45.773858+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S057.source",
+    "snapshot_bytes": 14211,
+    "snapshot_sha256": "60c5254250b393c57d64853bf23a60b1be10c2ee99b3a575bb8061ac3e5bf3ba",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S057.txt"
+  },
+  {
+    "id": "industry_droid_upload",
+    "title": "DROID postprocessing and upload instructions",
+    "url": "[本地路径已移除]",
+    "organization": "DROID Dataset Team",
+    "source_type": "official_code_readme",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "检查必需记录、视频转换与上传，身份登记及缓存错误路径",
+      "success/failure示范标签不同于处理程序返回状态",
+      "历史入网和凭据分发描述不代表当前自动开放注册"
+    ],
+    "coverage": "已读完整README；未申请凭据、入网或上传。",
+    "aliases": [
+      "industry_droid_upload"
+    ],
+    "records": [
+      {
+        "claims": [
+          "检查必需记录、视频转换与上传，身份登记及缓存错误路径",
+          "success/failure示范标签不同于处理程序返回状态",
+          "历史入网和凭据分发描述不代表当前自动开放注册"
+        ],
+        "coverage": "已读完整README；未申请凭据、入网或上传。",
+        "source_type": "official_code_readme",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S058",
+    "snapshot_attempt_utc": "2026-12-09T15:30:45.811882+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S058.source",
+    "snapshot_bytes": 10329,
+    "snapshot_sha256": "8e5d8e3f02ca45f845358be1ab37e26fb9fc936f14526350ab335aa0065eb220",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S058.txt"
+  },
+  {
+    "id": "industry_droid_revision",
+    "title": "DROID additional annotations and calibration corrections",
+    "url": "[本地路径已移除]",
+    "organization": "DROID Dataset Team / Karl Pertsch",
+    "source_type": "official_annotation_release",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "部分更准确外参、语言标注与episode映射",
+      "idle过滤keep_ranges_1_0_1只适用于droid/1.0.1非1.0.0"
+    ],
+    "coverage": "已读官方项目所链接注释仓；未下载全量文件或执行过滤。",
+    "aliases": [
+      "industry_droid_revision"
+    ],
+    "records": [
+      {
+        "claims": [
+          "部分更准确外参、语言标注与episode映射",
+          "idle过滤keep_ranges_1_0_1只适用于droid/1.0.1非1.0.0"
+        ],
+        "coverage": "已读官方项目所链接注释仓；未下载全量文件或执行过滤。",
+        "source_type": "official_annotation_release",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S059",
+    "snapshot_attempt_utc": "2026-12-09T15:30:46.308840+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S059.source",
+    "snapshot_bytes": 106496,
+    "snapshot_sha256": "2f519246a6783a6cb28f6aff0cec4a0ecda85153e8536fa88c806eee8a94c9f8",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S059.txt"
+  },
+  {
+    "id": "industry_agibot2026_announcement",
+    "title": "智元开源具身数据集AGIBOT WORLD 2026，让数据采集走进真实世界",
+    "url": "[本地路径已移除]",
+    "organization": "智元机器人",
+    "source_type": "vendor_announcement",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "G2、自由采集、错误修正轨迹、多层标注",
+      "企业称采后经过策略训练、真机测试与DaaS多轮筛查",
+      "真实数据与数字孪生仿真另有发布"
+    ],
+    "coverage": "已读2026-04-07发布；流程为企业自述，未披露质检阈值/良率/成本。",
+    "aliases": [
+      "industry_agibot2026_announcement"
+    ],
+    "records": [
+      {
+        "claims": [
+          "G2、自由采集、错误修正轨迹、多层标注",
+          "企业称采后经过策略训练、真机测试与DaaS多轮筛查",
+          "真实数据与数字孪生仿真另有发布"
+        ],
+        "coverage": "已读2026-04-07发布；流程为企业自述，未披露质检阈值/良率/成本。",
+        "source_type": "vendor_announcement",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S060",
+    "snapshot_attempt_utc": "2026-12-09T15:30:46.973354+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S060.source",
+    "snapshot_bytes": 200004,
+    "snapshot_sha256": "a2d412350bec8b8158a761a492b3f246fc34b1c458a218a3aab8de2f1b913eb9",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S060.txt"
+  },
+  {
+    "id": "industry_agibot2026_card",
+    "title": "AgiBot World 2026 dataset card",
+    "url": "[本地路径已移除]",
+    "organization": "AgiBot World",
+    "source_type": "official_dataset_card",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "当前卡写LeRobot v2.1目录与扩展标注，含任务帧/对象框/步骤技能",
+      "向量field_descriptions和原始/切分用法可检查",
+      "样本行数不等同完整任务/原子片段数"
+    ],
+    "coverage": "已读结构与标注段；未下全库、样例大包或视频。",
+    "aliases": [
+      "industry_agibot2026_card"
+    ],
+    "records": [
+      {
+        "claims": [
+          "当前卡写LeRobot v2.1目录与扩展标注，含任务帧/对象框/步骤技能",
+          "向量field_descriptions和原始/切分用法可检查",
+          "样本行数不等同完整任务/原子片段数"
+        ],
+        "coverage": "已读结构与标注段；未下全库、样例大包或视频。",
+        "source_type": "official_dataset_card",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S061",
+    "snapshot_attempt_utc": "2026-12-09T15:30:47.248799+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S061.source",
+    "snapshot_bytes": 382623,
+    "snapshot_sha256": "418ae20c1b433e3213045db861c5b1b3ff948e2a9d69af706e3043d231a118ce",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S061.txt"
+  },
+  {
+    "id": "industry_agibot_case_nda",
+    "title": "高质量数据集典型案例：具身智能领域百万真机高质量数据集",
+    "url": "[本地路径已移除]",
+    "organization": "国家数据局发布；智元创新申报",
+    "source_type": "government_published_applicant_case",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "申报方描述标准化采集、自动质检、人工在环审核",
+      "百万原子轨迹/850TB等属于2025案例统计窗口，非2026当前全库清点",
+      "准确率、效率与训练占比均为原文申报主张，未独立交叉核实"
+    ],
+    "coverage": "已读案例全文；不是第三方审计，不引用80%训练数据占比为独立事实。",
+    "aliases": [
+      "industry_agibot_case_nda"
+    ],
+    "records": [
+      {
+        "claims": [
+          "申报方描述标准化采集、自动质检、人工在环审核",
+          "百万原子轨迹/850TB等属于2025案例统计窗口，非2026当前全库清点",
+          "准确率、效率与训练占比均为原文申报主张，未独立交叉核实"
+        ],
+        "coverage": "已读案例全文；不是第三方审计，不引用80%训练数据占比为独立事实。",
+        "source_type": "government_published_applicant_case",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S062",
+    "snapshot_attempt_utc": "2026-12-09T15:30:49.132475+00:00",
+    "snapshot_status": "unavailable",
+    "snapshot_error": "curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_ILLEGAL_MESSAGE (0x80090326) - This error usually occurs when a fatal SSL/TLS alert is received (e.g. handshake failed). More detail may be available in the Windows System event log."
+  },
+  {
+    "id": "industry_ndrc_case_nda",
+    "title": "高质量数据集典型案例：人形机器人具身操作数据集",
+    "url": "[本地路径已移除]",
+    "organization": "国家数据局发布；人形机器人(上海)/第伍要素申报",
+    "source_type": "government_published_applicant_case",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "描述异构设备、真实/仿真场景与数据全生命周期平台",
+      "场景—任务—原子技能、AI检测、人工审核、模型验证反馈",
+      "公开称超100台设备/百万条/2.5PB，为申报数据"
+    ],
+    "coverage": "已读全文；阈值、抽检率、人时与独立真机验收协议未见完整披露。",
+    "aliases": [
+      "industry_ndrc_case_nda"
+    ],
+    "records": [
+      {
+        "claims": [
+          "描述异构设备、真实/仿真场景与数据全生命周期平台",
+          "场景—任务—原子技能、AI检测、人工审核、模型验证反馈",
+          "公开称超100台设备/百万条/2.5PB，为申报数据"
+        ],
+        "coverage": "已读全文；阈值、抽检率、人时与独立真机验收协议未见完整披露。",
+        "source_type": "government_published_applicant_case",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S063",
+    "snapshot_attempt_utc": "2026-12-09T15:30:49.444311+00:00",
+    "snapshot_status": "unavailable",
+    "snapshot_error": "curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_ILLEGAL_MESSAGE (0x80090326) - This error usually occurs when a fatal SSL/TLS alert is received (e.g. handshake failed). More detail may be available in the Windows System event log."
+  },
+  {
+    "id": "industry_pi_recap",
+    "title": "A VLA that Learns from Experience",
+    "url": "[本地路径已移除]",
+    "organization": "Physical Intelligence",
+    "source_type": "vendor_research_blog",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "示范、自主尝试、专家接管与结果反馈构成经验学习循环",
+      "失败经验不能简单作为正动作标签复制",
+      "作者报告特定任务的持续运行与性能收益"
+    ],
+    "coverage": "已读流程与实验范围；未下载视频，未作为独立商业验收证据。",
+    "aliases": [
+      "industry_pi_recap"
+    ],
+    "records": [
+      {
+        "claims": [
+          "示范、自主尝试、专家接管与结果反馈构成经验学习循环",
+          "失败经验不能简单作为正动作标签复制",
+          "作者报告特定任务的持续运行与性能收益"
+        ],
+        "coverage": "已读流程与实验范围；未下载视频，未作为独立商业验收证据。",
+        "source_type": "vendor_research_blog",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S064",
+    "snapshot_attempt_utc": "2026-12-09T15:30:49.628919+00:00",
+    "snapshot_status": "unavailable",
+    "snapshot_error": "curl: (22) The requested URL returned error: 429\ncurl: (22) The requested URL returned error: 429"
+  },
+  {
+    "id": "industry_pi_partner",
+    "title": "The Physical Intelligence Layer",
+    "url": "[本地路径已移除]",
+    "organization": "Physical Intelligence; Weave; Ultra",
+    "source_type": "vendor_partner_first_person_deployment_report",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "文章明确伙伴撰写相应段落，涉及真实客户洗衣/包装部署",
+      "Ultra展示一个全班次96.4%自治并描述远程介入回流",
+      "自治时间比例、订单成功与全站点平均不可互换"
+    ],
+    "coverage": "已读伙伴部署段；第一手陈述但非独立审计，未按图估读未标数字。",
+    "aliases": [
+      "industry_pi_partner"
+    ],
+    "records": [
+      {
+        "claims": [
+          "文章明确伙伴撰写相应段落，涉及真实客户洗衣/包装部署",
+          "Ultra展示一个全班次96.4%自治并描述远程介入回流",
+          "自治时间比例、订单成功与全站点平均不可互换"
+        ],
+        "coverage": "已读伙伴部署段；第一手陈述但非独立审计，未按图估读未标数字。",
+        "source_type": "vendor_partner_first_person_deployment_report",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S065",
+    "snapshot_attempt_utc": "2026-12-09T15:30:49.828364+00:00",
+    "snapshot_status": "unavailable",
+    "snapshot_error": "curl: (22) The requested URL returned error: 429\ncurl: (22) The requested URL returned error: 429"
+  },
+  {
+    "id": "industry_pi_rlt",
+    "title": "Precise Manipulation with Efficient Online RL",
+    "url": "[本地路径已移除]",
+    "organization": "Physical Intelligence",
+    "source_type": "vendor_research_blog",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "以太网关键阶段一个实验两小时训练墙钟、约15分钟实际机器人数据，其余reset等",
+      "关键阶段改善与完整任务运营指标分开"
+    ],
+    "coverage": "已读公开流程与时间口径；不把数据分钟数称安装到交付时长。",
+    "aliases": [
+      "industry_pi_rlt"
+    ],
+    "records": [
+      {
+        "claims": [
+          "以太网关键阶段一个实验两小时训练墙钟、约15分钟实际机器人数据，其余reset等",
+          "关键阶段改善与完整任务运营指标分开"
+        ],
+        "coverage": "已读公开流程与时间口径；不把数据分钟数称安装到交付时长。",
+        "source_type": "vendor_research_blog",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S066",
+    "snapshot_attempt_utc": "2026-12-09T15:30:50.050052+00:00",
+    "snapshot_status": "unavailable",
+    "snapshot_error": "curl: (22) The requested URL returned error: 429\ncurl: (22) The requested URL returned error: 429"
+  },
+  {
+    "id": "industry_pi_api",
+    "title": "Frontier Models for Every Robot: API beta",
+    "url": "[本地路径已移除]",
+    "organization": "Physical Intelligence",
+    "source_type": "vendor_product_workflow_announcement",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "上传数据—发起微调—托管推理，并用真机失败确定补采",
+      "公开伙伴与beta入口不披露全部SLA/内部质量制度"
+    ],
+    "coverage": "已读2026-10-13工作流；未注册、调用API或上传用户数据。",
+    "aliases": [
+      "industry_pi_api"
+    ],
+    "records": [
+      {
+        "claims": [
+          "上传数据—发起微调—托管推理，并用真机失败确定补采",
+          "公开伙伴与beta入口不披露全部SLA/内部质量制度"
+        ],
+        "coverage": "已读2026-10-13工作流；未注册、调用API或上传用户数据。",
+        "source_type": "vendor_product_workflow_announcement",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S067",
+    "snapshot_attempt_utc": "2026-12-09T15:30:55.571371+00:00",
+    "snapshot_status": "unavailable",
+    "snapshot_error": "curl: (22) The requested URL returned error: 429\ncurl: (22) The requested URL returned error: 429"
+  },
+  {
+    "id": "industry_nvidia_capture",
+    "title": "NVIDIA Isaac Capture overview",
+    "url": "[本地路径已移除]",
+    "organization": "NVIDIA",
+    "source_type": "official_product_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "当前入口整合Isaac Teleop与egocentric pipeline",
+      "设备插件、重定向、记录回放与下游数据工作流"
+    ],
+    "coverage": "已读当前概览；工具能力不等于生产良率验证。",
+    "aliases": [
+      "industry_nvidia_capture"
+    ],
+    "records": [
+      {
+        "claims": [
+          "当前入口整合Isaac Teleop与egocentric pipeline",
+          "设备插件、重定向、记录回放与下游数据工作流"
+        ],
+        "coverage": "已读当前概览；工具能力不等于生产良率验证。",
+        "source_type": "official_product_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S068",
+    "snapshot_attempt_utc": "2026-12-09T15:30:55.669814+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S068.source",
+    "snapshot_bytes": 39453,
+    "snapshot_sha256": "adee88dcebdbb5d2cfa404d70e18365e9de768230737f48171821fa8a73752ca",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S068.txt"
+  },
+  {
+    "id": "industry_nvidia_mcap",
+    "title": "Isaac Capture: MCAP Recording & Replay",
+    "url": "[本地路径已移除]",
+    "organization": "NVIDIA",
+    "source_type": "official_engineering_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "实时追踪流记录到MCAP，可离线经过同一重定向链回放",
+      "录制追踪流不意味着全部机器人反馈已齐全"
+    ],
+    "coverage": "已读录制/回放与schema兼容说明；未执行。",
+    "aliases": [
+      "industry_nvidia_mcap"
+    ],
+    "records": [
+      {
+        "claims": [
+          "实时追踪流记录到MCAP，可离线经过同一重定向链回放",
+          "录制追踪流不意味着全部机器人反馈已齐全"
+        ],
+        "coverage": "已读录制/回放与schema兼容说明；未执行。",
+        "source_type": "official_engineering_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S069",
+    "snapshot_attempt_utc": "2026-12-09T15:30:55.779767+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S069.source",
+    "snapshot_bytes": 69748,
+    "snapshot_sha256": "74fba5d73fc9ffa10d51aeb8880fbf7d44576a3799e420417d914a12622547dd",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S069.txt"
+  },
+  {
+    "id": "industry_nvidia_lerobot",
+    "title": "Isaac Capture: LeRobot and SO-101 integration",
+    "url": "[本地路径已移除]",
+    "organization": "NVIDIA",
+    "source_type": "official_work_in_progress_tutorial",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "给出采集、训练、部署目标链路",
+      "同页Pending Tasks仍含部分仿真导出/GR00T训练/sim-to-real文档更新"
+    ],
+    "coverage": "已读完整页面；不把待完成教程部分当全部可运行交付。",
+    "aliases": [
+      "industry_nvidia_lerobot"
+    ],
+    "records": [
+      {
+        "claims": [
+          "给出采集、训练、部署目标链路",
+          "同页Pending Tasks仍含部分仿真导出/GR00T训练/sim-to-real文档更新"
+        ],
+        "coverage": "已读完整页面；不把待完成教程部分当全部可运行交付。",
+        "source_type": "official_work_in_progress_tutorial",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S070",
+    "snapshot_attempt_utc": "2026-12-09T15:30:56.856216+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S070.source",
+    "snapshot_bytes": 36177,
+    "snapshot_sha256": "77a077a13d6a9bccbb6580d07304e0e96ecdbf127fd6fd2a6cda6c264ca49ae3",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S070.txt"
+  },
+  {
+    "id": "industry_nvidia_wbc",
+    "title": "GR00T WholeBodyControl: Data Collection for VLA",
+    "url": "[本地路径已移除]",
+    "organization": "NVIDIA / NVlabs",
+    "source_type": "official_code_tutorial",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "记录机器人状态、SMPL遥操姿态与相机图像",
+      "相机服务在机器人端，其余主要在工作站；文档注明主要测试相机"
+    ],
+    "coverage": "已读公开采集架构与先决条件；未运行SONIC/遥操或下载权重。",
+    "aliases": [
+      "industry_nvidia_wbc"
+    ],
+    "records": [
+      {
+        "claims": [
+          "记录机器人状态、SMPL遥操姿态与相机图像",
+          "相机服务在机器人端，其余主要在工作站；文档注明主要测试相机"
+        ],
+        "coverage": "已读公开采集架构与先决条件；未运行SONIC/遥操或下载权重。",
+        "source_type": "official_code_tutorial",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S071",
+    "snapshot_attempt_utc": "2026-12-09T15:30:57.646126+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S071.source",
+    "snapshot_bytes": 24147,
+    "snapshot_sha256": "f59f3368169bcd64fdf0b3801ebb6515048f34085588d8753ebb6432f2176723",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S071.txt"
+  },
+  {
+    "id": "industry_umi",
+    "title": "Universal Manipulation Interface official workflow",
+    "url": "[本地路径已移除]",
+    "organization": "Stanford REAL Lab / authors",
+    "source_type": "official_research_code_readme",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "SLAM处理、数据生成、训练与部署入口",
+      "示例99%可用不是所有采集批次良率；SLAM被作者指出仍脆弱"
+    ],
+    "coverage": "已读README主要流程；未打开大包/下载视频，不把接口能力当工厂规模。",
+    "aliases": [
+      "industry_umi"
+    ],
+    "records": [
+      {
+        "claims": [
+          "SLAM处理、数据生成、训练与部署入口",
+          "示例99%可用不是所有采集批次良率；SLAM被作者指出仍脆弱"
+        ],
+        "coverage": "已读README主要流程；未打开大包/下载视频，不把接口能力当工厂规模。",
+        "source_type": "official_research_code_readme",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S072",
+    "snapshot_attempt_utc": "2026-12-09T15:30:57.864859+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S072.source",
+    "snapshot_bytes": 287406,
+    "snapshot_sha256": "9dcb5aeb51496db146e92f13a7da06f32629a1bf8ffad59da72079751a4455d4",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S072.txt"
+  },
+  {
+    "id": "industry_fastumi_code",
+    "title": "FastUMI Data collection and processing",
+    "url": "[本地路径已移除]",
+    "organization": "FastUMI authors / IPEC",
+    "source_type": "official_research_code_readme",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "T265与GoPro采集、轨迹转换、夹爪和IK处理",
+      "采集接口和部署臂转换需分别验证"
+    ],
+    "coverage": "已读README流程；未执行脚本。",
+    "aliases": [
+      "industry_fastumi_code"
+    ],
+    "records": [
+      {
+        "claims": [
+          "T265与GoPro采集、轨迹转换、夹爪和IK处理",
+          "采集接口和部署臂转换需分别验证"
+        ],
+        "coverage": "已读README流程；未执行脚本。",
+        "source_type": "official_research_code_readme",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S073",
+    "snapshot_attempt_utc": "2026-12-09T15:30:58.188570+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S073.source",
+    "snapshot_bytes": 326741,
+    "snapshot_sha256": "108c9a8a8b22b08608420bd8adde070b37b585ce6eca72f4444c6af28c43455a",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S073.txt"
+  },
+  {
+    "id": "industry_fastumi_card",
+    "title": "FastUMI Data current dataset card",
+    "url": "[本地路径已移除]",
+    "organization": "IPEC Community",
+    "source_type": "official_gated_dataset_card",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "当前页面要求登录接受分享信息条件才访问文件",
+      "例子qpos/action为xyz+xyzw，转换中action镜像qpos，不能按名当关节目标"
+    ],
+    "coverage": "仅读公开卡片；未登录、申请、下载或绕过gating。",
+    "aliases": [
+      "industry_fastumi_card"
+    ],
+    "records": [
+      {
+        "claims": [
+          "当前页面要求登录接受分享信息条件才访问文件",
+          "例子qpos/action为xyz+xyzw，转换中action镜像qpos，不能按名当关节目标"
+        ],
+        "coverage": "仅读公开卡片；未登录、申请、下载或绕过gating。",
+        "source_type": "official_gated_dataset_card",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S074",
+    "snapshot_attempt_utc": "2026-12-09T15:30:58.625333+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S074.source",
+    "snapshot_bytes": 129614,
+    "snapshot_sha256": "058a7911e0e566ce9811b3393e6895b4d1ce951852b583e2d882bad42f4c697b",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S074.txt"
+  },
+  {
+    "id": "industry_gello",
+    "title": "GELLO software configuration and collection workflow",
+    "url": "[本地路径已移除]",
+    "organization": "GELLO authors / maintainers",
+    "source_type": "official_research_code_readme",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "offset/sign/机器人配置与保存接口",
+      "多本体支持依赖匹配和适配，不是无需配置通用映射"
+    ],
+    "coverage": "已读当前README配置与采集段；未运行设备。",
+    "aliases": [
+      "industry_gello"
+    ],
+    "records": [
+      {
+        "claims": [
+          "offset/sign/机器人配置与保存接口",
+          "多本体支持依赖匹配和适配，不是无需配置通用映射"
+        ],
+        "coverage": "已读当前README配置与采集段；未运行设备。",
+        "source_type": "official_research_code_readme",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S075",
+    "snapshot_attempt_utc": "2026-12-09T15:30:59.810823+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S075.source",
+    "snapshot_bytes": 366932,
+    "snapshot_sha256": "ac93d98527c8a0fea8a76f40fa0f955ff2a196e1ffffd02c6f72a2d31f75301a",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S075.txt"
+  },
+  {
+    "id": "industry_aloha",
+    "title": "ALOHA teleoperation, recording and replay",
+    "url": "[本地路径已移除]",
+    "organization": "ALOHA authors / maintainers",
+    "source_type": "official_research_code_readme",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "遥操测试脚本不自动保存；独立record_episodes写HDF5",
+      "设备固定身份、可视化与机器人回放是公开流程"
+    ],
+    "coverage": "已读README；旧系统依赖不视为当前全平台兼容保证。",
+    "aliases": [
+      "industry_aloha"
+    ],
+    "records": [
+      {
+        "claims": [
+          "遥操测试脚本不自动保存；独立record_episodes写HDF5",
+          "设备固定身份、可视化与机器人回放是公开流程"
+        ],
+        "coverage": "已读README；旧系统依赖不视为当前全平台兼容保证。",
+        "source_type": "official_research_code_readme",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S076",
+    "snapshot_attempt_utc": "2026-12-09T15:30:59.927917+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S076.source",
+    "snapshot_bytes": 265338,
+    "snapshot_sha256": "4e77f6b13418bca05ece81527410d66287442c4e8b4405dc143707964da9615b",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S076.txt"
+  },
+  {
+    "id": "tooling_lerobot_release",
+    "title": "LeRobot v0.7.0 release",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face",
+    "source_type": "official_release",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "本轮访问latest发行页显示稳定版v0.7.0，2026-11-05，短commit410c095。",
+      "主版本变更涉及安装、训练、硬件与推理接口，不能套用旧命令。"
+    ],
+    "coverage": "读取官方发行记录；GitHub API查询遇速率限制，未宣称API验证成功。main未作全文差异审计。",
+    "aliases": [
+      "tooling_lerobot_release"
+    ],
+    "records": [
+      {
+        "claims": [
+          "本轮访问latest发行页显示稳定版v0.7.0，2026-11-05，短commit410c095。",
+          "主版本变更涉及安装、训练、硬件与推理接口，不能套用旧命令。"
+        ],
+        "coverage": "读取官方发行记录；GitHub API查询遇速率限制，未宣称API验证成功。main未作全文差异审计。",
+        "source_type": "official_release",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S077",
+    "snapshot_attempt_utc": "2026-12-09T15:31:00.886893+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S077.source",
+    "snapshot_bytes": 413073,
+    "snapshot_sha256": "6e4b32886f26604b3082ce2f3927f735ec33b2d39f815de11fc1543969257b75",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S077.txt"
+  },
+  {
+    "id": "tooling_lerobot_dataset_v3",
+    "title": "LeRobotDataset v3.0 stable documentation",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face",
+    "source_type": "versioned_official_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "v3由Parquet表格、视频与关系元数据组织，episode边界不等于文件边界。",
+      "meta/info.json、meta/episodes、tasks与stats分工明确；录制应正确finalize。"
+    ],
+    "coverage": "核对稳定版文档布局、读取与收尾说明；未安装工具或加载媒体数据。",
+    "aliases": [
+      "tooling_lerobot_dataset_v3"
+    ],
+    "records": [
+      {
+        "claims": [
+          "v3由Parquet表格、视频与关系元数据组织，episode边界不等于文件边界。",
+          "meta/info.json、meta/episodes、tasks与stats分工明确；录制应正确finalize。"
+        ],
+        "coverage": "核对稳定版文档布局、读取与收尾说明；未安装工具或加载媒体数据。",
+        "source_type": "versioned_official_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S078",
+    "snapshot_attempt_utc": "2026-12-09T15:31:01.961073+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S078.source",
+    "snapshot_bytes": 210094,
+    "snapshot_sha256": "6d4e4afb45efc0871676c761f73fe10ac10930efc299e45610665e235e7aa43b",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S078.txt"
+  },
+  {
+    "id": "tooling_lerobot_metadata_code",
+    "title": "LeRobot v0.7.0 dataset_metadata.py",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face",
+    "source_type": "versioned_official_source_code",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "CODEBASE_VERSION定义为v3.0，软件v0.7.0与存储版本不同。",
+      "元数据读取器接受revision，管理info/stats/tasks/episodes。"
+    ],
+    "coverage": "读取tag源码常量、构造器与文档字符串。",
+    "aliases": [
+      "tooling_lerobot_metadata_code"
+    ],
+    "records": [
+      {
+        "claims": [
+          "CODEBASE_VERSION定义为v3.0，软件v0.7.0与存储版本不同。",
+          "元数据读取器接受revision，管理info/stats/tasks/episodes。"
+        ],
+        "coverage": "读取tag源码常量、构造器与文档字符串。",
+        "source_type": "versioned_official_source_code",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S079",
+    "snapshot_attempt_utc": "2026-12-09T15:31:02.241123+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S079.source",
+    "snapshot_bytes": 36746,
+    "snapshot_sha256": "442780d582a0a8656ec3a6295b5930953ef6a16b06ed24f848ab64f083fce663",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S079.txt"
+  },
+  {
+    "id": "tooling_lerobot_record_code",
+    "title": "LeRobot v0.7.0 recording loop",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face",
+    "source_type": "versioned_official_source_code",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "约L321—373中action_values来自teleop processor，发送值另经过robot processor。",
+      "send_action返回_sent_action，但写入frame用action_values；不能保证日志action等于最终实际生效命令。"
+    ],
+    "coverage": "直接检查记录变量与调用顺序；未验证具体硬件实现或执行记录脚本。",
+    "aliases": [
+      "tooling_lerobot_record_code"
+    ],
+    "records": [
+      {
+        "claims": [
+          "约L321—373中action_values来自teleop processor，发送值另经过robot processor。",
+          "send_action返回_sent_action，但写入frame用action_values；不能保证日志action等于最终实际生效命令。"
+        ],
+        "coverage": "直接检查记录变量与调用顺序；未验证具体硬件实现或执行记录脚本。",
+        "source_type": "versioned_official_source_code",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S080",
+    "snapshot_attempt_utc": "2026-12-09T15:31:03.610972+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S080.source",
+    "snapshot_bytes": 25263,
+    "snapshot_sha256": "e90189ab6be29fa72411a164661e6674ef492e6fa355e63bd88e17e99e3dc798",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S080.txt"
+  },
+  {
+    "id": "tooling_lerobot_writer_code",
+    "title": "LeRobot v0.7.0 DatasetWriter",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face",
+    "source_type": "versioned_official_source_code",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "约L218—227由frame_index/fps自动生成timestamp；它不证明真实曝光节拍。",
+      "finalize等待写入、处理视频、关闭Parquet并收尾元数据。"
+    ],
+    "coverage": "直接检查add_frame/save_episode/finalize相关片段；未执行。",
+    "aliases": [
+      "tooling_lerobot_writer_code"
+    ],
+    "records": [
+      {
+        "claims": [
+          "约L218—227由frame_index/fps自动生成timestamp；它不证明真实曝光节拍。",
+          "finalize等待写入、处理视频、关闭Parquet并收尾元数据。"
+        ],
+        "coverage": "直接检查add_frame/save_episode/finalize相关片段；未执行。",
+        "source_type": "versioned_official_source_code",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S081",
+    "snapshot_attempt_utc": "2026-12-09T15:31:03.735737+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S081.source",
+    "snapshot_bytes": 30988,
+    "snapshot_sha256": "9151b19d3bd30b343b6917563b3c728d50cd629c9dbd4caf87c1becdc5824f8d",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S081.txt"
+  },
+  {
+    "id": "tooling_lerobot_validate_code",
+    "title": "LeRobot v0.7.0 feature validation",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face",
+    "source_type": "versioned_official_source_code",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "validate_frame检查features与必需task；默认timestamp等由管线补齐，调用者不应直接补成额外字段。",
+      "validate_episode_buffer做结构检查，不等于坐标、时间与任务语义审计。"
+    ],
+    "coverage": "读取validate_frame与validate_episode_buffer；未运行验证器。",
+    "aliases": [
+      "tooling_lerobot_validate_code"
+    ],
+    "records": [
+      {
+        "claims": [
+          "validate_frame检查features与必需task；默认timestamp等由管线补齐，调用者不应直接补成额外字段。",
+          "validate_episode_buffer做结构检查，不等于坐标、时间与任务语义审计。"
+        ],
+        "coverage": "读取validate_frame与validate_episode_buffer；未运行验证器。",
+        "source_type": "versioned_official_source_code",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S082",
+    "snapshot_attempt_utc": "2026-12-09T15:31:05.226324+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S082.source",
+    "snapshot_bytes": 18109,
+    "snapshot_sha256": "e57c0c833d1cf440cf851bc4276a67b4085cdd0dd79b7446b1f1ac482e624163",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S082.txt"
+  },
+  {
+    "id": "tooling_lerobot_reader_code",
+    "title": "LeRobot v0.7.0 reader and temporal windows",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face",
+    "source_type": "versioned_official_source_code",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "reader处理episode选择、时序窗口和padding mask。",
+      "窗口边界应按episode元数据处理，样例能读取首帧不等于所有首尾窗口已验证。"
+    ],
+    "coverage": "读取构造器、delta_timestamps与窗口/padding相关片段；本地读取示例未实际运行。",
+    "aliases": [
+      "tooling_lerobot_reader_code"
+    ],
+    "records": [
+      {
+        "claims": [
+          "reader处理episode选择、时序窗口和padding mask。",
+          "窗口边界应按episode元数据处理，样例能读取首帧不等于所有首尾窗口已验证。"
+        ],
+        "coverage": "读取构造器、delta_timestamps与窗口/padding相关片段；本地读取示例未实际运行。",
+        "source_type": "versioned_official_source_code",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S083",
+    "snapshot_attempt_utc": "2026-12-09T15:31:05.366712+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S083.source",
+    "snapshot_bytes": 23614,
+    "snapshot_sha256": "0cb7190b9f6eccfa174bf3e89ad7b4868c32b85aa3db1ebf0dfd740682561b8f",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S083.txt"
+  },
+  {
+    "id": "tooling_lerobot_cli",
+    "title": "LeRobot v0.7.0 command entry points",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face",
+    "source_type": "versioned_official_source_code",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "tag中存在lerobot-calibrate、teleoperate、record、dataset-viz、edit-dataset、rollout等入口。"
+    ],
+    "coverage": "检查project.scripts；没有把不存在的通用validator CLI写成已核命令。",
+    "aliases": [
+      "tooling_lerobot_cli"
+    ],
+    "records": [
+      {
+        "claims": [
+          "tag中存在lerobot-calibrate、teleoperate、record、dataset-viz、edit-dataset、rollout等入口。"
+        ],
+        "coverage": "检查project.scripts；没有把不存在的通用validator CLI写成已核命令。",
+        "source_type": "versioned_official_source_code",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S084",
+    "snapshot_attempt_utc": "2026-12-09T15:31:06.221903+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S084.source",
+    "snapshot_bytes": 26128,
+    "snapshot_sha256": "8a091166abac8e027666ab25d1dc8bfa81ad7627cecdcf9f5a568efd888e85c8",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S084.txt"
+  },
+  {
+    "id": "tooling_lerobot_calibration",
+    "title": "SO-101 calibration tutorial at v0.7.0",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face",
+    "source_type": "versioned_official_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "设备校准用于主从位置值一致，设备ID关联校准。",
+      "关节设备校准不应被解释成已完成相机内外参或手眼标定。"
+    ],
+    "coverage": "核对稳定版Calibrate段与对应脚本；未连接或标定硬件。",
+    "aliases": [
+      "tooling_lerobot_calibration"
+    ],
+    "records": [
+      {
+        "claims": [
+          "设备校准用于主从位置值一致，设备ID关联校准。",
+          "关节设备校准不应被解释成已完成相机内外参或手眼标定。"
+        ],
+        "coverage": "核对稳定版Calibrate段与对应脚本；未连接或标定硬件。",
+        "source_type": "versioned_official_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S085",
+    "snapshot_attempt_utc": "2026-12-09T15:31:06.323775+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S085.source",
+    "snapshot_bytes": 209449,
+    "snapshot_sha256": "40e8bfaa8d2dd676ef67b69f321dde61f491dfead9d2223a2438e665e616c013",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S085.txt"
+  },
+  {
+    "id": "tooling_lerobot_il_main",
+    "title": "Imitation learning recording workflow on main",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face",
+    "source_type": "official_documentation_main",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "文档提示main需从源码安装，稳定版另选。",
+      "相同设备配置的遥操作、记录和评测应使用相应设备ID。"
+    ],
+    "coverage": "main仅作补充入口，并未与v0.7.0所有API作完整差分。",
+    "aliases": [
+      "tooling_lerobot_il_main"
+    ],
+    "records": [
+      {
+        "claims": [
+          "文档提示main需从源码安装，稳定版另选。",
+          "相同设备配置的遥操作、记录和评测应使用相应设备ID。"
+        ],
+        "coverage": "main仅作补充入口，并未与v0.7.0所有API作完整差分。",
+        "source_type": "official_documentation_main",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S086",
+    "snapshot_attempt_utc": "2026-12-09T15:31:07.156525+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S086.source",
+    "snapshot_bytes": 254041,
+    "snapshot_sha256": "acbb2fa773bbfce79de2ae90181b8acf037b27cf6627fa263bdb6d7f79416f2b",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S086.txt"
+  },
+  {
+    "id": "tooling_lerobot_dataset_tools",
+    "title": "LeRobot dataset visualization and editing tools",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face",
+    "source_type": "versioned_official_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "有浏览器/本地可视化与数据编辑工具。",
+      "拆分合并与重算统计不自动解决动作语义或数据泄漏。"
+    ],
+    "coverage": "核工具用途及入口；本轮没有启动查看器或编辑数据。",
+    "aliases": [
+      "tooling_lerobot_dataset_tools"
+    ],
+    "records": [
+      {
+        "claims": [
+          "有浏览器/本地可视化与数据编辑工具。",
+          "拆分合并与重算统计不自动解决动作语义或数据泄漏。"
+        ],
+        "coverage": "核工具用途及入口；本轮没有启动查看器或编辑数据。",
+        "source_type": "versioned_official_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S087",
+    "snapshot_attempt_utc": "2026-12-09T15:31:07.772297+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S087.source",
+    "snapshot_bytes": 195989,
+    "snapshot_sha256": "e52aa7a1a8c8425e09196b16335b86732634427f73f783e946bb9027d83b8924",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S087.txt"
+  },
+  {
+    "id": "tooling_rlds",
+    "title": "RLDS episode/step format and alignment",
+    "url": "[本地路径已移除]",
+    "organization": "Google Research",
+    "source_type": "official_repository_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "episode嵌套steps，区分is_first/is_last/is_terminal。",
+      "is_last行的后继动作/奖励等不作为普通有效转移；EnvLogger生成与RLDS读取有对齐约定。",
+      "仓库显示已归档，格式与已发布数据并不因此失效。"
+    ],
+    "coverage": "读取Dataset Format、EnvLogger对齐示例与仓库状态；未加载TFDS大数据。",
+    "aliases": [
+      "tooling_rlds"
+    ],
+    "records": [
+      {
+        "claims": [
+          "episode嵌套steps，区分is_first/is_last/is_terminal。",
+          "is_last行的后继动作/奖励等不作为普通有效转移；EnvLogger生成与RLDS读取有对齐约定。",
+          "仓库显示已归档，格式与已发布数据并不因此失效。"
+        ],
+        "coverage": "读取Dataset Format、EnvLogger对齐示例与仓库状态；未加载TFDS大数据。",
+        "source_type": "official_repository_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S088",
+    "snapshot_attempt_utc": "2026-12-09T15:31:08.888563+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S088.source",
+    "snapshot_bytes": 317898,
+    "snapshot_sha256": "5500e5348c2e7f4b4bc093036a32def43f4de197fc98ce51bb64bfed645affe4",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S088.txt"
+  },
+  {
+    "id": "tooling_oxe",
+    "title": "Open X-Embodiment access and action conventions",
+    "url": "[本地路径已移除]",
+    "organization": "Google DeepMind / Open X-Embodiment contributors",
+    "source_type": "official_repository_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "数据以RLDS episode组织，有官方读取/可视化colab。",
+      "动作相关维度可为绝对值、delta或速度，统一容器并不消除子集控制差异。"
+    ],
+    "coverage": "读取Dataset Access与action space说明；未下载OXE全集，未验证所有子集转换。",
+    "aliases": [
+      "tooling_oxe"
+    ],
+    "records": [
+      {
+        "claims": [
+          "数据以RLDS episode组织，有官方读取/可视化colab。",
+          "动作相关维度可为绝对值、delta或速度，统一容器并不消除子集控制差异。"
+        ],
+        "coverage": "读取Dataset Access与action space说明；未下载OXE全集，未验证所有子集转换。",
+        "source_type": "official_repository_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S089",
+    "snapshot_attempt_utc": "2026-12-09T15:31:08.924260+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S089.source",
+    "snapshot_bytes": 243800,
+    "snapshot_sha256": "8536f4d3c17466e9d37edc50777ceed0f93607b6d1caca9ef8dcae6473736f68",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S089.txt"
+  },
+  {
+    "id": "tooling_robomimic_hdf5",
+    "title": "robomimic v0.4 dataset structure and conventions",
+    "url": "[本地路径已移除]",
+    "organization": "ARISE Initiative / robomimic",
+    "source_type": "versioned_official_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "HDF5 data/demo_i保存actions、obs/next_obs等，mask支持轨迹名单。",
+      "env_args与MuJoCo states有具体含义；文档给出uint8/HWC图像和[-1,1]动作约定。"
+    ],
+    "coverage": "核v0.4结构与Data Conventions，不宣称这是全项目截至今日的最新release；未下载完整HDF5示范。",
+    "aliases": [
+      "tooling_robomimic_hdf5"
+    ],
+    "records": [
+      {
+        "claims": [
+          "HDF5 data/demo_i保存actions、obs/next_obs等，mask支持轨迹名单。",
+          "env_args与MuJoCo states有具体含义；文档给出uint8/HWC图像和[-1,1]动作约定。"
+        ],
+        "coverage": "核v0.4结构与Data Conventions，不宣称这是全项目截至今日的最新release；未下载完整HDF5示范。",
+        "source_type": "versioned_official_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S090",
+    "snapshot_attempt_utc": "2026-12-09T15:31:10.104967+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S090.source",
+    "snapshot_bytes": 33063,
+    "snapshot_sha256": "9a1f7a3ce4c9594f2b81ce74502ae5f296edc30eeb476a60e1e5dda8a671881b",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S090.txt"
+  },
+  {
+    "id": "tooling_rosbag2",
+    "title": "rosbag2 rolling README",
+    "url": "[本地路径已移除]",
+    "organization": "ROS 2 / Open Robotics contributors",
+    "source_type": "official_development_branch_documentation",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "rosbag2记录回放带时间消息；提供info、record、play等工具。",
+      "sim time可使用/clock；rolling选项不可直接套所有稳定ROS发行版。"
+    ],
+    "coverage": "docs.ros.org本轮访问被站点保护阻挡，改读官方GitHub README；未运行ROS或读取bag。",
+    "aliases": [
+      "tooling_rosbag2"
+    ],
+    "records": [
+      {
+        "claims": [
+          "rosbag2记录回放带时间消息；提供info、record、play等工具。",
+          "sim time可使用/clock；rolling选项不可直接套所有稳定ROS发行版。"
+        ],
+        "coverage": "docs.ros.org本轮访问被站点保护阻挡，改读官方GitHub README；未运行ROS或读取bag。",
+        "source_type": "official_development_branch_documentation",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S091",
+    "snapshot_attempt_utc": "2026-12-09T15:31:11.072404+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S091.source",
+    "snapshot_bytes": 40906,
+    "snapshot_sha256": "d96bd5571e236da7151f2765cf5b39911c7fc0c8a1b9cabe1ff6577c0900486a",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S091.txt"
+  },
+  {
+    "id": "tooling_mcap",
+    "title": "MCAP format specification",
+    "url": "[本地路径已移除]",
+    "organization": "MCAP / Foxglove contributors",
+    "source_type": "official_format_specification",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "MCAP为带时间消息容器，schema/channel/message分开。",
+      "Message区分log_time和publish_time，后者不可得时必须设置为log_time。"
+    ],
+    "coverage": "读取容器定义及Message字段；未据文件字段推断曝光/控制时刻。",
+    "aliases": [
+      "tooling_mcap"
+    ],
+    "records": [
+      {
+        "claims": [
+          "MCAP为带时间消息容器，schema/channel/message分开。",
+          "Message区分log_time和publish_time，后者不可得时必须设置为log_time。"
+        ],
+        "coverage": "读取容器定义及Message字段；未据文件字段推断曝光/控制时刻。",
+        "source_type": "official_format_specification",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S092",
+    "snapshot_attempt_utc": "2026-12-09T15:31:11.075171+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S092.source",
+    "snapshot_bytes": 72540,
+    "snapshot_sha256": "0819a3b66de1c5a70c8bdb46ebf9f1f615ecf64e7c2803d8770c06e88be3d353",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S092.txt"
+  },
+  {
+    "id": "tooling_actual_pusht_info",
+    "title": "Actual PushT v3 info.json at pinned dataset revision",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face LeRobot dataset repository",
+    "source_type": "actual_public_metadata_json",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "实际info为v3.0、10fps、206 episodes、2维action/state，有observation.image及next.reward/done/success。",
+      "视频附加信息键实际为video_info。"
+    ],
+    "coverage": "实际下载2261字节并JSON解析，SHA256与观察保存在tooling_snapshots/schema_observations.json；未读取Parquet行或视频。",
+    "aliases": [
+      "tooling_actual_pusht_info"
+    ],
+    "records": [
+      {
+        "claims": [
+          "实际info为v3.0、10fps、206 episodes、2维action/state，有observation.image及next.reward/done/success。",
+          "视频附加信息键实际为video_info。"
+        ],
+        "coverage": "实际下载2261字节并JSON解析，SHA256与观察保存在tooling_snapshots/schema_observations.json；未读取Parquet行或视频。",
+        "source_type": "actual_public_metadata_json",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S093",
+    "snapshot_attempt_utc": "2026-12-09T15:31:11.254161+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S093.source",
+    "snapshot_bytes": 2261,
+    "snapshot_sha256": "0b46becc21ad92b117da1e95daf44110bb21d0bde75638b4ad167c8ccd959d38",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S093.txt"
+  },
+  {
+    "id": "tooling_actual_so100_info",
+    "title": "Actual SO100 pickplace v3 info.json at pinned revision",
+    "url": "[本地路径已移除]",
+    "organization": "Hugging Face LeRobot dataset repository",
+    "source_type": "actual_public_metadata_json",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "实际info为v3.0、30fps、50 episodes、6维具名action/state和top/wrist两相机。",
+      "字段名与shape不完整规定控制模式、物理单位和真实时间来源。"
+    ],
+    "coverage": "实际下载2623字节并JSON解析，固定完整commit与SHA256；未读取Parquet行或视频。",
+    "aliases": [
+      "tooling_actual_so100_info"
+    ],
+    "records": [
+      {
+        "claims": [
+          "实际info为v3.0、30fps、50 episodes、6维具名action/state和top/wrist两相机。",
+          "字段名与shape不完整规定控制模式、物理单位和真实时间来源。"
+        ],
+        "coverage": "实际下载2623字节并JSON解析，固定完整commit与SHA256；未读取Parquet行或视频。",
+        "source_type": "actual_public_metadata_json",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S094",
+    "snapshot_attempt_utc": "2026-12-09T15:31:12.128815+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S094.source",
+    "snapshot_bytes": 2623,
+    "snapshot_sha256": "aec8d0c7bd3d2dc693c160bd58f9fb6aabcbb24d4b28e2f09950a3aa6b246eef",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S094.txt"
+  },
+  {
+    "id": "tooling_actual_unitree_info",
+    "title": "Actual Unitree G1 dishwasher task v3 info.json at pinned revision",
+    "url": "[本地路径已移除]",
+    "organization": "Unitree Robotics dataset repository",
+    "source_type": "actual_public_metadata_json",
+    "verified_date": "2026-12-09",
+    "claims": [
+      "实际info为v3.0、30fps、300 episodes、46个features，四路相机及多组action.*。",
+      "同时有lower_body、腿/腰、末端/基座与手等表示，不能无审计拼接为独立动作。"
+    ],
+    "coverage": "实际下载16653字节并JSON解析，固定完整commit与SHA256；未核实物理单位、控制语义或实际轨迹。",
+    "aliases": [
+      "tooling_actual_unitree_info"
+    ],
+    "records": [
+      {
+        "claims": [
+          "实际info为v3.0、30fps、300 episodes、46个features，四路相机及多组action.*。",
+          "同时有lower_body、腿/腰、末端/基座与手等表示，不能无审计拼接为独立动作。"
+        ],
+        "coverage": "实际下载16653字节并JSON解析，固定完整commit与SHA256；未核实物理单位、控制语义或实际轨迹。",
+        "source_type": "actual_public_metadata_json",
+        "verified_date": "2026-12-09"
+      }
+    ],
+    "source_id": "S095",
+    "snapshot_attempt_utc": "2026-12-09T15:31:12.220660+00:00",
+    "snapshot_status": "saved",
+    "snapshot_raw": "snapshots/S095.source",
+    "snapshot_bytes": 16653,
+    "snapshot_sha256": "45d332477ba583e15ae7a779fe7a213e18693a45431106aa402a189c618eb21f",
+    "snapshot_request_url": "[本地路径已移除]",
+    "snapshot_text": "snapshots/S095.txt"
+  }
+]

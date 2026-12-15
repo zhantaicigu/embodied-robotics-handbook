@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2510.25889</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="πrl">πRL</h1>
+<p>$\pi_\texttt{RL}$: Online RL Fine-tuning for Flow-based Vision-Language-Action Models</p>
+<p>首发：2025/10/29；主PDF：v3；覆盖：核心方法与关键结果核验。</p>
+<p><a href="https://arxiv.org/abs/2510.25889">arXiv来源</a> · <a href="https://arxiv.org/abs/2510.25889v3">本地主PDF</a></p>
+<p>课件/核查固定版本：<a href="https://arxiv.org/abs/2510.25889v3">πRL · 课件引用v3</a>。主PDF可能与引用版本不同，数值按阅读卡明确的版本解释。</p>
+<h2 id="1-要解决什么">1. 要解决什么</h2>
+<p>给少步flow动作生成提供可计算的训练概率与探索机制，用在线RL更新连续动作专家。</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>Flow-Noise在速度场的一步更新均值附近加入可学习标准差的高斯，记录随机路径并计算转移密度；Flow-SDE修改漂移与噪声时间表，将去噪和环境组织成两层MDP，再用混合采样降低重算。它们针对的是可用似然接口与训练成本；固定初始噪声后ODE确定，不表示整个flow策略没有随机性。</p>
+<p>RL阶段冻结VLM，主要更新约300M动作专家与价值头，Flow-Noise另训噪声网络；不是33亿全参PPO。路径联合密度不是最终动作边缘密度；时间方向、sum/mean缩放、chunk奖励和折扣要与实现一致。<a href="https://arxiv.org/html/2510.25889v3">v3 §4、附录B.2</a></p>
+<h2 id="3-数据观察与动作">3. 数据、观察与动作</h2>
+<p>少量任务示范SFT起点后在线交互，LIBERO与ManiSkill按不同配置；不是零示范或无交互学习。</p>
+<h2 id="4-更新谁训练与工程成本">4. 更新谁、训练与工程成本</h2>
+<p>在线PPO/GAE；大规模并行仿真。Flow-Noise训练后移除额外噪声网络，Flow-SDE涉及采样过程适配。</p>
+<h2 id="5-结果与对照条件">5. 结果与对照条件</h2>
+<p>v3表3 π0.5 LIBERO 77.1→98.3%(Noise)/97.9%(SDE)，Long43.9→94.0/93.0%。v3表4 π0 ManiSkill38.4→77.8/78.8，不能混用v1摘要41.6→85.7。有限sim-to-real案例不等于全面真机在线验证。</p>
+<h2 id="6-结论边界与失败条件">6. 结论边界与失败条件</h2>
+<p>样本效率和仿真依赖；离散近似、噪声强度和训练部署差异。论文/实现时间约定需读清，不能照抄SDE公式。</p>
+<h2 id="7-代码与当前入口">7. 代码与当前入口</h2>
+<p>https://github.com/RLinf/RLinf ，已有对应模型/采样训练代码。课件基于特定commit；本轮核方法、版本和入口，未执行模型。</p>
+<h2 id="8-针对你的最小实验">8. 针对你的最小实验</h2>
+<p>固定π0/π0.5 SFT、环境步与评价种子，先核采样和logprob重算一致，再比较Noise/SDE及噪声系数。单列随机探索初始性能下降、训练耗时和最终确定性部署成功率，保持物理时间折扣一致。</p>
+<h2 id="9-精读定位">9. 精读定位</h2>
+<p>arXiv v3 §3.2—4、表3/4、附录B.2/C/E.2；本章§6。</p>
+<p>实验条目是本报告建议，不代表已经运行训练、代码或真机。</p></main></body></html>

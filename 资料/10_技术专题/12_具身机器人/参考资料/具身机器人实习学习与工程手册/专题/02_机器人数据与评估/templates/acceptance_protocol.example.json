@@ -1,0 +1,30 @@
+{
+  "synthetic_example": true,
+  "protocol_version": "example-v0",
+  "task_card_version": null,
+  "frozen_checkpoint": null,
+  "training_recipe_commit": null,
+  "dataset_release_hash": null,
+  "independent_split_registry": null,
+  "trial_plan": {
+    "training_seeds": [],
+    "evaluation_trials": null,
+    "object_batches": [],
+    "initial_conditions": null,
+    "shift_or_duration_design": null,
+    "retry_limit": null
+  },
+  "metrics": [
+    "success_count_and_total",
+    "all_attempt_wall_clock",
+    "product_quality_pass",
+    "intervention_count_and_minutes",
+    "recovery_result",
+    "failure_taxonomy",
+    "prior_task_regressions"
+  ],
+  "exclusion_and_stop_rules": null,
+  "external_process_evidence": null,
+  "pass_thresholds": null,
+  "signed_off_by": null
+}

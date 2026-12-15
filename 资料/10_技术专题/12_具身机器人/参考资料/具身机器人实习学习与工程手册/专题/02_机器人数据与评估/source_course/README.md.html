@@ -1,0 +1,329 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>README</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-33-期-具身智能基础二">第 33 期 · 具身智能基础（二）</h1>
+<p><strong>视频标题</strong>：具身智能数据集，一次讲清楚：从 DROID、OXE 到 AgiBot、LIBERO</p>
+<p>训练一个机器人，到底需要什么样的数据？第 2–10 页先把基础概念讲清楚：本体、观测、状态、动作、episode、遥操作示教和 play data 分别是什么，一次操作怎样记录成一条数据，数据集、评测基准、成功率这些词在实验里怎么读。然后按三类过一遍常用数据：<strong>真实机器人数据</strong>（BridgeData V2、DROID、OXE 和 OpenVLA 实际用的 27 项配方、ALOHA / UMI 两种采集方式、AgiBot World、RoboMIND、RH20T，再加 2026 年新出的 MolmoAct2 双臂 YAM、AgiBot World 2026、Unitree 全身 WBT、HABIT、ABC-130K，每个两页、一段官方视频）；<strong>仿真示教与评测基准</strong>（robomimic、LIBERO、CALVIN、MimicGen、RoboCasa365、RoboTwin 2.0、InternData-A1 等）；<strong>人类操作与导航资源</strong>（Ego4D、EgoDex、EgoScale、R2R、HM3D）。每项尽量说清本体、采集方式、数据类型、规模、场景任务、发表信息和开放下载情况，最后一页讲怎样按学习目标选数据。<strong>这期讲到的 30 个数据集的论文、项目页、下载入口和许可，全部列在下面的表里。</strong></p>
+<blockquote>
+<p>deck 封面和每页左上角写的「第 31 期」是我本地的编号；仓库按主线期数算第 33 期（上一期「具身智能仿真」是第 32 期）。</p>
+</blockquote>
+<h2 id="这期讲到的数据集链接一览">这期讲到的数据集：链接一览</h2>
+<p>每一行：论文（arXiv 链接，括号里是正式发表去向）、项目页 / 数据下载 / 代码、官方标注的开放情况。页码是 <code>slides/deck.html</code> 的页码。
+开放情况是 2026-10-01 核到的官方说明：<strong>代码、数据、权重的许可分别看</strong>，带申请的入口是否批准以提供方为准，许可名只是官方标注，不代替具体使用场景的判断。
+每项的本体、数据形式、规模和场景见 <code>notes/数据集基本情况速查.md</code>；谁在用、榜上到什么程度见 <code>notes/使用现状与开放状态.md</code>。</p>
+<h3 id="真实机器人数据与采集系统第-1137-页">真实机器人数据与采集系统（第 11–37 页）</h3>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>页</th>
+<th>论文</th>
+<th>项目 · 数据 · 代码</th>
+<th>开放情况（官方标注）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BridgeData V2</strong></td>
+<td>11–14</td>
+<td><a href="https://arxiv.org/abs/2308.12952">arXiv:2308.12952</a>（CoRL 2023）</td>
+<td><a href="https://rail-berkeley.github.io/bridgedata/">项目与数据</a> · <a href="https://github.com/rail-berkeley/bridge_data_v2">训练代码</a></td>
+<td>数据、代码、权重公开；数据 CC BY 4.0</td>
+</tr>
+<tr>
+<td><strong>DROID</strong></td>
+<td>15–19</td>
+<td><a href="https://arxiv.org/abs/2403.12945">arXiv:2403.12945</a>（RSS 2024）</td>
+<td><a href="https://droid-dataset.github.io/">项目</a> · <a href="https://droid-dataset.github.io/droid/the-droid-dataset">数据说明（RLDS / 原始包 / 100 条调试包）</a> · <a href="https://github.com/droid-dataset/droid">采集代码</a> · <a href="https://github.com/Physical-Intelligence/openpi">openpi 里的 DROID 策略</a></td>
+<td>数据和采集代码公开；数据许可本轮未独立确认</td>
+</tr>
+<tr>
+<td><strong>Open X-Embodiment（OXE）</strong></td>
+<td>20–25</td>
+<td><a href="https://arxiv.org/abs/2310.08864">arXiv:2310.08864</a>（ICRA 2024）</td>
+<td><a href="https://robotics-transformer-x.github.io/">项目</a> · <a href="https://github.com/google-deepmind/open_x_embodiment">代码与数据读取</a> · <a href="https://docs.google.com/spreadsheets/d/1rPBD77tk60AEIGZrGSODwyyzs5FgCU9Uz3h-3_t2A9g/edit">官方数据目录（72 项）</a></td>
+<td>索引和读取代码公开；各子集的许可和下载条件分别看（见 <code>notes/OXE子集与OpenVLA配方.md</code>）</td>
+</tr>
+<tr>
+<td><strong>OpenVLA 的 OXE 配方 / Octo</strong></td>
+<td>24</td>
+<td><a href="https://arxiv.org/abs/2406.09246">arXiv:2406.09246</a></td>
+<td><a href="https://github.com/openvla/openvla">OpenVLA 代码</a> · <a href="https://github.com/openvla/openvla/blob/main/prismatic/vla/datasets/rlds/oxe/configs.py">数据配置 configs.py</a> · <a href="https://github.com/openvla/openvla/blob/main/prismatic/vla/datasets/rlds/oxe/mixtures.py">采样配方 mixtures.py</a> · <a href="https://github.com/octo-models/octo">Octo（约 800k 条混合）</a></td>
+<td>两个用 OXE 子集训练的模型，不是数据集</td>
+</tr>
+<tr>
+<td><strong>ALOHA / ACT</strong></td>
+<td>26</td>
+<td><a href="https://arxiv.org/abs/2304.13705">arXiv:2304.13705</a>（RSS 2023）</td>
+<td><a href="https://tonyzhaozh.github.io/aloha/">项目</a> · <a href="https://github.com/tonyzhaozh/act">ACT 代码</a></td>
+<td>硬件资料和代码公开；真机示教按任务和具体发布包查</td>
+</tr>
+<tr>
+<td><strong>UMI</strong></td>
+<td>26–28</td>
+<td><a href="https://arxiv.org/abs/2402.10329">arXiv:2402.10329</a>（RSS 2024）</td>
+<td><a href="https://umi-gripper.github.io/">项目</a> · <a href="https://github.com/real-stanford/universal_manipulation_interface">代码与杯子实验数据</a></td>
+<td>处理 / 训练 / 部署代码公开（MIT），数据按发布说明</td>
+</tr>
+<tr>
+<td><strong>FastUMI</strong></td>
+<td>26–28</td>
+<td><a href="https://arxiv.org/abs/2409.19499">arXiv:2409.19499</a></td>
+<td><a href="https://github.com/zxzm-zak/FastUMI_Data">数据仓库</a> · <a href="https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI-Data">HF 数据</a></td>
+<td>采集代码、数据和转换工具公开；各版本分开看</td>
+</tr>
+<tr>
+<td><strong>AgiBot World（Colosseo）</strong></td>
+<td>29–32</td>
+<td><a href="https://arxiv.org/abs/2503.06669">arXiv:2503.06669</a>（IROS 2025）</td>
+<td><a href="https://github.com/OpenDriveLab/AgiBot-World">代码 / 数据 / 模型入口</a> · <a href="https://huggingface.co/datasets/agibot-world/AgiBotWorld-Alpha">HF Alpha</a> · <a href="https://huggingface.co/datasets/agibot-world/AgiBotWorld-Beta">HF Beta</a></td>
+<td>Alpha / Beta 和 GO-1 公开；CC BY-NC-SA 4.0</td>
+</tr>
+<tr>
+<td><strong>RoboMIND</strong></td>
+<td>33–35</td>
+<td><a href="https://arxiv.org/abs/2412.13877">arXiv:2412.13877</a>（RSS 2025）</td>
+<td><a href="https://x-humanoid-robomind.github.io/">项目</a> · <a href="https://huggingface.co/datasets/x-humanoid-robomind/RoboMIND">数据卡</a> · <a href="https://github.com/x-humanoid-robomind/x-humanoid-training-toolchain/">训练工具链</a></td>
+<td>HF gated（登录接受条件）；数据卡标 Apache 2.0</td>
+</tr>
+<tr>
+<td><strong>RH20T</strong></td>
+<td>36</td>
+<td><a href="https://arxiv.org/abs/2307.00595">arXiv:2307.00595</a>（ICRA 2024）</td>
+<td><a href="https://rh20t.github.io/">官方数据与许可</a> · <a href="https://github.com/rh20t/rh20t_api">数据 API</a></td>
+<td>数据和 API 公开；RH20T-C CC BY-SA 4.0，RH20T-NC CC BY-NC 4.0</td>
+</tr>
+<tr>
+<td><strong>Galaxea Open-World</strong></td>
+<td>37</td>
+<td><a href="https://arxiv.org/abs/2509.00576">arXiv:2509.00576</a></td>
+<td><a href="https://huggingface.co/datasets/OpenGalaxea/Galaxea-Open-World-Dataset">数据卡</a> · <a href="https://opengalaxea.github.io/G0/">G0 项目</a></td>
+<td>HF gated；数据 CC BY-NC-SA 4.0</td>
+</tr>
+<tr>
+<td><strong>RoboCOIN</strong></td>
+<td>37</td>
+<td><a href="https://arxiv.org/abs/2511.17441">arXiv:2511.17441</a></td>
+<td><a href="https://huggingface.co/RoboCOIN">官方数据组织</a> · <a href="https://github.com/FlagOpen/RoboCOIN-DataManager">申请与 DataManager</a> · <a href="https://github.com/FlagOpen/CoRobot">CoRobot</a></td>
+<td>数据需填表申请；工具和 LeRobot 接口公开</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2026-年的新真机数据第-3847-页每项两页一段官方视频">2026 年的新真机数据（第 38–47 页，每项两页、一段官方视频）</h3>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>页</th>
+<th>论文</th>
+<th>项目 · 数据 · 代码</th>
+<th>开放情况（官方标注）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MolmoAct2-BimanualYAM</strong></td>
+<td>38–39</td>
+<td><a href="https://arxiv.org/abs/2605.02881">arXiv:2605.02881</a></td>
+<td><a href="https://huggingface.co/datasets/allenai/MolmoAct2-BimanualYAM-Dataset">数据卡</a> · <a href="https://github.com/allenai/molmoact2">代码</a> · <a href="https://allenai.org/blog/molmoact2">官方博客</a></td>
+<td>Apache 2.0，非 gated</td>
+</tr>
+<tr>
+<td><strong>AgiBot World 2026</strong></td>
+<td>40–41</td>
+<td>官方数据发布，无独立论文</td>
+<td><a href="https://huggingface.co/datasets/agibot-world/AgiBotWorld2026">数据卡</a> · <a href="https://agibot-world.com/">官网</a> · <a href="https://www.agibot.com.cn/article/315/detail/148.html">发布公告</a></td>
+<td>CC BY-NC-SA 4.0，非 gated</td>
+</tr>
+<tr>
+<td><strong>Unitree UnifoLM-WBT</strong></td>
+<td>42–43</td>
+<td>官方数据发布，无独立论文</td>
+<td><a href="https://huggingface.co/collections/unitreerobotics/unifolm-wbt-dataset">数据集合</a> · <a href="https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Collect_Plates_Into_Dishwasher">本期用的任务包（洗碗机）</a> · <a href="https://www.youtube.com/watch?v=pN_bj5-QyW8">官方视频</a></td>
+<td>所选任务包 Apache 2.0，非 gated</td>
+</tr>
+<tr>
+<td><strong>HABIT</strong></td>
+<td>44–45</td>
+<td><a href="https://arxiv.org/abs/2606.31682">arXiv:2606.31682</a></td>
+<td><a href="https://huggingface.co/datasets/configinc/HABIT">数据卡</a> · <a href="https://habit-dataset.github.io/">项目</a></td>
+<td>CC BY 4.0，非 gated</td>
+</tr>
+<tr>
+<td><strong>ABC-130K</strong></td>
+<td>46–47</td>
+<td><a href="https://arxiv.org/abs/2606.27375">arXiv:2606.27375</a></td>
+<td><a href="https://huggingface.co/datasets/XDOF/ABC-130k">数据卡</a> · <a href="https://abc.bot/">项目</a> · <a href="https://github.com/amazon-far/abc">代码（含 prepare.py）</a> · <a href="https://abc-data.timehorizons.org/dataset/dataset_preview/bottles_in_bin_real.tar">真机示例包 bottles_in_bin</a></td>
+<td>Apache 2.0；全量 gated，需登录接受条件</td>
+</tr>
+</tbody>
+</table>
+<h3 id="仿真示教生成系统与评测基准第-4869-页">仿真示教、生成系统与评测基准（第 48–69 页）</h3>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>页</th>
+<th>论文</th>
+<th>项目 · 数据 · 代码</th>
+<th>开放情况（官方标注）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>robomimic</strong></td>
+<td>48–50</td>
+<td><a href="https://arxiv.org/abs/2108.03298">arXiv:2108.03298</a>（CoRL 2021）</td>
+<td><a href="https://github.com/ARISE-Initiative/robomimic">代码</a> · <a href="https://robomimic.github.io/docs/v0.4/datasets/robomimic_v0.1.html">历史数据说明（PH / MH / MG）</a></td>
+<td>代码、历史数据和部分预训练资源公开</td>
+</tr>
+<tr>
+<td><strong>LIBERO</strong></td>
+<td>51–54</td>
+<td><a href="https://arxiv.org/abs/2306.03310">arXiv:2306.03310</a>（NeurIPS 2023 D&amp;B）</td>
+<td><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">代码与示教</a> · <a href="https://github.com/openvla/openvla">OpenVLA 的四套评测</a> · <a href="https://github.com/Physical-Intelligence/openpi">openpi 的 LIBERO 权重</a></td>
+<td>环境 MIT；示教 CC BY 4.0</td>
+</tr>
+<tr>
+<td><strong>CALVIN</strong></td>
+<td>55–57</td>
+<td><a href="https://arxiv.org/abs/2112.03227">arXiv:2112.03227</a>（RA-L 2022）</td>
+<td><a href="http://calvin.cs.uni-freiburg.de/">项目</a> · <a href="https://github.com/mees/calvin">代码与数据</a></td>
+<td>数据、环境、评测公开</td>
+</tr>
+<tr>
+<td><strong>MimicGen</strong></td>
+<td>58–59</td>
+<td><a href="https://arxiv.org/abs/2310.17596">arXiv:2310.17596</a>（CoRL 2023）</td>
+<td><a href="https://github.com/NVlabs/mimicgen">代码</a> · <a href="https://mimicgen.github.io/docs/datasets/mimicgen_corl_2023.html">CoRL 2023 数据包</a></td>
+<td>生成系统和数据包公开</td>
+</tr>
+<tr>
+<td><strong>RoboCasa365</strong></td>
+<td>60–63</td>
+<td><a href="https://arxiv.org/abs/2603.04356">arXiv:2603.04356</a>（ICLR 2026）</td>
+<td><a href="https://robocasa.ai/">项目</a> · <a href="https://github.com/robocasa/robocasa">代码</a> · <a href="https://robocasa.ai/leaderboard.html">排行榜</a></td>
+<td>代码 MIT；资产与数据 CC BY 4.0</td>
+</tr>
+<tr>
+<td><strong>RoboTwin 2.0</strong></td>
+<td>64–67</td>
+<td><a href="https://arxiv.org/abs/2506.18088">arXiv:2506.18088</a>（ICML 2026，依官方标注）</td>
+<td><a href="https://robotwin-platform.github.io/">项目</a> · <a href="https://github.com/RoboTwin-Platform/RoboTwin">代码</a> · <a href="https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/tree/main/dataset">预采集数据</a> · <a href="https://robotwin-platform.github.io/leaderboard">排行榜</a></td>
+<td>环境、生成器、评测和预采集数据公开</td>
+</tr>
+<tr>
+<td><strong>InternData-A1</strong></td>
+<td>68</td>
+<td><a href="https://arxiv.org/abs/2511.16651">arXiv:2511.16651</a>（CVPR 2026）</td>
+<td><a href="https://internrobotics.github.io/interndata-a1.github.io/">项目</a> · <a href="https://huggingface.co/datasets/InternRobotics/InternData-A1">数据卡</a> · <a href="https://huggingface.co/InternRobotics/InternVLA-A1-3B">InternVLA-A1 模型卡</a></td>
+<td>HF gated；统一许可和完整生成流水线本轮未核实</td>
+</tr>
+<tr>
+<td><strong>SynGrasp-1B / GraspVLA</strong></td>
+<td>69</td>
+<td><a href="https://arxiv.org/abs/2505.03233">arXiv:2505.03233</a>（CoRL 2025）</td>
+<td><a href="https://github.com/PKU-EPIC/GraspVLA">代码</a> · <a href="https://huggingface.co/datasets/vegebirrd/SynGrasp-1B">数据</a></td>
+<td>代码、权重、数据入口公开；代码仓库有 CC BY-NC 4.0 提示，数据许可字段未明确</td>
+</tr>
+<tr>
+<td><strong>MolmoBot-Data</strong></td>
+<td>69</td>
+<td><a href="https://arxiv.org/abs/2603.16861">arXiv:2603.16861</a></td>
+<td><a href="https://huggingface.co/datasets/allenai/MolmoBot-Data">数据卡</a> · <a href="https://github.com/allenai/MolmoBot">模型与训练</a> · <a href="https://github.com/allenai/molmospaces">MolmoSpaces 生成工具</a></td>
+<td>数据 ODC-By；代码、生成工具、模型公开</td>
+</tr>
+</tbody>
+</table>
+<h3 id="人类视频动作与导航第-7075-页">人类视频、动作与导航（第 70–75 页）</h3>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>页</th>
+<th>论文</th>
+<th>项目 · 数据 · 代码</th>
+<th>开放情况（官方标注）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ego4D</strong></td>
+<td>70</td>
+<td><a href="https://arxiv.org/abs/2110.07058">arXiv:2110.07058</a>（CVPR 2022）</td>
+<td><a href="https://ego4d-data.org/docs/start-here/">下载与协议</a> · <a href="https://ego4d-data.org/docs/benchmarks/overview/">各基准</a></td>
+<td>工具公开；视频和标注需接受协议、取得凭证</td>
+</tr>
+<tr>
+<td><strong>EgoDex</strong></td>
+<td>71–73</td>
+<td><a href="https://arxiv.org/abs/2505.11709">arXiv:2505.11709</a>（ICLR 2026）</td>
+<td><a href="https://github.com/apple-aiml-research/ml-egodex">数据、许可与后续使用列表</a></td>
+<td>数据 CC BY-NC-ND；脚本公开</td>
+</tr>
+<tr>
+<td><strong>EgoScale</strong></td>
+<td>74</td>
+<td><a href="https://arxiv.org/abs/2602.16710">arXiv:2602.16710</a></td>
+<td><a href="https://research.nvidia.com/labs/gear/egoscale/">NVIDIA 项目页</a></td>
+<td>论文和项目页公开；全量语料未见下载入口</td>
+</tr>
+<tr>
+<td><strong>R2R（Room-to-Room）</strong></td>
+<td>75</td>
+<td><a href="https://arxiv.org/abs/1711.07280">arXiv:1711.07280</a>（CVPR 2018）</td>
+<td><a href="https://github.com/peteanderson80/Matterport3DSimulator">模拟器与数据</a></td>
+<td>任务和代码公开；Matterport3D 场景另需协议</td>
+</tr>
+<tr>
+<td><strong>HM3D</strong></td>
+<td>75</td>
+<td><a href="https://arxiv.org/abs/2109.08238">arXiv:2109.08238</a>（NeurIPS 2021 D&amp;B）</td>
+<td><a href="https://aihabitat.org/datasets/hm3d/">数据入口</a> · <a href="https://github.com/facebookresearch/habitat-matterport3d-dataset">仓库与说明</a></td>
+<td>学术非商业访问；模拟器许可不代替场景条款</td>
+</tr>
+</tbody>
+</table>
+<h3 id="数据格式第-10-页">数据格式（第 10 页）</h3>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>页</th>
+<th>论文</th>
+<th>项目 · 数据 · 代码</th>
+<th>开放情况（官方标注）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RLDS</strong></td>
+<td>10</td>
+<td>—</td>
+<td><a href="https://github.com/google-research/rlds">官方说明</a></td>
+<td>OXE、DROID、Bridge 等用的 episode / step 组织方式</td>
+</tr>
+<tr>
+<td><strong>LeRobotDataset v3</strong></td>
+<td>10</td>
+<td>—</td>
+<td><a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3">官方文档</a></td>
+<td>MolmoAct2、AgiBot 2026、Unitree、HABIT、InternData-A1 等用的格式</td>
+</tr>
+</tbody>
+</table>
+<h2 id="笔记">笔记</h2>
+<p>这期没有单篇论文的调研笔记，<code>notes/</code> 里是六份整理：</p>
+<ul>
+<li><a href="notes/%E6%95%B0%E6%8D%AE%E9%9B%86%E5%9F%BA%E6%9C%AC%E6%83%85%E5%86%B5%E9%80%9F%E6%9F%A5.md.html"><code>notes/数据集基本情况速查.md</code></a>：25 个资源一张表：本体 / 采集对象、记录的内容与容器格式、场景、开放情况</li>
+<li><a href="notes/%E4%BD%BF%E7%94%A8%E7%8E%B0%E7%8A%B6%E4%B8%8E%E5%BC%80%E6%94%BE%E7%8A%B6%E6%80%81.md.html"><code>notes/使用现状与开放状态.md</code></a>：每个资源现在谁在用、榜上到什么程度、代码 / 数据 / 权重分别开放到哪一步、许可和访问条件，每条带第一手来源链接；最后是视频里引用的那几个成绩必须一起说的条件（2026-10-01 核）</li>
+<li><a href="notes/2026%E6%96%B0%E7%9C%9F%E6%9C%BA%E6%95%B0%E6%8D%AE%E6%A0%B8%E5%AF%B9.md.html"><code>notes/2026新真机数据核对.md</code></a>：MolmoAct2-BimanualYAM、AgiBot World 2026、Unitree WBT、HABIT、ABC-130K 五项的来源、规模口径、许可、下载实测到哪一层，和八个容易说错的地方</li>
+<li><a href="notes/OXE%E5%AD%90%E9%9B%86%E4%B8%8EOpenVLA%E9%85%8D%E6%96%B9.md.html"><code>notes/OXE子集与OpenVLA配方.md</code></a>：OXE 官方目录 72 项的完整索引（本体、采集形式、场景、RLDS 注册名）和 OpenVLA 论文的 27 项采样权重</li>
+<li><a href="notes/%E5%8F%91%E8%A1%A8%E4%BF%A1%E6%81%AF%E4%B8%8E%E9%80%89%E6%9D%90%E4%BE%9D%E6%8D%AE.md.html"><code>notes/发表信息与选材依据.md</code></a>：每个资源的首次公开年份、正式发表去向、代表机构和证据链接；为什么详讲这些、容易误报的版本差异</li>
+<li><a href="notes/%E6%8A%80%E6%9C%AF%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5.md.html"><code>notes/技术事实核查.md</code></a>：视频里每个数字的原文定位和限定条件（论文页码、图表号、实验设置），核查时用的论文版本，论文插图的出处表。表里的页码是 62 页版的，后来基础概念部分重做成 77 页，现行页码见 <code>slides/使用说明.md</code></li>
+</ul>
+<h2 id="slides">Slides</h2>
+<ul>
+<li><a href="slides/deck.html"><code>slides/deck.html</code></a>：视频里用的 PPT，HTML 格式，下载后用 Chrome 打开即可，方向键翻页（快捷键和每页讲什么见 <a href="slides/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md.html"><code>slides/使用说明.md</code></a>）</li>
+<li><a href="slides/%E9%A2%84%E8%A7%88-%E5%85%A8%E9%83%A8%E9%A1%B5%E9%9D%A2.png"><code>slides/预览-全部页面.png</code></a>：全部页面缩略图，不想下载时先看这张</li>
+</ul>
+<blockquote>
+<p>这期 deck 里有 13 段视频（第 12、16、23、27、34、39、41、43、45、47、61、65 页，第 34 页两段），全是各数据集官方项目页 / 数据卡上的原视频，<code>deck.html</code> 在线加载，<strong>看那几页需要联网</strong>；每段的封面帧放在 <code>slides/media/video-posters/</code>，离线也能看到第一帧。每段视频的来源、类型和时长见 <code>slides/使用说明.md</code> 末尾的表。</p>
+</blockquote></main></body></html>

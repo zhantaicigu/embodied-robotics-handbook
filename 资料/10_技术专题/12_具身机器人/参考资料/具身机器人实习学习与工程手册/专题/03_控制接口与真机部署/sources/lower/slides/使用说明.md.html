@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>使用说明</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-50-期-deck-说明真机部署方法总结下训练前和数据侧">第 50 期 deck 说明｜真机部署方法总结（下）：训练前和数据侧</h1>
+<p>视频里用的 PPT，单文件 HTML，Chrome 打开即可。分 4 段、13 招，全是开训之前和数据这一侧要定下来的事：动作怎么写（相对动作、分位数归一化、夹爪单独处理、滑窗平均）、模型看什么（少喂本体状态、腕部广角相机、部署时修图）、整理数据（延迟匹配、去静止帧、好示范的八条标准、只留好的示范和 CUPID）、偏了怎么补（HG-DAgger、RaC、CR-DAgger）。每页右上角是出处（论文 · 机构 · 会议年份），底下的「谁在用」卡用四个点表示这招现在的普及程度：标配 · 主流 · 少数在用 · 还在论文里。</p>
+<h2 id="怎么翻">怎么翻</h2>
+<ul>
+<li><code>→</code> / 空格下一页，<code>←</code> 上一页，<code>F</code> 全屏，左上角 <code>☰</code> 展开页面列表；地址栏加 <code>#10</code> 直接开第 10 页</li>
+<li>分步页（第 2、5、6、7、8、11、12、14、17、19、20、21、24、25、26 页）：在这一页按 <code>G</code> 或 <code>J</code> 走一步，<code>K</code> 退一步；没讲到的部分先淡显</li>
+</ul>
+<h2 id="页码表">页码表</h2>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>段</th>
+<th>这页讲什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>00 开场</td>
+<td>封面：50 下</td>
+</tr>
+<tr>
+<td>2</td>
+<td>00 开场</td>
+<td>背景：一条训练样本</td>
+</tr>
+<tr>
+<td>3</td>
+<td>01 动作怎么写</td>
+<td>引导：动作怎么写</td>
+</tr>
+<tr>
+<td>4</td>
+<td>01 动作怎么写</td>
+<td>相对动作：是什么</td>
+</tr>
+<tr>
+<td>5</td>
+<td>01 动作怎么写</td>
+<td>相对动作：怎么做（分步）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>01 动作怎么写</td>
+<td>分位数归一化（分步）</td>
+</tr>
+<tr>
+<td>7</td>
+<td>01 动作怎么写</td>
+<td>夹爪单独处理（分步）</td>
+</tr>
+<tr>
+<td>8</td>
+<td>01 动作怎么写</td>
+<td>滑窗平均（分步）</td>
+</tr>
+<tr>
+<td>9</td>
+<td>02 模型看什么</td>
+<td>引导：模型看什么</td>
+</tr>
+<tr>
+<td>10</td>
+<td>02 模型看什么</td>
+<td>少喂本体状态：是什么</td>
+</tr>
+<tr>
+<td>11</td>
+<td>02 模型看什么</td>
+<td>少喂本体状态：怎么做（分步）</td>
+</tr>
+<tr>
+<td>12</td>
+<td>02 模型看什么</td>
+<td>腕部广角相机（分步）</td>
+</tr>
+<tr>
+<td>13</td>
+<td>02 模型看什么</td>
+<td>部署时修图：是什么</td>
+</tr>
+<tr>
+<td>14</td>
+<td>02 模型看什么</td>
+<td>部署时修图：怎么做（分步）</td>
+</tr>
+<tr>
+<td>15</td>
+<td>03 整理数据</td>
+<td>引导：整理数据</td>
+</tr>
+<tr>
+<td>16</td>
+<td>03 整理数据</td>
+<td>延迟匹配：是什么</td>
+</tr>
+<tr>
+<td>17</td>
+<td>03 整理数据</td>
+<td>延迟匹配：怎么做（分步）</td>
+</tr>
+<tr>
+<td>18</td>
+<td>03 整理数据</td>
+<td>去静止帧：是什么</td>
+</tr>
+<tr>
+<td>19</td>
+<td>03 整理数据</td>
+<td>去静止帧：怎么做（分步）</td>
+</tr>
+<tr>
+<td>20</td>
+<td>03 整理数据</td>
+<td>什么样的示范算好（分步）</td>
+</tr>
+<tr>
+<td>21</td>
+<td>03 整理数据</td>
+<td>只留好的示范（分步）</td>
+</tr>
+<tr>
+<td>22</td>
+<td>04 偏了怎么补</td>
+<td>引导：偏了怎么补</td>
+</tr>
+<tr>
+<td>23</td>
+<td>04 偏了怎么补</td>
+<td>HG-DAgger：是什么</td>
+</tr>
+<tr>
+<td>24</td>
+<td>04 偏了怎么补</td>
+<td>HG-DAgger：怎么做（分步）</td>
+</tr>
+<tr>
+<td>25</td>
+<td>04 偏了怎么补</td>
+<td>RaC：先退回、再纠正（分步）</td>
+</tr>
+<tr>
+<td>26</td>
+<td>04 偏了怎么补</td>
+<td>CR-DAgger：推一把，只训残差（分步）</td>
+</tr>
+<tr>
+<td>27</td>
+<td>05 收尾</td>
+<td>收尾：训练前的清单</td>
+</tr>
+</tbody>
+</table>
+<h2 id="素材">素材</h2>
+<ul>
+<li>视频页（第 10、13、16、23、25、26 页）：仓库里不放视频文件，换成了片段的一帧。原片在 State-free Policy、BYOVLA、UMI、RaC、CR-DAgger 的项目页和 DAgger 作者的马里奥演示视频，链接在这期的 README。</li>
+<li>第 6、18、19 页的分布图和条带用的是公开数据集的真实数据（LeRobot 上的 ALOHA <code>aloha_static_cups_open</code>、DROID 官方 100 条样本）；其余自绘图里标「示意」的数是编的，用来一步步算给你看。</li>
+<li>论文插图和截图版权归原作者。</li>
+</ul></main></body></html>

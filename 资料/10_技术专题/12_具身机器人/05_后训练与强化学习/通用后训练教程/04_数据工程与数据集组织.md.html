@@ -1,0 +1,156 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>04_数据工程与数据集组织</title><link rel="stylesheet" href="../../../../../assets/site.css"></head><body><nav><a href="../../../../../index.html">具身机器人学习资料</a><a href="../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="04数据工程与数据集组织">04｜数据工程与数据集组织</h1>
+<h2 id="1-episodeframestep-和-task">1. Episode、Frame、Step 和 Task</h2>
+<ul>
+<li><strong>Task：</strong> 任务定义，例如抓取、放置、开门、装配或双臂协作。</li>
+<li><strong>Episode：</strong> 一次相对完整的任务执行过程。</li>
+<li><strong>Frame：</strong> 图像或视频中的一个时间采样。</li>
+<li><strong>Step：</strong> 与状态、动作或控制更新对应的时间步。它不一定与相机帧一一对应。</li>
+<li><strong>Feature：</strong> 图像、状态、动作、时间戳、语言等字段。</li>
+</ul>
+<p>Episode 数、Frame 数和控制 Step 数不是同一个统计口径。不能把数百万帧直接说成数百万条独立示教。</p>
+<h2 id="2-lerobot-数据组织">2. LeRobot 数据组织</h2>
+<p>LingBot-VLA 2.0 的公开下游数据说明通过 LeRobotDataset 读取数据，并说明支持 LeRobot v2.1 与 v3.0 数据布局。训练前仍要检查当前环境中安装的 LeRobot 版本和具体数据集兼容性。</p>
+<p>常见内容包括：</p>
+<ul>
+<li><code>data</code>：分块保存的状态、动作和元数据；</li>
+<li><code>videos</code>：相机视频；</li>
+<li><code>meta</code>：任务、Episode、Feature 和统计信息；</li>
+<li><code>info</code>：数据集版本、频率、Feature 结构等。</li>
+</ul>
+<p>实际目录结构以 LeRobot 对应版本和数据集为准。</p>
+<h2 id="3-单数据集与多数据集">3. 单数据集与多数据集</h2>
+<p>LingBot-VLA 2.0 当前公开说明支持两种组织方式：</p>
+<h3 id="单数据集">单数据集</h3>
+<p>通过 <code>data.data_name</code> 指定对应的 robot config 名称，通过 <code>data.train_path</code> 指向本地数据目录或数据集 ID。</p>
+<h3 id="多数据集">多数据集</h3>
+<p>将 <code>data.data_name</code> 设置为 <code>multi</code>，并让 <code>data.train_path</code> 指向一个文本清单。清单中每个非空行包含：</p>
+<pre><code class="language-text">&lt;robot_config_name&gt; &lt;lerobot_repo_or_local_path&gt;
+</code></pre>
+<p>例如：</p>
+<pre><code class="language-text">robot_a /datasets/task_a
+robot_a /datasets/task_b
+robot_b /datasets/task_c
+</code></pre>
+<p>每个数据集使用对应的机器人配置。官方实现会在运行时为清单中的数据集建立数据集对象，不要求先把所有数据物理合并成一个目录。</p>
+<p>注意：运行时可以组合数据集，不代表数据语义天然兼容。不同本体、相机、单位和动作定义仍必须先审核。</p>
+<h2 id="4-数据划分">4. 数据划分</h2>
+<table>
+<thead>
+<tr>
+<th>集合</th>
+<th>用途</th>
+<th>是否参与梯度更新</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train</td>
+<td>参数学习</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>选择 Checkpoint、监测过拟合和调参</td>
+<td>否</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>最终独立评估</td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+<p>推荐按 Episode、采集批次、场景或对象实例进行分组划分。不要把同一条轨迹的相邻帧随机分到 Train 和 Test，否则会产生严重的数据泄漏。</p>
+<p>若目标是测试未见场景泛化，应专门保留未见过的布局、物体实例、位置范围或环境条件。</p>
+<h2 id="5-数据清单与元数据">5. 数据清单与元数据</h2>
+<p>建议每条 Episode 记录：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>示例/说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>episode_id</td>
+<td>唯一 ID</td>
+</tr>
+<tr>
+<td>task_id</td>
+<td>对应任务</td>
+</tr>
+<tr>
+<td>source_dataset</td>
+<td>原始数据集</td>
+</tr>
+<tr>
+<td>robot_config</td>
+<td>本体配置名称与版本</td>
+</tr>
+<tr>
+<td>camera_config</td>
+<td>相机配置版本</td>
+</tr>
+<tr>
+<td>collection_batch</td>
+<td>采集批次</td>
+</tr>
+<tr>
+<td>success_label</td>
+<td>success / failure / partial / unknown</td>
+</tr>
+<tr>
+<td>scene_id</td>
+<td>场景 ID</td>
+</tr>
+<tr>
+<td>object_instance</td>
+<td>物体实例</td>
+</tr>
+<tr>
+<td>calibration_version</td>
+<td>标定版本</td>
+</tr>
+<tr>
+<td>split</td>
+<td>train / val / test</td>
+</tr>
+<tr>
+<td>quality_status</td>
+<td>pass / review / reject</td>
+</tr>
+<tr>
+<td>file_hash</td>
+<td>数据文件校验值</td>
+</tr>
+</tbody>
+</table>
+<p>未知信息标记为 <code>UNKNOWN</code>，不要根据目录名称或记忆猜测。</p>
+<h2 id="6-数据混合与采样">6. 数据混合与采样</h2>
+<p>混合数据时要检查：</p>
+<ul>
+<li>每个数据源的 Episode 数和有效时长；</li>
+<li>各任务的采样比例；</li>
+<li>每个本体在训练 Batch 中的比例；</li>
+<li>不同数据源是否存在重复轨迹；</li>
+<li>长 Episode 是否导致某些任务被过度采样；</li>
+<li>是否有少数任务被大量数据淹没。</li>
+</ul>
+<p>可以采用任务均衡采样、数据源加权采样或分阶段加入数据，但每次改变采样策略都应作为独立实验变量记录。</p>
+<h2 id="7-数据交付结构建议">7. 数据交付结构建议</h2>
+<pre><code class="language-text">dataset_release_v001/
+├── datasets/
+├── manifests/
+│   ├── all_episodes.csv
+│   ├── train.txt
+│   ├── val.txt
+│   └── test.txt
+├── robot_configs/
+├── camera_configs/
+├── norm_stats/
+├── quality_reports/
+├── licenses/
+└── SHA256SUMS
+</code></pre>
+<p>该目录是项目管理建议，不是 LingBot 仓库强制目录结构。</p></main></body></html>

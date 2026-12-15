@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2512.01031</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="vlash">VLASH</h1>
+<p>VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference</p>
+<p>首发：2025/11/30；版本：v2。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2512.01031">arXiv</a> · <a href="https://arxiv.org/pdf/2512.01031">在线PDF</a> · <a href="https://arxiv.org/abs/2512.01031v2">原文（联网）</a></p>
+<h2 id="1-为什么读">1. 为什么读</h2>
+<p>新段开始时机器人已经运动</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>VLASH指出，异步的另一个问题是新块开始执行时机器人已经走开，而模型仍按旧状态规划。方法先用旧队列预测未来状态，再将旧图像与该未来状态一起输入。相对位置动作可累加；绝对目标可用最后目标作为近似状态。它只外推机器人本体，不自动预测桌上物体或球的未来运动。<a href="https://arxiv.org/html/2512.01031v2">VLASH v2，§IV</a></p>
+<pre><code class="language-text">相对动作：s_future ≈ s_now + sum(推理期间旧块将执行的动作增量)
+训练样本：(image_t, state_(t+delta)) -&gt; actions_(t+delta : t+delta+H)
+</code></pre>
+<p>这里的加法要求动作与状态语义、单位及坐标系相容；末端旋转不能把任意欧拉角直接当普通向量求和。目标不等于真实到达状态，接触、滑移、限速和跟踪滞后都会破坏近似。训练的时间偏移增强保留同一图像，却改变本体状态和对应动作，迫使模型利用状态。课件“四行角度12/14/16度”是教学构造；对生成模型不能严格解释成永远只会输出四行均值。</p>
+<p><img alt="VLASH乒乓球案例静帧" src="../assets/upper/rb_pingpong.jpg"/></p>
+<p>v2论文真机乒乓球11/20是单次接发球命中率，不是整场胜率；同步、朴素异步、RTC均为0/20，所有方法均使用q=2动作量化。11.8倍指特定硬件和执行节拍下的最大反应延迟下降；另1.5—2倍来自动作量化，不能乘成一个未经验证的总倍数。原始v1的17.4倍不应混入v2。截图来自官方案例视频，不能替代上述统计。<a href="https://arxiv.org/html/2512.01031v2">VLASH Table II—III与代码</a> · <a href="https://github.com/mit-han-lab/vlash">代码仓库</a></p>
+<h2 id="3-训练和工程代价">3. 训练和工程代价</h2>
+<p>未来状态条件与偏移增强，需要适配</p>
+<h2 id="4-结果与条件">4. 结果与条件</h2>
+<p>v2乒乓11/20单次接回，所有方法q=2</p>
+<h2 id="5-不能外推什么">5. 不能外推什么</h2>
+<p>v1/v2倍率不同；不是预测外界完整未来</p>
+<h2 id="6-你的最小实验">6. 你的最小实验</h2>
+<p>先记录旧队列目标与执行起点真实状态之间的误差，再在同数据/预算下比较普通训练与时间偏移增强。将估计未来状态方案作为实际部署项，真值未来状态只作上界；加入接触或滑移，观察状态外推何时失效。这是本报告建议，不是已完成实验。</p>
+<h2 id="7-精读定位">7. 精读定位</h2>
+<p>对应上集讲解章节：4. VLASH；具体原文节/表与链接见方法段。未运行代码或模型。</p></main></body></html>

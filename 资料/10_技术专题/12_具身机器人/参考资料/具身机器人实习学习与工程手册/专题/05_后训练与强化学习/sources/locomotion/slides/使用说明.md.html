@@ -1,0 +1,280 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>使用说明</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-41-期-deck-说明具身智能中的强化学习一上集仿真里练">第 41 期 deck 说明｜具身智能中的强化学习（一）上集：仿真里练</h1>
+<p>50 页：开场与 RL 入门 22 页（RL 是什么、机器人的三层、三期路线图、PPO 训练全景和五步详讲、外卖骑手例子、放到机器人身上的难点），ETH 四足 27 页（故事 2 页、Hwangbo 2019 照开源代码详讲 14 页、Lee 2020、legged_gym、ETH 之后），上集收尾 1 页。</p>
+<ul>
+<li>用 Chrome 打开 <code>deck.html</code>：<code>→</code> / 空格下一页，<code>←</code> 上一页，<code>F</code> 全屏，<code>G</code> 或左上角 <code>☰</code> 展开页面列表，<code>deck.html#10</code> 直接跳第 10 页。</li>
+<li><strong>分步页</strong>（第 7、17、33、37、38 页）：在这一页按 <code>G</code> 或 <code>J</code> 走一步、<code>K</code> 退一步（其他页 <code>G</code> 照旧打开页面列表）；<code>deck.html?step=3#7</code> 直接停在第 3 步。没讲到的部分先淡显。</li>
+<li>RL 的关键词都带了灰色英文：回报是 return，价值是 value，优势是 advantage，三个词别混。</li>
+</ul>
+<h2 id="页码表">页码表</h2>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>段</th>
+<th>这页讲什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>00 开场与 RL 入门</td>
+<td>封面：仿真里练</td>
+</tr>
+<tr>
+<td>2</td>
+<td>00 开场与 RL 入门</td>
+<td>什么是强化学习：三种学法</td>
+</tr>
+<tr>
+<td>3</td>
+<td>00 开场与 RL 入门</td>
+<td>一个循环：①状态 ②动作 ③奖励 ④更新策略</td>
+</tr>
+<tr>
+<td>4</td>
+<td>00 开场与 RL 入门</td>
+<td>RL 在机器人的三层</td>
+</tr>
+<tr>
+<td>5</td>
+<td>00 开场与 RL 入门</td>
+<td>路线图：三期怎么讲</td>
+</tr>
+<tr>
+<td>6</td>
+<td>00 开场与 RL 入门</td>
+<td>过渡：先讲第一期：RL 基础</td>
+</tr>
+<tr>
+<td>7</td>
+<td>00 开场与 RL 入门</td>
+<td>PPO 训练全景：两个网络，五步一轮（分步）</td>
+</tr>
+<tr>
+<td>8</td>
+<td>00 开场与 RL 入门</td>
+<td>五步一轮：先在环境里跑一批，再拿数据算</td>
+</tr>
+<tr>
+<td>9</td>
+<td>00 开场与 RL 入门</td>
+<td>1 采样：策略出的是概率，按概率抽就是探索</td>
+</tr>
+<tr>
+<td>10</td>
+<td>00 开场与 RL 入门</td>
+<td>1 采样：奖励，每一步打一个分</td>
+</tr>
+<tr>
+<td>11</td>
+<td>00 开场与 RL 入门</td>
+<td>2 回报：一个动作好不好，要看它之后所有的奖励</td>
+</tr>
+<tr>
+<td>12</td>
+<td>00 开场与 RL 入门</td>
+<td>2 回报：折扣，越远的奖励打折越多</td>
+</tr>
+<tr>
+<td>13</td>
+<td>00 开场与 RL 入门</td>
+<td>3 价值：这个状态下，平时能拿多少回报</td>
+</tr>
+<tr>
+<td>14</td>
+<td>00 开场与 RL 入门</td>
+<td>4 优势：这一次比平时好多少</td>
+</tr>
+<tr>
+<td>15</td>
+<td>00 开场与 RL 入门</td>
+<td>5 更新：PPO 的目标，按优势改概率，每次最多改 20%</td>
+</tr>
+<tr>
+<td>16</td>
+<td>00 开场与 RL 入门</td>
+<td>5 更新：数据用完就扔，还是存起来反复用</td>
+</tr>
+<tr>
+<td>17</td>
+<td>00 开场与 RL 入门</td>
+<td>一个例子串起来：新骑手送外卖（分步）</td>
+</tr>
+<tr>
+<td>18</td>
+<td>00 开场与 RL 入门</td>
+<td>过渡：放到机器人身上的难点</td>
+</tr>
+<tr>
+<td>19</td>
+<td>00 开场与 RL 入门</td>
+<td>和大模型的 RL 有什么不一样</td>
+</tr>
+<tr>
+<td>20</td>
+<td>00 开场与 RL 入门</td>
+<td>让四条腿走起来：三种做法</td>
+</tr>
+<tr>
+<td>21</td>
+<td>00 开场与 RL 入门</td>
+<td>为什么非得去仿真里练</td>
+</tr>
+<tr>
+<td>22</td>
+<td>00 开场与 RL 入门</td>
+<td>仿真和真机不一样：这期讲两件事</td>
+</tr>
+<tr>
+<td>23</td>
+<td>01 ETH 四足</td>
+<td>过渡：ETH 四足</td>
+</tr>
+<tr>
+<td>24</td>
+<td>01 ETH 四足</td>
+<td>故事：2019 年前靠模型控制，之后 RL 成了标配</td>
+</tr>
+<tr>
+<td>25</td>
+<td>01 ETH 四足</td>
+<td>同一台机器：换成 RL，都跑得更快</td>
+</tr>
+<tr>
+<td>26</td>
+<td>01 ETH 四足</td>
+<td>ETH 这条线一页看懂</td>
+</tr>
+<tr>
+<td>27</td>
+<td>01 ETH 四足</td>
+<td>Hwangbo 2019：基本情况和真机结果</td>
+</tr>
+<tr>
+<td>28</td>
+<td>01 ETH 四足</td>
+<td>四步配方：用真机数据学电机</td>
+</tr>
+<tr>
+<td>29</td>
+<td>01 ETH 四足</td>
+<td>执行器网络怎么训：6 个数进，1 个力矩出</td>
+</tr>
+<tr>
+<td>30</td>
+<td>01 ETH 四足</td>
+<td>执行器网络：预测贴着实测，换掉就迈不出一步</td>
+</tr>
+<tr>
+<td>31</td>
+<td>01 ETH 四足</td>
+<td>要练什么：三个任务，各训一个网络</td>
+</tr>
+<tr>
+<td>32</td>
+<td>01 ETH 四足</td>
+<td>状态和动作：97 个数进，12 个目标角出</td>
+</tr>
+<tr>
+<td>33</td>
+<td>01 ETH 四足</td>
+<td>整个仿真怎么训：两个圈（分步）</td>
+</tr>
+<tr>
+<td>34</td>
+<td>01 ETH 四足</td>
+<td>奖励：2 项加分、6 项扣分，摔倒扣 1 分</td>
+</tr>
+<tr>
+<td>35</td>
+<td>01 ETH 四足</td>
+<td>一局怎么跑：指令、起点、机器人都随机</td>
+</tr>
+<tr>
+<td>36</td>
+<td>01 ETH 四足</td>
+<td>课程：先学会走，再慢慢收紧扣分</td>
+</tr>
+<tr>
+<td>37</td>
+<td>01 ETH 四足</td>
+<td>代码里的一步：5 毫秒里发生了什么（分步）</td>
+</tr>
+<tr>
+<td>38</td>
+<td>01 ETH 四足</td>
+<td>价值网络 critic：估预期，算优势（分步）</td>
+</tr>
+<tr>
+<td>39</td>
+<td>01 ETH 四足</td>
+<td>训练流程：TRPO 一轮一轮转，和 PPO 一个思路</td>
+</tr>
+<tr>
+<td>40</td>
+<td>01 ETH 四足</td>
+<td>上真机：只带一个小网络，每秒算 200 次</td>
+</tr>
+<tr>
+<td>41</td>
+<td>01 ETH 四足</td>
+<td>Lee 2020：只靠关节和 IMU 走野外</td>
+</tr>
+<tr>
+<td>42</td>
+<td>01 ETH 四足</td>
+<td>师生蒸馏：老师看特权信息，学生只看传感器</td>
+</tr>
+<tr>
+<td>43</td>
+<td>01 ETH 四足</td>
+<td>不用老师：成功率都是 0</td>
+</tr>
+<tr>
+<td>44</td>
+<td>01 ETH 四足</td>
+<td>legged_gym：一张 GPU 上 4096 只</td>
+</tr>
+<tr>
+<td>45</td>
+<td>01 ETH 四足</td>
+<td>游戏式课程 + 并行约 4000 只最划算</td>
+</tr>
+<tr>
+<td>46</td>
+<td>01 ETH 四足</td>
+<td>仿真里都用 PPO：本来就为并行写的</td>
+</tr>
+<tr>
+<td>47</td>
+<td>01 ETH 四足</td>
+<td>人手写的奖励：9 项，五年几乎没变</td>
+</tr>
+<tr>
+<td>48</td>
+<td>01 ETH 四足</td>
+<td>ETH 之后：一个策略走废墟，配方搬上人形</td>
+</tr>
+<tr>
+<td>49</td>
+<td>01 ETH 四足</td>
+<td>策略只在仿真里练，仿真靠真机数据调准</td>
+</tr>
+<tr>
+<td>50</td>
+<td>上集 · 收尾</td>
+<td>上集收尾：RL 怎么学，ETH 怎么搬上真机</td>
+</tr>
+</tbody>
+</table>
+<h2 id="图从哪来">图从哪来</h2>
+<p>论文图都是从论文 PDF / arXiv 源码里裁的，页面上的中文图例是我加的：</p>
+<ul>
+<li><code>eth_hwangbo_*</code>：Hwangbo 2019（图 1 四步配方、图 4 摔倒后自己翻身、图 6A 执行器网络的预测）</li>
+<li><code>eth_lee_*</code>：Lee 2020（图 1 野外、图 4A 老师和学生两步、图 5E–G 消融、图 6A 绊脚反射）</li>
+<li><code>lg_thousands.jpg</code>、<code>eth_lg_*</code>：legged_gym（图 1 几千只 ANYmal 的全景和近景、图 3 游戏式地形课程、图 4b 机器人数量和训练时间）</li>
+<li><code>eth_ppo_alg1.png</code>：PPO 原文的 Algorithm 1</li>
+<li><code>eth_pitw_ruins.jpg</code>：Parkour in the Wild 图 3；<code>eth_badminton.jpg</code>：羽毛球论文图 4；<code>eth_ladder.jpg</code>：爬梯子论文图 1；<code>eth_monkeybars.jpg</code>：人形荡单杠论文图 1（裁了两帧）</li>
+<li><code>cover_cartwheel.jpg</code>（封面图条）：BeyondMimic 图 3A 第一行，树林里空中侧手翻</li>
+</ul>
+<p>其余是自绘的（PPO 全景、五步、回报 / 折扣 / 价值 / 优势的示意、骑手例子、机器人的三层、Hwangbo 的数据格式和训练流程等），数字出处见 <code>../notes/技术事实核查.md</code>；标了「示意」的数是编的，只为一步步算给你看。</p></main></body></html>

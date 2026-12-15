@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>π0.6与RECAP代码说明</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="π06-recap-代码说明">π0.6 / RECAP 代码说明</h1>
+<p>截至核验日期，官方 <code>openpi</code> README 公开列出的模型类型是 π0、π0-FAST、π0.5，没有 π0.6/RECAP 的完整训练实现或权重。</p>
+<p><code>recap_advantage_demo.py</code> 是概念性数据管线：从奖励计算 discounted return，以一个 toy value baseline 得到 advantage，再生成策略训练时的质量条件。它省略了 distributional value learning、flow likelihood、CFG、机器人采集和分布式训练。</p>
+<pre><code class="language-powershell">python ".\代码示例\recap_advantage_demo.py"
+</code></pre>
+<p>阅读时先手算最后一步的 return，再从后向前核对 <code>discounted_returns()</code>。建议加入一条失败轨迹或把 value 预测故意设得很高，观察 advantage 条件如何变化，从而理解价值函数误差为何会污染策略训练。</p>
+<h2 id="配套示例">配套示例</h2>
+<p>从本笔记所在的专题目录运行上面的命令。示例脚本见 <a href="%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B/recap_advantage_demo.py">recap_advantage_demo.py</a>。
+本文保留原研究包核验时的 π0.6 / RECAP 代码说明。</p></main></body></html>

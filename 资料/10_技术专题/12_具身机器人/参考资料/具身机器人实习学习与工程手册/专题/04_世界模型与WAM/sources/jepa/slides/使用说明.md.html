@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>使用说明</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="世界模型-第-2-期-jepa-html-ppt-使用说明">世界模型 · 第 2 期 · JEPA · HTML PPT 使用说明</h1>
+<p>打开方式：用 Chrome 直接打开 <code>deck.html</code>（双击即可，图片都是本地文件，不需要联网）。操作方式与第 1 期完全一样：</p>
+<ul>
+<li><code>→</code> <code>空格</code> <code>↓</code> 下一页；<code>←</code> <code>↑</code> 上一页；<code>Home</code> <code>End</code> 首尾页</li>
+<li><strong>左上角</strong>：鼠标移过去会显示 <code>‹ 页码 ›  ☰</code>——左右箭头翻页，<code>☰</code> 展开全部页面列表点选跳转；<code>G</code> 键同样展开列表</li>
+<li><code>F</code> 全屏；<code>C</code> 显示或隐藏左下角页码；直接敲数字跳页；第 16 页 <code>J</code> / <code>K</code> 控制动画步骤</li>
+<li>鼠标点击右侧 80% 区域下一页，左侧 20% 上一页</li>
+<li>地址栏 <code>deck.html#10</code> 直接打开第 10 页；<code>deck.html?nav=1</code> 打开时展开页面列表</li>
+</ul>
+<p><strong>风格</strong>：和第 1 期一样，一页一张图加一个标题，底部一行注释，没有右下角小字来源（出处全在 <code>../notes/技术事实核查.md</code>）。这期没有视频。第 16 页是一页 <strong>动画</strong>：不自动播放，翻到这一页停在第 1 步，按 <strong>J</strong> 走下一步、<strong>K</strong> 退一步（到第 6 步再按 J 回到第 1 步），右侧对应的步骤高亮，图里的元素按步骤点亮（<code>svg[data-anim]</code> + <code>PH</code> 表驱动，<code>deck.html?anim=3#16</code> 可以直接打开在第 4 步）。</p>
+<p><strong>第 3–9 页</strong>：第 4 页（生成式 vs JEPA）、第 5 页（I-JEPA）、第 7 页（V-JEPA）、第 9 页（DINO-WM）是同一个形状的自绘 SVG（上支 x → Enc_x → s_x → Pred(z) → 比，下支 y → Enc_y → s_y），好让口播逐页对比着讲；I-JEPA 用论文 Fig.4 的狗，V-JEPA 的白块和 DINO-WM 的 PushT 帧是示意。<strong>第 12–16 页（V-JEPA 2）</strong>：架构（论文 Fig.2 左右）→ 两阶段（Fig.1）→ 阶段一（Fig.3 柱状图）→ 阶段二（论文 Fig.4 两张）→ 阶段二动画（自绘）。代码卡页型（第三版）已全部删掉，代码细节只在口播里用文字带过。原来的第 3–6 页（六模块、Mode-2、三种架构、四条准则）换成两页：第 3 页是一整页的 JEPA 全称（<code>.name</code> 页型，300px 大字）；第 4 页是一张手写 SVG 对比图，两行：生成式在像素里比 / JEPA 在摘要里比，四条准则用白话标在部件下面，「表征 ≈ 摘要」是这期唯一的比喻，世界模型那一句放在底部注释。图里的机械臂帧取自 V-JEPA 2 附录 Fig.15 顶行（<code>media/jepa_x0-2.png</code>、<code>jepa_y.png</code>），糊图 <code>jepa_yhat.png</code> 是 t2、t3 两帧平均再高斯模糊做的示意。</p>
+<p><strong>图的来源</strong>：
+- LeCun 立场文：论文 PDF（OpenReview） 第 30 页裁出 Fig.15（H-JEPA）；Fig.2 / 4 / 13 的裁图还在 <code>media/</code> 里，第二版没用。
+- I-JEPA：图取自 arXiv 2301.08243 的 LaTeX 源码，<code>assets/</code> 里的 jea / generative / jepa / ijepa / mask-samples-4 / visualization_predictor_2 转 PNG。第二版第 3 页合并后，Fig.2(a)(b)(c) 的三张小图不再用，文件保留。
+- V-JEPA：V-JEPA 的 arXiv 源码 的 <code>samples-v1.png</code>（只用在封面）。第 7 页改成自绘图后，V-JEPA 2 论文的 Fig.2 左（<code>v2_vjepa2-abstract-new.png</code>）不再用，文件保留。
+- DINO-WM：DINO-WM 的 arXiv 源码 的 <code>env.png</code>（第 10 页）；第 9 页自绘图里的 PushT 帧是从 <code>plan_pusht_same_init.png</code> 第一行（真实执行）裁的 <code>pusht_f0-3.png</code>；论文架构图 <code>dw_arch.png</code> 和裁过的 <code>dw_plan_pusht_top.png</code> 保留没用。
+- V-JEPA 2：V-JEPA 2 的 arXiv 源码（flowchart、两张总览、两张损失图、mpc、y-energy、reach-y、rotationerror）、<code>assets/v1_to_v2.pdf</code>、<code>mido/pnpcup.jpg</code>、<code>mido/regret-x-start.jpg</code>（封面的实验室照片）、<code>artem/wm_grid_*.png</code>。矢量 PDF 用 pdftoppm 600–800 dpi 转，再自动裁白边。</p>
+<p>页码对应：</p>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>段</th>
+<th>内容</th>
+<th>图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>封面</td>
+<td>JEPA；底部五张图</td>
+<td>I-JEPA 挖空的狗 / V-JEPA 挖空的视频 / PushT / Franka 实验室 / rollout 解码</td>
+</tr>
+<tr>
+<td>2</td>
+<td>00 这条线</td>
+<td>时间线：五篇 + LeWorldModel（灰）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>01 LeCun</td>
+<td>JEPA 全称</td>
+<td>大字页</td>
+</tr>
+<tr>
+<td>4</td>
+<td>01 LeCun</td>
+<td>生成式 vs JEPA 对比图</td>
+<td>自绘 SVG + 机械臂帧</td>
+</tr>
+<tr>
+<td>5</td>
+<td>02 I-JEPA</td>
+<td>架构：同第 4 页形状</td>
+<td>自绘 SVG + 论文 Fig.4 的狗</td>
+</tr>
+<tr>
+<td>6</td>
+<td>02 I-JEPA</td>
+<td>挖法样例 + 预测器可视化</td>
+<td>I-JEPA Fig.4 / Fig.6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>03 V-JEPA</td>
+<td>架构：同第 4 页形状</td>
+<td>自绘 SVG + 机械臂帧</td>
+</tr>
+<tr>
+<td>8</td>
+<td>03 V-JEPA</td>
+<td>mask 消融表</td>
+<td>V-JEPA Table 4</td>
+</tr>
+<tr>
+<td>9</td>
+<td>04 DINO-WM</td>
+<td>架构：同第 4 页形状，标出两处不同（编码器冻结、z → a）</td>
+<td>自绘 SVG + PushT 帧</td>
+</tr>
+<tr>
+<td>10</td>
+<td>04 DINO-WM</td>
+<td>实验设定：六个仿真环境</td>
+<td>Fig.（env.png）</td>
+</tr>
+<tr>
+<td>11</td>
+<td>04 DINO-WM</td>
+<td>Table 1 + Table 2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12</td>
+<td>05 V-JEPA 2</td>
+<td>整体架构：编码器 + 动作条件预测器</td>
+<td>Fig.2 左右</td>
+</tr>
+<tr>
+<td>13</td>
+<td>05 V-JEPA 2</td>
+<td>两阶段训练</td>
+<td>Fig.1</td>
+</tr>
+<tr>
+<td>14</td>
+<td>05 V-JEPA 2</td>
+<td>阶段一：规模放大</td>
+<td>Fig.3</td>
+</tr>
+<tr>
+<td>15</td>
+<td>05 V-JEPA 2-AC</td>
+<td>阶段二：论文的图（teacher forcing / rollout）</td>
+<td>Fig.4 左右</td>
+</tr>
+<tr>
+<td>16</td>
+<td>05 V-JEPA 2-AC</td>
+<td>阶段二：一步一步看（动画）</td>
+<td>自绘 SVG 动画</td>
+</tr>
+<tr>
+<td>17</td>
+<td>05 V-JEPA 2-AC</td>
+<td>规划</td>
+<td>Fig.6</td>
+</tr>
+<tr>
+<td>18</td>
+<td>05 V-JEPA 2-AC</td>
+<td>能量地形 + reach 曲线</td>
+<td>Fig.9 / Fig.8</td>
+</tr>
+<tr>
+<td>19</td>
+<td>05 V-JEPA 2-AC</td>
+<td>Table 2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>20</td>
+<td>05 V-JEPA 2-AC</td>
+<td>抓放照片</td>
+<td>Fig.10</td>
+</tr>
+<tr>
+<td>21</td>
+<td>05 V-JEPA 2-AC</td>
+<td>Table 3 vs Cosmos</td>
+<td>—</td>
+</tr>
+<tr>
+<td>22</td>
+<td>05 V-JEPA 2-AC</td>
+<td>解码器可视化</td>
+<td>附录 Fig.15 / 16</td>
+</tr>
+<tr>
+<td>23</td>
+<td>06 局限</td>
+<td>作者说的 / 我读出来的</td>
+<td>—</td>
+</tr>
+<tr>
+<td>24</td>
+<td>07 小结</td>
+<td>后来谁在用 JEPA：六个例子的表</td>
+<td>—</td>
+</tr>
+<tr>
+<td>25</td>
+<td>07 收尾</td>
+<td>时间线 + 四条不变的骨架 + 下期</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>全页预览 <code>预览-全部页面.png</code> 由 <code>render_preview.py</code> 生成：headless Chrome 逐页打开 <code>deck.html#N</code> 截 1920×1080，再拼成 4 列缩略图。重跑：</p>
+<pre><code class="language-bash">/opt/anaconda3/bin/python3 render_preview.py deck.html 25 /tmp/deck-render 1 &amp;&amp; cp /tmp/deck-render/contact.png 预览-全部页面.png
+</code></pre></main></body></html>

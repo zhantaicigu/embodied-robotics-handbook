@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2612.04352</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="praxis-1联合视频动作模型与oracle误差诊断">Praxis-1：联合视频动作模型与oracle误差诊断</h1>
+<p>Praxis-1: From Video Pretraining to Robot Control</p>
+<p><a href="https://arxiv.org/abs/2612.04352">官方发布</a> · <a href="https://arxiv.org/abs/2612.04352v1">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>将强视频预训练模型转为可实时执行的多机器人policy，并定位动作失败更多来自未来预测，还是从未来读出动作。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>27B MoE视频基座每token激活约2.8B；DDT condition encoder14层、velocity decoder6层；action expert从8个encoder blocks读取。冻结Wan2.2 VAE与Qwen3.5-2B文本编码。总参数、激活参数、训练显存并非同一量。</p>
+<h2 id="输出与动作表示">输出与动作表示</h2>
+<p>联合去噪未来视频latent与action chunk；小action expert读取视频backbone的多层信息，动作条件于想象未来。</p>
+<h2 id="输入与控制接口">输入与控制接口</h2>
+<p>不同本体有各自动作head与投影。DROID/YAM服务返回15Hz的24个绝对末端/夹爪目标（首chunk21个），不代表每秒15次完整模型调用。</p>
+<h2 id="训练目标与后训练">训练目标与后训练</h2>
+<p>预训练视频/图像/音频，再chunk-causal转换、embodied video中训练、加入动作联合flow matching与具体机器人微调；action loss经taps反传backbone，不能说world模型始终冻结。</p>
+<h2 id="训练数据与适配">训练数据与适配</h2>
+<p>released base中训练混合按token约48%human ego、37%robot、14%general；human ego约55k小时，部分源专有。比例不是时长比例，预训练原始数据也非全公开。</p>
+<h2 id="推理与执行">推理与执行</h2>
+<p>DROID/YAM两步联合采样可达指定单GPU实时chunking；RTC在旧chunk执行期间生成新chunk，并需junction规则，视频未来仍在推理路径。</p>
+<h2 id="结果与评估协议">结果与评估协议</h2>
+<p>§7 held-out DROID windows比较真值未来→动作与生成未来→动作，后者误差约5倍，定位此配置未来预测瓶颈。Table3受控版本C在5trials/task RoboLab120为39.2%；11月权重发布的46.2%是另一评估设定，不能将两者当复现实验矛盾或随意取高值。</p>
+<h2 id="计算频率与延迟">计算、频率与延迟</h2>
+<p>训练报告512H100中训练及约数周墙钟；模型单GPU可服务不等于单GPU可从零训练。两步采样、精度、guidance、相机数和RTC stride影响端到端性能。Table10锁定实际服务配置，本卡不跨表拼接最快数字。</p>
+<h2 id="证据范围">证据范围</h2>
+<p>oracle分析不是“所有WAM都必须部署未来视频”的证明；新对象识别、grasp/release、多步任务与生成偏置仍有限。正文说明尚未证明deployment error的scaling law，不能把oracle误差随数据改善外推为真实控制必然改善。</p>
+<h2 id="代码权重与许可">代码、权重与许可</h2>
+<p>官方praxis-1-oss发布四checkpoint及服务/微调/仿真代码，Apache2.0；本轮只下载报告，没有下载大模型权重或执行真机。</p>
+<h2 id="与相邻模型的关系">与相邻模型的关系</h2>
+<p>和Fast-WAM/RoboActualizer的推理去未来路径形成有价值的条件对照：某模型的oracle gap大不等于生成未来在任意架构下不可删；应固定数据/容量/算力检验。与Atlas不同，它输出实际机器人目标。</p>
+<h2 id="对照实验设计">对照实验设计</h2>
+<p>复用其oracle-vs-generated分析，再加入future dropout/action-only distilled student；等计算预算检查闭环成功率与扰动恢复，而不仅离线endpoint error。建议未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>v1 §2—3方法、§4—6评估协议、§7 oracle、§9/Table10服务、§13 limitations、§15 release。47页按相关章节审阅。</p>
+<h2 id="版本和来源">版本和来源</h2>
+<p>arXiv v1 2026-12-02；9月预告/11月公开权重/12月论文分列。</p>
+<p><a href="https://arxiv.org/abs/2612.04352v1">来源 1</a> · <a href="https://runway.com/research/praxis-1-video-pretraining-to-robot-control">来源 2</a> · <a href="https://github.com/runwayml/praxis-1-oss">来源 3</a></p></main></body></html>

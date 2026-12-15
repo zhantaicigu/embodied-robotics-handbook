@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2602.06949</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="dreamdojo人类视频到可接受真动作的机器人模拟">DreamDojo：人类视频到可接受真动作的机器人模拟</h1>
+<p>DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos</p>
+<p><a href="https://arxiv.org/abs/2602.06949v1">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>大规模人类视频没有机器人动作标签，如何吸收其交互动态，再构成可用于机器人rollout与策略评估的动作条件世界模型？</p>
+<h2 id="预测对象">预测对象</h2>
+<p>p(未来视觉观察|观察历史,机器人动作/latent action)。世界模型负责环境回应；外部policy仍负责选择动作。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>预训练先用连续latent action作为跨人类/机器人视频的统一动态标签；目标机器人后训练再接入其连续动作。不能将人类运动latent直接当真机关节控制。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>基于Cosmos Predict2.5的flow matching视频预测；分人类交互预训练、机器人动作适配、因果/少步蒸馏。蒸馏降低推理成本，并需处理生成历史导致的分布偏移。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>视频VAE+DiT与latent action模块；2B/14B模型、teacher/student及各机器人适配checkpoint有不同角色。生成器可作为virtual environment承载policy rollout，不自带完整策略优化器。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>Table1人类混合44,711小时，其中内部DreamDojo-HV43,827小时。技能/场景等部分数量由语言模型估计，不能当逐条人工审计的唯一真值。大规模人类数据并不全部公开可下载。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>外部控制流输入动作，模型逐段预测观察；应用包括策略评估、teleoperation与模型规划。若模型用于选动作，还需给定评分目标/搜索器。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>论文评估未见物体/场景、动作条件未来、长序列蒸馏及应用；这些为模拟质量及用途证据。策略虚拟排名是否保持真实排名须独立检查，不由PSNR/FVD自动保证。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>实时演示与2B/14B、目标机器人适配、蒸馏阶段相绑定；本卡不将某个H100 student演示速度外推全部模型和分辨率。</p>
+<h2 id="局限">局限</h2>
+<p>视觉模型可能产生虚假接触/遗漏受力；人到机器人动作映射、罕见失败和反事实分布都可能失真。人类视频规模很大不等于机器人干预数据同量级。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>官方NVIDIA/DreamDojo代码与checkpoint入口公开；预训练内部人类数据、训练资源和权重许可仍需各自确认。本轮未部署。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>比Genie更明确将无动作视频动态接到真实机器人命令；比DreamZero定位更偏forward simulator，而非直接joint policy。Interactive Cosmos是后续流式交互对照的重要基线。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>固定真实初态和两组不同动作，测模型能否正确区分成功/失败后果；再检验若干policy的虚拟排名与真机/物理仿真排名相关性，并报告不确定性。建议未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>固定版本 §2—3、Table1、模型适配/蒸馏与应用章节；ICML2026正式入口另列。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>2026-02首发；本轮固定本地arXiv版本，另提供ICML正式出版入口；期外重要补充。</p>
+<p><a href="https://arxiv.org/abs/2602.06949">来源1</a> · <a href="https://github.com/nvidia/DreamDojo">来源2</a> · <a href="https://proceedings.mlr.press/v306/gao26q.html">来源3</a></p></main></body></html>

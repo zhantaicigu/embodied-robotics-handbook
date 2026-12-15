@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2509.09674</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="simplevla-rl">SimpleVLA-RL</h1>
+<p>SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning</p>
+<p>首发：2025/09/11；主PDF：v1；覆盖：核心方法与关键结果核验。</p>
+<p><a href="https://arxiv.org/abs/2509.09674">arXiv来源</a> · <a href="https://arxiv.org/abs/2509.09674v1">本地主PDF</a></p>
+<p>课件/核查固定版本：<a href="https://arxiv.org/abs/2509.09674">SimpleVLA-RL · ICLR2026会议版</a>。主PDF可能与引用版本不同，数值按阅读卡明确的版本解释。</p>
+<h2 id="1-要解决什么">1. 要解决什么</h2>
+<p>让少示范适配后的VLA用稀疏任务结果继续学习，并解决动作概率与高成本在线采样。</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>以修改后的OpenVLA-OFT为起点，将回归输出改成动作token，保留并行解码与动作块。LIBERO示例是单视图加语言，不输入本体状态，一次输出8×7个token；重新SFT而非直接使用官方OFT权重。采样后按整轨迹0/1结果做GRPO、更新全部模型。</p>
+<p>动态采样去掉全成/全败组，上界裁剪放宽、温度提高以增加探索。每个起点8局、目标64组，补采意味着实际尝试可能超过512条。温度和掩码须与概率重算一致。pushcut说明结果奖励允许示范外策略，但不是通用推理能力证明。<a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/cbfbcb4da14235bd69b134070898ae9d-Paper-Conference.pdf">ICLR正式版 §2、G.2—G.3</a></p>
+<h2 id="3-数据观察与动作">3. 数据、观察与动作</h2>
+<p>LIBERO 4组40任务，一条/任务或全量SFT后在线交互；RoboTwin2.0是另外的双臂任务与SFT数据。单示范不等于单次在线尝试。</p>
+<h2 id="4-更新谁训练与工程成本">4. 更新谁、训练与工程成本</h2>
+<p>8×A800 80GB全参数；正式版单示范LIBERO约1—2天。温度1.6、clip下0.2上0.28属于论文设置，不是硬概率约束。</p>
+<h2 id="5-结果与对照条件">5. 结果与对照条件</h2>
+<p>正式版表4单示范LIBERO平均48.9→96.9%，Long 17.3→91.7%；全量SFT表3平均91.0→99.1%。正式版RoboTwin2.0π0对手52.7%，arXiv v1为49.2%。引言17.1与表4的17.3存在内部差异，本卡按表。</p>
+<h2 id="6-结论边界与失败条件">6. 结论边界与失败条件</h2>
+<p>修改底座与官方OFT不是同模型公平对照；低成功率起点可能无信号。训练/测试初态划分有原notes提出的源码待核项，本轮未运行确认，不当泄漏定论。</p>
+<h2 id="7-代码与当前入口">7. 代码与当前入口</h2>
+<p>官方 https://github.com/PRIME-RL/SimpleVLA-RL ，基于veRL；已回查动作采样与GRPO函数，未安装或运行。论文正式版和arXiv v1分别保留。</p>
+<h2 id="8-针对你的最小实验">8. 针对你的最小实验</h2>
+<p>固定修改后的SFT起点与测试初态，逐项消融温度、动态采样、上界裁剪；计数丢弃组和全部交互。加入禁止推动或接触约束的任务变体，验证pushcut收益是否依赖当前成功判定。</p>
+<h2 id="9-精读定位">9. 精读定位</h2>
+<p>ICLR2026 §2、表3/4、§5.1、附录C/G.2/G.3；arXiv v1对应§3与表2/5；本章§3。</p>
+<p>实验条目是本报告建议，不代表已经运行训练、代码或真机。</p></main></body></html>

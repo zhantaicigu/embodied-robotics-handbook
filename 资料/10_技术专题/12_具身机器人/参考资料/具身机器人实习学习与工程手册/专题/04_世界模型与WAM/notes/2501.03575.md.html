@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2501.03575</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="cosmos-1世界基础模型与受控后训练平台">Cosmos 1：世界基础模型与受控后训练平台</h1>
+<p>Cosmos World Foundation Model Platform for Physical AI</p>
+<p><a href="https://arxiv.org/abs/2501.03575v3">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>构建面向物理AI的视频基础模型、tokenizer与数据管线，再支持不同领域的受控未来预测和合成数据用途。不是一个单独机器人控制算法。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>扩散式/自回归式视频token或latent；后训练版本可接受文本、图像及具体动作条件来预测观察。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>预训练主要来自视觉数据；§6另将机器人7D动作经MLP注入模型。Bridge连续位移/旋转/夹爪条件与EVE语言控制数据分别处理，不能说原始checkpoint天然支持所有机械接口。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>tokenizer重建/压缩，扩散去噪或AR预测；数据过滤、切段、去重与caption服务预训练。后训练动作条件学习p(未来画面|当前画面,动作)；不是reward优化。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>平台同时包含视频tokenizer、diffusion与AR foundation model、guardrail及数据处理。§6动作MLP进入AR交叉注意力或扩散时间条件等，具体依模型而异。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>原报告从约2000万小时原始视频进行筛选。§6.2 EVE约200小时、约1.2万短片；Bridge约2万episodes、5fps、320×256及7D动作，属于后训练子实验。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>可预测动作后果或生成场景；若要选机器人动作，还需policy、逆模型、规划器和评价目标。基础视频生成本身没有通用闭环决策。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>原文包含实际机器人相关的受控预测实验，不能概括为“完全没有机器人实验”；但画面一致性、指令遵循或偏好分数，也不等于真机策略成功率。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>7B扩散/5B AR等配置须分别看；数据处理与生成大模型训练、在线推理是三种成本。本卡不把数据管线吞吐当机器人控制频率。</p>
+<h2 id="局限">局限</h2>
+<p>观察预测可继承数据偏差；动作条件化未自动消除伪相关。真实接触状态、摩擦和隐藏物理量可能不由画面识别，生成真实性不能保证干预真实性。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>NVIDIA Cosmos Predict1官方仓与报告可访问；代码、tokenizer和模型权重各自许可应分项查看，本轮未运行。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>Cosmos1是平台起点；Predict2.5改进生成/迁移；Cosmos Policy在具体backbone上训练动作和价值；Cosmos3把动作纳入更统一的多模态训练。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>建议固定数据划分、控制接口、训练预算和评估种子，再比较机制消融及成功率—端到端延迟；本轮未运行模型实验。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>v3 §2愿景/用途、模型与数据章节、§6 controlled generation，尤其§6.2。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>arXiv2501.03575v3，2025-07-09；不把之后Cosmos3功能回填进1。</p>
+<p><a href="https://arxiv.org/abs/2501.03575v3">来源1</a> · <a href="https://github.com/nvidia-cosmos/cosmos-predict1">来源2</a></p></main></body></html>

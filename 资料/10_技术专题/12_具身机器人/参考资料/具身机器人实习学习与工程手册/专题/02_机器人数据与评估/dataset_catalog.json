@@ -1,0 +1,450 @@
+[
+  {
+    "key": "bridge_v2",
+    "name": "BridgeData V2",
+    "type": "真实机器人示范数据集",
+    "embodiment": "WidowX 250 6DoF单臂+夹爪",
+    "capture": "VR遥操作与脚本rollout分包；固定/随机/腕部相机非每条齐全",
+    "scale": "官方项目：60,096轨迹=50,365人工+9,731脚本；24环境、13技能；5Hz为原采集配置",
+    "format": "原项目JPEG/轨迹包；OXE/OpenVLA中的RLDS转换入口另查版本",
+    "access": "公开数据下载与训练代码；本轮未下载轨迹",
+    "license": "数据CC BY 4.0；bridge_data_v2代码MIT（独立LICENSE已读）",
+    "actual_use": "OpenVLA mixtures.py明确bridge_orig，并区分bridge_oxe；Octo有OXE mixture读取配方",
+    "best_for": "桌面单臂、语言/目标图像条件、视角与对象泛化、loader练习",
+    "not_for": "双臂移动/全身、默认全量多视角或力触觉",
+    "current_notes": "2026-12-09官方项目/训练代码快照；相机覆盖逐步演变，不能补造缺失流",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "droid",
+    "name": "DROID",
+    "type": "真实机器人示范数据集与统一采集栈",
+    "embodiment": "Franka Panda 7DoF单臂；三台立体相机/遥操作",
+    "capture": "跨机构、跨实际场景遥操作；状态/多视角/控制记录",
+    "scale": "当前项目：约76k轨迹、350h、564场景、86任务；RLDS约1.7TB、100ep调试包约2GB、raw约8.7TB",
+    "format": "RLDS用于训练；raw含trajectory.h5、metadata JSON、MP4/SVO",
+    "access": "官方Google Cloud公开路径；Colab/visualizer；未下载数据",
+    "license": "原论文v2正文说明数据CC BY 4.0；采集代码许可本轮未独立确认，不能由论文许可代替",
+    "actual_use": "openpi正式列pi0-FAST-DROID和pi0-DROID，提供完整DROID近似开源训练说明",
+    "best_for": "单臂跨场景、Franka平台、数据工程与标定/多视角",
+    "not_for": "将压缩RLDS当完整高清立体raw；直接训练双臂全身动作",
+    "current_notes": "2025-04新增36k改进相机标定；2024-12语言更新。raw下载页仍有旧缺失提示，实际bucket完整性未审计",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]",
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "oxe",
+    "name": "Open X-Embodiment (OXE)",
+    "type": "异构机器人数据汇集/标准化生态",
+    "embodiment": "多个单臂/双臂/移动本体，各子集不同",
+    "capture": "整合各机构独立采集的机器人数据，非同规程采集站",
+    "scale": "项目历史常用1M+轨迹/22本体；当前子集总量不是本文重新求和结果",
+    "format": "RLDS episode/step；动作可以是绝对、增量或速度，需来源变换",
+    "access": "官方目录、GCS与Colab；各子集路径和版本分别定位",
+    "license": "读取软件Apache-2.0、仓库其他材料CC BY 4.0；数据许可需每个贡献子集单独核对",
+    "actual_use": "OpenVLA具名mixture/权重；Octo明确800k OXE配方与独立PyTorch/JAX loader",
+    "best_for": "跨本体预训练、复现RT-X/OpenVLA/Octo数据管线",
+    "not_for": "把所有来源视为同一动作语义、统一许可或必须全量下载",
+    "current_notes": "本轮读官方README及模型mixtures，不把旧目录72项当最新实测计数；应锁定模型选择的mixture",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "agibot_alpha",
+    "name": "AgiBot World Alpha",
+    "type": "真实机器人数据精选子集",
+    "embodiment": "AgiBot移动双臂，含不同末端配置",
+    "capture": "统一平台遥操作、长时序/接触任务；Alpha是Beta子集",
+    "scale": "官方GitHub：92,214轨迹约8.5T；当前Alpha卡更新保留36任务并列时长474.12→595.31h；旧Key Features另写100k+/300h，口径未统一",
+    "format": "任务JSON、HDF5本体状态与视频；卡片WebDataset标签不替代内部格式",
+    "access": "当前HF明确gated，须登录/共享信息/接受条件；提供sample入口；未申请",
+    "license": "当前社区协议：数据及该仓库代码CC BY-NC-SA 4.0；GO-1权重另看模型卡",
+    "actual_use": "官方GO-1/GO-1 Air基于AgiBot World，但本轮不声明某checkpoint只用了Alpha",
+    "best_for": "双臂数据质检、采集一致性、较小代表子集",
+    "not_for": "将Alpha与Beta加总；把旧口径写成新revision精确总量",
+    "current_notes": "当前卡有丢帧删除、外参修正、匿名化压缩更新；下载前按revision清单/统计确认，不静默任选最大值",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "agibot_beta",
+    "name": "AgiBot World Beta",
+    "type": "真实机器人数据全量版本",
+    "embodiment": "AgiBot移动双臂与多类末端",
+    "capture": "遥操作、任务/场景/原子技能组织",
+    "scale": "GitHub：1,003,672轨迹约43.8T；HF卡：2976.4h、100+场景、200+任务、87原子技能（各为官方不同单位）",
+    "format": "HDF5/视频/任务JSON与预处理工具；GO-1工程用LeRobot v2.1",
+    "access": "当前HF gated，需共享信息/接受社区协议；未申请下载",
+    "license": "当前社区协议数据/该仓库代码CC BY-NC-SA 4.0",
+    "actual_use": "官方GO-1预训练于AgiBot World，提供微调和AgileX/LIBERO/RoboTwin入口",
+    "best_for": "规模化双臂预训练、长任务与同平台适配",
+    "not_for": "假设总语料适用任意机器人；直接照抄卡片下载命令",
+    "current_notes": "2026-12-09读取；Beta卡下载代码仍出现Alpha仓库名，报告不照抄，应以目标repo_id/文件目录确认",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "agibot_2026",
+    "name": "AgiBot World 2026",
+    "type": "分主题真实机器人数据与分层标注",
+    "embodiment": "AgiBot G2移动双臂",
+    "capture": "真实环境自由式遥操作；数字孪生数据另在GenieSim",
+    "scale": "本轮未对所有日期/主题目录重新累计episodes/h；样本包卡片约7GB，不冒充全量规模",
+    "format": "卡片明确LeRobot v2.1；Parquet/MP4/JSONL；额外key_frame/instruction_segments等",
+    "access": "HF API本轮gated=false；支持任务级目录；未下载样本",
+    "license": "数据CC BY-NC-SA 4.0；配套代码/仿真资产需分别核对",
+    "actual_use": "官方数据发布与工具说明；未找到可归于本包全部revision的独立训练配方证据",
+    "best_for": "子任务语言、长时序、接管/层级标签与G2接口",
+    "not_for": "称全部2026数据是LeRobot v3或沿用Beta量级",
+    "current_notes": "HF sha 95b159a10305a0385f369aba5d4b16242526d17b，lastModified 2026-10-24；卡有20260315路径；取样以meta/info.json为准",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "robomind",
+    "name": "RoboMIND V1 / V2公告",
+    "type": "多本体真实/仿真资源与采集规程",
+    "embodiment": "Franka Panda、UR5e、AgileX、Tien Kung灵巧双手",
+    "capture": "多视角遥操作、状态、语言、失败数据；模拟孪生另分",
+    "scale": "当前V1页面写107k/479任务/96类；旧论文/课件另有77k真实+30k仿真口径；V2本轮总量未核，不沿用V1",
+    "format": "V1数据卡HDF5结构与任务语言；V2格式清单待核",
+    "access": "HF V1 gated；当前项目已公告V2并链接ModelScope合集；合集正文本轮无法解析",
+    "license": "HF V1卡标Apache-2.0；V2数据许可与训练工具链许可未确认",
+    "actual_use": "官方项目展示ACT、RDT-1B、OpenVLA等本数据评测/微调，非广泛产业采用证据",
+    "best_for": "按本体选择成功/失败与语言监督、标准采集流程",
+    "not_for": "将107k标为2026最新V2规模；默认所有轨迹全为真机",
+    "current_notes": "重要更新：V2已发布，HF/项目页都公告；数字冲突显式保留，应核对具体包meta和更新文档",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "rh20t",
+    "name": "RH20T",
+    "type": "多模态接触机器人数据集",
+    "embodiment": "多配置单臂与夹爪；关节维数按机器人区分",
+    "capture": "触觉/力反馈遥操作、8–10全局RGBD、腕部视角、音频及对应人类示范",
+    "scale": "官方110k+机器人操作sequences；原始约40TB；不同压缩/模态包大小分别看",
+    "format": "任务/配置归档与rh20t_api；多流不同频率和同步标定信息",
+    "access": "官方公开分配置/分辨率/模态下载链接；本轮未检验每个镜像可下载",
+    "license": "数据RH20T-C(scene_0001–0005)CC BY-SA 4.0；RH20T-NC(scene_0006–0010)CC BY-NC 4.0；API代码许可本轮未核",
+    "actual_use": "本轮证据主要为官方API与项目，不声称某通用VLA默认配方包含全RH20T",
+    "best_for": "接触力、多视角3D、音频/触觉、跨人机示范",
+    "not_for": "认为每条都有指尖触觉，或小尺寸深度版本都无损",
+    "current_notes": "指尖触觉仅Cfg7；640×360深度有压缩误差提示，320×180另有无损深度；不能用网站页许可覆盖子集条款",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "galaxea",
+    "name": "Galaxea Open-World Dataset",
+    "type": "移动双臂真实操作数据",
+    "embodiment": "Galaxea R1-Lite：双臂、躯干、底盘",
+    "capture": "真实居住/餐饮/零售/办公等11地点遥操作；子任务中英语言",
+    "scale": "HF当前500+h，227个任务级tar.gz归档；不可视作整个G0跨本体语料",
+    "format": "LeRobot v2.1；Parquet/MP4/JSONL；底盘/躯干/IMU/末端等字段",
+    "access": "HF gated，需接受社区协议；原G0项目URL跳转新GalaxeaVLA页",
+    "license": "HF数据及repo内代码协议CC BY-NC-SA 4.0；网站模板CC BY-SA不能替代数据许可",
+    "actual_use": "G0官方明确以本数据进行单本体预训练/后训练；跨本体阶段数据另列",
+    "best_for": "移动双臂、长时序分段指令、本体条件与全身控制",
+    "not_for": "只留手臂列却宣称复现底盘/躯干行为；跨手型随意合并",
+    "current_notes": "当前卡明确夹爪0-close/100-open；需与其他数据极性对齐；项目名称与公开包范围分开",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "robocoin",
+    "name": "RoboCOIN / DataManager",
+    "type": "多本体数据生态与筛选/控制工具",
+    "embodiment": "多类单臂/双臂/人形，按子集查询",
+    "capture": "多规程真实操作与机器人适配；DataManager按任务/场景/动作/物体筛",
+    "scale": "旧技术报告180k+/15平台是历史口径；本轮不重新累计当前组织全部数据",
+    "format": "LeRobot接口、按机器人特征与单位转换；不要只用容器名推断动作",
+    "access": "官方DataManager v1.1要求申请任一HF子集权限后项目范围授权，文档称自动批准；本轮未提交申请",
+    "license": "RoboCOIN代码LICENSE为Apache-2.0；数据应逐子集卡/访问协议核对，本轮未确认统一许可",
+    "actual_use": "官方工程含LeRobot与OpenPI推理/回放入口；这证明兼容接口，不证明其数据是各模型训练来源",
+    "best_for": "按本体/任务筛选、数据目录和回放/转换工具研究",
+    "not_for": "用工具代码许可推断全部数据可商用；按下载总次数估模型采用率",
+    "current_notes": "当前README详列单位与absolute/relative控制语义；代码接口与实际数据包需逐任务对应",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "molmoact2_yam",
+    "name": "MolmoAct2-BimanualYAM",
+    "type": "真实双臂示范与训练发布包",
+    "embodiment": "双YAM，14维关节/夹爪动作；三路RGB",
+    "capture": "真实桌面双臂遥操作，多源组成训练语料",
+    "scale": "当前merged卡：32,246ep/76,046,658帧/30Hz/34 tasks；概述全collection720+h，二者不自动等价",
+    "format": "LeRobot v3.0 merged artifact；Parquet+AV1；语言增强表按episode索引",
+    "access": "HF API gated=false；有visualizer；本轮只读卡/元数据",
+    "license": "数据Apache-2.0；molmoact2代码Apache-2.0（LICENSE独立已读）；其他来源数据各自许可",
+    "actual_use": "官方MolmoAct2预训练/后训练代码，LeRobot集成与DROID/YAM部署入口；明确训练不是直接用单merged包",
+    "best_for": "双YAM VLA、语言标注/多源loader/归一化、完整开源模型适配",
+    "not_for": "把merged下载等同训练配方；把加权分位数当精确整体分位数",
+    "current_notes": "sha e9f21ae15074330839f2ac25ed4b49d76dfa1f9c (2026-06-11)；卡注明自定义多源loader及分位数近似",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "unitree_wbt",
+    "name": "Unitree UnifoLM-WBT集合",
+    "type": "全身遥操作任务数据集合",
+    "embodiment": "Unitree G1，BrainCo/Inspire/Dex1不同手",
+    "capture": "全身任务遥操作；四相机、关节/末端/base多种特征",
+    "scale": "访问日集合55项，不能与旧总数混用；详核洗碗机任务300ep/30fps/4相机/426,897 rows",
+    "format": "所核任务LeRobot v3.0，AV1；其他包需逐一核schema",
+    "access": "所核任务HF API gated=false，集合任务级公开；未下载视频",
+    "license": "所核洗碗机任务Apache-2.0；集合其他条目及采集代码需分别核对",
+    "actual_use": "官方任务数据与LeRobot格式/可视化；本轮未核到一个以全部55项为训练集的模型配方",
+    "best_for": "G1全身/手型映射、移动操作、平台匹配的VLA适配",
+    "not_for": "将row当episode；用同一手指顺序/归一化覆盖不同末端",
+    "current_notes": "详核包sha fa3ebd465e861388ab5f0a8ea1435f38ff66c989 (2026-09-30)；集合含10-14新增任务；手型极性和range不同",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "habit",
+    "name": "HABIT",
+    "type": "人在场的人机协作真实数据",
+    "embodiment": "双Franka Research3+Robotiq，5RGB：3机器人侧+2人侧",
+    "capture": "两操作员：机器人遥操作员与同场人；可观察触发、任务workflow、让路/节奏规程",
+    "scale": "10,563ep/164.19h/60任务；308种人机子任务对为另一个单位",
+    "format": "LeRobot v2.0，full/sample；机器人/人子任务边界与workflow",
+    "access": "HF API gated=false；有sample子集；未下载轨迹",
+    "license": "数据CC BY 4.0；配套代码许可证本轮未单独核对",
+    "actual_use": "官方用pi0.5与GR00T N1.6在六任务子集做匹配robot-only对照；不外推广泛采用",
+    "best_for": "协作/共处/手势、人类触发与数据可学习性",
+    "not_for": "机器人安全认证；把人头相机默认当部署输入",
+    "current_notes": "sha bae97d251907743f8fb6db7e70c61d361df4dc1e (2026-07-01)；采集规程禁止使用记录不到的协调线索",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "abc130k",
+    "name": "ABC-130K / ABC stack",
+    "type": "真实双YAM数据与训练/评测/采集完整栈",
+    "embodiment": "2×6DoF YAM+平行夹爪；顶/左右腕相机",
+    "capture": "被动leader遥操作；另有sim-teleop、真实评测和DAgger工具",
+    "scale": "项目页134,806ep/3,553h/195任务；HF原始yam卡130,703ep/3,590.7h、标注42,980ep；差异未消解；400h sim另列",
+    "format": "raw MCAP+可独立annotation.mcap；训练cache视频+states_actions.bin；独立时钟按时间匹配",
+    "access": "全量HF gated需同意条件；代码preview约130MB、单任务约35GB、checkpoint另约8.1GB，本文未下载",
+    "license": "HF数据Apache-2.0；amazon-far/abc代码Apache-2.0（独立LICENSE已读）",
+    "actual_use": "官方ABC-DiT/ABC-VLA训练、部署、sim/real eval、硬件与接管管线；不是据HF自动model list判断所有外部采用",
+    "best_for": "双臂数据生产、raw到训练转换、评测日志、目标任务纠偏闭环",
+    "not_for": "把全量文件大小当训练显存；以数组下标对齐MCAP各流；合并不一致统计",
+    "current_notes": "当前HF统计与项目页统计并列；prepare.py preview路径比旧课件更完整；数据gate与公开代码分开",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]",
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "libero",
+    "name": "LIBERO",
+    "type": "模拟任务/示教/闭环评测基准",
+    "embodiment": "模拟Franka，语言条件桌面操作",
+    "capture": "人类遥操作示教；程序任务与固定初始状态评测",
+    "scale": "原始130任务：Spatial/Object/Goal各10+100；LIBERO-90/10是100的拆分；常见四套10-task并非原始全覆盖",
+    "format": "官方任务/BDDL/HDF5示教；模型转换RLDS/LeRobot另查",
+    "access": "官方下载脚本新增HF选项，可只取指定suite；未运行环境",
+    "license": "代码MIT；示教CC BY 4.0，官方README分别列出",
+    "actual_use": "OpenVLA与openpi都提供LIBERO评测/模型入口",
+    "best_for": "语言条件控制、受控分布变换、先跑通统一闭环",
+    "not_for": "用接近满分说明真实机器人已落地；混用原始130与常见40任务",
+    "current_notes": "2026-12-09 master快照；必须记录suite、示教版本、初始状态与重试规则",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "calvin",
+    "name": "CALVIN",
+    "type": "模拟play data与长时序语言评测",
+    "embodiment": "模拟Franka桌面环境A/B/C/D",
+    "capture": "连续play并对部分片段语言标注；串联指令评测",
+    "scale": "原版约24h play、4环境；5指令链是评测协议，不是每条轨迹长度",
+    "format": "逐帧NPZ及语言/scene信息；支持不同相机和绝对/相对动作配置",
+    "access": "官方D/ABC/ABCD与1.3GB debug下载路径；本轮未下载",
+    "license": "仓库代码MIT；数据单独许可证本轮未确认，不从代码badge推断",
+    "actual_use": "官方训练/评测脚本与多种感知配置；本轮不按非官方榜单称产业主流",
+    "best_for": "连续技能衔接、play-to-language、跨环境协议",
+    "not_for": "假设每帧都有语言，或直接替代真机/全身数据",
+    "current_notes": "官方README保留语言与scene_info修正；老镜像检查checksum和配置历史",
+    "urls": [
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "robotwin2",
+    "name": "RoboTwin 2.0",
+    "type": "双臂仿真平台/生成数据/评测基准",
+    "embodiment": "可配置多类单臂/双臂本体",
+    "capture": "数字孪生与规划/自动示教生成，含clean/randomized等具体配置",
+    "scale": "当前main为2.0；任务/生成数量由所选配置决定，本轮不把某发布包条数当平台总量",
+    "format": "SAPIEN环境、生成/训练/评测工具；预采集包与格式需按政策adapter确认",
+    "access": "代码与文档公开，有预采集数据入口；未安装或采集",
+    "license": "仓库MIT；独立预采集包/三方资产许可需另核，不自动沿用代码许可",
+    "actual_use": "官方main明确XPolicyLab统一eval/remote-serving，StarVLA与RLinf接口",
+    "best_for": "双臂可控随机化、可生成示教、VLA/RL统一评测",
+    "not_for": "与RoboTwin1.0/挑战分支分数无条件混排；把模拟数据当真机数据",
+    "current_notes": "2026-08-03新增XPolicyLab；main/legacy分支、任务随机化与控制模式一起锁定",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "robocasa365",
+    "name": "RoboCasa365",
+    "type": "厨房仿真框架/示教/benchmark",
+    "embodiment": "可组合机器人，厨房移动/操作与多相机",
+    "capture": "模拟人工遥操作与自动轨迹工具；子任务标签可由仿真状态生成",
+    "scale": "365任务、2500+场景、3200+对象；600+h人工+1600+h自动均为模拟数据",
+    "format": "robosuite/MuJoCo体系，示教与可重放状态、per-frame子任务标注pipeline",
+    "access": "官方代码/资产/数据公开下载入口；场景资产约10GB提示，未下载",
+    "license": "代码MIT；Assets/Datasets CC BY 4.0，README分别标明",
+    "actual_use": "官方支持DP、pi、GR00T和提交模型；2026-10-28增加agentic harness评测入口",
+    "best_for": "厨房场景泛化、层级/组合任务、policy+agent/harness研究",
+    "not_for": "把2200h当真实工厂遥操作；只报模型名不报harness预算",
+    "current_notes": "v1.0.1于5月增加horizon；10-14开放全组合任务子任务annotation pipeline；与旧评测时限不能静默混用",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "aloha_act",
+    "name": "ALOHA / ACT",
+    "type": "采集硬件系统 / 学习算法（非单一数据集）",
+    "embodiment": "leader-follower双臂与夹爪、多RGB",
+    "capture": "匹配主从臂遥操作；ACT以动作块训练策略",
+    "scale": "不为ALOHA捏造统一固定语料规模；每个任务/发布包单独统计",
+    "format": "历史ACT HDF5 episode；后续ALOHA系列格式不统一",
+    "access": "硬件教程、采集/训练代码公开；数据按任务入口检查",
+    "license": "硬件/数据/ACT代码各自许可，本轮未逐项确认",
+    "actual_use": "官方ACT任务系统；openpi也列ALOHA相关checkpoint/示例，非所有ALOHA数据都在训练中",
+    "best_for": "构建双臂采集站、理解主从遥操作与动作块",
+    "not_for": "把ACT当数据集，把硬件开源等同所有任务数据公开",
+    "current_notes": "本轮阅读官方项目系统页；具体可采购器件/价格不作为2026实时采购结论",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "umi",
+    "name": "UMI",
+    "type": "无机器人在场的采集与策略接口系统",
+    "embodiment": "手持平行夹爪+GoPro，部署映射到适配机器人",
+    "capture": "人在真实场景演示；视觉/SLAM/夹爪轨迹，后处理运动学可达性检查",
+    "scale": "没有固定跨项目统一条数；按任务数据版本统计",
+    "format": "视频/轨迹处理到训练replay buffer；相对轨迹与时延匹配是方法契约",
+    "access": "官方硬件/采集/处理/部署教程公开；具体数据发布按任务",
+    "license": "代码LICENSE本轮未独立重读；数据按具体任务发布包另核，不由代码许可代替",
+    "actual_use": "原项目展示UR5e/Franka等部署；不据宣传称所有机器人即插即用",
+    "best_for": "低干扰场景采集、双臂人类演示、观察/动作时延与相对表示",
+    "not_for": "用普通人类视频直接获得可执行机器人动作；省略轨迹和可达性处理",
+    "current_notes": "官方项目可访问，本文只作为采集系统分类入口，细节由采集工程章节展开",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "rlds",
+    "name": "RLDS",
+    "type": "episode/step数据组织与处理工具生态",
+    "embodiment": "不限定机器人",
+    "capture": "承载交互记录，不是采集内容本身",
+    "scale": "无独立样本规模，数量属于具体数据集",
+    "format": "TFDS/tf.data嵌套episode与steps；终止、边界、元数据由规范和来源定义",
+    "access": "官方库与Colab公开；工具可读不代表所承载数据无访问门槛",
+    "license": "库许可与具体dataset分别看，本轮未独立读取库LICENSE",
+    "actual_use": "OXE、DROID官方读取接口明确用RLDS；OpenVLA/Octo配套loader",
+    "best_for": "episode边界、变换、旧VLA生态接入",
+    "not_for": "认为RLDS统一了所有坐标、单位和动作含义",
+    "current_notes": "2026-12-09官方README快照；它也用于IL/offline RL，名字不限制学习算法",
+    "urls": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  },
+  {
+    "key": "lerobot_v3",
+    "name": "LeRobotDataset v3.0",
+    "type": "多模态时间序列数据格式与loader生态",
+    "embodiment": "可扩展多机器人",
+    "capture": "可由记录工具生成，也可由历史包转换，格式不等于采集规程",
+    "scale": "无固定语料规模；v2.0/v2.1/v3混用时需版本转换",
+    "format": "Parquet+video+metadata；v3文件分片与episode索引，不再默认一文件一episode",
+    "access": "官方文档、visualizer与streaming接口；数据访问仍按各repo",
+    "license": "库代码/Hub每数据集/模型许可证分开，本轮不把框架许可当数据许可",
+    "actual_use": "当前文档列MolmoAct2/pi/GR00T及LIBERO/RoboTwin/RoboCasa接口；各模型具体训练支持看相应文档",
+    "best_for": "新数据工程、schema检查、流式试读与可视化",
+    "not_for": "所有2026新包都已v3；转换容器就自动迁移本体动作",
+    "current_notes": "当前官方v3文档仍指导v2.1迁移；本次Agi2026/Galaxea仍v2.1，HABIT v2.0，Molmo/所核WBT v3",
+    "urls": [
+      "[本地路径已移除]"
+    ],
+    "verified_date": "2026-12-09"
+  }
+]

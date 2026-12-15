@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2406.09246</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="openvla开放的通用离散动作基线">OpenVLA｜开放的通用离散动作基线</h1>
+<p>OpenVLA: An Open-Source Vision-Language-Action Model</p>
+<p><a href="https://arxiv.org/abs/2406.09246">官方发布</a> · <a href="https://arxiv.org/abs/2406.09246v3">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>为通用机器人策略提供可下载底座、训练和适配代码，并检验相比从零模仿学习的迁移收益。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>Llama 2 7B 底座，视觉部分融合 DINOv2 和 SigLIP patch 表征，用投影层接到语言 token 序列。原版配置输入单张图像与语言。</p>
+<h2 id="输出与动作表示">输出与动作表示</h2>
+<p>输出单时刻的七维动作序列，各维独立分档成离散 token，再逐个解码。各数据集的标定与动作归一化统计影响真实回映。</p>
+<h2 id="输入与控制接口">输入与控制接口</h2>
+<p>末端平移变化、旋转变化及夹爪组成常见 7D 动作。按训练动作的 1% 与 99% 分位设置区间，均分 256 档。推理需选择对应训练本体的 unnormalization key。</p>
+<h2 id="训练目标与后训练">训练目标与后训练</h2>
+<p>自回归预测动作 bins。模型以视觉语言底座启动，在机器人数据上训练，适配时可全量 SFT 或 LoRA。精度与量化实验以论文给出的任务和实现为准。</p>
+<h2 id="训练数据与适配">训练数据与适配</h2>
+<p>从 Open X-Embodiment 混合中筛选和清理约 970k 真实轨迹。数据混合、过滤和动作格式的统一是结果的一部分。</p>
+<h2 id="推理与执行">推理与执行</h2>
+<p>单图像进入策略，逐 token 预测一个动作向量再执行。滚动取图形成闭环。学习底座要迁移到新相机、新末端位置控制时仍可做对应微调。</p>
+<h2 id="结果与评估协议">结果与评估协议</h2>
+<p>原文跨多本体 29 项动作任务，对 RT-2-X（55B）平均成功率绝对多 16.5 个百分点。微调对照中报告对 Diffusion Policy 的 20.4 点平均优势，见 §5.2 对多任务与单任务细分。对手也使用不同训练/输入配方。</p>
+<h2 id="计算频率与延迟">计算、频率与延迟</h2>
+<p>§3.5 训练约 21,500 A100 GPU 小时（64 卡约 14 天）。原版 RTX 4090 单卡约 6 Hz 推理、bf16 权重约 15 GB 显存，报告声明未用编译等优化。LoRA 下游微调时间与预训练开销分开。</p>
+<h2 id="证据范围">证据范围</h2>
+<p>单帧、无 proprio 的原始配置对遮挡、高精度接触和高速本体有局限。训练集动作缩放可能不适用于换坐标的机器人。不同本体须验证 gripper 符号。</p>
+<h2 id="代码权重与许可">代码、权重与许可</h2>
+<p>仓库与 openvla/openvla-7b 可用。另有后续 OpenVLA-OFT，它改变输入、并行动作读出和执行配方，需单独记录。商业使用应核对 Llama 与其他上游许可。</p>
+<h2 id="与相邻模型的关系">与相邻模型的关系</h2>
+<p>与 RT-2 对照离散动作思路。与 π0 对照单动作离散解码和连续 chunk。对从零模仿学习的比较要区分是否提供多视图与 proprio。</p>
+<h2 id="对照实验设计">对照实验设计</h2>
+<p>固定本体、单帧图像和相同数据预算，报告 LoRA 与 scratch 的成功率、推理端到端分位时延，再让 scratch baseline 使用其原生感知输入检查结果是否反转。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>§3.2–3.5 动作 token、数据和算力，§5.1–5.4 29 个任务、适配、LoRA 和量化，§6 局限。</p>
+<h2 id="版本和来源">版本和来源</h2>
+<p>arXiv v3，2024-09-05。这里指原始 OpenVLA 7B。</p>
+<p><a href="https://arxiv.org/abs/2406.09246">来源 1</a> · <a href="https://github.com/openvla/openvla">来源 2</a> · <a href="https://huggingface.co/openvla/openvla-7b">来源 3</a></p></main></body></html>

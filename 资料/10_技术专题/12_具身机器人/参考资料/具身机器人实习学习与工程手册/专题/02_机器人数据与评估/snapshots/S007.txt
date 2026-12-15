@@ -1,0 +1,459 @@
+NIST双机器人制造工作单元数据 · 官方目录
+来源：https://catalog.data.gov/dataset/process-and-robot-data-from-a-two-robot-workcell-representative-performing-representative--bc247
+抓取：2026-12-09T15:30:20.128517+00:00
+注意：机械抽取快照，可能含导航或遗漏交互内容；访问控制/字段状态应结合核查范围。
+
+Return to search results
+Process and robot data from a two robot workcell representative performing representative manufacturing operations.
+Published by
+National Institute of Standards and Technology
+|
+Department of Commerce
+| Catalog Last Checked:
+October 02, 2026 at 07:52 PM
+| Dataset Last Updated:
+December 06, 2018
+This data set is captured from a robot workcell that is performing activities representative of several manufacturing operations. The workcell contains two, 6-degree-of-freedom robot manipulators where one robot is performing material handling operations (e.g., transport parts into and out of a specific work space) while the other robot is performing a simulated precision operation (e.g., the robot touching the center of a part with a tool tip that leaves a mark on the part). This precision operation is intended to represent a precise manufacturing operation (e.g., welding, machining). The goal of this data set is to provide robot level and process level measurements of the workcell operating in nominal parameters. There are no known equipment or process degradations in the workcell.  The material handling robot will perform pick and place operations, including moving simulated parts from an input area to in-process work fixtures. Once parts are placed in/on the work fixtures, the second robot will interact with the part in a specified precise manner. In this specific instance, the second robot has a pen mounted to its tool flange and is drawing the NIST logo on a surface of the part. When the precision operation is completed, the material handling robot will then move the completed part to an output. This suite of data includes process data and performance data, including timestamps. Timestamps are recorded at predefined state changes and events on the PLC and robot controllers, respectively. Each robot controller and the PLC have their own internal clocks and, due to hardware limitations, the timestamps recorded on each device are relative to their own internal clocks. All timestamp data collected on the PLC is available for real-time calculations and is recorded. The timestamps collected on the robots are only available as recorded data for post-processing and analysis. The timestamps collected on the PLC correspond to 14 part state changes throughout the processing of a part. Timestamps are recorded when PLC-monitored triggers are activated by internal processing (PLC trigger origin) or after the PLC receives an input from a robot controller (robot trigger origin). Records generated from PLC-originated triggers include parts entering the work cell, assignment of robot tasks, and parts leaving the work cell. PLC-originating triggers are activated by either internal algorithms or sensors which are monitored directly in the PLC Inputs/Outputs (I/O). Records generated from a robot-originated trigger include when a robot begins operating on a part, when the task operation is complete, and when the robot has physically cleared the fixture area and is ready for a new task assignment. Robot-originating triggers are activated by PLC I/O. Process data collected in the workcell are the variable pieces of process information. This includes the input location (single option in the initial configuration presented in this paper), the output location (single option in the initial configuration presented in this paper), the work fixture location, the part number counted from startup, and the part type (task number for drawing robot).  Additional information on the context of the workcell operations and the captured data can be found in the attached files, which includes a README.txt, along with several noted publications. Disclaimer: Certain commercial entities, equipment, or materials may be identified or referenced in this data, or its supporting materials, in order to illustrate a point or concept. Such identification or reference is not intended to imply recommendation or endorsement by NIST; nor does it imply that the entities, materials, equipment or data are necessarily the best available for the purpose. The user assumes any and all risk arising from use of this dataset.
+Resources
+16 resources available
+DOI Access for Process and robot data from a two robot workcell representative performing representative manufacturing operations.
+FILE
+Visit Page
+Use Case Timeline
+PDF
+Download
+UR3RTDE Zip File
+ZIP
+Download
+UR5 RTDE zip file
+ZIP
+Download
+PLC Data
+ZIP
+Download
+Data Collection Setup and Test Plan
+TXT
+Download
+README.txt
+TXT
+Download
+MP4
+Robot Workcell Video
+MP4
+Download
+SHA256 File for PLC Data
+TXT
+Download
+SHA256 File for README.txt
+TXT
+Download
+SHA256 File for Robot Workcell Video
+TXT
+Download
+SHA256 File for Data Collection Setup and Test Plan
+TXT
+Download
+SHA256 File for UR3RTDE Zip File
+TXT
+Download
+SHA256 File for UR5 RTDE zip file
+TXT
+Download
+SHA256 File for Use Case Timeline
+TXT
+Download
+LINK
+Landing Page
+LINK
+Visit Page
+Find Related Datasets
+Search by Tags
+Click any tag below to search for similar datasets
+Condition Monitoring
+Diagnostics
+Manufacturing
+Prognostics
+Robotics
+Workcell
+Complete Metadata
+@type
+dcat:Dataset
+accessLevel
+public
+accrualPeriodicity
+irregular
+bureauCode
+[
+"006:55"
+]
+contactPoint
+{
+"fn"
+:
+"Anthony Downs"
+,
+"hasEmail"
+:
+"mailto:[联系邮箱已移除]"
+}
+description
+This data set is captured from a robot workcell that is performing activities representative of several manufacturing operations. The workcell contains two, 6-degree-of-freedom robot manipulators where one robot is performing material handling operations (e.g., transport parts into and out of a specific work space) while the other robot is performing a simulated precision operation (e.g., the robot touching the center of a part with a tool tip that leaves a mark on the part). This precision operation is intended to represent a precise manufacturing operation (e.g., welding, machining). The goal of this data set is to provide robot level and process level measurements of the workcell operating in nominal parameters. There are no known equipment or process degradations in the workcell.  The material handling robot will perform pick and place operations, including moving simulated parts from an input area to in-process work fixtures. Once parts are placed in/on the work fixtures, the second robot will interact with the part in a specified precise manner. In this specific instance, the second robot has a pen mounted to its tool flange and is drawing the NIST logo on a surface of the part. When the precision operation is completed, the material handling robot will then move the completed part to an output. This suite of data includes process data and performance data, including timestamps. Timestamps are recorded at predefined state changes and events on the PLC and robot controllers, respectively. Each robot controller and the PLC have their own internal clocks and, due to hardware limitations, the timestamps recorded on each device are relative to their own internal clocks. All timestamp data collected on the PLC is available for real-time calculations and is recorded. The timestamps collected on the robots are only available as recorded data for post-processing and analysis. The timestamps collected on the PLC correspond to 14 part state changes throughout the processing of a part. Timestamps are recorded when PLC-monitored triggers are activated by internal processing (PLC trigger origin) or after the PLC receives an input from a robot controller (robot trigger origin). Records generated from PLC-originated triggers include parts entering the work cell, assignment of robot tasks, and parts leaving the work cell. PLC-originating triggers are activated by either internal algorithms or sensors which are monitored directly in the PLC Inputs/Outputs (I/O). Records generated from a robot-originated trigger include when a robot begins operating on a part, when the task operation is complete, and when the robot has physically cleared the fixture area and is ready for a new task assignment. Robot-originating triggers are activated by PLC I/O. Process data collected in the workcell are the variable pieces of process information. This includes the input location (single option in the initial configuration presented in this paper), the output location (single option in the initial configuration presented in this paper), the work fixture location, the part number counted from startup, and the part type (task number for drawing robot).  Additional information on the context of the workcell operations and the captured data can be found in the attached files, which includes a README.txt, along with several noted publications. Disclaimer: Certain commercial entities, equipment, or materials may be identified or referenced in this data, or its supporting materials, in order to illustrate a point or concept. Such identification or reference is not intended to imply recommendation or endorsement by NIST; nor does it imply that the entities, materials, equipment or data are necessarily the best available for the purpose. The user assumes any and all risk arising from use of this dataset.
+distribution
+[
+{
+"title"
+:
+"DOI Access for Process and robot data from a two robot workcell representative performing representative manufacturing operations."
+,
+"accessURL"
+:
+"
+https://doi.org/10.18434/mds2-2361
+"
+}
+,
+{
+"title"
+:
+"Use Case Timeline"
+,
+"mediaType"
+:
+"application/pdf"
+,
+"description"
+:
+"This PDF presents the timeline of activities of a part moving through the workcell. These tasks, and timings, are presented in the PartData.csv data file."
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/UseCaseTimeline.pdf
+"
+}
+,
+{
+"title"
+:
+"UR3RTDE Zip File"
+,
+"mediaType"
+:
+"application/x-zip-compressed"
+,
+"description"
+:
+"This file contains the UR3 (precision operation robot) Real Time Data Exchange.csv file captured from the workcell."
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/UR3RTDE.zip
+"
+}
+,
+{
+"title"
+:
+"UR5 RTDE zip file"
+,
+"mediaType"
+:
+"application/x-zip-compressed"
+,
+"description"
+:
+"This file contains the UR5 (material handling robot) Real Time Data Exchange.csv file captured from the workcell."
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/UR5RTDE.zip
+"
+}
+,
+{
+"title"
+:
+"PLC Data"
+,
+"mediaType"
+:
+"application/x-zip-compressed"
+,
+"description"
+:
+"This file contains three .CSV files - Part Data, UR3Data, and UR5Data. See the README.tx file for more information."
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/PLC%20Data.zip
+"
+}
+,
+{
+"title"
+:
+"Data Collection Setup and Test Plan"
+,
+"mediaType"
+:
+"text/plain"
+,
+"description"
+:
+"This file presents the parameters of the setup and test execution of the NIST workcell for the 60 test runs for which data is collected."
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/Setup%20and%20Testplan.txt
+"
+}
+,
+{
+"title"
+:
+"README.txt"
+,
+"mediaType"
+:
+"text/plain"
+,
+"description"
+:
+"This is the README.txt file corresponding to this dataset. This file should be viewed first."
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/README.txt
+"
+}
+,
+{
+"title"
+:
+"Robot Workcell Video"
+,
+"mediaType"
+:
+"video/mp4"
+,
+"description"
+:
+"This video shows a single part moving through the workcell (the workcell is completing a single cycle)."
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/RobotVid.mp4
+"
+}
+,
+{
+"title"
+:
+"SHA256 File for PLC Data"
+,
+"mediaType"
+:
+"text/plain"
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/PLC%20Data.zip.sha256
+"
+}
+,
+{
+"title"
+:
+"SHA256 File for README.txt"
+,
+"mediaType"
+:
+"text/plain"
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/README.txt.sha256
+"
+}
+,
+{
+"title"
+:
+"SHA256 File for Robot Workcell Video"
+,
+"mediaType"
+:
+"text/plain"
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/RobotVid.mp4.sha256
+"
+}
+,
+{
+"title"
+:
+"SHA256 File for Data Collection Setup and Test Plan"
+,
+"mediaType"
+:
+"text/plain"
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/Setup%20and%20Testplan.txt.sha256
+"
+}
+,
+{
+"title"
+:
+"SHA256 File for UR3RTDE Zip File"
+,
+"mediaType"
+:
+"text/plain"
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/UR3RTDE.zip.sha256
+"
+}
+,
+{
+"title"
+:
+"SHA256 File for UR5 RTDE zip file"
+,
+"mediaType"
+:
+"text/plain"
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/UR5RTDE.zip.sha256
+"
+}
+,
+{
+"title"
+:
+"SHA256 File for Use Case Timeline"
+,
+"mediaType"
+:
+"text/plain"
+,
+"downloadURL"
+:
+"
+https://data.nist.gov/od/ds/mds2-2361/UseCaseTimeline.pdf.sha256
+"
+}
+]
+identifier
+ark:/88434/mds2-2361
+issued
+2021-04-05
+keyword
+[
+"Condition Monitoring"
+,
+"Diagnostics"
+,
+"Manufacturing"
+,
+"Prognostics"
+,
+"Robotics"
+,
+"Workcell"
+]
+landingPage
+https://data.nist.gov/od/id/mds2-2361
+language
+[
+"en"
+]
+license
+https://www.nist.gov/open/license
+modified
+2018-12-06 00:00:00
+programCode
+[
+"006:045"
+]
+publisher
+{
+"name"
+:
+"National Institute of Standards and Technology"
+,
+"@type"
+:
+"org:Organization"
+}
+references
+[
+"
+https://doi.org/10.1115/MSEC2018-6617
+"
+,
+"
+https://doi.org/10.36001/phmconf.2017.v9i1.2189
+"
+,
+"
+https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=923755
+"
+,
+"
+https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=924910
+"
+]
+theme
+[
+"Manufacturing:Factory operations planning and control"
+,
+"Manufacturing:Process measurement and control"
+,
+"Manufacturing:Robotics in manufacturing"
+]
+title
+Process and robot data from a two robot workcell representative performing representative manufacturing operations.
+Contact
+Have questions or suggestions about this dataset? Reach out to the contact below.
+Name
+Anthony Downs
+Email
+[联系邮箱已移除]
+Access & Use
+License
+https://www.nist.gov/open/license
+Access Level
+public
+Dataset Information
+Dataset First Published
+April 05, 2021
+Dataset Last Updated
+December 06, 2018
+Accrual Periodicity
+irregular
+Metadata Information
+Catalog Last Checked
+October 02, 2026 at 07:52 PM
+Harvest Record
+View Raw Data

@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1502.05477</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="trpo从可信的小步改进理解hwangbo训练">TRPO：从可信的小步改进理解Hwangbo训练</h1>
+<p>Trust Region Policy Optimization</p>
+<p>首发：2015/02/19；主PDF：v5；覆盖：核心方法与关键结果核验。</p>
+<p><a href="https://arxiv.org/abs/1502.05477">arXiv来源</a> · <a href="https://arxiv.org/abs/1502.05477v5">本地主PDF</a></p>
+<h2 id="1-要解决什么">1. 要解决什么</h2>
+<p>用旧策略产生的数据评估新策略，但更新过大后状态分布和回报估计会失配；希望给改进步长一个分布意义上的约束。</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>TRPO先分析替代目标与策略性能之间的关系，再把策略改进写成在旧数据分布上优化优势、同时约束新旧策略KL距离的问题。这里约束的是动作分布变化，不是机器人关节的距离。<a href="https://arxiv.org/html/1502.05477v5">原文§3—5</a></p>
+<p>实用算法对目标与KL作近似，利用Fisher相关的向量积、共轭梯度和线搜索找到可接受参数步；与后来的PPO裁剪不能视为完全相同实现。理论单调改进边界依赖假设与保守项，实践中的抽样、近似优化与有限模型并不提供“真实机器人每轮必涨”的保证。<a href="https://arxiv.org/html/1502.05477v5">§6及附录C</a></p>
+<h2 id="3-数据观察与动作">3. 数据、观察与动作</h2>
+<p>策略rollout中的状态/动作与旧策略统计构成替代目标；GAE等是优势估计选项，不能把TRPO、GAE和环境模型混为一个模块。</p>
+<h2 id="4-更新谁训练与工程成本">4. 更新谁、训练与工程成本</h2>
+<p>需要随机策略、交互轨迹和优势估计；相比简单一阶PPO，约束步的实现更复杂。Hwangbo 2019采用自写TRPO实现，不能因本课先讲PPO就改称PPO实验。</p>
+<h2 id="5-结果与对照条件">5. 结果与对照条件</h2>
+<p>原文在模拟运动控制及Atari演示鲁棒表现；理论过程与近似实用算法的保证要区分。本卡用它解释ETH早期训练选择，不将算法原论文和2019真机结果合并归因。</p>
+<h2 id="6-结论边界与失败条件">6. 结论边界与失败条件</h2>
+<p>平均KL的估计与理论更强约束不是同一件事；有限样本下可能退化。它也不代替状态估计、执行器模型或硬件限制。</p>
+<h2 id="7-代码与当前入口">7. 代码与当前入口</h2>
+<p><a href="https://github.com/junja94/anymal_science_robotics_supplementary">Hwangbo补充材料仓库</a>可访问，含执行器与环境资料，README说明基于其内部模拟器；不是已验证可一键运行的完整现代训练包。</p>
+<h2 id="8-针对你的最小实验">8. 针对你的最小实验</h2>
+<p>在相同小型环境与观察/动作接口下比较TRPO和PPO，控制交互预算并同时报墙钟；检查KL与线搜索接受率，而不只比较最后一条最好种子。将算法差异和不同环境/奖励配置分开。本方案未运行。</p>
+<h2 id="9-精读定位">9. 精读定位</h2>
+<p>课件第38—40页；TRPO §3—6、附录C；Hwangbo Methods: Reinforcement learning。</p>
+<p>实验条目是本报告建议，不代表已经运行训练、代码或真机。</p></main></body></html>

@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2412.14803</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="vpp-video-prediction-policy-a-generalist-robot-policy-with-predictive-visual-representations">VPP · Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations</h1>
+<p>Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations</p>
+<p><a href="https://arxiv.org/abs/2412.14803v2">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>静态视觉编码器可能缺少运动与物体交互先验；完整采样视频又昂贵。VPP研究视频预测底座的内部特征能否直接作为动作策略的输入。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>先学文本条件操控视频预测，测试从视频骨干的一次前向中抽取多尺度、带未来时间结构的隐特征。它没有每次都迭代生成完整未来RGB电影，但确实执行预测型视频网络计算。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>Video Former融合多视角、时空特征，扩散动作Transformer生成动作块，可理解为预测表征上的隐式逆动力学映射。动作块、观察处理和归一化跟随CALVIN/真机各设置；不是通过视觉目标调用通用几何规划器。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>两阶段：先将Stable Video Diffusion适配为文本引导操控视频预测器TVP，再学习以其特征为条件的扩散动作策略。视频与动作损失及冻结/训练阶段要分开看，不是一次端到端强化学习。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>视频扩散模型上采样路径提供多尺度特征；Video Former用可学习查询聚合时空与视角，再供动作专家去噪。</p>
+<p>原论文v2 §4.1—4.2说明TVP和动作策略；附录C.2专门比较视频去噪步数。测试的一次视频前向不能等同GR-1删除未来读出，也不能等同Fast-WAM彻底去除未来token。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>TVP使用人类动作视频与多源机器人轨迹，论文列出约375,192条训练轨迹；CALVIN阶段与真实任务另有动作示范。人类无机器人动作标签的视频主要提供视觉运动先验，不能把全部视频规模计作同质机器人成功示范。各baseline是否使用相同视频预训练需单列。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>输入当前/有限历史观察与语言，提取一次预测特征，去噪动作块并执行前缀，再用新观察重规划。没有明确的多候选未来评分或树搜索，也不要求为策略展示RGB。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>CALVIN ABC→D平均完成长度4.33，属于五任务链的平均长度。附录C.2的两步视频去噪未改善控制而增加相应开销，支持特定表征/采样配方的一次前向选择，不证明任意视频模型任意层都足够。跨论文与GR-1的3.06差异混有数据、底座和策略结构差异。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>论文报告TVP训练使用8×A100约2—3天，动作阶段4×A100约6—12小时，具体依数据设置；消费级4090推理约140ms、7—10Hz口径应与Table4设置一起读取。动作点频率、动作块生成频率与整栈闭环频率不同；本报告未测速。</p>
+<h2 id="局限">局限</h2>
+<p>一次视频前向仍昂贵；内部预测特征不直接提供可编辑、高保真且经过校准的反事实模拟。视频清晰度与控制性能未必单调。更高频接触、未知本体和严重分布偏移不由CALVIN结果保证。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>官方roboterax/video-prediction-policy仓包含两阶段训练、评估和TVP/策略检查点说明。具体下载项和统计文件需与模型版本配套，本轮只核验入口，未下载大模型或运行。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>位于GR-1训练辅助与DreamZero显式联合生成之间：它在测试依赖视频预测网络，却不等待整段未来视频生成。对照Fast-WAM时应比较同视频骨干、相同训练目标和动作专家下，是否确实需要预测特征。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>建议固定TVP与动作网络，对比静态当前帧特征、一次预测特征、两步预测特征及完整采样未来；同时报告成功率、任务时间、GPU显存、观察年龄与墙钟预算。用同一批真实观测回放测纯推理，再上闭环测延迟影响；未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>v2 §4.1 Text-guided Video Prediction、§4.2 Video Prediction Policy；实验CALVIN表；Table4运行成本；附录C.2去噪步数。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>主用arXiv v2（2025-05-04，ICML 2025）；不与后续VPP2合并。入口核查截至2026-12-10。</p>
+<p><a href="https://arxiv.org/abs/2412.14803">来源1</a> · <a href="https://arxiv.org/html/2412.14803v2">来源2</a> · <a href="https://github.com/roboterax/video-prediction-policy">来源3</a></p></main></body></html>

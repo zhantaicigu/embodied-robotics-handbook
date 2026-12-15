@@ -1,0 +1,348 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "synthetic_example": {
+      "type": "boolean"
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "card_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "card_version"
+      ],
+      "additionalProperties": false
+    },
+    "station": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "robot_profile_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calibration_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calibration_verification_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "robot_profile_version",
+        "calibration_id",
+        "calibration_verification_id"
+      ],
+      "additionalProperties": false
+    },
+    "clock": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "const": "ns"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mapping_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "unit",
+        "reference",
+        "mapping_id"
+      ],
+      "additionalProperties": false
+    },
+    "start_time_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_time_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "action_spec": {
+      "type": "object",
+      "properties": {
+        "representation": {
+          "enum": [
+            "joint_position_target",
+            "joint_velocity_target",
+            "cartesian_target",
+            "cartesian_delta",
+            "torque",
+            "other_declared"
+          ]
+        },
+        "reference_frame": {
+          "type": "string",
+          "minLength": 1
+        },
+        "translation_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rotation_representation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gripper_semantics": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label_stage": {
+          "enum": [
+            "requested",
+            "sent",
+            "applied",
+            "observed_derived",
+            "other_declared"
+          ]
+        }
+      },
+      "required": [
+        "representation",
+        "reference_frame",
+        "translation_unit",
+        "rotation_representation",
+        "gripper_semantics",
+        "label_stage"
+      ],
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "success",
+            "failure",
+            "interrupted",
+            "unknown"
+          ]
+        },
+        "evidence_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "evidence_type",
+        "reviewer_id"
+      ],
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "policy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "automatic_checks": {
+          "enum": [
+            "pending",
+            "pass",
+            "fail"
+          ]
+        },
+        "human_review": {
+          "enum": [
+            "pending",
+            "pass",
+            "fail"
+          ]
+        },
+        "release_state": {
+          "enum": [
+            "draft",
+            "quarantined",
+            "approved",
+            "released"
+          ]
+        },
+        "rights_review": {
+          "enum": [
+            "pending",
+            "recorded_approved",
+            "recorded_rejected"
+          ]
+        },
+        "task_thresholds_frozen": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "policy_id",
+        "automatic_checks",
+        "human_review",
+        "release_state",
+        "rights_review",
+        "task_thresholds_frozen"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_lineage_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonicalizer_commit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source_session_id",
+        "raw_lineage_id",
+        "canonicalizer_commit"
+      ],
+      "additionalProperties": false
+    },
+    "split": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "enum": [
+            "train",
+            "validation",
+            "test",
+            "holdout",
+            "unassigned"
+          ]
+        },
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registry_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "group_id",
+        "registry_version"
+      ],
+      "additionalProperties": false
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "start_time_ns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_time_ns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "control_mode": {
+            "enum": [
+              "teleop",
+              "policy",
+              "intervention",
+              "reset",
+              "other_declared"
+            ]
+          }
+        },
+        "required": [
+          "start_time_ns",
+          "end_time_ns",
+          "control_mode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "bytes"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "synthetic_example",
+    "episode_id",
+    "task",
+    "station",
+    "clock",
+    "start_time_ns",
+    "end_time_ns",
+    "action_spec",
+    "outcome",
+    "quality",
+    "provenance",
+    "split",
+    "segments",
+    "files"
+  ],
+  "additionalProperties": false,
+  "$schema": "[本地路径已移除]",
+  "$id": "urn:robot-data-operations:episode-manifest:0.1",
+  "title": "本报告参考episode交付清单；不是LeRobot/RLDS官方schema"
+}

@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2605.08168</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="异步推理受控研究">异步推理受控研究</h1>
+<p>Understanding Asynchronous Inference Methods for Vision-Language-Action Models</p>
+<p>首发：2026/05/04；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2605.08168">arXiv</a> · <a href="https://arxiv.org/pdf/2605.08168">在线PDF</a> · <a href="https://arxiv.org/abs/2605.08168v1">原文（联网）</a></p>
+<h2 id="1-为什么读">1. 为什么读</h2>
+<p>区分接缝、状态过期和干预条件</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>方法与条件见对应讲解章节；未在此卡补造细节。</p>
+<h2 id="3-训练和工程代价">3. 训练和工程代价</h2>
+<p>受控比较，不是新部署权重</p>
+<h2 id="4-结果与条件">4. 结果与条件</h2>
+<p>部分VLASH比较用真值未来状态上界</p>
+<h2 id="5-不能外推什么">5. 不能外推什么</h2>
+<p>不能把特权上界当可部署成绩</p>
+<h2 id="6-你的最小实验">6. 你的最小实验</h2>
+<p>先在同一仿真接口实现同步、对齐异步及适用的接段方法，统一观测/动作频率和延迟扫描。将可部署状态预测与特权真值状态分栏，逐项报告接缝、过期观察、成功率与长尾延迟，避免把信息优势混入算法排名。这是本报告建议，不是已完成实验。</p>
+<h2 id="7-精读定位">7. 精读定位</h2>
+<p>对应上集讲解章节：6. 没有；具体原文节/表与链接见方法段。未运行代码或模型。</p></main></body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2611.06627</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="interactive-cosmos流式生成外部物理状态与延迟">Interactive Cosmos：流式生成、外部物理状态与延迟</h1>
+<p>Interactive World Simulation with Cosmos for Physical AI</p>
+<p><a href="https://arxiv.org/abs/2611.06627v1">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>把离线视频世界模型改为可持续响应输入的交互环境，明确历史缓存、因果训练、蒸馏与系统延迟的共同约束。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>流式未来观察。两种模式：直接从动作预测未来；或外部模拟器维护物理state，生成器根据该state/渲染控制生成观察，物理正确性来源不同。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>相机trajectory、机器人实际动作、scene controls及外部sim条件，按任务标准化、mask与时间对齐。若动作仅来自观察姿态，其干预语义还需单独验证。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>在Cosmos3 backbone上做bidirectional→causal teacher forcing、少步蒸馏、self-forcing DMD；通过生成历史训练减少闭环漂移。各阶段同时有数据/设置变化，不能把全部收益归为单个loss。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>时间因果attention、rolling K/V window、sink/cache策略与runtime并行；生成/解码/缓存更新共同构成关键路径。不同Sim/Transfer/Auto checkpoint各有用途。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>相机、机器人、人类ego及sim数据，各动作与物理时间窗对齐；缺失字段mask，外部视频相机用ViPE估计并过滤。报告119页，本轮重点读框架、机器人表和计时定义。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>接受外部输入并返回观察，policy可与生成环境闭环。若接外部sim，状态推进仍由sim承担；模型本身并不因此成为精确物理积分器。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>Table5 AgiBotWorld232windows/186episodes与AgiBotGEAR100windows/30episodes，比较DreamDojo的画面质量与PSNR/SSIM/LPIPS；不是机器人抓取成功率。Table6只30cases阶段消融，作者指出多项设置同变且小差异无paired uncertainty。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>§4.2定义control→obs延迟=t首个受影响观察可用−t控制接收；RTF=生成墙钟/覆盖时长。RTF≤1可实时吞吐，仍可能交互延迟很高；输入在已开始去噪的chunk中不能即时生效。</p>
+<h2 id="局限">局限</h2>
+<p>长时身份/几何、动作后果保真与实时资源都有限。视觉指标提高不证明virtual policy排名可靠；外部物理sim的正确性不能归功生成器。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>官方nvidia/cosmos与cosmos-framework、Sim系列权重公开入口；本轮下载报告，没有安装框架、运行sim或测硬件。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>在Cosmos3之上专门解决交互系统问题；与DreamDojo同属forward simulator用途。与Cosmos Policy的动作选择不同，这里主要接受控制并生成后果。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>同初态同控制比较learned-only与sim-state-conditioned两模式；同时报告吞吐RTF、p50/p95控制到观察延迟、接触事件与长时回访一致性。建议未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>v1 §2—4架构/训练/运行时、式22—25计时、机器人Table5/6、应用与附录。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>arXiv2611.06627v1，2026-11-04；近期首发。</p>
+<p><a href="https://arxiv.org/abs/2611.06627v1">来源1</a> · <a href="https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/">来源2</a> · <a href="https://github.com/nvidia/cosmos">来源3</a></p></main></body></html>

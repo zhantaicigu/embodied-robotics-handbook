@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "name": "合成清单结构/哈希通过但不可放行",
+      "pass_check": true
+    },
+    {
+      "name": "识别文件哈希错误",
+      "pass_check": true
+    },
+    {
+      "name": "识别区间越界",
+      "pass_check": true
+    },
+    {
+      "name": "拒绝目录逃逸且不读取外部文件",
+      "pass_check": true
+    },
+    {
+      "name": "识别来源组跨训练测试",
+      "pass_check": true
+    },
+    {
+      "name": "拒绝缺少动作参考系",
+      "pass_check": true
+    }
+  ],
+  "scope": "仅合成清单和可控变异，不是实际数据集质量验收"
+}

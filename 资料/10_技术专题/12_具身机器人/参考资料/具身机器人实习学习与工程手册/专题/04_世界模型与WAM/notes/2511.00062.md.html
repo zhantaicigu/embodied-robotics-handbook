@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2511.00062</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="cosmos-predicttransfer-25生成迁移与机器人用途">Cosmos Predict/Transfer 2.5：生成、迁移与机器人用途</h1>
+<p>World Simulation with Video Foundation Models for Physical AI</p>
+<p><a href="https://arxiv.org/abs/2511.00062v2">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>提高物理世界视频生成、条件控制和视觉迁移质量，为仿真/真实数据扩增及后续机器人模型提供基础。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>Predict生成未来视频latent；Transfer在结构/深度/分割等控制下改变画面外观。两者不是同一个控制接口。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>图像、文本和结构条件是主要入口；动作条件生成是专门后训练应用。结构视频转真实风格不等于从图像直接输出机器人动作。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>flow matching预训练，监督与偏好/RL后训练、时间步蒸馏等；Transfer使用控制分支保持结构。此处生成模型后训练的RL不同于Dreamer的任务回报actor-critic。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>2B/14B生成模型配合tokenizer和Cosmos Reason1产生/校验描述；Predict与Transfer按用途组成工作流。减少采样步数以改善生成效率。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>报告描述约2亿精选视频片段及数据处理；数据量是模型预训练口径，不是带机器人动作标签的轨迹数量。应用章节有各自后训练/增强数据集。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>可用合成/迁移视频增强下游VLA，也可专门学习动作条件未来；真正机器人选动作仍取决于下游policy/planner配置。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>§6分别评估机器人augmentation、合成VLA训练、动作条件生成等应用。必须问“改善的是生成指标还是训练后policy成功率”，不能把所有应用都称零样本通用机器人控制。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>生成2B与14B、蒸馏与非蒸馏配置应分开。未复核全表相同硬件时，本卡不跨配置引用最高fps。</p>
+<h2 id="局限">局限</h2>
+<p>转移可保留几何表象但改变操作线索；合成数据可能放大错误或产生训练/评估泄漏。应使用未见真实episode检验下游收益，避免仅评生成美观。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>官方Predict2.5与Transfer2.5仓、模型卡可查；数据/权重/运行许可分别审阅。本轮没有本地安装与推理。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>相较Cosmos1更强的生成/迁移基础，不是Cosmos Policy所用backbone版本的同义词；DreamDojo明确从Predict2.5扩展为动作条件机器人模拟。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>建议固定数据划分、控制接口、训练预算和评估种子，再比较机制消融及成功率—端到端延迟；本轮未运行模型实验。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>v2 架构、后训练与蒸馏章节；§6 applications，尤其机器人augmentation、synthetic VLA、action-conditioned generation。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>arXiv2511.00062v2，2026-02-24；报告题名以文献索引为准。</p>
+<p><a href="https://arxiv.org/abs/2511.00062v2">来源1</a> · <a href="https://github.com/nvidia-cosmos/cosmos-predict2.5">来源2</a> · <a href="https://github.com/nvidia-cosmos/cosmos-transfer2.5">来源3</a></p></main></body></html>

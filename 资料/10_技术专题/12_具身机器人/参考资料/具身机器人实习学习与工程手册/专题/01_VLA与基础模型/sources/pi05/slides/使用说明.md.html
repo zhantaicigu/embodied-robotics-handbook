@@ -1,0 +1,161 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>使用说明</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-22-期-vla-入门-π05-html-ppt-使用说明">第 22 期 VLA 入门 · π0.5 · HTML PPT 使用说明</h1>
+<p>打开方式：用 Chrome 直接打开 <code>deck.html</code>（双击即可，图片是本地文件，不需要联网）。
+操作方式与第 21 期完全一样：</p>
+<ul>
+<li><code>→</code> <code>空格</code> <code>↓</code> 下一页；<code>←</code> <code>↑</code> 上一页；<code>Home</code> <code>End</code> 首尾页</li>
+<li><strong>左上角</strong>：鼠标移过去会显示 <code>‹ 页码 ›  ☰</code>——左右箭头翻页，<code>☰</code> 展开全部页面列表点选跳转；<code>G</code> 键同样展开列表</li>
+<li><code>F</code> 全屏；<code>C</code> 显示或隐藏左下角页码；直接敲数字跳页</li>
+<li>鼠标点击右侧 80% 区域下一页，左侧 20% 上一页</li>
+<li>地址栏 <code>deck.html#10</code> 直接打开第 10 页；<code>deck.html?nav=1</code> 打开时展开页面列表</li>
+</ul>
+<p><strong>状态（2026-09-09）</strong>：本期只讲 π0.5，共 26 页；第 4–10 页是用户要求单独拿出来讲的 π0-FAST（四页：团队 / 问题 / 方法 / 结果）和 Hi Robot（三页），第 26 页是收尾页。π0.6（强化学习 × VLA）按用户决定另出一期，不放进这个文件。</p>
+<p>页码对应大纲：</p>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>大纲段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>封面</td>
+<td>π0 → π0.5 · 进没见过的家；底部是 π0.5 Fig.2 新厨房清理胶片</td>
+</tr>
+<tr>
+<td>2</td>
+<td>00 回顾</td>
+<td>π0 的数据 / 架构 / 配方三张小图 + 数字；π0.5 的目标</td>
+</tr>
+<tr>
+<td>3</td>
+<td>01 前置 · 概览</td>
+<td>π0-FAST → Hi Robot → π0.5 → openpi 开源 pi05_base；作者与语言跟随场景照片</td>
+</tr>
+<tr>
+<td>4</td>
+<td>01 前置 · FAST 团队</td>
+<td>时间线 π0 → FAST → FAST+ 开源 → π0.5 → Knowledge Insulation；共同一作 Pertsch / Stachowicz</td>
+</tr>
+<tr>
+<td>5</td>
+<td>01 前置 · FAST 问题</td>
+<td>自绘：同一关节 0.10→0.30，50 Hz 的 50 个重复 token vs 5 Hz 的 5 个；DCT 系数只剩两个大的；Fig.1 右 tokenizer 分数 vs 频率</td>
+</tr>
+<tr>
+<td>6</td>
+<td>01 前置 · FAST 方法</td>
+<td>Fig.4 五步 DCT + BPE；700 → 53 token · ≈30 token/s/臂 · 两个超参 · FAST+</td>
+</tr>
+<tr>
+<td>7</td>
+<td>01 前置 · FAST 结果</td>
+<td>Fig.1 收敛曲线 + Fig.11 通用模型对比；naive ≈0 → FAST ≈85% · 5× GPU 时数 · DROID 零样本 · 代价 750 ms</td>
+</tr>
+<tr>
+<td>8</td>
+<td>01 前置 · Hi Robot 团队</td>
+<td>时间线 SayCan → YAY Robot → π0 → Hi Robot → π0.5；Fig.2 两层框图；一作 Lucy Shi；未开源</td>
+</tr>
+<tr>
+<td>9</td>
+<td>01 前置 · Hi Robot 数据</td>
+<td>Fig.3 + 四步流水线（采示范 / 人工切段 / 大 VLM 反推对话 / 各训各的）+ 例子与场景分类；动作没变只合成语言 · −46 pts</td>
+</tr>
+<tr>
+<td>10</td>
+<td>01 前置 · Hi Robot 结果</td>
+<td>Fig.5 IA / TP 对比；≈73% vs GPT-4o ≈27% · 消融 −46 / −19 · 局限</td>
+</tr>
+<tr>
+<td>11</td>
+<td>02 π0.5 目标</td>
+<td>Fig.1 异构数据 → 一个策略 → 新家；400 h / 97.6% / 10–15 min / 全部新环境</td>
+</tr>
+<tr>
+<td>12</td>
+<td>02 π0.5 平台</td>
+<td>Fig.5 两种移动双臂平台；相机 ×4、18–19 维、50 Hz PD、无规划</td>
+</tr>
+<tr>
+<td>13</td>
+<td>数据 ①</td>
+<td>Fig.4 五类来源 MM / ME / CE / HL / WD（+ VI）表；优势：2.4% vs 97.6%</td>
+</tr>
+<tr>
+<td>14</td>
+<td>数据 ②</td>
+<td>Fig.8 地点数 scaling + Fig.10 数据消融；优势：没有 co-training 就没有泛化</td>
+</tr>
+<tr>
+<td>15</td>
+<td>数据 ③</td>
+<td>Fig.11 语言跟随消融 + Fig.9 地点数 vs 跟随 + 三张场景照片；优势：网页数据管陌生物体</td>
+</tr>
+<tr>
+<td>16</td>
+<td>架构 ①</td>
+<td>Fig.3 主图 + 三段 token 条（VLM 输入 / VLM 输出 / action expert）</td>
+</tr>
+<tr>
+<td>17</td>
+<td>架构 ②</td>
+<td>π0 vs π0.5 逐项对比表 + Fig.17 注意力掩码；优势：VLM 侧仍是标准 VLM</td>
+</tr>
+<tr>
+<td>18</td>
+<td>架构 ③</td>
+<td>Fig.3 右半 + 分解公式 + 两步推理 + 模型数对比（π0-HL / Hi Robot / π0.5）</td>
+</tr>
+<tr>
+<td>19</td>
+<td>架构 ④</td>
+<td>Fig.13 高层推理消融表；优势：自己出子任务 &gt; 人类 &gt; GPT-4</td>
+</tr>
+<tr>
+<td>20</td>
+<td>训练 ①</td>
+<td>Fig.3 左半 + 预训练 / 后训练对照表 + 式 (1)</td>
+</tr>
+<tr>
+<td>21</td>
+<td>训练 ②</td>
+<td>Fig.12 vs π0 · Fig.16 语言跟随；优势：两段各拿一头</td>
+</tr>
+<tr>
+<td>22</td>
+<td>训练 ③</td>
+<td>Fig.4 VI 列 + 语言遥操作四步；优势：人只动嘴</td>
+</tr>
+<tr>
+<td>23</td>
+<td>实验 ①</td>
+<td>Fig.6 mock / 真实环境；rubric、10 次 / 任务、一句指令</td>
+</tr>
+<tr>
+<td>24</td>
+<td>实验 ②</td>
+<td>Fig.7 真实家庭胶片 + 进度柱状图</td>
+</tr>
+<tr>
+<td>25</td>
+<td>小结</td>
+<td>三条各改了什么、各带来什么 + 局限</td>
+</tr>
+<tr>
+<td>26</td>
+<td>03 收尾</td>
+<td>π0 → π0.5 两站总结 + 下期预告 π0.6 强化学习 × VLA + openpi 上手</td>
+</tr>
+</tbody>
+</table>
+<p>页脚小字沿用第 21 期的做法整体隐藏，内容并进口播稿；要恢复删掉 <code>deck.html</code> 里 <code>.foot .cap{display:none}</code> 那一行。</p>
+<p>素材来源（<code>media/</code>，清单见 <code>media/manifest.txt</code>）：
+- FAST 的图来自 <code>pi0-fast-action-tokenization/source/figures/</code>，Hi Robot 的图来自 <code>hi-robot-hierarchical-vla/source/figures/</code>；Fig.1 的收敛曲线和照片、Fig.4 的超市购物行是裁出来的
+- π0.5 的图全部来自论文 LaTeX 源码 <code>source/figures/</code>（本地科研仓库 <code>科研/调研/robotic/related_work/pi05-open-world-generalization/</code>），PDF 图用 pdftoppm 220 dpi 渲染后裁白边；Fig.3 左右半、Fig.4 的 VI 列和 HL 面板是裁出来的
+- π0 的四张图从第 21 期 <code>ppt/media/</code> 复制，用于第 2 页回顾
+- 数字出处：<code>../资料-技术事实核查.md</code>；PI 的结果图多是无数值柱状图，页面上写的 ≈ 数都是估读，页脚来源行标了「估读」</p>
+<p>配色约定（沿用）：蓝色 = VLM / 图文 / 文本输出；橙色 = 动作 / action expert / 优势卡；绿色 = 本体状态 q_t。
+对比表里 π0.5 一列底色浅蓝。</p></main></body></html>

@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>08_SFT训练实施与工程检查</title><link rel="stylesheet" href="../../../../../assets/site.css"></head><body><nav><a href="../../../../../index.html">具身机器人学习资料</a><a href="../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="08sft-训练实施与工程检查">08｜SFT 训练实施与工程检查</h1>
+<h2 id="1-训练前准备">1. 训练前准备</h2>
+<p>训练开始前固定：</p>
+<ul>
+<li>仓库 commit；</li>
+<li>Python、PyTorch、CUDA 和依赖版本；</li>
+<li>模型 Checkpoint；</li>
+<li>数据集版本；</li>
+<li>Robot Config；</li>
+<li>Camera Config；</li>
+<li>Normalization Stats；</li>
+<li>训练配置；</li>
+<li>评估集与评估脚本。</li>
+</ul>
+<p>建议把每次实验放在独立输出目录，不覆盖历史 Checkpoint 和日志。</p>
+<h2 id="2-推荐执行顺序">2. 推荐执行顺序</h2>
+<pre><code class="language-text">环境与依赖核验
+      ↓
+数据可读取性检查
+      ↓
+Robot Config / Camera Config 核验
+      ↓
+Normalization Stats 核验
+      ↓
+模型加载与输入输出 Shape 检查
+      ↓
+短程 Smoke Test
+      ↓
+正式训练
+      ↓
+Checkpoint 评估
+      ↓
+选定模型并进行闭环测试
+</code></pre>
+<h2 id="3-smoke-test-检查项">3. Smoke Test 检查项</h2>
+<p>烟测的目的不是证明模型性能，而是证明训练链路正确。</p>
+<ul>
+<li>数据集可以被加载；</li>
+<li>图像、语言、State 和 Action 字段正确；</li>
+<li>特征维度和顺序正确；</li>
+<li>Canonical 映射和 mask 正确；</li>
+<li>前向计算成功；</li>
+<li>Loss 有限且符合预期；</li>
+<li>反向传播成功；</li>
+<li>梯度存在且有限；</li>
+<li>预期可训练参数确实更新；</li>
+<li>冻结参数没有意外更新；</li>
+<li>Optimizer 和 Scheduler 正常；</li>
+<li>Checkpoint 可以保存并重新加载；</li>
+<li>训练恢复后状态与预期一致。</li>
+</ul>
+<p>烟测步数按工程预算决定。200 步只是某个项目可能采用的检查预算，不是通用标准。</p>
+<h2 id="4-正式训练监控">4. 正式训练监控</h2>
+<p>建议记录：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train Loss</td>
+<td>训练拟合趋势</td>
+</tr>
+<tr>
+<td>Validation Loss</td>
+<td>验证集表现</td>
+</tr>
+<tr>
+<td>Action / Flow Loss</td>
+<td>动作生成目标变化</td>
+</tr>
+<tr>
+<td>Auxiliary Loss</td>
+<td>深度、未来视频等辅助目标</td>
+</tr>
+<tr>
+<td>Learning Rate</td>
+<td>优化过程</td>
+</tr>
+<tr>
+<td>Gradient Norm</td>
+<td>梯度稳定性</td>
+</tr>
+<tr>
+<td>参数更新统计</td>
+<td>检查可训练参数</td>
+</tr>
+<tr>
+<td>GPU 显存和利用率</td>
+<td>资源使用</td>
+</tr>
+<tr>
+<td>Step Time / Throughput</td>
+<td>训练效率</td>
+</tr>
+<tr>
+<td>Data Loading Time</td>
+<td>数据瓶颈</td>
+</tr>
+<tr>
+<td>MoE Router 指标（适用时）</td>
+<td>专家路由和负载情况</td>
+</tr>
+</tbody>
+</table>
+<p>训练 Loss 下降而 Validation Loss 上升，可能表示过拟合或数据分布不一致。训练 Loss 不下降，也可能来自数据映射、数值稳定性或优化配置问题，不能只靠盲目增加步数解决。</p>
+<h2 id="5-checkpoint-与断点恢复">5. Checkpoint 与断点恢复</h2>
+<p>完整恢复通常需要考虑：</p>
+<ul>
+<li>Model Weights；</li>
+<li>Optimizer State；</li>
+<li>Scheduler State；</li>
+<li>Global Step；</li>
+<li>AMP / Mixed Precision 状态（如适用）；</li>
+<li>RNG State；</li>
+<li>Sampler 或数据读取位置（若要求严格复现）。</li>
+</ul>
+<p>仅恢复模型权重不等于完整恢复训练状态。</p>
+<h2 id="6-lingbot-vla-20-工程入口">6. LingBot-VLA 2.0 工程入口</h2>
+<p>官方仓库当前公开的后训练示例使用 <code>tasks/vla/train_lingbotvla.py</code>，通过训练配置指定模型、数据、Robot Config、统计量和训练参数。典型调用形式如下，路径和参数需替换为当前环境中的真实值：</p>
+<pre><code class="language-bash">bash train.sh tasks/vla/train_lingbotvla.py \
+  ./configs/vla/real_robot/real_robot.yaml \
+  --data.train_path /path/to/dataset_or_list \
+  --data.data_name multi \
+  --data.norm_stats_file /path/to/norm_stats.json \
+  --train.output_dir /path/to/output
+</code></pre>
+<p>这只是命令结构示意，不是可直接运行的完整配置。单数据集和多数据集的 <code>data_name</code>、<code>train_path</code> 使用方式不同；具体以仓库当前 <code>Training_Config.md</code> 和数据构建 README 为准。</p>
+<h2 id="7-正式训练结束后的交付物">7. 正式训练结束后的交付物</h2>
+<ul>
+<li>最终配置文件；</li>
+<li>代码 commit；</li>
+<li>数据和统计量版本；</li>
+<li>训练日志；</li>
+<li>Checkpoint；</li>
+<li>训练曲线；</li>
+<li>Smoke Test 报告；</li>
+<li>恢复训练记录；</li>
+<li>离线评估结果；</li>
+<li>闭环评估结果；</li>
+<li>实验结论和限制。</li>
+</ul></main></body></html>

@@ -1,0 +1,34 @@
+{
+  "template_only": true,
+  "episode_id": "illustrative_format_not_a_real_trial",
+  "condition": null,
+  "split": null,
+  "layout_id": null,
+  "paired_start_id": null,
+  "clock_definition": null,
+  "events": [
+    {
+      "event_type": "fill_with_observation_decision_request_feedback_or_assessment",
+      "monotonic_time_seconds": null,
+      "observation_id": null,
+      "state_version": null,
+      "request_id": null,
+      "tool": null,
+      "execution_status": null,
+      "evidence_paths": [],
+      "observed_failure": null,
+      "hypothesized_cause": null,
+      "cause_confidence": null
+    }
+  ],
+  "independent_final_assessment": {
+    "task_success": null,
+    "indeterminate": null,
+    "reason": null,
+    "assessor_blinded_to_condition": null,
+    "failure_labels": [],
+    "episode_wall_time_seconds": null,
+    "model_calls": null,
+    "deployment_cost": null
+  }
+}

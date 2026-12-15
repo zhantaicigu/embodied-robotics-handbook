@@ -1,0 +1,200 @@
+RoboMIND项目与V2公告
+来源：https://x-humanoid-robomind.github.io/
+抓取：2026-12-09T15:30:31.304960+00:00
+注意：机械抽取快照，可能含导航或遗漏交互内容；访问控制/字段状态应结合核查范围。
+
+RoboMIND: Benchmark on Multi-embodiment Intelligence Normative Data for Robot Manipulation
+RoboMIND: Benchmark on Multi-embodiment
+              Intelligence Normative Data for Robot Manipulation
+Accepted by Robotics: Science and Systems (RSS) 2025
+We're excited to announce the release of RoboMIND V2.0. Access the complete RoboMIND V2.0 collection on ModelScope
+RoboMIND Team
+(hover to display full author list)
+Kun Wu
+1,∗
+, Chengkai Hou
+2,3,∗
+, Jiaming Liu
+2,3,∗
+,
+                Zhengping Che
+1,∗,†
+, Xiaozhu Ju
+1,∗,†
+,
+Zhuqin Yang
+1
+, Meng Li
+1
+, Yinuo Zhao
+1
+, Zhiyuan Xu
+1
+, Guang Yang
+1
+, Shichao Fan
+1
+, Xinhua Wang
+1
+, Fei Liao
+1
+, Zhen Zhao
+1
+, Guangyu Li
+1
+, Zhao Jin
+1
+, Lecheng Wang
+1
+, Jilei Mao
+1
+, Ning Liu
+1
+, Pei Ren
+1
+, Qiang Zhang
+1
+, Yaoxu Lyu
+2
+, Mengzhen Liu
+2,3
+, Jingyang He
+2,3
+, Yulin Luo
+2,3
+, Zeyu Gao
+3
+, Chenxuan Li
+2
+, Chenyang Gu
+2,3
+, Yankai Fu
+2
+,
+Di Wu
+2
+, Xingyu Wang
+2
+, Sixiang Chen
+2,3
+, Zhenyu Wang
+2
+, Pengju An
+2,3
+, Siyuan Qian
+2,3
+,
+Shanghang Zhang
+2,3
+, Jian Tang
+1
+*
+Co-first Authors,
+Corresponding Authors,
+†
+Project Leaders
+1
+Beijing Innovation Center of Humanoid Robotics,
+2
+State Key Laboratory of Multimedia Information Processing, School of Computer Science, Peking University,
+3
+Beijing Academy of Artificial Intelligence
+Paper
+Huggingface
+Github
+We introduce
+RoboMIND
+, a benchmark on Multi-embodiment Intelligence Normative Data for Robot Manipulation, comprising 107k real-world demonstration trajectories across 4 embodiments, 479 diverse tasks and 96 distinct object classes.
+Abstract
+Developing robust and general-purpose manipulation policies is a key goal in robotics. To achieve effective
+              generalization, it is essential to construct comprehensive datasets
+              that encompass a large number of demonstration trajectories
+              and diverse tasks. While existing works have focused on assembling various
+              individual robot datasets, there is still a lack of a unified data collection standard and insufficient high-quality data across diverse
+              tasks, scenarios, and robot types. In this paper, we introduce
+              RoboMIND (Multi-embodiment Intelligence Normative Data for
+              Robot Manipulation), a dataset containing
+107k
+demonstration
+              trajectories across
+479
+diverse tasks involving
+96
+object classes.
+              RoboMIND is collected through human teleoperation and encompasses comprehensive robotic-related information, including
+              multi-view observations, proprioceptive robot state information,
+              and linguistic task descriptions. To ensure data consistency and
+              reliability for imitation learning, RoboMIND is built on a unified
+              data collection platform and a standardized protocol, covering
+              four distinct robotic embodiments: the Franka Emika Panda,
+              the UR5e, the AgileX dual-arm robot, and a humanoid robot
+              with dual dexterous hands. Our dataset also includes 5k real-
+              world failure demonstrations, each accompanied by detailed
+              causes, enabling failure reflection and correction during policy
+              learning. Additionally, we created a digital twin environment
+              in the Isaac Sim simulator, replicating the real-world tasks
+              and assets, which facilitates the low-cost collection of additional
+              training data and enables efficient evaluation. To demonstrate
+              the quality and diversity of our dataset, we conducted extensive
+              experiments using various imitation learning methods for single-task settings and state-of-the-art Vision-Language-Action (VLA)
+              models for multi-task scenarios. By leveraging RoboMIND, the
+              VLA models achieved high manipulation success rates and
+              demonstrated strong generalization capabilities. To the best of
+              our knowledge, RoboMIND is the largest multi-embodiment
+              teleoperation dataset collected on a unified platform, providing
+              large-scale and high-quality robotic training data.
+Hardware Setup
+Here are some examples of the hardware setup for data collection, which is also the hardware setup we used to establish our real-world experiments. For the Franka Emika Panda robots, we use cameras positioned at the top, left, and right viewpoints to record the visual information of the task trajectories. For the AgileX/Tien Kung robots, we use their built-in cameras to record visual information. For UR robots, we use an external top camera. All demonstrations are collected using high-quality human teleoperation and stored on a unified intelligence platform.
+RoboMIND Data Analysis
+Dataset Overview
+. (a) the total trajectory numbers categorized by different types of robots, (b) average trajectory lengths (frames) categorized by different types of robots, (c) trajectory ratio of different task categories (Artic. M.: Articulated Manipulations; Coord. M.: Coordination Manipulations; Basic M.: Basic Manipulations; Obj. Int.: Multiple Object Interactions; Precision M.: Precision Manipulations; Scene U.: Scene Understanding), and (d) trajectory ratio of different scenarios.
+Distribution of objects
+in RoboMIND, categorized as domestic, industrial, kitchen, office, and retail.
+Left
+:
+Skill number
+distribution histogram across tasks for each embodiment. We observe that over 70% of the Franka tasks involve only a single skill, while over 75% of the Tien Kung and AgileX tasks involve two or more skills, indicating that these dual-arm tasks are mostly long-horizon tasks.
+Right
+: We visualize the AX-PutCarrot task with the AgileX robot, which involves three different skills.
+Language Description Annotation
+. We provide refined linguistic annotations for 10,000 successful robot motion trajectories. The video of the robotic arm placing the apple in the drawer is divided into six segments using Gemini. The language descriptions provided for each segment were initially generated by Gemini and subsequently refined through manual revision.
+Visualization of failed data collection cases
+. We present two examples of failure from Franka and AgileX. In the FR-PlacePlateInPlateRack task (second row), the Franka arm fails to align with the slot, causing the plate to slip due to operator interference. In the AX-PutCarrot task (fourth row), the AgileX gripper unexpectedly opens, dropping the carrot. These failure cases were filtered out during quality inspection to maintain dataset quality.
+Experiments
+We conduct comprehensive experiments employing four popular imitation learning methods, including ACT, Diffusion Policy,
+        BAKU, RDT-1B, Crossformer and OpenVLA on selected RoboMIND tasks to assess their performance and limitations.
+Success Examples of ACT on Single Tasks
+FR-PlacePearBowl
+FR-SideCloseDrawer
+FR-PlaceBluePink
+HR-OpenTrashBin
+HR-CloseTrashBin
+HR-OpenDrawerLowerCabinet
+AX-AppleYellowPlate
+AX-CarrotGreenPlate
+AX-UnpackBowl
+UR-CloseTopWhiteDrawer
+UR-PickRoundBread
+AX-PackPlate
+Success Examples of RDT-1B Finetuned on Multi-task Setting
+AX-AppleBluePlate
+AX-PackBowl
+AX-TakePotato
+Success Examples of OpenVLA Finetuned on Multi-task Setting
+FR-OpenCapLid
+FR-PickStrawberryInBowl
+FR-SlideCloseDrawer
+For more details on data analysis and experiment results, please refer to our
+paper
+. For technical questions or any other inquiries, please file a bug at
+the github repo
+.
+BibTeX
+@inproceedings{wu2025robomind,
+              title={Robomind: Benchmark on multi-embodiment intelligence normative data for robot manipulation},
+              author={Wu, Kun and Hou, Chengkai and Liu, Jiaming and Che, Zhengping and Ju, Xiaozhu and Yang, Zhuqin and Li, Meng and Zhao, Yinuo and Xu, Zhiyuan and Yang, Guang and others},
+              booktitle={Robotics: Science and Systems (RSS) 2025}, 
+              year={2025},
+              publisher={Robotics: Science and Systems Foundation}, 
+              url={https://www.roboticsproceedings.org/rss21/p152.pdf} 
+}

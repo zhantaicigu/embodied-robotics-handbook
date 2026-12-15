@@ -1,0 +1,338 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RT-2至π0.5发展脉络</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><p>VLA: Vision Language Action
+机械臂上有什么：自由度DOF6个
+夹爪
+本体状态：qt关节编码器
+动作：at与qt同维
+控制频率：50Hz（与动作的连续性有关）</p>
+<p>双臂平台：本体状态qt18维 （左6+右6+夹爪2+躯干1）（不同机器补0）
+动作at18维</p>
+<hr/>
+<h4 id="训练数据的格式">训练数据的格式</h4>
+<p>每一帧的字段
+observation.images           base /left_wrist / right_wrist各 224x224x3
+observation.state q_t  (14,)
+action   a_t  (14,)
+language_instruction      "fold the shirt"'     整条 episode 同一句</p>
+<p>训练时取一个样本
+= episode[t]obs    单帧，无历史
+chunk=episode[t :t+50].action      未来 50 步作监督</p>
+<p>LeRobot 落盘格式(openpi 微调用)
+my_dataset/
+    data/chunk-000/
+        L-episode_000000.parquet         state·action·时间戳
+    videos/chunk-000/
+        observation images beset /..mp4  图像走视频
+        observation images wrist /..mp4</p>
+<pre><code>  meta/
+  info.json   fps·相机列表·字段 shape
+ episodes.jsonl       每条长度与任务
+ stats.json  q01 / q99 归一化
+</code></pre>
+<hr/>
+<h4 id="vla的发展">VLA的发展</h4>
+<p>2024离开谷歌开创RT-2：把动作离散成8个整数
+OPneVLA ：7B 并给出了微调的方案
+缺点：频率低，离散化抖动明显</p>
+<p><strong>physical intelligence</strong>
+pai 0 ：提出当前问题（规模不够）2.架构不对。3. 方法不对
+数据规模构成</p>
+<hr/>
+<p><strong>架构</strong>：VLM权重（SigLIP 视觉编码器 + Gemma-2B 语言模型=3B）+qt（机器人状态 + 含噪动作的 token 表示）+action expert （300M动作连续性，去噪）
+根据图片内容，整理成表格如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">query ↓ · key →</th>
+<th style="text-align: center;">图文</th>
+<th style="text-align: center;">qₜ</th>
+<th style="text-align: center;">动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>块 1 · 图文</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>块 2 · qₜ</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>块 3 · 动作 aᵀ</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表格解读（注意力掩码规则）：</strong></p>
+<p>这张表描述的是 π₀ 架构中<strong>注意力掩码（Attention Mask）</strong>的设计，决定了不同 token 块之间能否互相“看到”：</p>
+<ul>
+<li><strong>块 1（图文）</strong>：只能看到自己（图文），看不到 qₜ 和动作。保持 VLM 原有的因果/双向注意力逻辑。</li>
+<li><strong>块 2（qₜ）</strong>：可以看到图文和 qₜ 自己，但看不到动作。</li>
+<li><strong>块 3（动作 aᵀ）</strong>：可以看到全部（图文、qₜ、动作）。</li>
+</ul>
+<blockquote>
+<p>注：表中的 ✓ 表示允许注意力连接，✗ 表示被掩码屏蔽。这种设计让动作块能获取完整的上下文信息，而图文块不受动作 token 的干扰。</p>
+</blockquote>
+<hr/>
+<p><strong>训练配方</strong>：根据图片内容，整理成表格如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">阶段</th>
+<th style="text-align: left;">预训练</th>
+<th style="text-align: left;">后训练</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">全部混合：自采 + OXE，杂、覆盖广</td>
+<td style="text-align: left;">任务专属高质量数据，5 – 100+ 小时（动作统一）</td>
+</tr>
+<tr>
+<td style="text-align: left;">步数</td>
+<td style="text-align: left;">700k（对照版 160k）</td>
+<td style="text-align: left;">微调，步数未给出</td>
+</tr>
+<tr>
+<td style="text-align: left;">目标</td>
+<td style="text-align: left;">覆盖各种情形，学会从错误恢复</td>
+<td style="text-align: left;">一致、流畅地完成目标任务</td>
+</tr>
+<tr>
+<td style="text-align: left;">产物</td>
+<td style="text-align: left;">基座，可直接提示</td>
+<td style="text-align: left;">任务模型</td>
+</tr>
+</tbody>
+</table>
+<p><strong>用法说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">用法</th>
+<th style="text-align: left;">说明</th>
+<th style="text-align: left;">参考页码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">① 直接提示（out-of-box）</td>
+<td style="text-align: left;">预训练基座 + 一句指令</td>
+<td style="text-align: left;">第 21 页</td>
+</tr>
+<tr>
+<td style="text-align: left;">② 微调到新任务</td>
+<td style="text-align: left;">1 – 10 小时数据</td>
+<td style="text-align: left;">第 22 页</td>
+</tr>
+<tr>
+<td style="text-align: left;">③ 高层 VLM 出子命令（π₀-H）</td>
+<td style="text-align: left;">例如：“bus the table” → “pick up the ...”</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p>使用扩散模型，预测速度场，行成完整轨迹</p>
+<hr/>
+<p><strong>KV Cache 与推理时延（核心机制）</strong></p>
+<p><strong>核心思想</strong>：前级算一次，动作 token 算十次。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作内容</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 图像编码</strong></td>
+<td>SigLIP × 3 张图</td>
+<td>对 3 路视觉输入进行编码</td>
+</tr>
+<tr>
+<td><strong>② 前级前向 · 只做 1 次</strong></td>
+<td>图文 ≈ 8000 token + qₜ → 存下每层的 K、V</td>
+<td>只计算一次 KV Cache，后续复用</td>
+</tr>
+<tr>
+<td><strong>③ 积分 10 步 · 每步只算 50 个动作 token</strong></td>
+<td>动作 token 的 query 读缓存的 K、V + 自己的 K、V；前级一次乘法都不做</td>
+<td>利用 KV Cache 避免重复计算</td>
+</tr>
+<tr>
+<td><strong>④ 输出</strong></td>
+<td>反归一化 → 去掉零维 → 发给控制器</td>
+<td>得到最终动作指令</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>推理周期</strong></td>
+<td>0.5 s</td>
+<td>50 Hz 机器人，执行前 25 步后重推理</td>
+</tr>
+<tr>
+<td><strong>机载延迟</strong></td>
+<td>73 ms</td>
+<td>模型计算部分</td>
+</tr>
+<tr>
+<td><strong>离板总延迟</strong></td>
+<td>86 ms</td>
+<td>含网络延迟</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>KV Cache 是关键优化</strong>：前级（图文 + qₜ）只做一次前向，动作 token 生成时直接复用缓存的 K、V，避免重复计算。</li>
+<li><strong>动作 token 生成成本低</strong>：每步只需计算 50 个动作 token 的 query，前级乘法完全跳过。</li>
+<li><strong>整体延迟可控</strong>：机载合计 73 ms，加上网络延迟共 86 ms，满足 50 Hz 机器人的实时控制需求（推理周期 0.5 s，执行 25 步后重推理）。</li>
+</ol>
+<hr/>
+<h5 id="数据采集任务与配比">数据·采集、任务与配比</h5>
+<p><strong>采集·人类通操作</strong>
+操作员带着机器人做;录下画面+关节角+人的命令。action=人的命令，state=机器人反馈
+<strong>任务定义 ·大类</strong>
+一个任务 =“bussing”这种含几十种碟子、杯子、垃圾的大类;68类是这个意义上的 68 类
+<strong>配比·抑制过采样</strong>
+每个 任务 x 机器人 组合按 n..43 加权，n为样本数;叠衣服这类
+<strong>采得多的被压下去</strong>
+状态/动作补零到 18 维;不足 3路相机的机器人把空槽 mask 掉</p>
+<hr/>
+<p><strong>pai0-FAST</strong> </p>
+<p>第一步：归一化映射到-1，1
+第二步：离散余弦变化，时域变为频域
+第三步：量化成一个缩放系数伽马，高频变为0 ，系数矩阵简单（压缩）
+第四步：变为一维矩阵，【低频，中频，高频】
+第五步：byte pair encoding 合并成词表（1024）中的token（合并组中的0和重复词组）</p>
+<p>上述每一步可逆</p>
+<p>训练使用GPU减少75% ，时间长推理更慢token by token 增加7倍</p>
+<hr/>
+<p>Hi Robot 团队</p>
+<p><strong>📜 分层架构演进时间线</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">时间</th>
+<th style="text-align: left;">项目/论文</th>
+<th style="text-align: left;">核心架构与贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>2022-04</strong></td>
+<td style="text-align: left;"><strong>SayCan</strong>（上期提过）</td>
+<td style="text-align: left;"><strong>LLM 给技能打分选下一步</strong>；看不到图像。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2024-03</strong></td>
+<td style="text-align: left;"><strong>YAY Robot</strong>（Lucy Shi · Stanford）</td>
+<td style="text-align: left;"><strong>人在机器人做任务时实时用语言纠正</strong>；高层出指令、低层执行，高层是从零训的小模型。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2024-10</strong></td>
+<td style="text-align: left;"><strong>π₀</strong>（上期）</td>
+<td style="text-align: left;">低层（即 π₀ 本体，负责直接输出动作）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2025-02</strong></td>
+<td style="text-align: left;"><strong>Hi Robot</strong>（本页）</td>
+<td style="text-align: left;"><strong>高层换成 PaliGemma 3B VLM，低层换成 π₀</strong>；虽然仍是分离架构，但高层能力显著增强，并能用大 VLM 合成对话数据来训练。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2025-04</strong></td>
+<td style="text-align: left;"><strong>π₀.₅</strong>（本期）</td>
+<td style="text-align: left;"><strong>高层、低层合成同一个模型</strong> →不再需要单独的高层 VLM 和低层策略，实现了端到端的统一。</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>数据来源与处理</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">数据类型</th>
+<th style="text-align: left;">来源/操作</th>
+<th style="text-align: left;">内容与特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>D_demo</strong></td>
+<td style="text-align: left;">① 采播操作示范</td>
+<td style="text-align: left;">人带着机器人做完整任务；每条只有一个<strong>粗标签</strong>（如 "make a sandwich"），<strong>没有步骤标注，没有用户的话</strong>。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>D_labeled</strong></td>
+<td style="text-align: left;">② 人工切段</td>
+<td style="text-align: left;">切成 1-3 秒的小段，每段一句<strong>原子指令</strong>（如 "pick up one piece of lettuce"）；小幅纠正动作规则自动抽成（如 "move the right arm to the left"）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>D_syn</strong></td>
+<td style="text-align: left;">③ 大 VLM 反推对话</td>
+<td style="text-align: left;">喂给 VLM：画面 + 段落的原子指令 + 前面做过的步骤。问它：用户说了什么，机器人此刻才会做这个 → <strong>输出用户的话 + 机器人的回话</strong>。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>模型训练分工</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型层级</th>
+<th style="text-align: left;">基础模型</th>
+<th style="text-align: left;">输入</th>
+<th style="text-align: left;">输出</th>
+<th style="text-align: left;">训练数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>高层</strong></td>
+<td style="text-align: left;">PaliGemma 3B</td>
+<td style="text-align: left;">画面 + 用户的话</td>
+<td style="text-align: left;">回话 + 原子指令</td>
+<td style="text-align: left;">D_syn + D_labeled</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>低层</strong></td>
+<td style="text-align: left;">π₀</td>
+<td style="text-align: left;">原子指令 + 画面</td>
+<td style="text-align: left;">动作</td>
+<td style="text-align: left;">D_labeled + D_demo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心逻辑总结</strong></p>
+<ol>
+<li><strong>D_demo</strong> 提供最原始的操作示范（只有粗标签，无细粒度标注）。</li>
+<li><strong>D_labeled</strong> 通过人工切段，将长任务拆解为带原子指令的短片段。</li>
+<li><strong>D_syn</strong> 利用大 VLM 反向推理，合成出“用户指令 + 机器人回应”的对话数据，用于训练高层理解人类意图。</li>
+<li><strong>高层模型</strong>（PaliGemma 3B）学习“看到什么 + 用户说什么 → 该回什么 + 该做什么指令”。</li>
+<li><strong>低层模型</strong>（π₀）学习“收到什么原子指令 + 看到什么画面 → 该执行什么动作”。</li>
+</ol>
+<hr/></main></body></html>

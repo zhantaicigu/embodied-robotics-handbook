@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2610.10515</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="robojepa-scaling-robotic-latent-world-models">RoboJEPA: Scaling Robotic Latent World Models</h1>
+<p>RoboJEPA: Scaling Robotic Latent World Models</p>
+<p><a href="https://arxiv.org/abs/2610.10515v1">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>在固定视觉表征中，动作条件机器人动态预测能否随训练计算形成可外推规律，并支持给定目标图像的跨本体规划？它研究离线世界模型与在线搜索，不训练语言条件VLA actor。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>预测冻结V-JEPA 2.1编码器的未来视觉token；输入真实视觉历史、机器人本体状态和候选动作，再递归输入自己预测的特征。预测对象不是直接输出像素视频，也不是奖励或最终机器人动作。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>训练统一23个公开数据源，涵盖12个物理本体、26种动作空间，包含RoboCasa仿真；用本体专属投影处理动作/状态。真实Franka评估限定3维末端平移加夹爪，朝向固定，采用阻塞控制：目标移动完成后再取观察，不能与15Hz关节速度VLA接口直接等同。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>§2.1—2.2、附录C：冻结视觉编码器，以真实未来帧的编码特征为监督，联合teacher-forced下一步特征预测与自回归rollout损失。模型必须在没有下一张真实图像的条件下连续预测；训练目标不包含Dreamer式reward、continue、actor和critic头。</p>
+<p>先进行K=2预训练，再比较短程K=2与长程K=10的cooldown。后者同时包含更高分辨率混合训练，因此长程规划改善不能归因为只改变K的单因素实验。在线CEM按未来特征到目标图像特征的L1距离评价动作序列，训练的预测损失与部署的目标距离用途不同。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>§2.1及附录A：所有规模共享冻结V-JEPA 2.1 ViT-G/384编码器；每视图逐帧编码为1664维特征。可训练部分为22M至8B的确定性Transformer预测器，加入动作、本体状态、视图条件与多轴时空位置编码，并支持KV cache递归展开。它不是RSSM的确定性记忆加随机后验结构。</p>
+<p>§2.3、附录D的扩散解码器仅将预测特征还原为可观看视频，不参与CEM代价。它可将低频特征补成更高帧率视频；解码视频20FPS不等于世界模型20Hz，更不等于真实闭环控制20Hz。尺度实验主要改变预测器，不能将结论扩大为编码器、数据来源与所有训练阶段均可任意替换。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>§2.2及附录B：23源、多本体、多视图动作条件轨迹；包含DROID及RoboCasa，公开不等于每条均为真实数据。真实部署未做该任务微调，但预训练已见DROID平台数据，zero-shot不等于未见本体或完全未见该类数据。K=2低分辨率训练与K=10含高分辨率混合的配方需分开。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>附录F/G：编码当前历史与单张目标图像；CEM迭代采样候选动作、用模型滚动预测、按目标特征距离挑精英并重拟合，再执行前缀后重新观察。真实机器人表13用预测horizon=5、历史2步、执行前缀2步、4096候选、冷启动15/热启动10轮；输入双视图但目标代价权重为{1,0}，并非两视图均等目标约束。无actor摊销搜索成本。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>§3.1、表2：计算最优前沿由22M—2B模型拟合，4B/8B作外推检验；DROID及RoboCasa留出集9步、双视图的特征L1误差外推偏差分别0.6与1.4×10^-3，一阶式为2.0与3.7×10^-3。这是固定编码器、混合数据与评估协议中的经验预测规律。§3.4、表3/12：8B真实Grasp/Object Lift/Pick and Place成功率为67/50/27%，π0.5参考为5/0/53%；接口、目标模态与训练差异使其不能成为统一胜负。论文称每个RoboJEPA模型/任务30次、VLA50次；表12部分百分数与30次二值成功粒度不一致，本报告保留原表，不反推成功个数或置信区间。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>§2.2明确当前多步规划尚非实时，8B多GPU仍需数秒。附录I、表15的1B模型在单H200、batch16、双视图下，eager 217.1ms、AOT 96.7ms是一次预测步基准，不是完整CEM、更不是8B真机决策延迟。训练文档大规模配置依赖多节点分布式；不以22M参数量推断低门槛训练。</p>
+<h2 id="局限">局限</h2>
+<p>长程K=2模型存在较小模型胜过较大模型的任务；K=10配方改善趋势，但预测误差代理不普遍保证动作排序、任务成功或安全。目标图像由实验设置采集，并非任意互联网图像。真实Pick and Place不随规模单调上升。阻塞慢速控制、固定朝向、仅三任务、统计协议歧义均限制外推。附录F.4平移范数与表13存在参数表述差异，复现须查具体配置。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>官方facebookresearch/robo_jepa公开训练、部署代码与各尺度检查点；当前main是可变快照，未在本报告执行。docs/planning.md自述发布脚本不同于论文：ObstacleReach 5而非18步、ObjectReach不搜夹爪、部分厨房与起终点分布不同，不能直接标记复现论文表14。发布的8B DROID高分辨率微调检查点亦不能替代论文零样本预训练模型。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>相对PlaNet，同样用动作条件潜在预测配合在线CEM，但目标是冻结大视觉编码器上的目标图像距离，核心研究为跨本体预测器扩展。相对Dreamer，不学习价值尾项或actor，因而部署计算负担更大；相对V-JEPA2-AC，扩大统一机器人数据与预测器规模并研究计算—预测—规划关系。相对VLA，语言指令直接生成动作与目标图像搜索是不同接口，应匹配任务、动作空间、数据和控制预算后再比。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>先用同一留出RoboCasa场景与完全相同动作语义，固定编码器、分辨率、候选数和规划墙钟预算，比较两个小预测器的9步误差与候选动作排序；记录模型评价和真实仿真回报是否相关。再单独比较K=2/K=10且对齐分辨率与训练计算，判断改善来自rollout训练还是额外资源。第一阶段无需真机、8B或下载整个混合数据；此为建议，未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>arXiv v1 §2.1—2.3，§3.1—3.4，表2/3/12/13/15；附录B/C/F/G/I/J；官方docs/planning.md的Differences from the paper与Cost，docs/training.md的Recipe/Model。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>arXiv v1，提交2026-10-07；本地PDF73页。来源核验2026-12-10；官方仓库main及文档为当日读取快照，未锁commit、未运行代码、未下载视频。</p>
+<p><a href="https://arxiv.org/abs/2610.10515">来源1</a> · <a href="https://arxiv.org/html/2610.10515v1">来源2</a> · <a href="https://github.com/facebookresearch/robo_jepa">来源3</a> · <a href="https://robojepa.github.io/">来源4</a> · <a href="https://raw.githubusercontent.com/facebookresearch/robo_jepa/main/docs/planning.md">来源5</a> · <a href="https://raw.githubusercontent.com/facebookresearch/robo_jepa/main/docs/training.md">来源6</a></p></main></body></html>

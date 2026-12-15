@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>11_偏好优化与强化学习扩展</title><link rel="stylesheet" href="../../../../../assets/site.css"></head><body><nav><a href="../../../../../index.html">具身机器人学习资料</a><a href="../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="11偏好优化与强化学习扩展">11｜偏好优化与强化学习扩展</h1>
+<h2 id="1-何时考虑超越-sft">1. 何时考虑超越 SFT</h2>
+<p>以下情况可以考虑偏好优化或 RL：</p>
+<ul>
+<li>SFT 策略已能完成大部分任务，但成功率仍有提升空间；</li>
+<li>存在多种可行行为，需要偏好更安全、更平滑或更高效的行为；</li>
+<li>仿真环境可稳定重复执行；</li>
+<li>可以可靠判断任务成功或获得有意义的奖励；</li>
+<li>已有安全的策略 rollout、记录和回退机制。</li>
+</ul>
+<p>如果动作语义、数据质量或机器人映射仍不可靠，优先修复基础链路。</p>
+<h2 id="2-偏好优化的数据">2. 偏好优化的数据</h2>
+<p>偏好数据通常需要成对或成组的候选结果：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Condition</td>
+<td>相同或可比较的任务条件</td>
+</tr>
+<tr>
+<td>Chosen</td>
+<td>被偏好的轨迹或动作</td>
+</tr>
+<tr>
+<td>Rejected</td>
+<td>不被偏好的轨迹或动作</td>
+</tr>
+<tr>
+<td>Preference Reason</td>
+<td>偏好原因</td>
+</tr>
+<tr>
+<td>Evaluator</td>
+<td>人工、规则或其他评价器</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>标注可信度</td>
+</tr>
+</tbody>
+</table>
+<p>偏好标准必须可解释。例如“成功优先于失败”“无碰撞优先于碰撞”“同样成功时更平滑的轨迹更优”。</p>
+<h2 id="3-rl-的基本组成">3. RL 的基本组成</h2>
+<p>一个机器人 RL 系统通常需要：</p>
+<ul>
+<li>Policy：待优化策略；</li>
+<li>Environment：仿真或真实环境；</li>
+<li>Observation：观测；</li>
+<li>Action：动作；</li>
+<li>Reward：奖励；</li>
+<li>Episode：交互轨迹；</li>
+<li>Rollout：策略执行采样；</li>
+<li>Update：策略参数更新；</li>
+<li>Evaluation：独立评估。</li>
+</ul>
+<p>机器人任务的奖励可包括成功奖励、目标距离、接触质量、动作平滑性、能耗、完成时间和安全惩罚。奖励必须与最终任务目标一致。</p>
+<h2 id="4-ppo-与-grpo">4. PPO 与 GRPO</h2>
+<p>PPO 是常见的 On-policy Policy Optimization 方法。GRPO 使用同一条件下多条采样结果的相对表现构造更新信号。两者都需要明确的策略采样、奖励评价和训练实现。</p>
+<p>连续机器人动作与语言模型 token 生成存在明显差异。将 GRPO 用于机器人 VLA 时，必须处理：</p>
+<ul>
+<li>连续动作序列的采样；</li>
+<li>动作块级或轨迹级奖励；</li>
+<li>长时序信用分配；</li>
+<li>机器人环境交互成本；</li>
+<li>安全约束；</li>
+<li>策略更新后的分布漂移。</li>
+</ul>
+<p>不能只把语言模型的 GRPO 配方直接套用到机器人动作空间。</p>
+<h2 id="5-推荐的分阶段路线">5. 推荐的分阶段路线</h2>
+<ol>
+<li>用 SFT/BC 建立初始策略；</li>
+<li>在离线和闭环环境中确定主要失败；</li>
+<li>优先通过 DAgger 或定向示教修复状态覆盖；</li>
+<li>在仿真中验证奖励和策略 rollout；</li>
+<li>先做小规模 RL 可行性实验；</li>
+<li>与 SFT 基线比较成功率、安全和泛化；</li>
+<li>通过独立测试集决定是否保留 RL 模型。</li>
+</ol>
+<h2 id="6-风险与停止条件">6. 风险与停止条件</h2>
+<p>出现以下情况应暂停 RL 实验并排查：</p>
+<ul>
+<li>奖励上升但真实任务成功率下降；</li>
+<li>策略利用奖励漏洞；</li>
+<li>动作幅度、速度或碰撞明显增加；</li>
+<li>不同随机种子结果差异巨大；</li>
+<li>训练策略偏离已有可行行为；</li>
+<li>仿真奖励无法反映真机任务结果。</li>
+</ul>
+<p><strong>实现边界：</strong> 当前公开 LingBot-VLA 2.0 后训练配置主要描述监督动作训练、数据配置和优化器等工程流程。本章是通用研究扩展，不是对官方已提供 PPO/GRPO/DPO 入口的声明。</p></main></body></html>

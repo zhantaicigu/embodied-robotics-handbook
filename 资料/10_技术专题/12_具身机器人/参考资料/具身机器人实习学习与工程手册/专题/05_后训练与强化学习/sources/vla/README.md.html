@@ -1,0 +1,243 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>README</title><link rel="stylesheet" href="../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-41-期-具身智能中的强化学习二">第 41 期 · 具身智能中的强化学习（二）</h1>
+<p><strong>视频标题</strong>：VLA 中的强化学习</p>
+<p>「具身智能中的强化学习」第二期「VLA 的 R1 时刻」：一个几十亿参数、只会照着示范做的 VLA，怎么用强化学习接着练。开场从 DeepSeek-R1 的 aha moment 讲起（R1-Zero 的奖励只看答案对不对和格式，练着练着自己学会了回头检查），对到机器人上：SimpleVLA-RL 的示范里全是把罐子抓起来，只给成没成的 0/1 奖励，练完它自己学会了直接推过去（pushcut）；Physical Intelligence 的 RL Token 加了 RL 以后，插网线比人遥操作的示范还快一倍多。然后是给 VLA 做 RL 的两大难点（模型大；只会模仿：没有价值网络、flow 头算不出概率、一次出一整块动作）和各篇的解法，再按动作头把这期分成三种练法。先补 <strong>GRPO</strong>：和第一期的 PPO 对照（不要价值网络，同一个起点跑一组、组里比），分步算例、式子逐项拆开、DeepSeek 怎么训 R1-Zero、为什么能成、为什么适合 VLA、0/1 奖励的好处和代价。<strong>范式一 · token 头直接练</strong>：SimpleVLA-RL 照开源代码讲一步里进出的是什么、三个让它多试的技巧、每个任务只给 1 条示范从 48.9% 练到 96.9%、pushcut、起点 0% 练完还是 0%、前作和后续各改了哪一块；对照 RL4VLA（PPO + 接在 VLA 特征上的小价值头、泛化怎么测、PPO 比 GRPO 稳）。<strong>范式二 · flow 头直接练</strong>：πRL，flow 头卡在哪，Flow-Noise 和 Flow-SDE 两个办法怎么往去噪里加噪声、让概率能算，没有标准答案时一轮怎么练，结果和局限。<strong>范式三 · 不改大模型</strong>：DSRL，VLA 一个参数不动，只训一个挑起点噪声的小策略（SAC），真机上 π0 开烤面包机从 20 次成 5 次练到 18 次。最后把三种练法放在一起比，再说四件还在争的事：带来的是泛化还是熟练、PPO 还是 GRPO、改权重还是加小头、RL 只能放大已有的能力。</p>
+<h2 id="这期的材料从哪来">这期的材料从哪来</h2>
+<p>这期讲怎么给 VLA 做强化学习：主讲 SimpleVLA-RL、RL4VLA、πRL、DSRL 四篇，GRPO 按 DeepSeekMath 和 DeepSeek-R1 讲，动机和难点照斯坦福 CS224R 2026 年那一讲。下表是 deck 里用到的论文（arXiv 链接）、代码和官方页面，每页数字的出处在 <code>notes/技术事实核查.md</code>。deck 里的 4 段视频（第 5 页 RL Token 插网线、第 37 页 DSRL 开烤面包机）是从两个项目页的官方视频里切的，仓库里不放，视频页换成了片段的一帧。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>材料</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开场</td>
+<td>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning（R1-Zero、aha moment）</td>
+<td><a href="https://arxiv.org/abs/2501.12948">arXiv:2501.12948</a></td>
+</tr>
+<tr>
+<td>开场 · 视频</td>
+<td>RL Token: Bootstrapping Online RL with Vision-Language-Action Models（Physical Intelligence，第 5 页插网线）</td>
+<td><a href="https://arxiv.org/abs/2604.23073">arXiv:2604.23073</a></td>
+</tr>
+<tr>
+<td>开场 · 视频</td>
+<td>RL Token 项目页（第 5 页左右两段视频都来自这里的官方对比视频）</td>
+<td><a href="https://pi.website/research/rlt">https://pi.website/research/rlt</a></td>
+</tr>
+<tr>
+<td>开场</td>
+<td>斯坦福 CS224R 2026「RL for Robot Foundation Models」课件（第 5–6 页的动机和难点）</td>
+<td><a href="https://cs224r.stanford.edu/slides/17_cs224r_rl_vlas_2026.pdf">https://cs224r.stanford.edu/slides/17_cs224r_rl_vlas_2026.pdf</a></td>
+</tr>
+<tr>
+<td>GRPO</td>
+<td>DeepSeekMath（GRPO 出自这篇）</td>
+<td><a href="https://arxiv.org/abs/2402.03300">arXiv:2402.03300</a></td>
+</tr>
+<tr>
+<td>GRPO</td>
+<td>PPO（第一期讲过，这期拿来对照）</td>
+<td><a href="https://arxiv.org/abs/1707.06347">arXiv:1707.06347</a></td>
+</tr>
+<tr>
+<td>GRPO</td>
+<td>GAE（RL4VLA、πRL 算优势用的，和第一期一样）</td>
+<td><a href="https://arxiv.org/abs/1506.02438">arXiv:1506.02438</a></td>
+</tr>
+<tr>
+<td>范式一 · 主讲</td>
+<td>SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning（ICLR 2026）</td>
+<td><a href="https://arxiv.org/abs/2509.09674">arXiv:2509.09674</a></td>
+</tr>
+<tr>
+<td>范式一 · 代码</td>
+<td>SimpleVLA-RL 开源代码（第 18 页照它讲）</td>
+<td><a href="https://github.com/PRIME-RL/SimpleVLA-RL">https://github.com/PRIME-RL/SimpleVLA-RL</a></td>
+</tr>
+<tr>
+<td>范式一 · 代码</td>
+<td>veRL（SimpleVLA-RL 基于的训练框架）</td>
+<td><a href="https://github.com/volcengine/verl">https://github.com/volcengine/verl</a></td>
+</tr>
+<tr>
+<td>范式一 · 技巧</td>
+<td>DAPO（第 19 页裁剪只放上限 [0.8, 1.28] 照它）</td>
+<td><a href="https://arxiv.org/abs/2503.14476">arXiv:2503.14476</a></td>
+</tr>
+<tr>
+<td>范式一 · 底座</td>
+<td>OpenVLA</td>
+<td><a href="https://arxiv.org/abs/2406.09246">arXiv:2406.09246</a></td>
+</tr>
+<tr>
+<td>范式一 · 底座</td>
+<td>OpenVLA-OFT（并行解码，SimpleVLA-RL 在它上面把输出换回 token）</td>
+<td><a href="https://arxiv.org/abs/2502.19645">arXiv:2502.19645</a></td>
+</tr>
+<tr>
+<td>范式一 · 对比</td>
+<td>RDT-1B（第 20 页 RoboTwin 2.0 上对比的模型之一）</td>
+<td><a href="https://arxiv.org/abs/2410.07864">arXiv:2410.07864</a></td>
+</tr>
+<tr>
+<td>范式一 · 前作和同期</td>
+<td>GRAPE: Generalizing Robot Policy via Preference Alignment</td>
+<td><a href="https://arxiv.org/abs/2411.19309">arXiv:2411.19309</a></td>
+</tr>
+<tr>
+<td>范式一 · 前作和同期</td>
+<td>iRe-VLA：Improving Vision-Language-Action Model with Online Reinforcement Learning</td>
+<td><a href="https://arxiv.org/abs/2501.16664">arXiv:2501.16664</a></td>
+</tr>
+<tr>
+<td>范式一 · 前作和同期</td>
+<td>RIPT-VLA：Interactive Post-Training for Vision-Language-Action Models</td>
+<td><a href="https://arxiv.org/abs/2505.17016">arXiv:2505.17016</a></td>
+</tr>
+<tr>
+<td>范式一 · 前作和同期</td>
+<td>VLA-RL</td>
+<td><a href="https://arxiv.org/abs/2505.18719">arXiv:2505.18719</a></td>
+</tr>
+<tr>
+<td>范式一 · 前作和同期</td>
+<td>TGRPO</td>
+<td><a href="https://arxiv.org/abs/2506.08440">arXiv:2506.08440</a></td>
+</tr>
+<tr>
+<td>范式一 · 对照</td>
+<td>RL4VLA：What Can RL Bring to VLA Generalization? An Empirical Study（NeurIPS 2025）</td>
+<td><a href="https://arxiv.org/abs/2505.19789">arXiv:2505.19789</a></td>
+</tr>
+<tr>
+<td>范式一 · 对照</td>
+<td>RL4VLA 项目页</td>
+<td><a href="https://rlvla.github.io/">https://rlvla.github.io/</a></td>
+</tr>
+<tr>
+<td>范式一 · 对照</td>
+<td>RLinf-VLA（PPO 和 GRPO 的对照）</td>
+<td><a href="https://arxiv.org/abs/2510.06710">arXiv:2510.06710</a></td>
+</tr>
+<tr>
+<td>范式二 · 主讲</td>
+<td>πRL: Online RL Fine-tuning for Flow-based Vision-Language-Action Models</td>
+<td><a href="https://arxiv.org/abs/2510.25889">arXiv:2510.25889</a></td>
+</tr>
+<tr>
+<td>范式二 · 代码</td>
+<td>RLinf（πRL 的开源代码）</td>
+<td><a href="https://github.com/RLinf/RLinf">https://github.com/RLinf/RLinf</a></td>
+</tr>
+<tr>
+<td>范式二 · 底座</td>
+<td>π0</td>
+<td><a href="https://arxiv.org/abs/2410.24164">arXiv:2410.24164</a></td>
+</tr>
+<tr>
+<td>范式二 · 底座</td>
+<td>π0.5</td>
+<td><a href="https://arxiv.org/abs/2504.16054">arXiv:2504.16054</a></td>
+</tr>
+<tr>
+<td>范式二 · 思路来源</td>
+<td>ReinFlow（Flow-Noise 的思路来自它）</td>
+<td><a href="https://arxiv.org/abs/2505.22094">arXiv:2505.22094</a></td>
+</tr>
+<tr>
+<td>范式二 · 思路来源</td>
+<td>Flow-GRPO（Flow-SDE 的思路来自图像生成里的它）</td>
+<td><a href="https://arxiv.org/abs/2505.05470">arXiv:2505.05470</a></td>
+</tr>
+<tr>
+<td>范式三 · 主讲</td>
+<td>DSRL: Steering Your Diffusion Policy with Latent Space Reinforcement Learning</td>
+<td><a href="https://arxiv.org/abs/2506.15799">arXiv:2506.15799</a></td>
+</tr>
+<tr>
+<td>范式三 · 视频</td>
+<td>DSRL 项目页（第 37 页开烤面包机的两段视频来自这里）</td>
+<td><a href="https://diffusion-steering.github.io/">https://diffusion-steering.github.io/</a></td>
+</tr>
+<tr>
+<td>范式三 · 代码</td>
+<td>DSRL 开源代码（Robomimic / Gym）</td>
+<td><a href="https://github.com/ajwagen/dsrl">https://github.com/ajwagen/dsrl</a></td>
+</tr>
+<tr>
+<td>范式三 · 代码</td>
+<td>DSRL 的 π0 版</td>
+<td><a href="https://github.com/nakamotoo/dsrl_pi0">https://github.com/nakamotoo/dsrl_pi0</a></td>
+</tr>
+<tr>
+<td>范式三 · 相关</td>
+<td>SAC：Soft Actor-Critic</td>
+<td><a href="https://arxiv.org/abs/1801.01290">arXiv:1801.01290</a></td>
+</tr>
+<tr>
+<td>范式三 · 相关</td>
+<td>DPPO（DSRL 在 Robomimic / Gym 上对比的方法之一）</td>
+<td><a href="https://arxiv.org/abs/2409.00588">arXiv:2409.00588</a></td>
+</tr>
+<tr>
+<td>范式三 · 相关</td>
+<td>GR-RL（字节，在线阶段用了 DSRL 的思路）</td>
+<td><a href="https://arxiv.org/abs/2512.01801">arXiv:2512.01801</a></td>
+</tr>
+<tr>
+<td>benchmark</td>
+<td>LIBERO</td>
+<td><a href="https://arxiv.org/abs/2306.03310">arXiv:2306.03310</a></td>
+</tr>
+<tr>
+<td>benchmark</td>
+<td>RoboTwin 2.0</td>
+<td><a href="https://arxiv.org/abs/2506.18088">arXiv:2506.18088</a></td>
+</tr>
+<tr>
+<td>benchmark</td>
+<td>ManiSkill3</td>
+<td><a href="https://arxiv.org/abs/2410.00425">arXiv:2410.00425</a></td>
+</tr>
+<tr>
+<td>路线图 · 第三期</td>
+<td>WMPO</td>
+<td><a href="https://arxiv.org/abs/2511.09515">arXiv:2511.09515</a></td>
+</tr>
+<tr>
+<td>路线图 · 第三期</td>
+<td>RISE</td>
+<td><a href="https://arxiv.org/abs/2602.11075">arXiv:2602.11075</a></td>
+</tr>
+<tr>
+<td>路线图 · 第三期</td>
+<td>WoVR</td>
+<td><a href="https://arxiv.org/abs/2602.13977">arXiv:2602.13977</a></td>
+</tr>
+<tr>
+<td>路线图 · 第四期</td>
+<td>HIL-SERL</td>
+<td><a href="https://arxiv.org/abs/2410.21845">arXiv:2410.21845</a></td>
+</tr>
+<tr>
+<td>路线图 · 第四期</td>
+<td>π*0.6（第 23 期讲过；RL Token 的基座 π0.6 出自这里）</td>
+<td><a href="https://arxiv.org/abs/2511.14759">arXiv:2511.14759</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="笔记">笔记</h2>
+<ul>
+<li><a href="notes/%E6%8A%80%E6%9C%AF%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5.md.html"><code>notes/技术事实核查.md</code></a>：每页数字的出处（论文版本、章节、表号、图号，SimpleVLA-RL 和 πRL 照开源代码核到行），每条标「已核 / 推算 / 判断 / 估读」；各段开头先列了版本和几处对不上的地方（SimpleVLA-RL 的 ICLR 正式版和 arXiv v1 数不一样、πRL 三个版本的 ManiSkill 数、DSRL「65 局约 1 万步」是真机任务不是 LIBERO 等）。</li>
+</ul>
+<h2 id="slides">Slides</h2>
+<ul>
+<li><a href="slides/deck.html"><code>slides/deck.html</code></a>：视频里用的 PPT，HTML 格式，下载后用 Chrome 打开即可，方向键翻页（快捷键和每页讲什么见 <a href="slides/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md.html"><code>slides/使用说明.md</code></a>）</li>
+<li><a href="slides/%E9%A2%84%E8%A7%88-%E5%85%A8%E9%83%A8%E9%A1%B5%E9%9D%A2.png"><code>slides/预览-全部页面.png</code></a>：全部页面缩略图，不想下载时先看这张</li>
+</ul>
+<blockquote>
+<p>这期 deck 里有 4 段视频（第 5 页 RL Token 插网线左右两段、第 37 页 DSRL 开烤面包机两段），仓库里不放视频文件，视频页换成了片段的一帧，原片在 https://pi.website/research/rlt 和 https://diffusion-steering.github.io/ 。分步页（第 10、11、16、18、26、32、36 页）在这一页按 <code>G</code> 或 <code>J</code> 走一步、<code>K</code> 退一步。</p>
+</blockquote></main></body></html>

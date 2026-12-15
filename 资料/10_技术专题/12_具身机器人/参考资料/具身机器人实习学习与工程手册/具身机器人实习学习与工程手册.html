@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>具身机器人实习学习与工程手册</title><link href="reader.css" rel="stylesheet"/>
+<style>
+.topic-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0}
+.topic-box{border:1px solid var(--line);background:#f8fbfd;border-radius:9px;padding:16px 18px;min-width:0}
+.topic-box h3{margin:0 0 6px;font-size:17px}.topic-box p{margin:8px 0}
+.topic-box .fine,#pdf-count{font-size:13px;color:#526e80}
+.scroll table td:first-child{font-weight:600}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.filter input{flex:1;min-width:160px}
+.filter :is(input,select){border:1px solid var(--line);border-radius:6px;padding:10px;font:14px "Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;max-width:100%}
+.scroll tr[hidden]{display:none}.library-table td:first-child{min-width:215px}
+@media(max-width:670px){.topic-links{grid-template-columns:minmax(0,1fr)}.lead{font-size:16px}}
+</style></head><body id="top"><div style="padding:10px 18px;background:#e7f3f4;font:14px/1.5 system-ui"><a href="../../../../../index.html">公开学习资料首页</a> · 公开整理版：论文原文需联网；个人记录未收录。</div><header><b>具身机器人实习学习与工程手册</b><nav><a href="#route">四周练习</a><a href="%E8%AE%BA%E6%96%87%E7%B4%A2%E5%BC%95.html">本地 PDF 索引</a></nav></header>
+<div class="layout"><aside><details id="toc" open=""><summary>阅读目录</summary><a href="#workflow">一条任务走完整个闭环</a><a href="#route">四周练习</a><a href="#diagnose">按现象定位问题</a><a href="#library">六专题全文与对照</a><a href="#handoff">从实习迁移到工作</a><a href="#references">原文与工作资料</a></details></aside><main><p class="eyebrow">实习准备 · 技术参考 · 2026-12-10</p><h1>具身机器人实习学习与工程手册</h1><p class="lead">从一条 SO‑101 示范开始，练习把任务、训练数据、策略、执行和独立验收连起来。每轮留下一份能复查的记录。更换机器人时，更新动作接口、标定和数据配置，沿用同一套检查与交接流程。</p><p><a href="#route">从四周练习开始</a>　<a href="#diagnose">按现象排错</a>　<a href="#library">进入六专题</a>　<a href="%E8%AE%BA%E6%96%87%E7%B4%A2%E5%BC%95.html">检索原文 PDF</a></p><section id="workflow"><h2>一条任务走完整个闭环</h2><p>练习任务是按指令选择目标物并放入指定区域。先固定相机、物体和位置，写清楚如何重置。结束时用人工复核或独立脚本确认物体身份与在位状态。控制器返回完成，可以作为执行回执，验收结果另写。基线稳定后只改变一个条件，例如目标位置，方便定位失败来源。</p>
+<pre>任务与成功判据 → 检查数据 → 选定策略与本体配置
+                                 ↓
+复盘 → 修接口 / 补示教 / 改策略 ← 验收 ← 实际执行 ← 动作输出
+          ↓                                      ↑
+    按相同协议回归          新观察 → 规则或 Agent 选择下一步</pre>
+<div class="scroll"><table>
+<tr><th>节点</th><th>当场查什么</th><th>交付时留下什么</th></tr>
+<tr><td>任务和数据</td><td>一条 episode 对应哪个任务、哪台机器人、哪组相机和标定？动作按什么坐标、单位和时间锚表示？</td><td>任务卡、样本来源与数据版本。训练与冻结评估按完整轨迹或场景划分</td></tr>
+<tr><td>策略适配</td><td>当前 checkpoint 对应哪个本体？观察顺序、夹爪语义和归一化统计是否跟实际输入一致？</td><td>权重、本体配置、输入输出形状及同任务基线。先过一条样本，再决定是否微调</td></tr>
+<tr><td>部署</td><td>数据产生了什么动作，控制器执行了什么？是否收到新观察、队列是否过期？</td><td>观测、请求、返回、入队与执行时间。绑定实际动作与回执</td></tr>
+<tr><td>验收与改进</td><td>是错抓、抓空、没到位、超时，还是验收证据不足？一项改动是否救回失败或损坏原有成功？</td><td>结果证据、失败分类、修改前后对照及下一次试验</td></tr>
+</table></div>
+<h3>用同一条日志读懂时序和失败</h3>
+<p>以下为<strong>教学算例</strong>。相机取帧记为 0 ms，策略请求在 18 ms 发出，124 ms 返回，135 ms 的动作已可入队，165 ms 真正执行首步。用同一可比时间轴计算，模型请求延迟是 106 ms，观测到动作可执行是 135 ms，执行首步依赖的观察年龄是 165 ms。若一次预测 24 步、每步 20 ms，覆盖 480 ms。若该次仅执行前 8 步，开放执行计划覆盖 160 ms。真实设备日志还要记录调度等待、旧动作和执行偏差。</p>
+<p>假定夹爪闭合、控制器回报完成，但独立验收发现盒里没有目标物。先查夹爪是否真正持物、动作反变换是否对齐锚点，以及日志里的指令是否选错对象。只有明确失败类型后，才决定补对应场景的数据，或在技能边界允许重观测。一次记录建议保留 <code>episode_id</code>、<code>attempt_id</code>、观察版本、策略与本体配置、动作模式与坐标、请求和实际动作、时钟与阶段时间、独立结果及证据。</p></section><section id="route"><h2>四周练习</h2><div class="scroll"><table>
+<tr><th>周次</th><th>练习内容</th><th>当周可以展示的结果</th></tr>
+<tr><td>第 1 周 · 读懂数据</td><td>写任务和验收卡，逐字段读一个样本。画清采集、转换、训练、推理的对应字段</td><td>一条样本的字段注释、一次时间对齐检查、一次动作归一化往返检查</td></tr>
+<tr><td>第 2 周 · 跑通基线</td><td>按本体与权重可用性选一个策略。先查代码版本和动作语义，用固定输入进行回放或受控部署</td><td>一份可复用运行记录，注明数据、checkpoint、输入、控制器和评估条件</td></tr>
+<tr><td>第 3 周 · 定位一次失败</td><td>固定初态与判据，只改变一项因素。排查目标、观测、反变换、队列和底层执行</td><td>一份失败时间线和固定协议下的前后对照，记录仍存在的失败</td></tr>
+<tr><td>第 4 周 · 恢复与交接</td><td>练规则重观测，再用相同工具和预算练 Agent 决策。向同事交接运行步骤、日志和局限</td><td>一页交接说明，记录任务、配置、最短复现、停止条件和下一步</td></tr>
+</table></div>
+<p>有机器人时，把验收样本和运行日志保存在项目记录。仅有离线数据时，可以完成数据契约、回放与接口验证。规则与 Agent 若读的是同一份历史日志，可以比较建议、参数与约束判断；实际恢复成功需要独立试次或可交互仿真才有反馈。将结果标为「教学」「离线」「仿真」或「真机」。</p></section><section id="diagnose"><h2>按现象定位问题</h2><div class="scroll"><table>
+<tr><th>现象</th><th>先核查</th><th>接下来读哪一专题</th></tr>
+<tr><td>每次抓取都偏向同一方向，或夹爪开闭相反</td><td>核对坐标、单位、夹爪语义、归一化与动作时间锚</td><td>控制接口与部署，交叉回看数据契约</td></tr>
+<tr><td>图像更新了，机器人仍执行旧轨迹或接段停顿</td><td>用日志分开量观测年龄、队列等待、模型调用周期与执行前缀</td><td>真机部署的 RTC、异步与相对动作</td></tr>
+<tr><td>已见场景抓取稳定，换背景或目标位置就失败</td><td>固定接口和评估，查训练覆盖及测试泄漏，再决定是否定向补采</td><td>数据质量与 VLA 选型。覆盖补齐后比较 SFT 或 DAgger</td></tr>
+<tr><td>已经靠近目标，接触阶段成功率低且失败重复出现</td><td>先确认工装、控制、反馈、重置和奖励口径，用基线复现</td><td>后训练与强化学习。根据失败分布评估在线小头或残差方案</td></tr>
+<tr><td>基础技能可用，但长任务容易漏步骤或判断错恢复</td><td>检查状态反馈、技能前置条件、重试预算和独立验收</td><td>RUA 的状态机、技能契约、重试与交回</td></tr>
+<tr><td>想用视频预训练或模拟减少昂贵试错</td><td>先定义增益来自训练监督、推理规划还是环境模拟。用同初态的不同动作检查反事实后果</td><td>世界模型／WAM 的训练、推理与模拟三条路径</td></tr>
+</table></div></section><section id="library"><h2>六专题全文与对照</h2><p>进入任一专题可以继续打开原有矩阵、阅读卡和课程材料。专题页的 PDF 入口指向同一份集中存放的原文。</p><div class="topic-links"><article class="topic-box"><h3>VLA 与基础模型</h3><p>从 RT‑2、OpenVLA 和 π 系列读到 LingBot‑VLA 2.0、GR00T N1.7 与 GR00T 2。</p><p><a href="%E4%B8%93%E9%A2%98/01_VLA%E4%B8%8E%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">原专题完整报告</a> · <a href="%E4%B8%93%E9%A2%98/01_VLA%E4%B8%8E%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#compare">模型双篇对照</a> · <a href="%E4%B8%93%E9%A2%98/01_VLA%E4%B8%8E%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#chapter5">同协议真机结果</a></p><p class="fine">39 份文献可从该专题追溯</p></article><article class="topic-box"><h3>机器人数据与评估</h3><p>从任务判据选数据，查看动作表示、时间同步、版本、验收流程和公开样例。</p><p><a href="%E4%B8%93%E9%A2%98/02_%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AF%84%E4%BC%B0/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">原专题完整报告</a> · <a href="%E4%B8%93%E9%A2%98/02_%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AF%84%E4%BC%B0/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#contract">数据契约</a> · <a href="%E4%B8%93%E9%A2%98/02_%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AF%84%E4%BC%B0/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#templates">任务卡与验收模板</a></p><p class="fine">7 份文献可从该专题追溯</p></article><article class="topic-box"><h3>控制接口与真机部署</h3><p>把相对动作、时钟、队列、RTC 和接触控制接到同一条运行链路。</p><p><a href="%E4%B8%93%E9%A2%98/03_%E6%8E%A7%E5%88%B6%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%9C%9F%E6%9C%BA%E9%83%A8%E7%BD%B2/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">原专题完整报告</a> · <a href="%E4%B8%93%E9%A2%98/03_%E6%8E%A7%E5%88%B6%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%9C%9F%E6%9C%BA%E9%83%A8%E7%BD%B2/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#system">系统地图与实验路线</a> · <a href="%E4%B8%93%E9%A2%98/03_%E6%8E%A7%E5%88%B6%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%9C%9F%E6%9C%BA%E9%83%A8%E7%BD%B2/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#matrix">论文对比</a></p><p class="fine">64 份文献可从该专题追溯</p></article><article class="topic-box"><h3>世界模型与 WAM</h3><p>按训练监督、推理决策、模拟环境读 Dreamer、JEPA、视频预测和世界动作模型。</p><p><a href="%E4%B8%93%E9%A2%98/04_%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E4%B8%8EWAM/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">原专题完整报告</a> · <a href="%E4%B8%93%E9%A2%98/04_%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E4%B8%8EWAM/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#chapter4">WAM 与 VLA</a> · <a href="%E4%B8%93%E9%A2%98/04_%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E4%B8%8EWAM/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#compare">论文双篇对照</a></p><p class="fine">40 份文献可从该专题追溯</p></article><article class="topic-box"><h3>后训练与强化学习</h3><p>从稳定基线和失败数据决定下一步，读懂 BC、DAgger、在线 RL 与全身控制的评估条件。</p><p><a href="%E4%B8%93%E9%A2%98/05_%E5%90%8E%E8%AE%AD%E7%BB%83%E4%B8%8E%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">原专题完整报告</a> · <a href="%E4%B8%93%E9%A2%98/05_%E5%90%8E%E8%AE%AD%E7%BB%83%E4%B8%8E%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#vla">VLA 后训练与 RL</a> · <a href="%E4%B8%93%E9%A2%98/05_%E5%90%8E%E8%AE%AD%E7%BB%83%E4%B8%8E%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#route">研究路线与实验</a></p><p class="fine">69 份文献可从该专题追溯</p></article><article class="topic-box"><h3>Robotics Agent 与 RUA</h3><p>保留直接动作、技能调度与程序生成三路比较，沿工具合约、状态反馈、任务验收练恢复。</p><p><a href="%E4%B8%93%E9%A2%98/06_Robotics%20Agent%E4%B8%8ERUA/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">原专题完整报告</a> · <a href="%E4%B8%93%E9%A2%98/06_Robotics%20Agent%E4%B8%8ERUA/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#foundation">系统接口基础</a> · <a href="%E4%B8%93%E9%A2%98/06_Robotics%20Agent%E4%B8%8ERUA/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#lab">冻结 VLA 的恢复对照</a></p><p class="fine">37 份文献可从该专题追溯</p></article></div></section><section id="handoff"><h2>从实习迁移到工作</h2><p>接到一个新任务时，先拿到任务判据、机器人及传感器配置、现有模型版本、一个能跑的基线和一条失败记录。把「来源」「现象」「怀疑原因」「验证结果」分别记下。发起修改时写清楚控制变量与回归条件，交接时同时给出可复现的命令或配置路径。</p>
+<p>进入客户工位后，再加业务层验收。用同一分母衡量自主首遍合格、人工接管和最终合格，区分机器人动作耗时与完整工位节拍。已有商用报告可按需查工位协议、异常分流、试点与维护成本。</p></section><section id="references"><h2>原文与工作资料</h2><p><a href="%E8%AE%BA%E6%96%87%E7%B4%A2%E5%BC%95.html">打开可检索的 PDF 索引</a> · <a href="%E4%B8%93%E9%A2%98/07_%E5%95%86%E7%94%A8%E5%B7%A5%E4%BD%8D%E4%B8%8E%E4%BA%A4%E4%BB%98/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html#workcell">商用工位与交付</a> · <a href="%E5%BD%92%E6%A1%A3%E8%AF%B4%E6%98%8E%E4%B8%8E%E6%A0%B8%E6%9F%A5.json">本地归档清单</a></p><p>可离线读专题正文、示例、图表和已收录 PDF。原课件中内嵌的外部视频及在线项目入口沿用原来源。</p></section></main></div>
+<a class="backtop" href="#top">回到顶部</a>
+<script>if(matchMedia('(max-width:740px)').matches)document.getElementById('toc').open=false;</script></body></html>

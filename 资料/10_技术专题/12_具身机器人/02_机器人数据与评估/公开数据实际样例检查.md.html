@@ -1,0 +1,452 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>公开数据实际样例检查</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="实际小文件检查只报告本轮真正读到的内容">实际小文件检查：只报告本轮真正读到的内容</h1>
+<p>本轮解析3份公开meta/info.json与对应HF仓库元数据，固定到完整commit并保存原文/SHA-256。没有下载视频、图像、Parquet数据行，也没有运行真实DataLoader。以下是metadata观察，不是全库质量验收。</p>
+<h2 id="pusht">pusht</h2>
+<p>仓库：lerobot/pusht；revision：<code>7628202a2180972f291ba1bc6723834921e72c19</code>。</p>
+<p><a href="https://huggingface.co/datasets/lerobot/pusht/resolve/7628202a2180972f291ba1bc6723834921e72c19/meta/info.json">固定版本原文</a> · <a href="%E6%A0%B7%E4%BE%8B%E5%85%83%E6%95%B0%E6%8D%AE/pusht_info.json">本地JSON</a>。</p>
+<p>metadata声明：codebase_version=v3.0，robot_type=unknown，fps=10，episodes=206，frames=25650。这些总量来自info，不是本轮遍历计数。</p>
+<p>读取范围：Parsed public info.json and repository metadata only; no Parquet rows, images, video, full download or training run.</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>dtype</th>
+<th>shape</th>
+<th>names（按原文，不推断单位）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>observation.image</td>
+<td>video</td>
+<td>[   96,   96,   3 ]</td>
+<td>[   "height",   "width",   "channel" ]</td>
+</tr>
+<tr>
+<td>observation.state</td>
+<td>float32</td>
+<td>[   2 ]</td>
+<td>{   "motors": [     "motor_0",     "motor_1"   ] }</td>
+</tr>
+<tr>
+<td>action</td>
+<td>float32</td>
+<td>[   2 ]</td>
+<td>{   "motors": [     "motor_0",     "motor_1"   ] }</td>
+</tr>
+<tr>
+<td>episode_index</td>
+<td>int64</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>frame_index</td>
+<td>int64</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>timestamp</td>
+<td>float32</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>next.reward</td>
+<td>float32</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>next.done</td>
+<td>bool</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>next.success</td>
+<td>bool</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>index</td>
+<td>int64</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>task_index</td>
+<td>int64</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+</tbody>
+</table>
+<h2 id="so100">so100</h2>
+<p>仓库：lerobot/svla_so100_pickplace；revision：<code>728583b5eaf9e739a7f119e2def466fa1d552402</code>。</p>
+<p><a href="https://huggingface.co/datasets/lerobot/svla_so100_pickplace/resolve/728583b5eaf9e739a7f119e2def466fa1d552402/meta/info.json">固定版本原文</a> · <a href="%E6%A0%B7%E4%BE%8B%E5%85%83%E6%95%B0%E6%8D%AE/so100_info.json">本地JSON</a>。</p>
+<p>metadata声明：codebase_version=v3.0，robot_type=so100，fps=30，episodes=50，frames=19631。这些总量来自info，不是本轮遍历计数。</p>
+<p>读取范围：Parsed public info.json and repository metadata only; no Parquet rows, images, video, full download or training run.</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>dtype</th>
+<th>shape</th>
+<th>names（按原文，不推断单位）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>action</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "main_shoulder_pan",   "main_shoulder_lift",   "main_elbow_flex",   "main_wrist_flex",   "main_wrist_roll",   "main_gripper" ]</td>
+</tr>
+<tr>
+<td>observation.state</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "main_shoulder_pan",   "main_shoulder_lift",   "main_elbow_flex",   "main_wrist_flex",   "main_wrist_roll",   "main_gripper" ]</td>
+</tr>
+<tr>
+<td>observation.images.top</td>
+<td>video</td>
+<td>[   480,   640,   3 ]</td>
+<td>[   "height",   "width",   "channels" ]</td>
+</tr>
+<tr>
+<td>observation.images.wrist</td>
+<td>video</td>
+<td>[   480,   640,   3 ]</td>
+<td>[   "height",   "width",   "channels" ]</td>
+</tr>
+<tr>
+<td>timestamp</td>
+<td>float32</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>frame_index</td>
+<td>int64</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>episode_index</td>
+<td>int64</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>index</td>
+<td>int64</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>task_index</td>
+<td>int64</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+</tbody>
+</table>
+<h2 id="unitree">unitree</h2>
+<p>仓库：unitreerobotics/G1_WBT_Brainco_Collect_Plates_Into_Dishwasher；revision：<code>fa3ebd465e861388ab5f0a8ea1435f38ff66c989</code>。</p>
+<p><a href="https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Collect_Plates_Into_Dishwasher/resolve/fa3ebd465e861388ab5f0a8ea1435f38ff66c989/meta/info.json">固定版本原文</a> · <a href="%E6%A0%B7%E4%BE%8B%E5%85%83%E6%95%B0%E6%8D%AE/unitree_info.json">本地JSON</a>。</p>
+<p>metadata声明：codebase_version=v3.0，robot_type=unitree_g1_brainco，fps=30，episodes=300，frames=426897。这些总量来自info，不是本轮遍历计数。</p>
+<p>读取范围：Parsed public info.json and repository metadata only; no Parquet rows, images, video, full download or training run.</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>dtype</th>
+<th>shape</th>
+<th>names（按原文，不推断单位）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>observation.images.head_stereo_left</td>
+<td>video</td>
+<td>[   480,   640,   3 ]</td>
+<td>[   "height",   "width",   "channel" ]</td>
+</tr>
+<tr>
+<td>observation.images.head_stereo_right</td>
+<td>video</td>
+<td>[   480,   640,   3 ]</td>
+<td>[   "height",   "width",   "channel" ]</td>
+</tr>
+<tr>
+<td>observation.images.wrist_left</td>
+<td>video</td>
+<td>[   480,   640,   3 ]</td>
+<td>[   "height",   "width",   "channel" ]</td>
+</tr>
+<tr>
+<td>observation.images.wrist_right</td>
+<td>video</td>
+<td>[   480,   640,   3 ]</td>
+<td>[   "height",   "width",   "channel" ]</td>
+</tr>
+<tr>
+<td>observation.state.lower_body</td>
+<td>float32</td>
+<td>[   15 ]</td>
+<td>[   "left_hip_pitch",   "left_hip_roll",   "left_hip_yaw",   "left_knee",   "left_ankle_pitch",   "left_ankle_roll",   "right_hip_pitch",   "right_hip_roll",   "right_hip_yaw",   "right_knee",   "right_ankle_pitch",   "right_ankle_roll",   "waist_yaw",   "waist_roll",   "waist_pitch" ]</td>
+</tr>
+<tr>
+<td>observation.state.left_arm</td>
+<td>float32</td>
+<td>[   7 ]</td>
+<td>[   "shoulder_pitch",   "shoulder_roll",   "shoulder_yaw",   "elbow",   "wrist_yaw",   "wrist_roll",   "wrist_pitch" ]</td>
+</tr>
+<tr>
+<td>observation.state.right_arm</td>
+<td>float32</td>
+<td>[   7 ]</td>
+<td>[   "shoulder_pitch",   "shoulder_roll",   "shoulder_yaw",   "elbow",   "wrist_yaw",   "wrist_roll",   "wrist_pitch" ]</td>
+</tr>
+<tr>
+<td>observation.state.left_leg</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "hip_pitch",   "hip_roll",   "hip_yaw",   "knee",   "ankle_pitch",   "ankle_roll" ]</td>
+</tr>
+<tr>
+<td>observation.state.right_leg</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "hip_pitch",   "hip_roll",   "hip_yaw",   "knee",   "ankle_pitch",   "ankle_roll" ]</td>
+</tr>
+<tr>
+<td>observation.state.hand_state</td>
+<td>float32</td>
+<td>[   12 ]</td>
+<td>[   "finger_0",   "finger_1",   "finger_2",   "finger_3",   "finger_4",   "finger_5",   "finger_6",   "finger_7",   "finger_8",   "finger_9",   "finger_10",   "finger_11" ]</td>
+</tr>
+<tr>
+<td>observation.state.left_ee_pose_gripper_base</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "x",   "y",   "z",   "roll",   "pitch",   "yaw" ]</td>
+</tr>
+<tr>
+<td>observation.state.right_ee_pose_gripper_base</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "x",   "y",   "z",   "roll",   "pitch",   "yaw" ]</td>
+</tr>
+<tr>
+<td>observation.state.state_torso</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "x",   "y",   "z",   "roll",   "pitch",   "yaw" ]</td>
+</tr>
+<tr>
+<td>observation.state.state_d435</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "x",   "y",   "z",   "roll",   "pitch",   "yaw" ]</td>
+</tr>
+<tr>
+<td>observation.state.left_ee_pose_gripper_torso</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "x",   "y",   "z",   "roll",   "pitch",   "yaw" ]</td>
+</tr>
+<tr>
+<td>observation.state.right_ee_pose_gripper_torso</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "x",   "y",   "z",   "roll",   "pitch",   "yaw" ]</td>
+</tr>
+<tr>
+<td>observation.state.state_base_pose</td>
+<td>float32</td>
+<td>[   7 ]</td>
+<td>[   "x",   "y",   "z",   "qx",   "qy",   "qz",   "qw" ]</td>
+</tr>
+<tr>
+<td>observation.state.waist_state_joint</td>
+<td>float32</td>
+<td>[   3 ]</td>
+<td>[   "yaw",   "roll",   "pitch" ]</td>
+</tr>
+<tr>
+<td>observation.state.left_fig6d</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "thumb_oc",   "thumb_lat",   "index",   "middle",   "ring",   "little" ]</td>
+</tr>
+<tr>
+<td>observation.state.right_fig6d</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "thumb_oc",   "thumb_lat",   "index",   "middle",   "ring",   "little" ]</td>
+</tr>
+<tr>
+<td>observation.state.recomputed_ee_valid</td>
+<td>int8</td>
+<td>[   1 ]</td>
+<td>[   "valid" ]</td>
+</tr>
+<tr>
+<td>action.lower_body</td>
+<td>float32</td>
+<td>[   15 ]</td>
+<td>[   "left_hip_pitch",   "left_hip_roll",   "left_hip_yaw",   "left_knee",   "left_ankle_pitch",   "left_ankle_roll",   "right_hip_pitch",   "right_hip_roll",   "right_hip_yaw",   "right_knee",   "right_ankle_pitch",   "right_ankle_roll",   "waist_yaw",   "waist_roll",   "waist_pitch" ]</td>
+</tr>
+<tr>
+<td>action.left_arm</td>
+<td>float32</td>
+<td>[   7 ]</td>
+<td>[   "shoulder_pitch",   "shoulder_roll",   "shoulder_yaw",   "elbow",   "wrist_yaw",   "wrist_roll",   "wrist_pitch" ]</td>
+</tr>
+<tr>
+<td>action.right_arm</td>
+<td>float32</td>
+<td>[   7 ]</td>
+<td>[   "shoulder_pitch",   "shoulder_roll",   "shoulder_yaw",   "elbow",   "wrist_yaw",   "wrist_roll",   "wrist_pitch" ]</td>
+</tr>
+<tr>
+<td>action.left_leg</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "hip_pitch",   "hip_roll",   "hip_yaw",   "knee",   "ankle_pitch",   "ankle_roll" ]</td>
+</tr>
+<tr>
+<td>action.right_leg</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "hip_pitch",   "hip_roll",   "hip_yaw",   "knee",   "ankle_pitch",   "ankle_roll" ]</td>
+</tr>
+<tr>
+<td>action.hand_cmd</td>
+<td>float32</td>
+<td>[   12 ]</td>
+<td>[   "finger_0",   "finger_1",   "finger_2",   "finger_3",   "finger_4",   "finger_5",   "finger_6",   "finger_7",   "finger_8",   "finger_9",   "finger_10",   "finger_11" ]</td>
+</tr>
+<tr>
+<td>action.left_ee_pose_gripper_base</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "x",   "y",   "z",   "roll",   "pitch",   "yaw" ]</td>
+</tr>
+<tr>
+<td>action.right_ee_pose_gripper_base</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "x",   "y",   "z",   "roll",   "pitch",   "yaw" ]</td>
+</tr>
+<tr>
+<td>action.action_torso</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "x",   "y",   "z",   "roll",   "pitch",   "yaw" ]</td>
+</tr>
+<tr>
+<td>action.action_d435</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "x",   "y",   "z",   "roll",   "pitch",   "yaw" ]</td>
+</tr>
+<tr>
+<td>action.left_ee_pose_gripper_torso</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "x",   "y",   "z",   "roll",   "pitch",   "yaw" ]</td>
+</tr>
+<tr>
+<td>action.right_ee_pose_gripper_torso</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "x",   "y",   "z",   "roll",   "pitch",   "yaw" ]</td>
+</tr>
+<tr>
+<td>action.action_base_pose</td>
+<td>float32</td>
+<td>[   7 ]</td>
+<td>[   "x",   "y",   "z",   "qx",   "qy",   "qz",   "qw" ]</td>
+</tr>
+<tr>
+<td>action.base_command</td>
+<td>float32</td>
+<td>[   4 ]</td>
+<td>[   "vx",   "vy",   "angle_z",   "height" ]</td>
+</tr>
+<tr>
+<td>action.waist_action_joint</td>
+<td>float32</td>
+<td>[   3 ]</td>
+<td>[   "yaw",   "roll",   "pitch" ]</td>
+</tr>
+<tr>
+<td>action.left_fig6d</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "thumb_oc",   "thumb_lat",   "index",   "middle",   "ring",   "little" ]</td>
+</tr>
+<tr>
+<td>action.right_fig6d</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "thumb_oc",   "thumb_lat",   "index",   "middle",   "ring",   "little" ]</td>
+</tr>
+<tr>
+<td>timestamp</td>
+<td>float32</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>frame_index</td>
+<td>int64</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>episode_index</td>
+<td>int64</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>index</td>
+<td>int64</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>task_index</td>
+<td>int64</td>
+<td>[   1 ]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>observation.state.state_base_rot</td>
+<td>float32</td>
+<td>[   6 ]</td>
+<td>[   "gx",   "gy",   "gz",   "wx",   "wy",   "wz" ]</td>
+</tr>
+<tr>
+<td>observation.state.state_base_rot_quat</td>
+<td>float32</td>
+<td>[   4 ]</td>
+<td>[   "qx",   "qy",   "qz",   "qw" ]</td>
+</tr>
+<tr>
+<td>action.action_base_rot</td>
+<td>float32</td>
+<td>[   4 ]</td>
+<td>[   "qx",   "qy",   "qz",   "qw" ]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="观察带来的实际规则">观察带来的实际规则</h2>
+<p>同为v3.0不意味着action维度、单位或控制模式相同。PushT与SO100、全身G1不是可直接混合的相同监督。全身包可能同时给分组和单部位字段，不可不查语义全部拼接；info中未给出的物理含义继续标未知。LeRobot writer的规则timestamp与真实曝光/接收/发送时间还要分开。具体源码与语义说明见数据契约章节。</p>
+<p><a href="%E6%A0%B7%E4%BE%8B%E5%85%83%E6%95%B0%E6%8D%AE/schema_observations.json">完整观察记录与哈希</a>。NIST实际采集计划/README与工艺事件图另见工业交付章节。</p></main></body></html>

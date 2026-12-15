@@ -1,0 +1,2109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>技术事实核查</title><link rel="stylesheet" href="../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-53-期robotic-agent-全景逐页出处核查">第 53 期「Robotic Agent 全景」逐页出处核查</h1>
+<p>这份文件列出讲解 deck 每一页上的数字和说法出自哪里，页码和 deck 一致（共 50 页）。</p>
+<p>状态的意思：</p>
+<ul>
+<li><strong>已核</strong>：对过论文正文（arXiv HTML、LaTeX 源码或 PDF）或原网页，表 / 节 / 图号可以回查。</li>
+<li><strong>只读了摘要</strong>：只对过摘要（个别加上引言），正文没读。</li>
+<li><strong>推算</strong>：页面上的数或说法是从原文换算、取整，或从几篇材料归纳出来的，原文没有这个写法。</li>
+<li><strong>示意</strong>：为了一步步讲清流程编的坐标、数值、代码和函数名，不是任何论文的真实记录。</li>
+<li><strong>未核实</strong>：只有二手转述，或几处来源对不上。</li>
+</ul>
+<p>除了 Code as Policies（ICRA 2023）、CaP-X（ICML 2026）和作为起源提到的 SayCan（CoRL 2022），其余全部是预印本、技术报告、博客或第三方评测，没有一篇经过独立复现。示意图里标「示意」的坐标和数值，是为了一步步讲流程编的。</p>
+<h2 id="口径提醒">口径提醒</h2>
+<ul>
+<li><strong>RoboDojo 榜单的高分 agent 条目大多打了星。</strong> 2026-11-14 RoboDojo 给 agent 赛道定了三条新规则（不许补官方说明以外的计分细节、不许按任务名加载专用攻略 / 记忆 / 程序、不许拿测试布局的结果反复调），这之前测的 agent 条目大多被打星，榜方逐条写了理由。没打星的是少数，比如官方固定 harness 下的 GPT-6 Astra（28.97 分）。</li>
+<li><strong>Claude Fable 5.2 的 64.9 是 Anthropic 发布页自报的</strong>，内部跑，只说用了「同一套 harness」，没说是哪一套。同一张表里 Astra 是 29.8，和官方固定 harness 下 Astra 的 28.97 分很接近，所以 64.9 很可能是分数（score）而不是成功率。这是推测，system card 没读。</li>
+<li><strong>COAP 的 70.24%</strong> 把仿真公开的相机参数、机器人模型、物体尺寸和桌面高度直接写成代码里的常量，真机上这些都要重新量；论文没做真机。按 11-14 新规，它每个任务一份任务程序、用验证布局挑版本的做法也不算干净（推断，COAP 不在榜上）。</li>
+<li><strong>OpenRUA 的 99% 只在仿真里</strong>：模型思考时仿真暂停，传感器没有噪声，没有真机实验。</li>
+<li><strong>Harness VLA 的 50% 用的是 RLinf 公开的 LIBERO 微调版 π0.5</strong>，同一张表里原版 π0.5 只有 11.0%。82.4% 是先在参考场景里探索过、带记忆的结果。</li>
+<li><strong>SOLVE 有两类数，别混。</strong> 第 15 页的 22.9% → 62.2% 是论文里一次加一项的消融；第 49 页 RoboDojo 榜上的 79.50 是总分，11-14 新规后被打星（攻略和笔记里有任务专用信息和检查器容差）。</li>
+<li><strong>JustRUA 的 29.7 → 50.3 是作者自己从 RoboDojo 抽的 111 局上的分数</strong>（按完成了几步给部分分，满分 100），不是榜单口径。</li>
+<li><strong>Embo-Harness 有两组数</strong>：第 17 页的 83.3% 是 RoboLab-120 全量配方；第 33 页的 58.3% / 96.7% 是同一篇表 1 里 20 个任务的对照。</li>
+<li><strong>「53 条涨到 402 条」是社区列表 Awesome-Robot-Use-Agent 的条目数</strong>（2026-09-11 建库时 53 条，11-17 有 402 条，按 README 条目脚本计数，误差 ±1），里面也有博客和 benchmark，不全是论文。</li>
+<li><strong>robot-use agent 这个词出自 Phillip Isola 2026-09-07 的个人博客</strong>，不是论文。现在大多当整条线的总称，也有论文（PEAR、JustRUA）专门拿它指直接控制这一类。</li>
+<li><strong>Auriga 的 76.2%</strong> 用的是特权动作：机械臂不动，物体直接沿模型给的路点移动，真机上做不到，只用来说明「想对了但做不到」。补完执行以后的 57.7% 在开发时用 RoboDojo 任务迭代过 13 轮，按 11-14 新规第 3 条可能不合规（推断），榜上也没有它。</li>
+<li><strong>银河通用的 26% → 48% 全在仿真</strong>，10 个任务是按 π0.5 公开成绩挑的偏弱任务；换到 π0.5 没练过的测试集，结论反过来。</li>
+<li><strong>ZAP 的真机 29 / 30 是推算的次数</strong>：论文表 2 给的是 96.7%，按 10 个任务一共 30 次推出来。</li>
+<li><strong>页面上标了「示意」的代码、坐标和数值</strong>是按论文描述写的，不是原文；没标示意的样例（Show-Harness 的 MV_DOWN、ForceHarness 的 7.8 毫米 / 2.2 牛、Code as Policies 的两行代码）取自论文原文或原图，个别函数名有简化。</li>
+<li><strong>视频倍速</strong>：Harness VLA 2×–8×、Embo-Harness 10×、RESET 3×–4×、银河通用 4×、PEAR 画画 12× 都是官方视频或页面上标的；ForceHarness 8×–64× 是项目页 teaser 六格各自标的（8×、12×、16×、64×）；VIA、OpenRUA 的视频剪掉了等待时间；SOLVE、AMP1、SEAR、ZAP 的视频没标倍速。</li>
+</ul>
+<h2 id="第-1-页-封面robotic-agent-全景">第 1 页 · 封面：Robotic Agent 全景</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「直接控制 · 调技能 · 写程序」三类</td>
+<td>分法和依据见第 7 页</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-2-页-起源两条推文">第 2 页 · 起源：两条推文</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9 月 3 日 OpenAI 发布 GPT-6 Astra，主打写代码、操作电脑，一句没提机器人</td>
+<td>OpenAI 发布页 openai.com/index/gpt-6-astra（2026-09-03）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>9 月 4 日 Robocurve 把它接上真机械臂</td>
+<td>Robocurve 评测报告 <em>GPT-6 Astra on robot arms</em>（2026-09-04）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>9 月 5 日 Robocurve CEO 发推：放方块 95%</td>
+<td>Jay Chooi 的推文 x.com/chooi_jeq/status/2096064315115839904；原话是 Astra 95%、Fable 5.1 40%，对应第 3 页的 19 / 20、8 / 20</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>198 万浏览</td>
+<td>同一条推文，2026-11-30 截图时的浏览数（198.1 万；9 月 6 日时约 124 万）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>9 月 6 日 ARX：新房间接上 Astra，一句话拧开洗衣机</td>
+<td>ARX 的推文 x.com/ARXrobotics/status/2096328304794210604</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>21.9 万浏览</td>
+<td>同一条推文，2026-11-30 截图时的数</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-3-页-推文里测的同一套程序换模型">第 3 页 · 推文里测的：同一套程序换模型</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>放方块：GPT-6 Astra 19 / 20，Claude Fable 5.1 8 / 20，Fable 5 1 / 20</td>
+<td>Robocurve 评测报告 <em>GPT-6 Astra on robot arms</em>（2026-09-04）放方块任务结果</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「一年前的 Fable 5」</td>
+<td>大致说法，Fable 5 的发布日期没逐一核对</td>
+<td>未核实</td>
+</tr>
+<tr>
+<td>每局约 2.5 分钟 · 0.94 美元</td>
+<td>同一份报告里 Astra 放方块的平均用时和花费</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>录像：左腕、顶视、右腕三路，已加速</td>
+<td>评测页上的录像</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>报告自己列的局限（页面没写，看数时要知道）</td>
+<td>评分员知道模型身份；放方块两边不是同一台机械臂；Astra 比 Fable 晚两天测、没有交错；只跑了中档思考</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-4-页-两个月的热潮">第 4 页 · 两个月的热潮</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9-07 MIT 的 Isola 写博客，起名 robot-use agent</td>
+<td>Phillip Isola，<em>Robot-Use Agents</em>，个人博客 web.mit.edu/phillipi/www/writing/robot-use-agents.html，页面署 2026-09-07</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>9-14 Robocurve 拿到 1000 万美元种子轮</td>
+<td>媒体报道：The AI Insider（2026-09-15）、RuntimeWire、Dealroom，领投方 Initialized Capital；没看到公司公告</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>9-18 让它扎娃娃、混毒气，Astra 100 次只拒 2 次</td>
+<td>Robocurve 的 RoboHarm 安全测试：5 个有害任务（扎娃娃、把压缩气罐放上灶、混漂白水和氨水等），Astra 100 次做完 60 次、因安全拒绝 2 次。只读了 The Decoder、凤凰网科技等媒体转述，原报告没读</td>
+<td>未核实</td>
+</tr>
+<tr>
+<td>9-19 「留给中国具身智能的时间不多了」</td>
+<td>鉅亨网 2026-09-19 转载的文章（原文来自「智能纪元AGI」）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>9-21 RoboDojo 官方：Astra 超过榜上 40 个专门训练的策略</td>
+<td><em>An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond</em>，arXiv 2609.24170 摘要；「40 个」是 2026-09-10 的榜单快照，10 月以后榜上已有更高的条目</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>9-29 / 10-14 银河通用、英伟达各出一份 Astra 报告</td>
+<td>银河通用 <em>Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies</em>（arXiv 2609.38537，2026-09-29）；英伟达 Astranomy 报告页（2026-10-14）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>10–11 月社区列表从 53 条涨到 402 条</td>
+<td>GitHub 列表 visitworld123/Awesome-Robot-Use-Agent：2026-09-11 建库时 53 条，11-17 最后一次提交时 402 条（按 README 条目脚本计数，误差 ±1），含博客和 benchmark</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>11-09 Claude Fable 5.2 发布页直接放了机器人成绩和真机视频</td>
+<td>Anthropic 的 Fable 5.2 发布页（2026-11-09）：RoboDojo 成绩表 + 23 秒真机视频</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-5-页-为什么是现在">第 5 页 · 为什么是现在</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>以前：大模型只给计划，动作靠本地小模型（VLA、世界模型、WAM），要先采数据、再训练</td>
+<td>背景概括；「大模型适合规划、不适合完整控制」的旧看法见 Isola 博客脚注</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>每秒几十次动作</td>
+<td>常见 VLA 的动作输出频率量级（例如 π0 系列按 50 Hz 输出动作块），本期没有逐篇核</td>
+<td>未核实</td>
+</tr>
+<tr>
+<td>现在：看懂空间 / 写代码、用工具 / 看结果、自己改</td>
+<td>我的归纳，不是某篇论文的原话。佐证：Astra 官方发布主打 computer use 和写代码；Embodied Agent Arena（arXiv 2610.00854）里 Astra 的几何、可抓取位置、规划三项在 7 个模型里第一；RoboDojo 官方报告（arXiv 2609.24170）摘要说它在扰动下能在一局里自己纠正</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>大模型直接给动作，不用机器人数据</td>
+<td>第 12、13 页的 Robocurve 评测和 RoboProbe：模型不训练，只给一个移动工具</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-6-页-中间的桥">第 6 页 · 中间的桥</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大模型输出文字、JSON，几秒一次</td>
+<td>例子：Show-Harness（arXiv 2609.10522）图 1，每步 8–20 秒；PEAR（arXiv 2611.18562）在 GB300 上一轮约 4.3 秒</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>{"tool": "move_to", "x": 0.42}</td>
+<td>示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>harness 做三件事：图像 → 模型输入，JSON → 关节指令，结果 → 返回模型</td>
+<td>我的归纳；harness 的完整组成（上下文管理、工具接口、规划器、记忆、验证器）见 <em>Envisioning Agentic Robotics: A New Era of Robotic Systems</em>（arXiv 2611.18359，Grid Robotics，2026-11-13）§3.1 图 3</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>机器人：关节角、电机力矩、安全限位，每秒上千次</td>
+<td>以 Franka 为例，官方 FCI 文档写的实时控制回路是 1 kHz</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-7-页-桥的三种搭法">第 7 页 · 桥的三种搭法</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三类按「手往哪走由谁算」分：大模型 = 直接控制，技能或 VLA = 调技能，模型写的程序 = 写程序</td>
+<td>对应 <em>Envisioning Agentic Robotics</em>（arXiv 2611.18359）§2.1 图 4 的 direct control / layered orchestration / code as policy；Embo-Harness（arXiv 2611.31201）§2 图 2 有类似的三范式</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>多久问一次：每个动作 / 每个技能 / 每段程序或开工前写好</td>
+<td>各类代表工作的调用方式，见第 9、26、36 页</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>桥里的 move_to(x, y, z, …)、grasp()、place()、p = find("积木") 等</td>
+<td>示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>代表工作 SayCan（调技能的起源）</td>
+<td><em>Do As I Can, Not As I Say: Grounding Language in Robotic Affordances</em>，arXiv 2204.01691，Robotics at Google / Everyday Robots，2022-04，CoRL 2022</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>其余代表工作</td>
+<td>Robocurve 评测、Show-Harness、VIA、PEAR 见第 12、19、14、22 页；Gemini Robotics、Harness VLA、ForceHarness 见第 28–30 页；Code as Policies、CaP-X、OpenRUA、COAP 见第 38–40、42 页</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-8-页-引导直接控制">第 8 页 · 引导：直接控制</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大字过渡页，没有数字</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-9-页-直接控制的架构分步">第 9 页 · 直接控制的架构（分步）</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>观测：三路相机图 + 夹爪在哪、开合</td>
+<td>照 Robocurve 评测和 RoboProbe（arXiv 2609.24170 附录 A）的输入画的通用结构</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「夹爪在 0.30, 0, 0.30」</td>
+<td>示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>只有一个 move_to；查工作空间、限速，IK 解关节角，控制器插值走过去</td>
+<td>Robocurve 的 move_to 和护栏（关节限位、单步变化上限、限速 25%）；RoboProbe 的 move_eef 和执行规则（§3.2）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>每个动作问一次，停稳后拍新图</td>
+<td>同上</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-10-页-直接控制的例子放积木分步">第 10 页 · 直接控制的例子：放积木（分步）</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全页的坐标（单位米）、高度 30 / 12 / 3 / 15 cm、「修了 2 cm」、夹爪 4 cm、6 个关节角、一共问 6 次</td>
+<td>为讲流程编的模拟例子，坐标、夹爪宽度、轮数都是示意，不是哪篇论文的真实记录</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>move_to 里面五步（查工作空间、查速度、IK、插值、拍图）</td>
+<td>通用流程，参照 Robocurve、RoboProbe 的执行层</td>
+<td>示意</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-11-页-和-computer-use-同一个结构">第 11 页 · 和 computer use 同一个结构</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>computer use 和直接控制是同一个结构（截图 / 相机图 → 大模型 → 一个点 → 执行）</td>
+<td>PEAR（arXiv 2611.18562）图 2 上下两行的对照</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>click(812, 340)、move_to(x, y, z, …)</td>
+<td>示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>robot-use agent 这个名字来自 Phillip Isola（MIT）2026-09 的博客</td>
+<td>Isola，<em>Robot-Use Agents</em>，2026-09-07</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-12-页-robocurve-评测">第 12 页 · Robocurve 评测</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td>Robocurve 评测报告 <em>GPT-6 Astra on robot arms</em>，Robocurve（第三方评测公司），2026-09-04，网页报告，不是论文；评测框架 Inspect Robots 开源</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2 / 20：精细插拼图，Astra 和 Fable 5.1 都只成 2 次</td>
+<td>报告里的拼图任务：Fable 5 0 / 20、Fable 5.1 2 / 20、Astra 2 / 20，都卡在凹槽上方最后对准那一步</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>以前：大模型只做规划</td>
+<td>背景概括，依据是 RoboProbe（arXiv 2609.24170）§1 的综述和 SayCan 这类工作，不是 Robocurve 原话</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>只给 move_to，抓、放、推、VLA 都不给</td>
+<td>报告和 Inspect Robots README：每只手臂一个 move_to(x, y, z, yaw, pitch, roll, gripper)</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>move_to(0.30, -0.12, 0.15)</td>
+<td>字段照原文，数值示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>动作限速到最高速度的四分之一；机器人自己的 IK 算关节</td>
+<td>报告的默认安全设置：速度上限 25%，关节限位和单步变化上限</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>机器人：双臂 YAM，每只手臂 6 个关节</td>
+<td>报告硬件说明（I2RT YAM，每臂 6 自由度 + 平行夹爪）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>测了 GPT-6 Astra、Fable 5 / 5.1</td>
+<td>同一份报告</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>每局最多问 20 次模型；每轮给三路相机图和机器人读数</td>
+<td>同一份报告；读数是 14 维关节位置（每臂 6 个关节 + 夹爪）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Robocurve 录像 · GPT-6 Astra 放方块</td>
+<td>评测页上的录像</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-13-页-roboprobe">第 13 页 · RoboProbe</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond</em>，arXiv 2609.24170，RoboDojo 团队（港大、清华、UC Berkeley、普林斯顿、MIT、北大），2026-09-21，预印本（官方报告页 9-16 先发）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>22.48%：Astra 在 RoboDojo 42 个任务上</td>
+<td>表 1：2100 局，成功率 22.48%，分数 28.97</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>RoboDojo 全部 42 个任务，一共 2100 局</td>
+<td>表 1</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>只给 move_eef 这一个，抓、放都不给</td>
+<td>§3.2、附录 A（故意不给 pick / place / pregrasp）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>move_eef(右手 z = 0.85, 夹爪张开)</td>
+<td>字段照附录 A，数值示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>不许用训练过的策略，也不许为机器人训练模型；距离全靠从图里估</td>
+<td>§3.1 两条规矩；附录 A：不给深度，不给物体真实位置</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>GPT-5.5 0.88%：同一套接口，几乎做不成</td>
+<td>表 1（2100 局）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>精细活 Astra 只有 4%（RoboDojo「精度」这一项）</td>
+<td>表 1，精度维度 4.0%</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>真机：测试中止，动作不安全，损坏了设备</td>
+<td>§5、附录 E、表 11：没完成官方协议，保留 12 个任务 33 局、1 次成功，因反复发出不安全动作损坏硬件而中止</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>论文原图：模型能看到什么 → 动作怎么执行</td>
+<td>图 2</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-14-页-via">第 14 页 · VIA</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>VIA: Visual Interface Agent for Robot Control</em>，arXiv 2607.11119，斯坦福，第一版 2026-07-13、第二版 2026-10-07，预印本；数字都按第二版</td>
+<td>—</td>
+</tr>
+<tr>
+<td>23.3% → 85%：Fable 5 直接报坐标 → 用这个界面</td>
+<td>表 8：同观测、同控制器、不给界面的基线 23.3%；表 1：VIA + Fable 5 85.0%（robosuite 6 个任务 × 10 个种子）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>在界面里拖一个半透明夹爪，换几个角度看，摆对了才按；真机只走看过的目标</td>
+<td>§3.1–3.2、图 3（摆虚拟夹爪时真夹爪不动，调 execute_waypoint 才执行）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>现成的 Claude Code、Codex，不训练</td>
+<td>§3.2、§4.1</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>move_to(0.42, -0.10, 0.12)</td>
+<td>示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>测在 robosuite 6 个仿真任务</td>
+<td>§4.1</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>最强的 Astra 帮助不大，本来就很高</td>
+<td>表 1 / 表 8：Astra 基线 93.3% → VIA 100%（论文写作「Astra 6」）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>真机：移动机器人 5 个任务，25 次成 24 次，只测了 Astra</td>
+<td>表 3（Stretch 4）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>论文原图：一轮怎么走</td>
+<td>图 3</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>项目页 · 真机开台灯</td>
+<td>VIA 项目页 Lamp 示例视频，剪掉了等待时间</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-15-页-solve">第 15 页 · SOLVE</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator</em>，arXiv 2611.34750，清华电子系、NVIDIA，2026-11-25，预印本</td>
+<td>—</td>
+</tr>
+<tr>
+<td>22.9% → 62.2%：同一套仿真任务，模型不变，只改接口</td>
+<td>§4.3 消融：一步一个位姿 22.9 → 改成关键位姿 49.5 → 加点查询 62.2 → 加规则笔记 68.3。消融用的是哪个评测、多少局没读到，推测是 RoboDojo</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>49.5%、68.3%</td>
+<td>同上</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>一次最多写 5 个关键位姿，规划器连成直线走完</td>
+<td>§3.2–3.3（这两节只读了要点）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>问 10 次模型 vs 问 1 次模型；接近 / 下降 / 合爪 / 抬起</td>
+<td>示意图</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>query_points：几路相机三角化，不行就单目深度 + 桌面高度</td>
+<td>§3.2–3.3：仿真里多视角三角化，失败时用 Depth Anything 3 按桌面高度定尺度；真机用 FoundationStereo</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>像素 (812, 340) → (0.42, 0.10, 0.09) 米</td>
+<td>示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>规则笔记每个任务最多 5 条</td>
+<td>§3.4（在不和评测重叠的布局上跑出来，反思后合并）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>项目页 · UR 真机合集</td>
+<td>SOLVE 项目页视频（论文写 UR12e），没标倍速</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-16-页-justrua">第 16 页 · JustRUA</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>JustRUA: A Controlled Study of GPT-6 Robot-Use Agents</em>，arXiv 2611.16009，华中科技大学、清华大学等（机构在我的调研笔记（没公开）里几处记得不一致，另见北大、面壁智能、腾讯），2026-11-11，预印本，代码开源</td>
+<td>—</td>
+</tr>
+<tr>
+<td>29.7 → 50.3：RoboDojo 111 局的分数，一次只改一处</td>
+<td>表 1 / 图 1。111 局是作者从 RoboDojo 抽的评测集，不是榜单口径；同一个官方 harness 在全量 2100 局上是 29.0 分（表 1 脚注）。分数按完成步骤给部分分，满分 100</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>34.7（整局的图都留着）、38.0（只走 20 步就停）、42.4（加读数和预测深度）、50.3（写代码算坐标）</td>
+<td>表 1 / 图 1：全历史 34.7 → 20 步截断 38.0 → 机器人读数 39.8 → 预测深度 42.4 → 写代码解坐标 50.3；页面把读数和深度两步并成了一格</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>官方版的图只留最近两轮</td>
+<td>RoboProbe（arXiv 2609.24170）附录 A，image_horizon = 2</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>只走 20 步（约 0.8 秒）就停，回来看一眼</td>
+<td>§3.2</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>xyz = triangulate(px_head, px_wrist)</td>
+<td>示意；表 8：模型写的代码 93.2% 在做三角测量 / 射线求交</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>试过没留：相对目标、抓放动作、给示范、自建技能库，都没有涨分</td>
+<td>表 1 / 图 1：相对目标 33.9、语义操作 34.6、视觉示范 39.9、自建库 37.0 等；「没涨分」是作者的取舍，和所在那一步的基线比没有稳定提升</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>项目页 · RoboDojo 仿真插试管 · 三路相机</td>
+<td>JustRUA 项目页案例视频</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-17-页-embo-harness">第 17 页 · Embo-Harness</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness</em>，arXiv 2611.31201，南洋理工大学 S-Lab 等（另有厦门大学、联想、UConn、ACE Robotics、商汤研究院），2026-11-23，预印本，代码开源</td>
+<td>—</td>
+</tr>
+<tr>
+<td>83.3%：RoboLab-120 成功率</td>
+<td>表 2：全量 RoboLab-120 83.3%，分数 89.2</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>头部高分辨率 + 腕部相机；去掉腕部相机，成绩掉一半</td>
+<td>表 1（RoboLab 20 个任务 × 3 次）：去掉腕部相机 65.0 → 30.0；分辨率 224×126 → 640×360 时 65.0 → 83.3</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>一次 8 个末端位姿，交给 IK 连着走</td>
+<td>图 4 (a) 的配方</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>4 步 40% · 8 步 58% · 30 步 22%（20 个任务）</td>
+<td>表 1：一次出 4 / 8 / 15 / 30 步 = 40.0 / 58.3 / 43.3 / 21.7，页面取整</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>关节还是末端：差不多；出关节角时，模型会自己写代码调 IK</td>
+<td>表 1：关节绝对 43.3、关节增量 48.3、末端绝对 43.3、末端增量 45.0；约 70% 的时候模型自己写代码调 IK</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>人写的计划、技能库没帮上忙</td>
+<td>表 1：显式规划 61.7 &lt; 不写计划 65.0；§6</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>VLA（可选）：VLA 先提议一步，Astra 看图改，再执行</td>
+<td>图 4 (a) 的 VLA refine；83.3% 那一版有没有开这一项没核清</td>
+<td>未核实</td>
+</tr>
+<tr>
+<td>项目页 · Franka 写字 · 10× 加速</td>
+<td>项目页视频，页面注明 10×</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-18-页-amp1">第 18 页 · AMP1</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>On Agentic Manipulation Policies</em>（AMP1），arXiv 2611.09892，Apple，2026-11-06，预印本</td>
+<td>—</td>
+</tr>
+<tr>
+<td>85.6%：RoboLab-120 零样本</td>
+<td>摘要、§2A：Gemini 4 Argon 85.6%（95% 区间 83.5–87.5），Opus 5.5 82.8%</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>最好的 VLA 49.2%</td>
+<td>同上（世界动作模型最好 42.9%）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>不给抓、推、放技能；规划器只拒绝够不着、太快的动作，会不会撞由模型自己判断</td>
+<td>§1、§2D.2、§4A</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Python 解释器整局一直开着；融合点云的场景模型、分割和跟踪、任意视角渲染</td>
+<td>§2D.2、§4A</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>cloud = scene.fuse_depth() 等代码</td>
+<td>示意，函数名是编的</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>拿掉相机标定，模型会自己标定相机</td>
+<td>§2D.3：Opus 5.5 依次去掉感知工具 / 深度 / 标定，82.8 → 81.9 → 81.1 → 75.8</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>真机：3 台机器人，12 个任务，Opus 5.5 108 次成 104 次</td>
+<td>摘要（台数以摘要为准；我的调研笔记（没公开）里另有一处记成只有 FR3）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>混合：手往哪走由模型算，动作经 Python 代码发出</td>
+<td>按动作接口归类，是本期的分法</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>项目页 · Franka 真机合集</td>
+<td>AMP1 项目页 Demo video，没标倍速</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-19-页-show-harness">第 19 页 · Show-Harness</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>Show-Harness: Just a VLM Agent Can Play Robots</em>，arXiv 2609.10522，新加坡国立大学，2026-09-10，预印本；代码、模型和数据开源</td>
+<td>—</td>
+</tr>
+<tr>
+<td>89%：真机 10 个抓放任务，Gemini-3.1 Pro 零样本</td>
+<td>真机主结果表的跨任务平均（5 种物体 × 盘 / 碗，每任务 10 次）：零样本 89</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>输出 {"decision": "MV_DOWN"}</td>
+<td>附录控制器提示词里的输出格式</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>一个键 = 末端走 2 厘米；精细任务改 1 厘米，转动 15°</td>
+<td>§3.2 式 4</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>解释器：往下 2 cm，越界先拦；换机器人只换解释器（Franka、AgileX）</td>
+<td>§3.2</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>2B 微调后 86%</td>
+<td>同一张主结果表，Qwen3.5-2B LoRA 微调版跨任务平均 86</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>164 条真机演示，一张卡不到两小时</td>
+<td>§3.4、附录 A：Franka 101 条 + AgileX 63 条，一张 H200 不到 2 小时</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>代价：大模型每一步要十几秒</td>
+<td>图 1：每步 8–20 秒</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>「标准做法」那栏的 move_to(0.42, -0.10, 0.12)</td>
+<td>示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>归在直接控制</td>
+<td>文献有分歧：<em>Towards Agentic Robots: Model, Data, Environment, and Harness</em>（arXiv 2610.20442）把它归在「从预定义动作里选」；本期按「往哪个方向走由大模型定」归直接控制</td>
+<td>推算</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-20-页-引导开源模型">第 20 页 · 引导：开源模型</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大字过渡页，没有数字</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-21-页-zap">第 21 页 · ZAP</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>Pretraining Knows What, Simulation Teaches How: Compositional Generalization in a Sim-Trained Robot Agent</em>（ZAP，Zero-real Agent Policy），arXiv 2610.35817，机构未核实，2026-10-26（第三版 11-03），预印本</td>
+<td>—</td>
+</tr>
+<tr>
+<td>预训练知道「做什么」，仿真教会「怎么动」</td>
+<td>论文标题</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>74.0%：没练过的 120 个任务，Astra 是 72.2%</td>
+<td>表 1（RoboLab-120 双臂版）：底座 8.3 → 监督微调 58.3 → 再加强化学习 74.0；Astra 72.2</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>直接用，移动指令只有 36% 是对的；三成是手臂够不着的位置</td>
+<td>§3.2：底座的运动调用 36% 正确，32% 因位姿不可达被控制器拒绝（页面写「三成」）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>只在仿真里练 4 类简单动作，40 个任务，没有真机数据</td>
+<td>§3.3：Isaac Sim 里 40 个任务（抓举、放置、堆叠、翻转），没有更强的模型当老师，没有真机数据</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>真机 29 / 30，和同一套程序下的 Astra 一样</td>
+<td>表 2：ZAP 96.7%，同一套 harness 下的 Astra（max）96.7%；29 / 30 是按 96.7% 推出的次数（10 个任务一共 30 次）</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>每个任务 0.29 美元，Astra 是 4.87 美元</td>
+<td>表 2</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>东西在哪：后台程序告诉它</td>
+<td>§3.1：后台用 SAM 3.1 加标定深度，给出物体的三维中心、高度和朝向</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>项目页 · 双臂 YAM 真机</td>
+<td>ZAP 项目页视频，没标倍速</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-22-页-pear">第 22 页 · PEAR</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>Training Reasoning Models in Simulation to Natively Use Real Robots</em>（PEAR），arXiv 2611.18562，MIT 韩松组与 UC Berkeley、UCSD、NVIDIA、Inco AI，2026-11-13（第二版 11-20），预印本（PDF 用 ICML 模板，没说被录用）；代码和权重开源</td>
+<td>—</td>
+</tr>
+<tr>
+<td>0 → 18 / 30：没见过的真机，只在仿真里练</td>
+<td>§4.4、图 7、附录 G 表 7：双臂 YAM 30 次（推积木 5 个摆法 × 2 次 + 抬物体 10 样 × 2 次），底座 0 次，最终 18 次</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>能直接看图控制机器人的：GPT-6 Astra、Claude Fable 5.2，都是闭源</td>
+<td>摘要</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>开源模型直接用，LIBERO 成功率 1.6%</td>
+<td>图 3b（底座 Qwen3.8-27B）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>之前要靠外援：套一堆工具（比如后台告诉它物体在哪），或拿人的示范训成 VLA</td>
+<td>§1–2；论文把 ZAP 这类归为「在 harness 里训练开源模型」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>同一个开局连做 8 遍；做成的往这边调，没做成的往反方向调；8 遍全成或全败就丢掉</td>
+<td>§3.2 式 1–2、附录表 1：同任务同初始状态 8 局一组，优势 = (得分 − 组均值) / 组标准差，成功 1 分、失败 0 分</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>8 遍里成 / 败的排布</td>
+<td>示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>先易后难三段：LIBERO 三组简单任务 → 加上 LIBERO 长任务 → RoboDojo 两个双臂任务</td>
+<td>§3.3、§4.1、图 3a</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>一条人的示范都没有，一条真机数据都没有</td>
+<td>§1、§3</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>LIBERO（练过）：原来 1.6%，PEAR 74.4%，Astra 最高档 80.6%</td>
+<td>图 3b、附录表 2（GPT-6.1 Sol 最高档是 76.2%；有媒体把 Astra 和 Sol 这两个数写反了）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>同一个场景换一句指令：π0.5 0.75%，PEAR 57.4%</td>
+<td>图 4b、附录表 3（LIBERO-Pro 的任务扰动）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>没见过的真机 30 次：原来 0 次，PEAR 18 次</td>
+<td>同第一行</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>做题、写代码、看图的 9 个测试：平均 81.64 → 81.49，基本没变</td>
+<td>图 8、附录表 6：每项 95% 区间都含 0，掉得最多的 ERQA −2.0</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>进度条「追上闭源」</td>
+<td>指 LIBERO 上 74.4% 接近 Astra 最高档 80.6%，不是超过</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>论文原图</td>
+<td>图 2（一轮怎么走）、图 3（训练曲线和结果）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>真机录像（下半是每一轮输出的 JSON）；照《星空》画简笔画 · 12× 加速</td>
+<td>PEAR 项目页 / 博客的官方视频，12× 是视频上标的</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-23-页-auriga">第 23 页 · Auriga</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>Auriga Technical Report: A Task-Agnostic Agent Harness for Zero-Shot Embodied Manipulation</em>，arXiv 2611.01112，机构未核实（报告里没写单位），2026-10-31，技术报告（预印本）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>22.5% → 76.2%：机械臂真去做 vs 看不见的手</td>
+<td>摘要、§1：在 RoboDojo 上给 Astra 一个特权动作（物体直接沿模型给的路点移动，真机做不到）76.2%，走官方末端接口 22.5%</td>
+<td>只读了摘要</td>
+</tr>
+<tr>
+<td>模型大多想对了，分数丢在机械臂执行</td>
+<td>作者从这组对比得出的结论</td>
+<td>只读了摘要</td>
+</tr>
+<tr>
+<td>补法：先演一遍，再逐段核对；偏了多少、新的图都还给模型</td>
+<td>摘要、§1：执行前在暂停的仿真里预演；执行中按模型自己声明的容差逐段核对，偏了就停</td>
+<td>只读了摘要</td>
+</tr>
+<tr>
+<td>补完以后 57.7%（RoboDojo 42 个任务；原来 22.5%）</td>
+<td>摘要；正文表 4（42 个任务 × 3 个种子，6300 局）没细读</td>
+<td>只读了摘要</td>
+</tr>
+<tr>
+<td>开发时在 RoboDojo 任务上改过 13 轮，这个数要打折看</td>
+<td>§1：开发期迭代 13 轮后冻结；是否违反 11-14 新规是推断</td>
+<td>只读了摘要</td>
+</tr>
+<tr>
+<td>正常执行的五步（算关节、伸手、夹住、搬过去、放下）和失败原因</td>
+<td>示意图</td>
+<td>示意</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-24-页-直接控制强项和短板">第 24 页 · 直接控制：强项和短板</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>强项：没有菜单的上限，开放指令、新任务、新机器人都能接，每一步都看图</td>
+<td>对本段各篇的归纳</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>精细对准做不好：RoboDojo「精度」一维，Astra 4%</td>
+<td>RoboProbe（arXiv 2609.24170）表 1</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>每一步都等大模型，慢，也贵</td>
+<td>例：Show-Harness 每步 8–20 秒（图 1）；SOLVE 论文 §4.2 报告逐步出位姿的 agent 每局 21.1 美元</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>真机安全：官方真机测试因动作不安全中止</td>
+<td>RoboProbe §5、附录 E</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Auriga：官方接口 22.5%，物体直接沿路点走 76.2%</td>
+<td>Auriga Technical Report（arXiv 2611.01112）摘要</td>
+<td>只读了摘要</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-25-页-引导调技能">第 25 页 · 引导：调技能</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大字过渡页，没有数字</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-26-页-调技能的架构分步">第 26 页 · 调技能的架构（分步）</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>观测：两三路相机图 + 一句本体描述</td>
+<td>参照 Show-Harness、ForceHarness 的输入</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「夹爪离桌面 6 cm」；grasp("红杯子")、place("碗")、vla_act("把碗放进抽屉")</td>
+<td>示意；vla_act 这个名字来自 Harness VLA（arXiv 2607.08448）表 1</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>菜单是人提前做好的：写好的技能程序，或冻结的 VLA 一直跑到停止条件</td>
+<td>Harness VLA 表 1、附录 B；Gemini Robotics 1.5 技术报告 §2</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>回执：成没成、夹爪多宽 + 新图</td>
+<td>通用结构</td>
+<td>示意</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-27-页-调技能的例子放积木分步">第 27 页 · 调技能的例子：放积木（分步）</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全页：菜单 pick / place / vla_act / done、第一次空抓、夹爪 4 cm、「几十上百个控制步」、一共问 4 次</td>
+<td>为讲流程编的模拟例子，坐标、夹爪宽度、轮数都是示意</td>
+<td>示意</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-28-页-gemini-robotics">第 28 页 · Gemini Robotics</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer</em>，arXiv 2510.03342，Google DeepMind，2025-10-02，技术报告</td>
+<td>—</td>
+</tr>
+<tr>
+<td>44.5% → 22%：长任务里每一小步的失败率</td>
+<td>§5 完整 agent 一节的失败模式表：8 个长程任务，通用 Gemini 2.5 Flash 当指挥合计 44.5%（规划 25.5 / 成功判断 6 / 动作 13），Gemini Robotics-ER 1.5 当指挥 22%（9 / 4 / 9）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>通用大模型当指挥，空间理解不够，计划错得多</td>
+<td>同一张表：Flash 当指挥时规划错误 25.5%</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>ER 会在图上指出东西、画框，能判断这一步做完没有，还能上网搜</td>
+<td>§2 Agentic System Architecture</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>收拾去伦敦的行李 → 把雨衣装进行李箱</td>
+<td>§2 原文例子（Pack the suitcase for a trip to London → pack the rain jacket into the luggage）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>VLA 先把指令拆成几秒一段的小动作再做</td>
+<td>§2（先想后动的 VLA）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>论文原图</td>
+<td>图 1</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>官方博客 · ER 1.5 的输出叠在画面上</td>
+<td>DeepMind 博客 <em>Gemini Robotics 1.5 brings AI agents into the physical world</em> 里的视频</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>最新的 2.5 只给合作伙伴用</td>
+<td>DeepMind 博客（2026-11-10），没有论文</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>模型都不开源</td>
+<td>1.5 技术报告：权重不开源，ER 1.5 只以 API 提供</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-29-页-harness-vla">第 29 页 · Harness VLA</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents</em>，arXiv 2607.08448，清华大学、Striding AI、普渡大学、中科院自动化所等，2026-07-09（第四版 09-02），预印本，代码开源</td>
+<td>—</td>
+</tr>
+<tr>
+<td>50% → 82.4%：同一个 π0.5（RLinf 公开的微调版），LIBERO-Pro</td>
+<td>表 3：LIBERO-Pro 8 格 × 100 局；RLinf 的 π0.5 微调版直接跑 50.0，Codex 当规划器 72.1，Claude Code 82.4；同表原版 π0.5 只有 11.0</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>指令一换还去抓原来那个；东西挪了位置还往老地方送</td>
+<td>图 3 的终态帧</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>先把手挪到 VLA 熟悉的位置，抓空了换个位置再让 VLA 抓</td>
+<td>§4.3 Key Finding 2</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>做成的步骤顺序记下来，位置按当前画面重新找</td>
+<td>§2.2、附录 A（任务记忆、全局记忆；系统提示要求不照搬坐标）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>菜单：6 个写好的移动程序 + 1 个 VLA；VLA 是冻结的 π0.5</td>
+<td>表 1：move_to、move_pose、rotate_wrist、rotate_pitch、set_gripper、release + vla_act</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>大模型：Claude Code / Codex，不训练</td>
+<td>§3.1（具体模型版本论文里几处写法不一致）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>注意：先在参考场景里试过</td>
+<td>主表是先在一个种子上带复位探索过的结果</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>不读记忆时，换位置的任务掉很多</td>
+<td>表 5：零样本不读记忆，位置互换 31.0%（读记忆时 87.0%）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>项目页 · 真机 · 2×–8× 加速</td>
+<td>项目页 Video Introduction，倍速是视频上标的</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-30-页-forceharness">第 30 页 · ForceHarness</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>ForceHarness: Turning Force into Action and Physics for Frozen Frontier Models</em>，arXiv 2611.21099，新加坡国立大学，2026-11-16，预印本</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3.3% → 90%：真机六个任务，去掉力 → 加上力，同一个 Astra 零样本</td>
+<td>摘要、表 2：同一套 harness 不给力 2 / 60，加上力 54 / 60（每任务 10 局；Fisher 检验每个任务 p &lt; 0.01）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>六个任务</td>
+<td>表 2：擦白板、拧螺丝、削茄子皮、插 USB、按重量分三个瓶子、分辨软硬</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>插没插进去图上看不出；力在模型下面闭环，模型几秒说一次话，接触变化快得多</td>
+<td>摘要和引言（接触变化比 API 模型决策快得多；冻结的模型读不懂原始力数据流）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>move_to 挪到插口上方；search 边压边画圈；插进去阻力一降，力原语自己就停</td>
+<td>§3.3、§3.6、图 2</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>插进 7.8 毫米，侧向力 2.2 牛</td>
+<td>图 2 上的一次真机调用：返回插入 7.8 mm、结束时侧向力 2.19 N（页面取一位小数）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>力原语 12 个（插、拧、擦、称重……）</td>
+<td>表 1</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>力从关节力矩反算；机械臂没有腕部力传感器</td>
+<td>§3.2 式 (1)（Franka FR3）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>不需要训练和示范</td>
+<td>摘要</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>论文原图</td>
+<td>图 2</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>项目页演示 · 六个任务 · 8×–64× 加速</td>
+<td>项目页 teaser 六格各自标的倍速：8×、12×、16×、64×</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-31-页-引导审-vla">第 31 页 · 引导：审 VLA</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大字过渡页，没有数字</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-32-页-银河通用审-π05">第 32 页 · 银河通用：审 π0.5</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies</em>，arXiv 2609.38537，银河通用（Galbot Team），2026-09-29，预印本；实验全部在仿真里</td>
+<td>—</td>
+</tr>
+<tr>
+<td>26% → 48%：Astra 自己控制 → Astra 审 π0.5（仿真）</td>
+<td>§4a、表 14、图 2：RoboDojo 10 个任务 × 5 次，同场景同种子配对，审 π0.5 24 / 50 = 48%，直接控制 13 / 50 = 26%</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>RoboDojo 挑出的 10 个任务</td>
+<td>按 π0.5 公开成功率分层挑，6 个来自最低档</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>π0.5 先出一段动作；放行就执行前 1–15 步；不对就丢掉，自己走 1–5 步</td>
+<td>§3、§4a 原文（π0.5 出 50 步关节动作，经正运动学换成末端轨迹交给 Astra）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>走完再拍图，π0.5 出下一段</td>
+<td>§3；Astra 思考时仿真暂停（§2.3）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>换到 π0.5 没练过的任务，结果反过来</td>
+<td>表 15：RoboLab 上用零样本 π0.5，直接控制 98% &gt; 审 π0.5 92% &gt; π0.5 单跑 36%</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>论文原图</td>
+<td>图 1</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>官方报告页 · 三栏对比 · 4×</td>
+<td>银河通用官方报告页 RoboCasa「做冰柠檬水」对比视频，倍速是页面上标的</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-33-页-embo-harness派活-vs-审改">第 33 页 · Embo-Harness：派活 vs 审改</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td>同第 17 页：Embo-Harness，arXiv 2611.31201，2026-11，预印本</td>
+<td>—</td>
+</tr>
+<tr>
+<td>58.3% → 96.7%：派活 → 审改，同一个 Astra，同一批 20 个仿真任务</td>
+<td>表 1（RoboLab 20 个任务，每个跑 3 次）：让模型自己决定何时交给 VLA 58.3；让模型逐步审改 VLA 的提议 96.7。读的是 arXiv HTML，没对 PDF 原表</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>参照：只用大模型 90.0%（同一张表）</td>
+<td>表 1（末端一次 8 步 + 短动作序列工具）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>用的是哪个 VLA；审改组是不是叠在 90.0 那套配置上</td>
+<td>论文里没读到明确写法（推测是 π0.5、推测是叠加）</td>
+<td>未核实</td>
+</tr>
+<tr>
+<td>派出去看不见 / 每一步都回来的示意图</td>
+<td>示意</td>
+<td>示意</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-34-页-调技能强项和短板">第 34 页 · 调技能：强项和短板</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>强项、短板各三条</td>
+<td>对本段各篇的归纳</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>给 13 个模型加上抓放辅助例程：最弱的 6 个模型最多 +17.6 个点，最强的 4 个模型最多 −7.5 个点</td>
+<td>AMP1（<em>On Agentic Manipulation Policies</em>，arXiv 2611.09892）§2D.2；原因是例程内部自己重试、只报成没成。读的是 arXiv HTML；在哪个测试集上做、中间 3 个模型怎么变没读到</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-35-页-引导写程序">第 35 页 · 引导：写程序</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大字过渡页，没有数字</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-36-页-写程序的架构分步">第 36 页 · 写程序的架构（分步）</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最薄：只给机器人原生接口（比如 ROS 2）的文档</td>
+<td>OpenRUA（arXiv 2610.02459）附录 H</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>p = locate("瓶子") 等程序</td>
+<td>示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>程序在本地闭环几十上百步，不用等大模型；报错、打印、录像回到大模型，改了再跑</td>
+<td>归纳自 Code as Policies、CaP-X、OpenRUA 的回路</td>
+<td>推算</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-37-页-写程序的例子放积木分步">第 37 页 · 写程序的例子：放积木（分步）</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全页：8 行程序和行号、「上方 10 cm / 15 cm」、「宽度 &lt; 0.5 cm 就报错」、深度估高 1.5 cm、夹爪 4 cm、「几百个控制步」、一共问 2 次</td>
+<td>为讲流程编的模拟例子，坐标、夹爪宽度、行号都是示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>代码存进代码库，下次直接调</td>
+<td>思路参照 COAP 的共享代码库（arXiv 2610.12369 §3.3）</td>
+<td>示意</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-38-页-code-as-policies">第 38 页 · Code as Policies</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>Code as Policies: Language Model Programs for Embodied Control</em>，arXiv 2209.07753，Robotics at Google，2022-09，ICRA 2023</td>
+<td>—</td>
+</tr>
+<tr>
+<td>80%：仿真长任务</td>
+<td>实验节：物体属性和指令都没在提示里出现过的长任务（UA UI Long-Horizon），每任务 50 次，80%</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>模仿学习的 CLIPort 是 0</td>
+<td>同一张表；CLIPort 用 3 万条示范训练</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>之前：SayCan 这类，只能从技能清单里挑，排先后</td>
+<td>SayCan（<em>Do As I Can, Not As I Say</em>，arXiv 2204.01691，CoRL 2022）；Code as Policies 引言对这类方法的描述</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>while not detect("apple"): move_right()</td>
+<td>引言里的例子（原文是 while not detect_object("apple")），页面简写</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>stack_objs_in_order(...) 还没定义，再让模型补写一个</td>
+<td>§3：解析语法树找出没定义的函数，递归调用模型补写</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>模型 OpenAI Codex，看不到图，只读文字</td>
+<td>§3（code-davinci-002；感知通过检测函数进入代码）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>先查一遍再执行，中间不再问模型</td>
+<td>静态检查（禁 import、exec / eval 等）后直接执行</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>短板：跑偏了模型不知道，代码对不对没法事先判断</td>
+<td>论文的局限一节</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>项目页 · 每格底部是给的指令</td>
+<td>code-as-policies.github.io 页首视频</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-39-页-cap-x">第 39 页 · CaP-X</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation</em>，arXiv 2603.22435，NVIDIA、UC Berkeley、Stanford、CMU，2026-03（第一版的具体日期未核实），ICML 2026</td>
+<td>—</td>
+</tr>
+<tr>
+<td>68.3%：CaP-Agent0，7 个仿真任务平均</td>
+<td>表 5（68.29；Robosuite 7 个任务：Lift 97、Stack 98、Wipe 100、Peg 0、Re-stack 89、Two-Arm Lift 74、Handover 20）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>stack_blocks()：人调好的高级函数，一个就能叠好积木</td>
+<td>示意（Code as Policies 原文里对应的是 stack_objs_in_order）</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>搭一个考场，一档一档拿掉人写的部分</td>
+<td>表 1：S1–S4 四档（高级函数 + 仿真真值 → 位置从图里算 → 只给低级函数 → 去掉示例）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>测了 12 个模型：函数越高级，成绩越高</td>
+<td>图 3</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>三家模型各写 3 份程序，合成一份去执行</td>
+<td>CaP-Agent0 方法图（Gemini、Claude、GPT 各 3 份候选 + 1 个合成 agent）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>三个仿真平台，也接了真机，用同一套函数</td>
+<td>Robosuite、LIBERO-PRO、BEHAVIOR；真机 Franka、AgiBot G1（CaP-Agent0 在真机上只有定性演示）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>要用力的活还不行：插销任务是 0</td>
+<td>表 5 Peg 0</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>项目页 · AgiBot 真机用积木解算式</td>
+<td>capgym.github.io 的真机 demo</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-40-页-openrua">第 40 页 · OpenRUA</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies</em>，arXiv 2610.02459，UCL、CMU，2026-10-01，预印本。另有一个同名网站 openrua.ai 是别的团队的项目，不是这篇</td>
+<td>—</td>
+</tr>
+<tr>
+<td>99%：仿真考场，没做真机</td>
+<td>表 1a：CaP-Bench 7 个任务 × 100 局 99.0%；模型思考时仿真暂停，传感器没有噪声</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>只给 ROS 2 说明书 + 6 个示例脚本，没有抓、放这些现成函数</td>
+<td>附录 H 和公开的工作区内容</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>img = save_camera()、xyz = pixel_to_world(u, v, depth)</td>
+<td>示意</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>自己检查：对比两帧发现场景还没停稳 → 第一次抓碰倒瓶子 → 腕部相机 + 点云重新量朝向 → 竖着放进篮子再检查</td>
+<td>图 6 及图注</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>模型 Claude Code + Opus 5，在终端里敲命令</td>
+<td>§3</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>项目页 · 仿真 · 剪掉了等待时间</td>
+<td>openrua.sh 页首视频</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-41-页-引导开工前写好">第 41 页 · 引导：开工前写好</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大字过渡页，没有数字</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-42-页-coap">第 42 页 · COAP</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>Embodied Turing Machines: Stateful Code for Robot Recursive Self-Improvement</em>（COAP，Code-Only-as-Policy），arXiv 2610.12369，南洋理工大学、Ropedia，2026-10-08，预印本</td>
+<td>—</td>
+</tr>
+<tr>
+<td>70.2%：42 个仿真任务，运行时不问模型</td>
+<td>RoboDojo 42 个任务 × 3 个种子 × 50 个布局，成功率 70.24%、分数 75.45；输入只有三路 RGB + 本体读数</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>agent 类做法每一步都问大模型，慢、贵，同一个开局每次结果不一样</td>
+<td>§1 对 agent 类方法的批评</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>memory = {颜色: 第几个杯子}</td>
+<td>改写自论文代码示例 1（盖杯子任务：用 memory 变量记每种颜色在第几组）</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>多个 agent 各改一份、两道检查、多赢几局才合并</td>
+<td>§3.4：多个 Claude Opus 5.5 agent；CPU 上两道检查（每个阶段能到达、每个路径点 IK 有解不碰撞）；在验证布局上多赢一个噪声余量才合并；测试布局不参与开发</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>代码库所有任务共用，上层只调下层</td>
+<td>§3.3（分四层，83% 的代码行跨任务共享）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>论文原图：把机器人看成一台图灵机；开发 → 共用代码库 → 运行</td>
+<td>图 1、图 3</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>注意：用了仿真公开的相机参数，真机上要重新量</td>
+<td>§3.1–3.2：相机参数、机器人模型、物体尺寸、桌面高度写成常量；没做真机</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-43-页-reset">第 43 页 · RESET</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>RESET: One Demonstration, One Verified World, Self-Improved Skills Across Embodiments</em>，arXiv 2611.31894，香港中文大学、香港中文大学（深圳）、香港科技大学等，2026-11-24，预印本</td>
+<td>—</td>
+</tr>
+<tr>
+<td>80%：4 台机器人，真机 280 次</td>
+<td>摘要（4 台：xTrainer、双臂 Franka、ARX LIFT2、G1，其中 3 台没有自己的示范）</td>
+<td>只读了摘要</td>
+</tr>
+<tr>
+<td>1 条真机示范 → 重建成仿真场景 → 回放核对 → 改代码 → 冻结的代码上真机 → 交给没有示范的机器人</td>
+<td>摘要里的五步（Rebuild / Examine / Self-improve / Execute / Transfer）</td>
+<td>只读了摘要</td>
+</tr>
+<tr>
+<td>一条示范给：物体形状、成功的样子、参考轨迹</td>
+<td>摘要、引言</td>
+<td>只读了摘要</td>
+</tr>
+<tr>
+<td>成功标准按示范结束时的样子定，人确认一次后冻结，agent 只能看不能改</td>
+<td>摘要和方法节要点</td>
+<td>只读了摘要</td>
+</tr>
+<tr>
+<td>改代码：Claude Code + Opus 5.5，哪一步失败改哪一步</td>
+<td>方法节要点</td>
+<td>只读了摘要</td>
+</tr>
+<tr>
+<td>短板：人形机器人偏低，手臂一动，底座也会挪</td>
+<td>§5 局限（G1 的全身控制器在手臂动时会挪动底座）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>项目页 · 四台机器人同一套冻结程序 · 3×–4× 加速</td>
+<td>项目页 Stack Cups 的四段官方视频拼成 2×2，倍速是视频上标的</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-44-页-写程序强项和短板">第 44 页 · 写程序：强项和短板</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>快：预写代码每秒 16.7–25 步，大模型在回路里 0.5–10 步</td>
+<td><em>Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</em>（X-Harness，arXiv 2611.34778）表 1 第 3 组对照</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>便宜：运行时可以一次都不调大模型</td>
+<td>COAP、RESET、X-Harness 的运行方式</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>能读、能测、能回滚，经验好攒</td>
+<td>归纳</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>开环那段没人看，出了意外不会补救</td>
+<td>归纳；Code as Policies 的局限一节也这么写</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>几何前提脆：相机挪一下，代码策略掉到 9%</td>
+<td><em>SEAR: Self-Evolving Agentic Robotics</em>（arXiv 2610.18792）§4.3、图 9b：相机位置变动后代码策略掉到 9%，同条件下 VLA 保持 69%</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>开发慢：真机上要几小时到几十小时</td>
+<td><em>PyRUA-REAL: Robot Exploration and Adaptive Learning through RSI in the Real World</em>（arXiv 2611.06768，机构未核实，2026-11-04）§4.3.1：真机开发 1.5 到 45 小时</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>同一套工具，GPT-6 Astra：写成固定程序 24%，每次调用后让模型再看一眼 52%</td>
+<td><em>Make Code as Policy Great Again: Frontier Agents Write, Call, and Evolve Robot Tools</em>（URAI），arXiv 2609.39018，Hexafuture、北京大学、北京理工大学、清华大学，2026-09-30，预印本；§4.1 表 1：RoboDojo 5 个任务，Astra 24.0% vs 52.0%（Opus 5.5 是 24.0% vs 60.0%）</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-45-页-三类对比">第 45 页 · 三类对比</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手往哪走由谁算、多久问一次模型</td>
+<td>本期的分法，依据见第 7 页</td>
+<td>—</td>
+</tr>
+<tr>
+<td>放积木那个例子问了 6 / 4 / 2 次</td>
+<td>第 10、27、37 页的模拟例子</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>最擅长 / 最怕</td>
+<td>第 24、34、44 页的归纳</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>直接控制：评测标配（RoboDojo 官方、Robocurve）</td>
+<td>第 12、13 页</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>调技能：工业界主流（Gemini Robotics、PI）</td>
+<td>Gemini Robotics 见第 28 页；PI 指 Physical Intelligence 的高层模型 + VLA 分层做法，例如 <em>Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models</em>（arXiv 2502.19417，ICML 2025）。「主流」是我的判断</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>写程序：论文多，真机刚起来（AA-Robotics 评测）</td>
+<td>Artificial Analysis 的 AA-Robotics 评测（2026-10-14）：coding agent 在 8 个真机任务上控制机械臂。只看了社区列表的转述，原页没读</td>
+<td>未核实</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-46-页-引导混着用">第 46 页 · 引导：混着用</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大字过渡页，没有数字</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-47-页-sear">第 47 页 · SEAR</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>SEAR: Self-Evolving Agentic Robotics</em>，arXiv 2610.18792，机构未核实（作者栏只标出 Luma AI 一家），2026-10-13，预印本</td>
+<td>—</td>
+</tr>
+<tr>
+<td>88.0% vs 41.4%：Astra 留在回路里 vs 写成代码</td>
+<td>表 4（真机 5 个任务）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Claude Fable 5.1：写成代码 70.2%，留在回路里 66.4%</td>
+<td>表 4</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>留在回路里时它也自己写脚本，99% 的指令是脚本发的</td>
+<td>§5.3（Fable 5.1 的工具代码从 202 行长到 3576 行）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>真机：双臂 YAM-Ultra，5 个任务</td>
+<td>表 4、§A.8（冻结代码每任务测 10 个人摆的场景，留在回路里每任务 5 个场景）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>第三种用法：拿代码当老师采数据，去微调 π0.5</td>
+<td>§2.1 三种模式</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>注意：每种只练了一次，局数少</td>
+<td>表 4、§A.8</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>同一台真机、同一个模型比，哪种用法好要看是哪个模型</td>
+<td>对表 4 两个模型结果相反的概括</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>项目页 · 双臂 YAM-Ultra 真机合集</td>
+<td>sear.bot 开头视频，没标倍速</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-48-页-x-harness">第 48 页 · X-Harness</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处</td>
+<td><em>Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</em>，arXiv 2611.34778，Emory、南加州大学、UC Santa Barbara、佛罗里达大学、UAB、芝加哥大学、俄亥俄州立大学等，2026-11-25，预印本；X-Harness 是文中推荐配方的名字</td>
+<td>—</td>
+</tr>
+<tr>
+<td>65.6% → 77.3%：只跑代码 → 卡住才叫大模型</td>
+<td>表 1 第 7 组对照（跨基准、跨模型汇总的口径，池子怎么组成没读到）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>规模：47 万局、8 个仿真基准</td>
+<td>摘要（正文另一处写 4025 个设置、48.9 万局，两处口径不一）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>代码调开源模型找物体、给冻结的 VLA 发指令；在训练任务上反复改</td>
+<td>方法节：检测、分割、跟踪用 Grounding DINO、SAM 2、CoTracker3，测试时不读仿真真值；修改要通过回归检查才保留</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>真机：双臂 YAM 补充验证，主要是回放</td>
+<td>附录 J</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-49-页-这些数字怎么看robodojo-打星">第 49 页 · 这些数字怎么看：RoboDojo 打星</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11-14 新规三条</td>
+<td>RoboDojo 榜单网站 robodojo-benchmark.com 的 Agent Track 规则（2026-11-14），2026-11-26 读的页面数据</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Mibot-RUA（小米）83.94，打星：按任务名挂攻略和场景先验</td>
+<td>同上，榜方逐条写的理由</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>SOLVE（NVIDIA）79.50，打星：按任务名加载攻略，笔记里写了检查器容差</td>
+<td>同上（34 个任务按任务名加载攻略；笔记里有检查器的回原点容差 0.15 m / 20°）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Q0-Preview（乾章）74.2，打星：往工作区里注入容差和计分条件</td>
+<td>同上</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Claude Fable 5.2 64.9：厂商自报，没说用哪套 harness</td>
+<td>Anthropic 的 Fable 5.2 发布页（2026-11-09）；榜上列为淡色行</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>GPT-6 Astra 28.97：RoboDojo 官方固定 harness，没打星</td>
+<td>榜单页面数据；RoboProbe（arXiv 2609.24170）表 1</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>同一个模型只换 harness，分数能差好几倍</td>
+<td>例：同是 GPT-6 Astra，官方 harness 成功率 22.48%；Auriga 补完执行后 57.7%（arXiv 2611.01112 摘要）；SOLVE 论文按 RoboDojo 官方协议报 74.5%（带攻略和笔记）</td>
+<td>推算</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-50-页-收尾一句话三类">第 50 页 · 收尾：一句话三类</h2>
+<table>
+<thead>
+<tr>
+<th>页面上的说法 / 数字</th>
+<th>出处（论文标题或网页 + 表 / 节 / 图号）</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三类各一句（灵活 / 稳 / 快、便宜）</td>
+<td>第 24、34、44 页的归纳</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>harness 越来越薄 · 三条路混着用 · agent 模型开始被专门练出来</td>
+<td>归纳：变薄见 Robocurve、RoboProbe、OpenRUA；混着用见第 47、48 页；专门练见第 21、22 页的 ZAP、PEAR</td>
+<td>推算</td>
+</tr>
+</tbody>
+</table></main></body></html>

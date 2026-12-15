@@ -1,0 +1,2345 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>完整教程_合并版</title><link rel="stylesheet" href="../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><blockquote>
+<p>[!note] 合并版阅读快照
+本文保留原合订内容。日常修订从 <a href="../README_%E9%80%9A%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF.md.html">分章目录</a> 进入。</p>
+</blockquote>
+<h1 id="lingbot-vla-20-通用后训练教程完整合并版">LingBot-VLA 2.0 通用后训练教程（完整合并版）</h1>
+<blockquote>
+<p>本文件由分章节教程合并，章节文件可单独阅读。</p>
+</blockquote>
+<hr/>
+<h1 id="lingbot-vla-20-通用后训练教程">LingBot-VLA 2.0 通用后训练教程</h1>
+<p><strong>版本：</strong> V2.0（通用框架版）<br/>
+<strong>整理日期：</strong> 2026-11-20<br/>
+<strong>定位：</strong> 面向不同机器人本体、不同任务和不同数据来源的 VLA 后训练学习与工程实践。</p>
+<h2 id="1-本教程解决什么问题">1. 本教程解决什么问题</h2>
+<p>本教程不再把“SO-101 拿起红色方块并放入盒子”当成所有后训练的默认任务，而是围绕一个更一般的问题展开：</p>
+<blockquote>
+<p>如何利用目标任务、目标机器人和目标环境的数据，使预训练 VLA 模型形成可靠、可评估、可部署的下游行为能力？</p>
+</blockquote>
+<p>教程覆盖单臂、双臂、人形机器人、灵巧手和移动操作等场景。具体机器人需要各自的状态、动作、相机和控制映射；通用框架不能替代本体标定。</p>
+<h2 id="2-学习路线">2. 学习路线</h2>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>文件</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>01_后训练总览.md</code></td>
+<td>预训练、后训练、部署的关系；LingBot-VLA 2.0 模型与数据流</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>02_后训练方法体系.md</code></td>
+<td>SFT/BC、DAgger、偏好优化、强化学习及方法选择</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>03_任务定义与数据来源.md</code></td>
+<td>任务规格、成功标准、示教/公开/仿真/视频数据</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>04_数据工程与数据集组织.md</code></td>
+<td>Episode、LeRobot、数据混合、划分与清单</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>05_机器人本体与动作表示.md</code></td>
+<td>State/Action、绝对/相对动作、Canonical Action Space、Robot Config</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>06_数据质量与归一化.md</code></td>
+<td>数据审核、同步、清洗、统计量、版本管理</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>07_训练策略与超参数设计.md</code></td>
+<td>Checkpoint、微调范围、Loss、Optimizer、Batch、Chunk</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>08_SFT训练实施与工程检查.md</code></td>
+<td>环境、烟测、正式训练、日志、Checkpoint 和恢复</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>09_模型评估与泛化测试.md</code></td>
+<td>离线、仿真、真机、泛化、鲁棒性与统计评估</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>10_失败分析与数据闭环.md</code></td>
+<td>失败分类、定向补采、DAgger、数据迭代</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>11_偏好优化与强化学习扩展.md</code></td>
+<td>Preference Optimization、RL、GRPO 的适用边界</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>12_仿真真机部署与安全.md</code></td>
+<td>动作部署链路、Sim-to-Real、安全验证</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>13_实验管理与检查清单.md</code></td>
+<td>可复现实验记录模板</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>14_SO101实践附录.md</code></td>
+<td>将通用流程落到 SO-101 的具体注意事项</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>术语表与官方资料.md</code></td>
+<td>术语、官方文档入口和版本核验规则</td>
+</tr>
+</tbody>
+</table>
+<p><code>完整教程_合并版.md</code> 将上述章节合并，便于连续阅读和全文检索。</p>
+<h2 id="3-阅读时区分三种信息">3. 阅读时区分三种信息</h2>
+<ul>
+<li><strong>通用方法：</strong> 适用于多数 VLA 后训练研究的概念、实验设计和评估原则。</li>
+<li><strong>LingBot-VLA 2.0 实现：</strong> 以官方仓库当前公开的配置、数据构建说明和训练入口为准。代码更新后，参数名和支持范围可能变化。</li>
+<li><strong>机器人案例：</strong> SO-101 只是一个具体本体实例。关节数、相机、动作单位、动作语义和安全参数都必须以实际配置和实测为准。</li>
+</ul>
+<p>涉及 DPO、PPO、GRPO 等方法时，本教程讲解其研究原理和适用条件，不代表 LingBot-VLA 2.0 当前公开训练入口已经原生支持这些算法。执行前必须核对代码。</p>
+<h2 id="4-推荐的总体工作流">4. 推荐的总体工作流</h2>
+<pre><code class="language-text">明确任务与成功标准
+        ↓
+选择基础模型和后训练目标
+        ↓
+收集多来源数据并建立数据合同
+        ↓
+审核、清洗、映射、归一化、版本化
+        ↓
+建立 Base / 现有模型基线
+        ↓
+烟测与小规模训练
+        ↓
+正式 SFT / 行为克隆后训练
+        ↓
+离线评估 → 仿真评估 → 真机评估
+        ↓
+失败分析与定向补充数据
+        ↓
+必要时开展偏好优化或强化学习
+        ↓
+回归测试、部署和持续迭代
+</code></pre>
+<h2 id="5-最重要的原则">5. 最重要的原则</h2>
+<ol>
+<li>先确认数据合同，再启动训练。</li>
+<li>先建立可比较的基线，再增加训练复杂度。</li>
+<li>训练 Loss 下降不等于任务成功率提高。</li>
+<li>数据量不等于数据质量，也不等于有效任务覆盖。</li>
+<li>不同机器人数据不能仅凭相同维度或相似任务名称就直接混训。</li>
+<li>每次实验固定代码、数据、配置、统计量和 Checkpoint。</li>
+<li>模型输出必须经过本体映射、限位和底层安全控制，不能直接把网络输出当作电机指令。</li>
+</ol>
+<hr/>
+<h1 id="01后训练总览从基础模型到任务策略">01｜后训练总览：从基础模型到任务策略</h1>
+<h2 id="1-预训练后训练与部署">1. 预训练、后训练与部署</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>核心目标</th>
+<th>典型数据</th>
+<th>主要产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预训练（Pre-training）</td>
+<td>学习跨任务、跨场景、跨本体的通用视觉—语言—动作先验</td>
+<td>大规模机器人轨迹、视频及其他训练信号</td>
+<td>Foundation Checkpoint</td>
+</tr>
+<tr>
+<td>后训练（Post-training）</td>
+<td>适配目标任务、机器人、动作接口和目标环境</td>
+<td>目标机器人示教、仿真轨迹、纠正数据等</td>
+<td>下游策略 Checkpoint</td>
+</tr>
+<tr>
+<td>部署（Deployment）</td>
+<td>在实际系统中稳定执行并接受反馈</td>
+<td>实时图像、状态、任务指令</td>
+<td>可运行的机器人策略系统</td>
+</tr>
+</tbody>
+</table>
+<p>后训练不是简单地“再训练几轮”。它需要明确模型要适配什么：任务分布、机器人本体、相机视角、动作空间、控制频率、环境变化，还是安全约束。</p>
+<h2 id="2-vla-的基本输入与输出">2. VLA 的基本输入与输出</h2>
+<p>概念上可写为：</p>
+<p>$$
+(O_t, L, S_t) \rightarrow A_{t:t+H-1}
+$$</p>
+<ul>
+<li>$O_t$：一个或多个相机的视觉观测；</li>
+<li>$L$：任务指令或子任务描述；</li>
+<li>$S_t$：机器人状态，具体是否使用及包含哪些字段取决于数据配置；</li>
+<li>$A_{t:t+H-1}$：未来一段动作序列；</li>
+<li>$H$：动作块长度（Action Chunk Horizon）。</li>
+</ul>
+<p>这只是帮助理解的抽象表达。实际模型输入、相机数量、状态特征和动作结构应以当前模型代码及配置为准。</p>
+<h2 id="3-lingbot-vla-20-的关键组成">3. LingBot-VLA 2.0 的关键组成</h2>
+<p>根据官方公开仓库，LingBot-VLA 2.0 的主要设计包括：</p>
+<ul>
+<li>视觉语言骨干：基于 Qwen3-VL-4B；</li>
+<li>动作生成模块：稀疏 MoE Action Expert；</li>
+<li>动作生成目标：Flow Matching 相关训练目标；</li>
+<li>统一动作表示：将不同本体的关节、末端、夹爪、灵巧手、腰部、头部和移动信号映射到统一特征空间；</li>
+<li>辅助预测：通过深度与未来视频相关监督，为当前场景几何和未来动态提供额外训练信号。</li>
+</ul>
+<p>不要把辅助深度/未来视频监督误认为每个下游任务都必须启用。是否启用取决于数据是否提供相应未来帧、训练配置、资源预算和实验目标。</p>
+<h2 id="4-后训练究竟改变什么">4. 后训练究竟改变什么</h2>
+<p>后训练可能同时涉及以下层面，但每次实验应明确主要目标：</p>
+<ol>
+<li><strong>任务适配：</strong> 让模型学会新的任务指令、物体类别和操作流程。</li>
+<li><strong>本体适配：</strong> 让模型输出符合目标机器人动作空间的动作。</li>
+<li><strong>场景适配：</strong> 适应相机、光照、背景、工作空间和物体分布。</li>
+<li><strong>动作质量适配：</strong> 改善精度、平滑性、时序和接触行为。</li>
+<li><strong>泛化适配：</strong> 提高对未见位置、对象、布局和初始状态的适应能力。</li>
+<li><strong>偏好/奖励优化：</strong> 在已有可用策略基础上，进一步优化成功率、效率或其他目标。</li>
+</ol>
+<h2 id="5-后训练系统闭环">5. 后训练系统闭环</h2>
+<pre><code class="language-text">任务语言 + 图像观测 + 机器人状态
+                 ↓
+           VLA Policy
+                 ↓
+          Action Chunk
+                 ↓
+      反归一化与本体维度映射
+                 ↓
+       控制器、限位与安全检查
+                 ↓
+             机器人执行
+                 ↓
+       新图像、新状态和任务结果
+                 └────→ 下一轮策略推理
+</code></pre>
+<p>VLA 是策略层，不替代驱动器、运动控制器、碰撞检测、急停和硬件保护。</p>
+<h2 id="6-后训练成功的判据">6. 后训练成功的判据</h2>
+<p>不能只看训练 Loss。至少要分别回答：</p>
+<ul>
+<li>模型是否学会训练数据中的动作规律？</li>
+<li>模型是否能在未见 Episode 或场景上预测合理动作？</li>
+<li>模型是否能在仿真中完成任务？</li>
+<li>模型是否能在真机上稳定完成任务？</li>
+<li>是否对不同位置、物体、光照和初始状态具有泛化能力？</li>
+<li>是否满足安全、时延和重复性要求？</li>
+</ul>
+<p><strong>核心结论：</strong> 后训练的目标不是让 Loss 尽可能低，而是让模型在明确的目标分布上获得可重复、可验证的任务能力。</p>
+<hr/>
+<h1 id="02后训练方法体系sftdagger偏好优化与强化学习">02｜后训练方法体系：SFT、DAgger、偏好优化与强化学习</h1>
+<h2 id="1-先区分训练目标与参数更新方式">1. 先区分训练目标与参数更新方式</h2>
+<p>后训练方法回答“模型根据什么信号学习”；参数更新方式回答“哪些参数参与更新”。两者不是同一个维度。</p>
+<p>例如：</p>
+<ul>
+<li>SFT 可以更新整个模型，也可以冻结视觉骨干、只更新动作模块；</li>
+<li>LoRA 是参数高效更新方式，不是独立的行为学习目标；</li>
+<li>DAgger 是数据聚合策略，可以与监督学习结合；</li>
+<li>RL 是根据奖励优化策略，不等同于普通监督微调。</li>
+</ul>
+<h2 id="2-常见方法对比">2. 常见方法对比</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>主要监督信号</th>
+<th>适合解决的问题</th>
+<th>主要限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SFT / Behavior Cloning</td>
+<td>专家示教中的观测—动作对应关系</td>
+<td>建立目标任务的基础策略</td>
+<td>受示教覆盖和质量限制</td>
+</tr>
+<tr>
+<td>DAgger</td>
+<td>模型访问状态上的专家纠正动作</td>
+<td>缓解模型执行后进入训练集未覆盖状态的问题</td>
+<td>需要专家及时纠正和数据采集流程</td>
+</tr>
+<tr>
+<td>Preference Optimization</td>
+<td>两种或多种行为之间的偏好比较</td>
+<td>优化成功率、动作风格或任务偏好</td>
+<td>需要可靠偏好标注或偏好构造</td>
+</tr>
+<tr>
+<td>Offline RL</td>
+<td>固定数据中的奖励、价值或优势信息</td>
+<td>利用已有交互数据优化策略</td>
+<td>对数据覆盖、奖励和分布外动作敏感</td>
+</tr>
+<tr>
+<td>Online RL</td>
+<td>策略与环境交互得到的奖励</td>
+<td>优化任务成功率、效率等最终目标</td>
+<td>需要安全 rollout、环境和奖励设计</td>
+</tr>
+<tr>
+<td>模仿 + RL</td>
+<td>先用示教建立初始策略，再以奖励优化</td>
+<td>示教可用但仍有性能提升空间</td>
+<td>训练和评估链路更复杂</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-sft-与-behavior-cloning">2.1 SFT 与 Behavior Cloning</h3>
+<p>Behavior Cloning（BC）通常指从专家示教中学习策略：</p>
+<p>$$
+\pi_\theta(a_t\mid o_t,l,s_t)
+$$</p>
+<p>模型学习在给定观测、语言和状态时复现专家动作。SFT 是更宽泛的监督微调训练范式；在机器人 VLA 中，基于动作示教的 SFT 常以 BC 思路实现。</p>
+<p>LingBot-VLA 2.0 的动作训练使用 Flow Matching 相关目标，因此不应简单理解成逐帧普通 L1 动作回归。具体损失形式由代码和 <code>loss_type</code> 配置决定。</p>
+<h3 id="22-dagger">2.2 DAgger</h3>
+<pre><code class="language-text">当前策略执行
+     ↓
+记录模型访问到的状态
+     ↓
+专家提供正确动作或纠正
+     ↓
+将纠正样本加入训练数据
+     ↓
+重新训练或继续训练
+</code></pre>
+<p>DAgger 的价值在于补充模型实际会遇到、但原始专家示教中较少覆盖的状态。模型产生的错误动作不能直接当成正确监督标签。</p>
+<h3 id="23-偏好优化">2.3 偏好优化</h3>
+<p>偏好数据通常表达为：</p>
+<ul>
+<li>同一任务条件下，轨迹 A 优于轨迹 B；</li>
+<li>某动作更安全、更平滑或更接近目标；</li>
+<li>某种完成方式更符合任务要求。</li>
+</ul>
+<p>偏好优化需要明确比较对象、偏好标准和数据质量。不能把“成功/失败标签”未经设计就直接当作完整偏好数据。</p>
+<h3 id="24-强化学习">2.4 强化学习</h3>
+<p>RL 通过奖励或价值信号优化策略。机器人任务奖励可能包含：</p>
+<ul>
+<li>任务成功；</li>
+<li>目标物体状态；</li>
+<li>接触质量；</li>
+<li>动作平滑性；</li>
+<li>能耗或时间；</li>
+<li>碰撞、越限和安全违规惩罚。</li>
+</ul>
+<p>稀疏奖励容易导致探索困难；过度复杂的奖励又可能引入奖励投机。应先证明奖励与真实任务目标一致。</p>
+<h2 id="3-grpoppo-与-dpo-的位置">3. GRPO、PPO 与 DPO 的位置</h2>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>所属方向</th>
+<th>直观理解</th>
+<th>机器人使用时需要什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PPO</td>
+<td>On-policy RL</td>
+<td>使用策略与环境交互得到的优势信息更新策略</td>
+<td>可交互环境、奖励、rollout 和安全机制</td>
+</tr>
+<tr>
+<td>GRPO</td>
+<td>Group-based Policy Optimization</td>
+<td>对同一条件下的一组采样结果进行相对比较和更新</td>
+<td>多候选采样、可比较奖励、策略更新实现</td>
+</tr>
+<tr>
+<td>DPO</td>
+<td>Preference Optimization</td>
+<td>利用偏好对直接优化模型对偏好样本的相对倾向</td>
+<td>chosen/rejected 偏好对和匹配的模型目标</td>
+</tr>
+</tbody>
+</table>
+<p>这些算法不是可以直接互换的名称。尤其是 GRPO，不应因为语言模型领域常用，就默认它天然适合连续机器人动作或已集成到当前 LingBot-VLA 2.0 训练入口。</p>
+<p><strong>实现边界：</strong> 本教程核对的 LingBot-VLA 2.0 公开训练配置重点覆盖 LeRobot 下游数据、Flow Matching 训练目标、优化器和分布式训练参数；没有将 PPO、GRPO、DPO 描述为当前仓库可直接调用的标准训练流程。若开展这些研究，需要自行确认或实现 rollout、奖励、偏好数据和优化算法链路。</p>
+<h2 id="4-方法选择建议">4. 方法选择建议</h2>
+<table>
+<thead>
+<tr>
+<th>当前问题</th>
+<th>优先考虑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型还不会完成目标任务</td>
+<td>高质量示教 + SFT/BC</td>
+</tr>
+<tr>
+<td>模型在执行中进入陌生状态后失败</td>
+<td>DAgger / 定向纠正示教</td>
+</tr>
+<tr>
+<td>多种动作都能完成，但需要选择更安全或更高质量的行为</td>
+<td>Preference Optimization</td>
+</tr>
+<tr>
+<td>仿真环境可稳定交互，且成功奖励可信</td>
+<td>在 SFT 基础上研究 RL</td>
+</tr>
+<tr>
+<td>只有少量失败视频，没有正确纠正动作或奖励</td>
+<td>先做失败分析和补充标注，不急于 RL</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-推荐研究顺序">5. 推荐研究顺序</h2>
+<pre><code class="language-text">数据合同正确
+   ↓
+SFT / BC 建立可用策略
+   ↓
+离线和闭环评估
+   ↓
+分析主要失败模式
+   ↓
+DAgger 或定向补采
+   ↓
+策略稳定后，再研究偏好优化 / RL
+</code></pre>
+<p>不要在基础数据、动作映射和评估都未可靠时，直接叠加复杂强化学习算法。</p>
+<hr/>
+<h1 id="03任务定义与数据来源">03｜任务定义与数据来源</h1>
+<h2 id="1-任务定义必须先于数据采集">1. 任务定义必须先于数据采集</h2>
+<p>每个任务至少明确以下内容：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>需要回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task ID</td>
+<td>任务如何唯一标识？</td>
+</tr>
+<tr>
+<td>Language Instruction</td>
+<td>模型收到什么语言指令？</td>
+</tr>
+<tr>
+<td>Initial State</td>
+<td>初始物体、机器人和环境状态是什么？</td>
+</tr>
+<tr>
+<td>Goal State</td>
+<td>什么状态算完成？</td>
+</tr>
+<tr>
+<td>Success Criteria</td>
+<td>如何客观判断成功？</td>
+</tr>
+<tr>
+<td>Failure Criteria</td>
+<td>哪些情况算失败或部分成功？</td>
+</tr>
+<tr>
+<td>Reset Protocol</td>
+<td>如何恢复到可重复的初始状态？</td>
+</tr>
+<tr>
+<td>Allowed Variation</td>
+<td>哪些物体、位置、姿态和环境变化允许出现？</td>
+</tr>
+<tr>
+<td>Safety Constraints</td>
+<td>哪些动作、区域和接触行为禁止发生？</td>
+</tr>
+</tbody>
+</table>
+<p>“执行了动作序列”不等于“任务成功”。成功标准应尽可能基于物体状态、装配状态、接触状态或环境状态，而不是仅依据操作者主观判断。</p>
+<h2 id="2-常见数据来源">2. 常见数据来源</h2>
+<table>
+<thead>
+<tr>
+<th>数据来源</th>
+<th>优势</th>
+<th>主要风险</th>
+<th>适合用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>遥操作/主从示教</td>
+<td>动作和机器人状态对应明确</td>
+<td>采集成本高，受操作者习惯影响</td>
+<td>目标本体 SFT、纠正示教</td>
+</tr>
+<tr>
+<td>真机自主运行日志</td>
+<td>反映真实部署分布</td>
+<td>失败动作可能被误当成正确标签</td>
+<td>失败分析、状态分布统计</td>
+</tr>
+<tr>
+<td>公开机器人数据集</td>
+<td>规模大、任务多</td>
+<td>本体、动作语义、相机和单位不同</td>
+<td>预训练补充、跨任务迁移</td>
+</tr>
+<tr>
+<td>仿真数据</td>
+<td>可控、可扩展、标签丰富</td>
+<td>仿真与真实存在域差异</td>
+<td>任务扩展、数据增强、RL</td>
+</tr>
+<tr>
+<td>人体第一视角视频</td>
+<td>语义和操作过程丰富</td>
+<td>通常缺少机器人关节动作标签</td>
+<td>视觉/时序辅助监督或表征学习</td>
+</tr>
+<tr>
+<td>专家纠正数据</td>
+<td>针对模型失败状态</td>
+<td>需要明确纠正动作</td>
+<td>DAgger、定向补采</td>
+</tr>
+</tbody>
+</table>
+<p>不同来源的数据不能因为都包含视频就视为同一种监督。尤其是没有机器人动作标签的人类视频，不等同于可直接用于动作 SFT 的机器人轨迹。</p>
+<h2 id="3-数据多样性设计">3. 数据多样性设计</h2>
+<p>应围绕任务变化维度设计覆盖，而不是只增加重复轨迹：</p>
+<ul>
+<li>物体类别、颜色、尺寸和形状；</li>
+<li>目标物体的位置、朝向和遮挡；</li>
+<li>机器人初始姿态和工作空间区域；</li>
+<li>目标位置和路径约束；</li>
+<li>光照、背景、相机视角；</li>
+<li>任务语言的表达方式；</li>
+<li>成功、失败、恢复和中断场景；</li>
+<li>速度、接触方式和操作顺序。</li>
+</ul>
+<p>数据多样性应服务于明确的泛化问题。不要为了“看起来丰富”而引入大量与目标部署无关的数据。</p>
+<h2 id="4-多任务数据集">4. 多任务数据集</h2>
+<p>多任务训练需要明确：</p>
+<ul>
+<li>每条轨迹属于哪个任务；</li>
+<li>语言指令是否能区分任务；</li>
+<li>不同任务的动作空间是否兼容；</li>
+<li>数据源和机器人本体是否已映射；</li>
+<li>不同任务采样比例是否合理；</li>
+<li>任务之间是否存在相互冲突的动作标签。</li>
+</ul>
+<p>如果不同任务的观测相似、语言标签含糊，却要求不同动作，模型可能学习到互相冲突的监督信号。</p>
+<h2 id="5-数据混合策略">5. 数据混合策略</h2>
+<p>建议从简单到复杂：</p>
+<ol>
+<li>单数据集建立基线；</li>
+<li>单本体、多任务训练；</li>
+<li>同任务、多场景或多数据源训练；</li>
+<li>多本体训练；</li>
+<li>逐步加入仿真或其他来源数据；</li>
+<li>对比不同数据比例和采样策略。</li>
+</ol>
+<p>每增加一种数据来源，都要先做合同兼容性检查。不要一次性混合所有数据，再根据最终 Loss 猜测哪类数据起作用。</p>
+<h2 id="6-成功失败和恢复数据">6. 成功、失败和恢复数据</h2>
+<ul>
+<li><strong>成功轨迹：</strong> 可作为正向动作监督，但仍需检查质量。</li>
+<li><strong>失败轨迹：</strong> 保留用于诊断，不应无差别作为正确动作标签。</li>
+<li><strong>恢复轨迹：</strong> 若专家纠正动作清楚，可单独标注并用于纠正训练。</li>
+<li><strong>中断轨迹：</strong> 标注中断原因和有效区间。</li>
+<li><strong>无效轨迹：</strong> 丢帧、严重错位、动作语义不明或硬件异常的样本应隔离、修复或剔除。</li>
+</ul>
+<h2 id="7-任务数据的最小交付物">7. 任务数据的最小交付物</h2>
+<p>每个数据集至少提供：</p>
+<ul>
+<li>数据集说明和来源；</li>
+<li>任务列表及语言指令；</li>
+<li>机器人本体和配置；</li>
+<li>相机配置；</li>
+<li>State/Action 合同；</li>
+<li>Episode 清单；</li>
+<li>成功与失败定义；</li>
+<li>训练/验证/测试划分；</li>
+<li>License 和使用限制；</li>
+<li>数据审核报告与版本号。</li>
+</ul>
+<hr/>
+<h1 id="04数据工程与数据集组织">04｜数据工程与数据集组织</h1>
+<h2 id="1-episodeframestep-和-task">1. Episode、Frame、Step 和 Task</h2>
+<ul>
+<li><strong>Task：</strong> 任务定义，例如抓取、放置、开门、装配或双臂协作。</li>
+<li><strong>Episode：</strong> 一次相对完整的任务执行过程。</li>
+<li><strong>Frame：</strong> 图像或视频中的一个时间采样。</li>
+<li><strong>Step：</strong> 与状态、动作或控制更新对应的时间步。它不一定与相机帧一一对应。</li>
+<li><strong>Feature：</strong> 图像、状态、动作、时间戳、语言等字段。</li>
+</ul>
+<p>Episode 数、Frame 数和控制 Step 数不是同一个统计口径。不能把数百万帧直接说成数百万条独立示教。</p>
+<h2 id="2-lerobot-数据组织">2. LeRobot 数据组织</h2>
+<p>LingBot-VLA 2.0 的公开下游数据说明通过 LeRobotDataset 读取数据，并说明支持 LeRobot v2.1 与 v3.0 数据布局。训练前仍要检查当前环境中安装的 LeRobot 版本和具体数据集兼容性。</p>
+<p>常见内容包括：</p>
+<ul>
+<li><code>data</code>：分块保存的状态、动作和元数据；</li>
+<li><code>videos</code>：相机视频；</li>
+<li><code>meta</code>：任务、Episode、Feature 和统计信息；</li>
+<li><code>info</code>：数据集版本、频率、Feature 结构等。</li>
+</ul>
+<p>实际目录结构以 LeRobot 对应版本和数据集为准。</p>
+<h2 id="3-单数据集与多数据集">3. 单数据集与多数据集</h2>
+<p>LingBot-VLA 2.0 当前公开说明支持两种组织方式：</p>
+<h3 id="单数据集">单数据集</h3>
+<p>通过 <code>data.data_name</code> 指定对应的 robot config 名称，通过 <code>data.train_path</code> 指向本地数据目录或数据集 ID。</p>
+<h3 id="多数据集">多数据集</h3>
+<p>将 <code>data.data_name</code> 设置为 <code>multi</code>，并让 <code>data.train_path</code> 指向一个文本清单。清单中每个非空行包含：</p>
+<pre><code class="language-text">&lt;robot_config_name&gt; &lt;lerobot_repo_or_local_path&gt;
+</code></pre>
+<p>例如：</p>
+<pre><code class="language-text">robot_a /datasets/task_a
+robot_a /datasets/task_b
+robot_b /datasets/task_c
+</code></pre>
+<p>每个数据集使用对应的机器人配置。官方实现会在运行时为清单中的数据集建立数据集对象，不要求先把所有数据物理合并成一个目录。</p>
+<p>注意：运行时可以组合数据集，不代表数据语义天然兼容。不同本体、相机、单位和动作定义仍必须先审核。</p>
+<h2 id="4-数据划分">4. 数据划分</h2>
+<table>
+<thead>
+<tr>
+<th>集合</th>
+<th>用途</th>
+<th>是否参与梯度更新</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train</td>
+<td>参数学习</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>选择 Checkpoint、监测过拟合和调参</td>
+<td>否</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>最终独立评估</td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+<p>推荐按 Episode、采集批次、场景或对象实例进行分组划分。不要把同一条轨迹的相邻帧随机分到 Train 和 Test，否则会产生严重的数据泄漏。</p>
+<p>若目标是测试未见场景泛化，应专门保留未见过的布局、物体实例、位置范围或环境条件。</p>
+<h2 id="5-数据清单与元数据">5. 数据清单与元数据</h2>
+<p>建议每条 Episode 记录：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>示例/说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>episode_id</td>
+<td>唯一 ID</td>
+</tr>
+<tr>
+<td>task_id</td>
+<td>对应任务</td>
+</tr>
+<tr>
+<td>source_dataset</td>
+<td>原始数据集</td>
+</tr>
+<tr>
+<td>robot_config</td>
+<td>本体配置名称与版本</td>
+</tr>
+<tr>
+<td>camera_config</td>
+<td>相机配置版本</td>
+</tr>
+<tr>
+<td>collection_batch</td>
+<td>采集批次</td>
+</tr>
+<tr>
+<td>success_label</td>
+<td>success / failure / partial / unknown</td>
+</tr>
+<tr>
+<td>scene_id</td>
+<td>场景 ID</td>
+</tr>
+<tr>
+<td>object_instance</td>
+<td>物体实例</td>
+</tr>
+<tr>
+<td>calibration_version</td>
+<td>标定版本</td>
+</tr>
+<tr>
+<td>split</td>
+<td>train / val / test</td>
+</tr>
+<tr>
+<td>quality_status</td>
+<td>pass / review / reject</td>
+</tr>
+<tr>
+<td>file_hash</td>
+<td>数据文件校验值</td>
+</tr>
+</tbody>
+</table>
+<p>未知信息标记为 <code>UNKNOWN</code>，不要根据目录名称或记忆猜测。</p>
+<h2 id="6-数据混合与采样">6. 数据混合与采样</h2>
+<p>混合数据时要检查：</p>
+<ul>
+<li>每个数据源的 Episode 数和有效时长；</li>
+<li>各任务的采样比例；</li>
+<li>每个本体在训练 Batch 中的比例；</li>
+<li>不同数据源是否存在重复轨迹；</li>
+<li>长 Episode 是否导致某些任务被过度采样；</li>
+<li>是否有少数任务被大量数据淹没。</li>
+</ul>
+<p>可以采用任务均衡采样、数据源加权采样或分阶段加入数据，但每次改变采样策略都应作为独立实验变量记录。</p>
+<h2 id="7-数据交付结构建议">7. 数据交付结构建议</h2>
+<pre><code class="language-text">dataset_release_v001/
+├── datasets/
+├── manifests/
+│   ├── all_episodes.csv
+│   ├── train.txt
+│   ├── val.txt
+│   └── test.txt
+├── robot_configs/
+├── camera_configs/
+├── norm_stats/
+├── quality_reports/
+├── licenses/
+└── SHA256SUMS
+</code></pre>
+<p>该目录是项目管理建议，不是 LingBot 仓库强制目录结构。</p>
+<hr/>
+<h1 id="05机器人本体与动作表示">05｜机器人本体与动作表示</h1>
+<h2 id="1-为什么本体映射是后训练的核心环节">1. 为什么本体映射是后训练的核心环节</h2>
+<p>不同机器人可能具有不同的：</p>
+<ul>
+<li>自由度数量；</li>
+<li>关节排列；</li>
+<li>关节单位和范围；</li>
+<li>末端执行器；</li>
+<li>灵巧手结构；</li>
+<li>移动底盘和躯干自由度；</li>
+<li>相机数量与安装位置；</li>
+<li>控制频率和动作接口。</li>
+</ul>
+<p>因此，“两个数据集的 Action 都是 6 维”并不意味着两者动作语义相同。</p>
+<h2 id="2-state-与-action">2. State 与 Action</h2>
+<ul>
+<li><strong>State：</strong> 机器人当前观测到的状态。</li>
+<li><strong>Action：</strong> 模型需要预测或控制器需要执行的动作。</li>
+</ul>
+<p>数据合同至少说明：</p>
+<ul>
+<li>字段名称与维度；</li>
+<li>维度顺序；</li>
+<li>单位；</li>
+<li>参考坐标系；</li>
+<li>绝对值还是相对增量；</li>
+<li>位置、速度、力矩还是末端位姿；</li>
+<li>夹爪开合语义；</li>
+<li>时间戳和控制频率；</li>
+<li>无效维度如何 mask。</li>
+</ul>
+<h3 id="常见动作类型">常见动作类型</h3>
+<table>
+<thead>
+<tr>
+<th>动作表示</th>
+<th>含义</th>
+<th>需要注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joint Position</td>
+<td>关节目标位置</td>
+<td>单位、零点、方向和限位</td>
+</tr>
+<tr>
+<td>Joint Delta</td>
+<td>相对当前状态的关节增量</td>
+<td>需要与当前 State 一致</td>
+</tr>
+<tr>
+<td>Joint Velocity</td>
+<td>关节速度命令</td>
+<td>时间步长和速度单位</td>
+</tr>
+<tr>
+<td>Joint Torque</td>
+<td>关节力矩</td>
+<td>力矩单位、底层控制模式和安全边界</td>
+</tr>
+<tr>
+<td>End-effector Pose</td>
+<td>末端位姿</td>
+<td>坐标系、旋转表示和 IK</td>
+</tr>
+<tr>
+<td>Gripper Position</td>
+<td>夹爪开合量</td>
+<td>开合方向、范围和标定</td>
+</tr>
+<tr>
+<td>Base / Mobility</td>
+<td>底盘或移动信号</td>
+<td>速度坐标系和控制周期</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-absolute-与-relative-action">3. Absolute 与 Relative Action</h2>
+<p>绝对动作：</p>
+<p>$$
+a_t=q_{target}
+$$</p>
+<p>相对动作：</p>
+<p>$$
+a_t=q_{target}-q_t
+$$</p>
+<p>训练与推理必须采用相同语义。不能把绝对关节目标误当作增量，也不能把弧度误当成舵机原始刻度。</p>
+<p>LingBot 的 robot config 中，动作映射可通过 <code>subtract_state</code> 等配置表达是否从动作中减去当前状态。该字段应依据数据真实语义设置，不能照搬其他数据集配置。</p>
+<h2 id="4-lingbot-vla-20-的-canonical-action-space">4. LingBot-VLA 2.0 的 Canonical Action Space</h2>
+<p>官方仓库描述了 55 维统一 State/Action 表示，主要槽位包括：</p>
+<table>
+<thead>
+<tr>
+<th>特征组</th>
+<th style="text-align: right;">维度容量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arm.position</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>end.position</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>effector.position</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>hand.position</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>waist.position</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>head.position</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>base.position</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>reserved</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>55</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>55 维不是某一台机器人的真实自由度。</strong> 它是跨本体统一表达中的特征容量。具体机器人只映射实际存在且定义明确的有效维度；未使用维度必须按实现要求处理，不能参与错误的损失计算或动作下发。</p>
+<h2 id="5-robot-config-的作用">5. Robot Config 的作用</h2>
+<p>Robot Config 负责将原始数据字段映射到统一特征空间，通常需要描述：</p>
+<ol>
+<li>State：原始状态字段及切片顺序；</li>
+<li>Action：原始动作字段及切片顺序；</li>
+<li>Action 语义：是否相对当前状态；</li>
+<li>Images：原始相机 key 到模型相机 key 的映射；</li>
+<li>Normalization：统计量文件及相关配置。</li>
+</ol>
+<p>State 和 Action 必须分别定义。不能因为它们维度相同，就假设字段顺序和切片必然相同。</p>
+<h2 id="6-相机映射">6. 相机映射</h2>
+<p>多相机数据应明确：</p>
+<ul>
+<li>相机 ID；</li>
+<li>安装位置；</li>
+<li>图像分辨率；</li>
+<li>内参和外参（如任务需要）；</li>
+<li>图像方向和裁剪方式；</li>
+<li>相机时间戳；</li>
+<li>图像是否与动作/状态同步。</li>
+</ul>
+<p><code>camera_top</code>、<code>camera_wrist_left</code> 等名称是数据合同的一部分，不是可随意互换的标签。</p>
+<h2 id="7-映射检查">7. 映射检查</h2>
+<p>建议至少完成：</p>
+<ul>
+<li>原始 State → Canonical State；</li>
+<li>原始 Action → Canonical Action；</li>
+<li>Canonical Action → 反归一化；</li>
+<li>Canonical Action → 原始动作空间；</li>
+<li>检查维度、顺序、单位、mask 和数值范围；</li>
+<li>对代表性轨迹做逐维对照。</li>
+</ul>
+<p>Round-trip 检查只能证明软件映射链路内部一致，不能证明机器人真实零点、方向、尺度或控制接口正确。</p>
+<h2 id="8-多本体混训的前提">8. 多本体混训的前提</h2>
+<p>至少需要满足：</p>
+<ul>
+<li>各本体的 Robot Config 正确；</li>
+<li>State/Action 语义清晰；</li>
+<li>单位和坐标系明确；</li>
+<li>不同本体映射到正确的统一槽位；</li>
+<li>不存在未处理的 padding/mask；</li>
+<li>相机名称和图像预处理一致；</li>
+<li>各数据源的归一化策略经过设计。</li>
+</ul>
+<p>如果动作空间无法建立可信映射，应先单独训练或排除该数据源，而不是强行拼接。</p>
+<hr/>
+<h1 id="06数据质量清洗与归一化">06｜数据质量、清洗与归一化</h1>
+<h2 id="1-数据质量决定监督信号上限">1. 数据质量决定监督信号上限</h2>
+<p>模型会拟合数据提供的监督信号。错误的动作标签、错位的图像、错误的关节顺序和不一致的语言指令，不会因为训练轮数增加而自动修复。</p>
+<h2 id="2-数据审核维度">2. 数据审核维度</h2>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>检查内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整性</td>
+<td>Episode 起止、缺失帧、文件损坏</td>
+</tr>
+<tr>
+<td>视觉</td>
+<td>解码、模糊、遮挡、曝光、视角变化</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>图像、State、Action 时间戳是否对齐</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>维度、顺序、单位、跳变、静态异常</td>
+</tr>
+<tr>
+<td>动作</td>
+<td>维度、语义、范围、速度、加速度、抖动</td>
+</tr>
+<tr>
+<td>任务</td>
+<td>语言标签是否与真实行为一致</td>
+</tr>
+<tr>
+<td>结果</td>
+<td>成功、失败、部分成功、未知是否有统一标准</td>
+</tr>
+<tr>
+<td>本体</td>
+<td>Robot Config、标定和控制模式是否明确</td>
+</tr>
+<tr>
+<td>相机</td>
+<td>相机身份、位置、分辨率和配置版本</td>
+</tr>
+<tr>
+<td>重复性</td>
+<td>重复 Episode、近重复轨迹和重复视频</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>License、来源、转换脚本和哈希</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-时间同步">3. 时间同步</h2>
+<p>需要区分：</p>
+<ul>
+<li>相机采样频率；</li>
+<li>机器人状态读取频率；</li>
+<li>控制命令发送频率；</li>
+<li>数据记录频率；</li>
+<li>模型推理频率。</li>
+</ul>
+<p>这些频率不一定相同。应记录时间戳来源、单位和同步方法。不能只凭帧数相近就认定图像与动作对齐。</p>
+<h2 id="4-质量标签">4. 质量标签</h2>
+<p>建议把 Episode 分成：</p>
+<ul>
+<li><code>PASS</code>：合同明确，数据质量满足当前训练用途；</li>
+<li><code>REVIEW</code>：有可疑项，需要人工复核；</li>
+<li><code>REJECT</code>：关键字段错误、严重错位或无法修复；</li>
+<li><code>UNKNOWN</code>：缺少证据，暂时无法判断。</li>
+</ul>
+<p>失败轨迹可以是有效的诊断数据，但不一定是有效的正向动作监督数据。</p>
+<h2 id="5-归一化的目的">5. 归一化的目的</h2>
+<p>不同关节和动作维度的数值范围可能差异很大。归一化用于改善训练数值尺度，但不会修复错误的单位、关节顺序或动作语义。</p>
+<p>常见形式：</p>
+<p>Mean-Std：</p>
+<p>$$
+x'=\frac{x-\mu}{\sigma}
+$$</p>
+<p>Min-Max：</p>
+<p>$$
+x'=2\frac{x-x_{\min}}{x_{\max}-x_{\min}}-1
+$$</p>
+<p>Bounds / Quantile 类方法则使用设定范围或分位数构造缩放。实际实现应以当前配置为准。</p>
+<h2 id="6-lingbot-vla-20-中的归一化配置">6. LingBot-VLA 2.0 中的归一化配置</h2>
+<p>官方训练配置文档列出的类型包括：</p>
+<ul>
+<li><code>meanstd</code></li>
+<li><code>bounds_98</code></li>
+<li><code>bounds_99</code></li>
+<li><code>bounds_98_woclip</code></li>
+<li><code>bounds_99_woclip</code></li>
+<li><code>std</code></li>
+<li><code>minmax</code></li>
+<li><code>minmax_woclip</code></li>
+<li><code>sincos</code></li>
+<li><code>identity</code></li>
+</ul>
+<p>官方示例中，真实机器人和 RoboTwin 仿真配置采用过不同归一化策略。例如真实机器人示例使用 <code>meanstd</code>，RoboTwin 示例使用 <code>bounds_99_woclip</code>。这是特定配置示例，不代表所有真实数据或仿真数据都必须采用该选择。</p>
+<h2 id="7-统计量计算原则">7. 统计量计算原则</h2>
+<ol>
+<li>State 和 Action 按对应特征组分别处理。</li>
+<li>统计量只从训练集计算。</li>
+<li>Validation/Test 不参与训练统计量拟合。</li>
+<li>训练和推理必须使用一致的统计量和变换顺序。</li>
+<li>不同数据源是否共用统计量，需要结合统一动作空间和数据分布决定。</li>
+<li>数据版本、统计量文件和 Checkpoint 必须绑定管理。</li>
+</ol>
+<h2 id="8-数据版本管理">8. 数据版本管理</h2>
+<p>每次发布数据版本应保存：</p>
+<ul>
+<li>Episode manifest；</li>
+<li>Train/Validation/Test 清单；</li>
+<li>Robot Config；</li>
+<li>Camera Config；</li>
+<li>Normalization Stats；</li>
+<li>数据转换脚本版本；</li>
+<li>清洗规则和审核报告；</li>
+<li>License；</li>
+<li>SHA256 或其他文件哈希。</li>
+</ul>
+<p>不要在训练过程中悄悄替换数据文件或统计量。</p>
+<hr/>
+<h1 id="07训练策略与超参数设计">07｜训练策略与超参数设计</h1>
+<h2 id="1-先定义实验问题">1. 先定义实验问题</h2>
+<p>每轮训练只回答一个主要问题，例如：</p>
+<ul>
+<li>新数据是否比原始模型更适合目标任务？</li>
+<li>加入第二个数据源是否提升泛化？</li>
+<li>冻结视觉骨干是否足够？</li>
+<li>更换归一化策略是否改善动作预测？</li>
+<li>更改 Action Chunk 是否影响闭环表现？</li>
+</ul>
+<p>一次同时改变数据、模型参数、Loss、学习率、Batch 和 Chunk，结果将很难归因。</p>
+<h2 id="2-checkpoint-选择">2. Checkpoint 选择</h2>
+<p>常见起点：</p>
+<ul>
+<li><strong>Foundation/Base Checkpoint：</strong> 通用预训练起点；</li>
+<li><strong>已有下游 Checkpoint：</strong> 已在特定任务或本体上适配过；</li>
+<li><strong>实验 Checkpoint：</strong> 之前某轮后训练得到的权重。</li>
+</ul>
+<p>选择原则：</p>
+<ol>
+<li>比较源任务和目标任务的接近程度；</li>
+<li>核对机器人本体和动作表示是否兼容；</li>
+<li>核对数据合同、归一化统计量和模型结构；</li>
+<li>建立相同测试集上的对照；</li>
+<li>保留 Base 作为基线。</li>
+</ol>
+<p>不能仅因为某个 Checkpoint 名称中有 Robot 或 Manipulation，就默认它更适合当前机器人。</p>
+<h2 id="3-参数更新范围">3. 参数更新范围</h2>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>含义</th>
+<th>优点</th>
+<th>风险/成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冻结视觉骨干、训练动作部分</td>
+<td>主要适配动作映射和任务行为</td>
+<td>可训练参数较少</td>
+<td>视觉域差异大时适配不足</td>
+</tr>
+<tr>
+<td>部分模块微调</td>
+<td>逐步开放需要适配的模块</td>
+<td>可控制更新范围</td>
+<td>需要清楚模块依赖</td>
+</tr>
+<tr>
+<td>全参数微调</td>
+<td>更多模型参数参与更新</td>
+<td>适配能力更强</td>
+<td>数据和算力要求高，过拟合风险更高</td>
+</tr>
+<tr>
+<td>LoRA 等 PEFT</td>
+<td>在指定模块增加低秩可训练参数</td>
+<td>参数效率高</td>
+<td>需确认当前代码入口和模块支持</td>
+</tr>
+</tbody>
+</table>
+<p>参数更新范围是实验变量。LoRA 是参数高效微调方法，不等于 SFT，也不等于 Action Expert Only。</p>
+<h2 id="4-loss-与动作训练目标">4. Loss 与动作训练目标</h2>
+<p>LingBot-VLA 2.0 公开训练配置提供 Flow Matching 相关目标，配置中可见：</p>
+<ul>
+<li><code>fm</code>：默认的 MSE Flow Matching 形式；</li>
+<li><code>L1_fm</code>：L1 Flow Matching 形式。</li>
+</ul>
+<p>不同任务、数据源和噪声分布可能适合不同设置。不要只根据 Loss 数值大小判断模型优劣，因为不同 Loss 定义之间不一定可直接比较。</p>
+<p>若启用深度或未来视频辅助监督，还需要检查：</p>
+<ul>
+<li>数据是否提供所需未来图像；</li>
+<li>未来帧时间间隔是否符合配置；</li>
+<li>辅助分支是否正常计算；</li>
+<li>辅助 Loss 是否影响动作分支；</li>
+<li>资源占用是否可接受。</li>
+</ul>
+<h2 id="5-optimizer-与学习率">5. Optimizer 与学习率</h2>
+<p>官方配置文档列出 AdamW、AnyPrecision AdamW 和 Muon 等优化器选项。具体支持范围以当前代码版本为准。</p>
+<p>学习率应结合：</p>
+<ul>
+<li>从 Base 还是下游 Checkpoint 开始；</li>
+<li>可训练参数规模；</li>
+<li>数据规模和重复度；</li>
+<li>Batch Size；</li>
+<li>训练步数；</li>
+<li>Loss 曲线和验证表现。</li>
+</ul>
+<p>不要把某个公开示例的学习率直接当成所有机器人任务的默认值。</p>
+<h2 id="6-batch-size-与梯度累积">6. Batch Size 与梯度累积</h2>
+<p>全局 Batch 通常由以下因素决定：</p>
+<p>$$
+B_{\text{global}}=
+B_{\text{micro}}\times N_{\text{GPU}}\times K_{\text{accum}}
+$$</p>
+<p>其中：</p>
+<ul>
+<li><code>micro_batch_size</code>：单次前向每卡样本数；</li>
+<li><code>N_GPU</code>：数据并行参与训练的 GPU 数；</li>
+<li><code>gradient_accumulation_steps</code>：梯度累积次数。</li>
+</ul>
+<p>实际训练配置还可能受到并行策略、有效样本数和数据加载方式影响，应检查训练日志中的真实全局 Batch。</p>
+<p>大 Batch 不必然更好。应结合显存、吞吐、梯度稳定性和泛化表现评估。</p>
+<h2 id="7-action-chunk">7. Action Chunk</h2>
+<p>Action Chunk 表示模型一次预测的未来动作长度。它与相机 FPS、控制器频率和部署时实际执行步数不是同一概念。</p>
+<ul>
+<li>Chunk 较长：策略调用频率可能降低，但对环境变化的反馈可能变慢；</li>
+<li>Chunk 较短：反馈更频繁，但推理调用和系统调度开销可能增加。</li>
+</ul>
+<p>还要区分：</p>
+<ul>
+<li>模型预测长度 H；</li>
+<li>部署每次执行的步数 K；</li>
+<li>控制器实际执行频率。</li>
+</ul>
+<h2 id="8-训练时长与早停">8. 训练时长与早停</h2>
+<p>训练步数不是模型能力的直接指标。建议：</p>
+<ul>
+<li>先做烟测；</li>
+<li>再做小规模试验；</li>
+<li>观察 Train/Validation 趋势；</li>
+<li>定期保存 Checkpoint；</li>
+<li>根据验证表现和闭环结果选择模型；</li>
+<li>记录过拟合、退化和不稳定现象。</li>
+</ul>
+<h2 id="9-推荐实验矩阵">9. 推荐实验矩阵</h2>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>数据</th>
+<th>模型起点</th>
+<th>更新范围</th>
+<th>主要问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0</td>
+<td>无目标数据</td>
+<td>Base</td>
+<td>不训练</td>
+<td>原始模型基线</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>数据集 A</td>
+<td>Base</td>
+<td>固定一种策略</td>
+<td>单数据源适配</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>A + B</td>
+<td>Base</td>
+<td>与 E1 相同</td>
+<td>数据混合收益</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>A + B</td>
+<td>Base</td>
+<td>改变更新范围</td>
+<td>参数策略影响</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>A + B + 定向补采</td>
+<td>E1/E2 最优</td>
+<td>固定策略</td>
+<td>数据闭环收益</td>
+</tr>
+</tbody>
+</table>
+<p>每个实验固定代码版本、数据版本、统计量、配置、随机种子和评估集。</p>
+<hr/>
+<h1 id="08sft-训练实施与工程检查">08｜SFT 训练实施与工程检查</h1>
+<h2 id="1-训练前准备">1. 训练前准备</h2>
+<p>训练开始前固定：</p>
+<ul>
+<li>仓库 commit；</li>
+<li>Python、PyTorch、CUDA 和依赖版本；</li>
+<li>模型 Checkpoint；</li>
+<li>数据集版本；</li>
+<li>Robot Config；</li>
+<li>Camera Config；</li>
+<li>Normalization Stats；</li>
+<li>训练配置；</li>
+<li>评估集与评估脚本。</li>
+</ul>
+<p>建议把每次实验放在独立输出目录，不覆盖历史 Checkpoint 和日志。</p>
+<h2 id="2-推荐执行顺序">2. 推荐执行顺序</h2>
+<pre><code class="language-text">环境与依赖核验
+      ↓
+数据可读取性检查
+      ↓
+Robot Config / Camera Config 核验
+      ↓
+Normalization Stats 核验
+      ↓
+模型加载与输入输出 Shape 检查
+      ↓
+短程 Smoke Test
+      ↓
+正式训练
+      ↓
+Checkpoint 评估
+      ↓
+选定模型并进行闭环测试
+</code></pre>
+<h2 id="3-smoke-test-检查项">3. Smoke Test 检查项</h2>
+<p>烟测的目的不是证明模型性能，而是证明训练链路正确。</p>
+<ul>
+<li>数据集可以被加载；</li>
+<li>图像、语言、State 和 Action 字段正确；</li>
+<li>特征维度和顺序正确；</li>
+<li>Canonical 映射和 mask 正确；</li>
+<li>前向计算成功；</li>
+<li>Loss 有限且符合预期；</li>
+<li>反向传播成功；</li>
+<li>梯度存在且有限；</li>
+<li>预期可训练参数确实更新；</li>
+<li>冻结参数没有意外更新；</li>
+<li>Optimizer 和 Scheduler 正常；</li>
+<li>Checkpoint 可以保存并重新加载；</li>
+<li>训练恢复后状态与预期一致。</li>
+</ul>
+<p>烟测步数按工程预算决定。200 步只是某个项目可能采用的检查预算，不是通用标准。</p>
+<h2 id="4-正式训练监控">4. 正式训练监控</h2>
+<p>建议记录：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train Loss</td>
+<td>训练拟合趋势</td>
+</tr>
+<tr>
+<td>Validation Loss</td>
+<td>验证集表现</td>
+</tr>
+<tr>
+<td>Action / Flow Loss</td>
+<td>动作生成目标变化</td>
+</tr>
+<tr>
+<td>Auxiliary Loss</td>
+<td>深度、未来视频等辅助目标</td>
+</tr>
+<tr>
+<td>Learning Rate</td>
+<td>优化过程</td>
+</tr>
+<tr>
+<td>Gradient Norm</td>
+<td>梯度稳定性</td>
+</tr>
+<tr>
+<td>参数更新统计</td>
+<td>检查可训练参数</td>
+</tr>
+<tr>
+<td>GPU 显存和利用率</td>
+<td>资源使用</td>
+</tr>
+<tr>
+<td>Step Time / Throughput</td>
+<td>训练效率</td>
+</tr>
+<tr>
+<td>Data Loading Time</td>
+<td>数据瓶颈</td>
+</tr>
+<tr>
+<td>MoE Router 指标（适用时）</td>
+<td>专家路由和负载情况</td>
+</tr>
+</tbody>
+</table>
+<p>训练 Loss 下降而 Validation Loss 上升，可能表示过拟合或数据分布不一致。训练 Loss 不下降，也可能来自数据映射、数值稳定性或优化配置问题，不能只靠盲目增加步数解决。</p>
+<h2 id="5-checkpoint-与断点恢复">5. Checkpoint 与断点恢复</h2>
+<p>完整恢复通常需要考虑：</p>
+<ul>
+<li>Model Weights；</li>
+<li>Optimizer State；</li>
+<li>Scheduler State；</li>
+<li>Global Step；</li>
+<li>AMP / Mixed Precision 状态（如适用）；</li>
+<li>RNG State；</li>
+<li>Sampler 或数据读取位置（若要求严格复现）。</li>
+</ul>
+<p>仅恢复模型权重不等于完整恢复训练状态。</p>
+<h2 id="6-lingbot-vla-20-工程入口">6. LingBot-VLA 2.0 工程入口</h2>
+<p>官方仓库当前公开的后训练示例使用 <code>tasks/vla/train_lingbotvla.py</code>，通过训练配置指定模型、数据、Robot Config、统计量和训练参数。典型调用形式如下，路径和参数需替换为当前环境中的真实值：</p>
+<pre><code class="language-bash">bash train.sh tasks/vla/train_lingbotvla.py \
+  ./configs/vla/real_robot/real_robot.yaml \
+  --data.train_path /path/to/dataset_or_list \
+  --data.data_name multi \
+  --data.norm_stats_file /path/to/norm_stats.json \
+  --train.output_dir /path/to/output
+</code></pre>
+<p>这只是命令结构示意，不是可直接运行的完整配置。单数据集和多数据集的 <code>data_name</code>、<code>train_path</code> 使用方式不同；具体以仓库当前 <code>Training_Config.md</code> 和数据构建 README 为准。</p>
+<h2 id="7-正式训练结束后的交付物">7. 正式训练结束后的交付物</h2>
+<ul>
+<li>最终配置文件；</li>
+<li>代码 commit；</li>
+<li>数据和统计量版本；</li>
+<li>训练日志；</li>
+<li>Checkpoint；</li>
+<li>训练曲线；</li>
+<li>Smoke Test 报告；</li>
+<li>恢复训练记录；</li>
+<li>离线评估结果；</li>
+<li>闭环评估结果；</li>
+<li>实验结论和限制。</li>
+</ul>
+<hr/>
+<h1 id="09模型评估与泛化测试">09｜模型评估与泛化测试</h1>
+<h2 id="1-评估不能只看-loss">1. 评估不能只看 Loss</h2>
+<p>VLA 后训练至少需要四层评估：</p>
+<ol>
+<li>数据和训练链路评估；</li>
+<li>离线动作预测评估；</li>
+<li>仿真闭环评估；</li>
+<li>真机闭环评估。</li>
+</ol>
+<p>不同层级回答不同问题，不能互相替代。</p>
+<h2 id="2-离线评估">2. 离线评估</h2>
+<p>可检查：</p>
+<ul>
+<li>输入数据能否正确读取；</li>
+<li>输出动作维度和 mask；</li>
+<li>预测动作与专家动作的误差；</li>
+<li>关节/末端动作范围；</li>
+<li>动作连续性；</li>
+<li>不同任务和数据源上的误差；</li>
+<li>不同场景和本体上的误差。</li>
+</ul>
+<p>对于 Flow Matching 模型，离线误差指标必须与模型训练目标和采样方式匹配。不能把普通逐帧 L1 误差当成唯一性能指标。</p>
+<h2 id="3-仿真闭环评估">3. 仿真闭环评估</h2>
+<p>记录：</p>
+<ul>
+<li>任务成功率；</li>
+<li>子任务成功率；</li>
+<li>失败阶段；</li>
+<li>碰撞和越限；</li>
+<li>物体滑落、掉落或装配失败；</li>
+<li>完成时间；</li>
+<li>重试次数；</li>
+<li>策略调用次数；</li>
+<li>不同随机种子和场景下的结果。</li>
+</ul>
+<p>仿真结果受物理模型、接触参数、相机渲染和控制接口影响。仿真成功不等于真机成功。</p>
+<h2 id="4-真机评估">4. 真机评估</h2>
+<p>真机评估必须有：</p>
+<ul>
+<li>本体标定；</li>
+<li>关节方向、零点、尺度和限位证据；</li>
+<li>相机注册；</li>
+<li>动作映射；</li>
+<li>控制接口；</li>
+<li>急停与人工接管；</li>
+<li>低速、空载和分阶段测试方案。</li>
+</ul>
+<p>真机测试应从低风险阶段逐步扩大任务复杂度。</p>
+<h2 id="5-泛化测试设计">5. 泛化测试设计</h2>
+<table>
+<thead>
+<tr>
+<th>泛化维度</th>
+<th>训练/测试划分建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>物体位置</td>
+<td>测试集保留训练未见位置</td>
+</tr>
+<tr>
+<td>物体实例</td>
+<td>测试使用未见实例或尺寸</td>
+</tr>
+<tr>
+<td>环境布局</td>
+<td>测试保留未见布局</td>
+</tr>
+<tr>
+<td>光照背景</td>
+<td>测试保留不同光照和背景</td>
+</tr>
+<tr>
+<td>语言指令</td>
+<td>测试保留语义等价的新表达</td>
+</tr>
+<tr>
+<td>初始姿态</td>
+<td>测试未见机器人初始状态</td>
+</tr>
+<tr>
+<td>遮挡</td>
+<td>测试不同程度遮挡</td>
+</tr>
+<tr>
+<td>数据源</td>
+<td>单独测试未见来源或域偏移</td>
+</tr>
+<tr>
+<td>本体</td>
+<td>只有动作映射与数据合同可靠时才做跨本体测试</td>
+</tr>
+</tbody>
+</table>
+<p>测试集应在实验前确定，不能看到测试结果后反复调整测试样本。</p>
+<h2 id="6-成功率与统计可信度">6. 成功率与统计可信度</h2>
+<p>成功率应报告：</p>
+<ul>
+<li>测试 Episode 数；</li>
+<li>成功数；</li>
+<li>失败数；</li>
+<li>成功率；</li>
+<li>置信区间或重复试验结果；</li>
+<li>场景和任务分组；</li>
+<li>是否使用重试。</li>
+</ul>
+<p>小样本成功率波动很大。不能用极少量 Episode 的一次成功证明模型已经具有可靠泛化能力。</p>
+<h2 id="7-对照实验">7. 对照实验</h2>
+<p>建议至少比较：</p>
+<ul>
+<li>原始 Base；</li>
+<li>当前后训练模型；</li>
+<li>不同数据组合；</li>
+<li>不同训练策略；</li>
+<li>必要时与其他 VLA 基线比较。</li>
+</ul>
+<p>对照模型应使用相同任务定义、测试集、执行预算和安全条件。</p>
+<h2 id="8-最终结论模板">8. 最终结论模板</h2>
+<p>每次评估明确回答：</p>
+<pre><code class="language-text">已验证：
+未验证：
+离线表现：
+仿真表现：
+真机表现：
+泛化表现：
+主要失败类型：
+安全问题：
+测试样本量：
+结论适用范围：
+下一步最需要解决的问题：
+</code></pre>
+<hr/>
+<h1 id="10失败分析与数据闭环">10｜失败分析与数据闭环</h1>
+<h2 id="1-为什么必须建立数据闭环">1. 为什么必须建立数据闭环</h2>
+<p>第一次 SFT 通常只能覆盖示教数据中出现的状态。模型部署后可能进入训练集未充分覆盖的状态，出现偏移、碰撞、抓取失败或任务中断。</p>
+<p>解决办法不是只增加训练步数，而是定位失败原因，补充正确监督信号，再进行有对照的迭代训练。</p>
+<h2 id="2-失败分类">2. 失败分类</h2>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>典型表现</th>
+<th>优先检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语义理解</td>
+<td>选错目标、误解指令</td>
+<td>语言标签、视觉区分、任务定义</td>
+</tr>
+<tr>
+<td>视觉感知</td>
+<td>目标定位偏差</td>
+<td>相机视角、遮挡、标定、图像质量</td>
+</tr>
+<tr>
+<td>状态估计</td>
+<td>关节/末端状态不准确</td>
+<td>State 字段、时间戳、单位</td>
+</tr>
+<tr>
+<td>动作映射</td>
+<td>方向错误、尺度错误</td>
+<td>Robot Config、顺序、归一化、物理标定</td>
+</tr>
+<tr>
+<td>轨迹规划</td>
+<td>路径不合理、碰撞</td>
+<td>示教覆盖、动作目标和场景约束</td>
+</tr>
+<tr>
+<td>接触操作</td>
+<td>抓不住、滑落、插入失败</td>
+<td>接触示教、夹爪、末端姿态和速度</td>
+</tr>
+<tr>
+<td>时序问题</td>
+<td>图像与动作不匹配</td>
+<td>FPS、延迟、时间戳和执行步数</td>
+</tr>
+<tr>
+<td>分布外状态</td>
+<td>未见布局或姿态下失败</td>
+<td>训练覆盖、域差异和泛化</td>
+</tr>
+<tr>
+<td>控制问题</td>
+<td>抖动、超限、响应慢</td>
+<td>底层控制器、限速和执行接口</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-失败-episode-的记录">3. 失败 Episode 的记录</h2>
+<p>至少保存：</p>
+<ul>
+<li>原始视频和图像；</li>
+<li>任务指令；</li>
+<li>Robot State；</li>
+<li>模型 Action；</li>
+<li>Checkpoint；</li>
+<li>失败发生时间；</li>
+<li>失败阶段；</li>
+<li>场景和对象元数据；</li>
+<li>机器人配置版本；</li>
+<li>操作者判断；</li>
+<li>是否存在安全事件。</li>
+</ul>
+<h2 id="4-从失败到纠正数据">4. 从失败到纠正数据</h2>
+<pre><code class="language-text">模型在真实/仿真环境执行
+          ↓
+定位失败状态和失败原因
+          ↓
+判断是数据、模型、映射还是控制问题
+          ↓
+在相同或相近状态重新示教
+          ↓
+得到专家纠正动作
+          ↓
+审核并加入新数据版本
+          ↓
+继续训练或重新训练
+          ↓
+原测试集 + 新测试场景回归
+</code></pre>
+<p>只有确认主要问题来自策略覆盖不足时，才优先通过补采解决。若根因是错误的动作映射或硬件标定，应先修复系统，不要把错误标签加入训练集。</p>
+<h2 id="5-dagger-的实践注意事项">5. DAgger 的实践注意事项</h2>
+<p>DAgger 关注模型自己访问到的状态，并由专家提供正确动作。实施时要明确：</p>
+<ul>
+<li>采集的是模型执行状态还是专家状态；</li>
+<li>专家纠正动作是否对应当前状态；</li>
+<li>纠正动作的时间戳是否同步；</li>
+<li>是否保留原模型错误动作作为诊断记录；</li>
+<li>训练时如何区分原始示教与纠正示教。</li>
+</ul>
+<p>模型错误动作可用于分析，但不能自动成为正确监督。</p>
+<h2 id="6-定向补采">6. 定向补采</h2>
+<p>补采应针对具体失败分布：</p>
+<ul>
+<li>右侧位置失败：增加右侧及其邻近区域的正确示教；</li>
+<li>遮挡失败：增加合理遮挡条件下的示教；</li>
+<li>放置失败：增加不同目标位置和接近姿态；</li>
+<li>夹持失败：增加不同物体尺寸、夹持姿态和释放条件；</li>
+<li>语言歧义：补充语言表达与任务标签的规范样本。</li>
+</ul>
+<p>避免反复采集完全相同的轨迹，造成数据重复但覆盖没有增加。</p>
+<h2 id="7-数据闭环后的对照">7. 数据闭环后的对照</h2>
+<p>新数据加入后，至少比较：</p>
+<ul>
+<li>原模型；</li>
+<li>仅旧数据训练的模型；</li>
+<li>旧数据 + 新纠正数据训练的模型。</li>
+</ul>
+<p>保持测试集、评估脚本和执行条件一致。检查新数据是否提升目标失败类型，同时是否损害原有任务。</p>
+<hr/>
+<h1 id="11偏好优化与强化学习扩展">11｜偏好优化与强化学习扩展</h1>
+<h2 id="1-何时考虑超越-sft">1. 何时考虑超越 SFT</h2>
+<p>以下情况可以考虑偏好优化或 RL：</p>
+<ul>
+<li>SFT 策略已能完成大部分任务，但成功率仍有提升空间；</li>
+<li>存在多种可行行为，需要偏好更安全、更平滑或更高效的行为；</li>
+<li>仿真环境可稳定重复执行；</li>
+<li>可以可靠判断任务成功或获得有意义的奖励；</li>
+<li>已有安全的策略 rollout、记录和回退机制。</li>
+</ul>
+<p>如果动作语义、数据质量或机器人映射仍不可靠，优先修复基础链路。</p>
+<h2 id="2-偏好优化的数据">2. 偏好优化的数据</h2>
+<p>偏好数据通常需要成对或成组的候选结果：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Condition</td>
+<td>相同或可比较的任务条件</td>
+</tr>
+<tr>
+<td>Chosen</td>
+<td>被偏好的轨迹或动作</td>
+</tr>
+<tr>
+<td>Rejected</td>
+<td>不被偏好的轨迹或动作</td>
+</tr>
+<tr>
+<td>Preference Reason</td>
+<td>偏好原因</td>
+</tr>
+<tr>
+<td>Evaluator</td>
+<td>人工、规则或其他评价器</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>标注可信度</td>
+</tr>
+</tbody>
+</table>
+<p>偏好标准必须可解释。例如“成功优先于失败”“无碰撞优先于碰撞”“同样成功时更平滑的轨迹更优”。</p>
+<h2 id="3-rl-的基本组成">3. RL 的基本组成</h2>
+<p>一个机器人 RL 系统通常需要：</p>
+<ul>
+<li>Policy：待优化策略；</li>
+<li>Environment：仿真或真实环境；</li>
+<li>Observation：观测；</li>
+<li>Action：动作；</li>
+<li>Reward：奖励；</li>
+<li>Episode：交互轨迹；</li>
+<li>Rollout：策略执行采样；</li>
+<li>Update：策略参数更新；</li>
+<li>Evaluation：独立评估。</li>
+</ul>
+<p>机器人任务的奖励可包括成功奖励、目标距离、接触质量、动作平滑性、能耗、完成时间和安全惩罚。奖励必须与最终任务目标一致。</p>
+<h2 id="4-ppo-与-grpo">4. PPO 与 GRPO</h2>
+<p>PPO 是常见的 On-policy Policy Optimization 方法。GRPO 使用同一条件下多条采样结果的相对表现构造更新信号。两者都需要明确的策略采样、奖励评价和训练实现。</p>
+<p>连续机器人动作与语言模型 token 生成存在明显差异。将 GRPO 用于机器人 VLA 时，必须处理：</p>
+<ul>
+<li>连续动作序列的采样；</li>
+<li>动作块级或轨迹级奖励；</li>
+<li>长时序信用分配；</li>
+<li>机器人环境交互成本；</li>
+<li>安全约束；</li>
+<li>策略更新后的分布漂移。</li>
+</ul>
+<p>不能只把语言模型的 GRPO 配方直接套用到机器人动作空间。</p>
+<h2 id="5-推荐的分阶段路线">5. 推荐的分阶段路线</h2>
+<ol>
+<li>用 SFT/BC 建立初始策略；</li>
+<li>在离线和闭环环境中确定主要失败；</li>
+<li>优先通过 DAgger 或定向示教修复状态覆盖；</li>
+<li>在仿真中验证奖励和策略 rollout；</li>
+<li>先做小规模 RL 可行性实验；</li>
+<li>与 SFT 基线比较成功率、安全和泛化；</li>
+<li>通过独立测试集决定是否保留 RL 模型。</li>
+</ol>
+<h2 id="6-风险与停止条件">6. 风险与停止条件</h2>
+<p>出现以下情况应暂停 RL 实验并排查：</p>
+<ul>
+<li>奖励上升但真实任务成功率下降；</li>
+<li>策略利用奖励漏洞；</li>
+<li>动作幅度、速度或碰撞明显增加；</li>
+<li>不同随机种子结果差异巨大；</li>
+<li>训练策略偏离已有可行行为；</li>
+<li>仿真奖励无法反映真机任务结果。</li>
+</ul>
+<p><strong>实现边界：</strong> 当前公开 LingBot-VLA 2.0 后训练配置主要描述监督动作训练、数据配置和优化器等工程流程。本章是通用研究扩展，不是对官方已提供 PPO/GRPO/DPO 入口的声明。</p>
+<hr/>
+<h1 id="12仿真真机部署与安全">12｜仿真、真机部署与安全</h1>
+<h2 id="1-模型训练完成不等于可以直接控制机器人">1. 模型训练完成不等于可以直接控制机器人</h2>
+<p>离线训练只说明模型在训练目标上进行了参数优化。部署还需要验证动作映射、控制频率、执行延迟、限位、急停和机器人本体标定。</p>
+<h2 id="2-动作部署链路">2. 动作部署链路</h2>
+<pre><code class="language-text">模型预测的 Normalized Action
+            ↓
+      Inverse Normalization
+            ↓
+     Canonical Feature Unpack
+            ↓
+       Robot-specific Mapping
+            ↓
+    单位/坐标系/方向/尺度转换
+            ↓
+   限位、限速、碰撞和安全检查
+            ↓
+        底层控制器/驱动器
+            ↓
+          机器人执行
+</code></pre>
+<p>每一层都应有输入输出记录和独立测试。</p>
+<h2 id="3-仿真验证">3. 仿真验证</h2>
+<p>仿真至少需要：</p>
+<ul>
+<li>可靠机器人模型；</li>
+<li>关节和末端映射；</li>
+<li>控制接口；</li>
+<li>场景几何和碰撞体；</li>
+<li>相机视角与图像预处理；</li>
+<li>任务初始状态和成功判定；</li>
+<li>可重复的随机种子和评估流程。</li>
+</ul>
+<p>如果训练图像来自真实相机，而仿真渲染差异明显，仿真失败可能同时包含策略问题和视觉域差异。</p>
+<h2 id="4-真机验证前提">4. 真机验证前提</h2>
+<ul>
+<li>关节方向、零点、尺度和限位已验证；</li>
+<li>夹爪或末端执行器标定已验证；</li>
+<li>相机身份、位置和图像映射明确；</li>
+<li>动作语义与控制接口一致；</li>
+<li>有独立的底层限位和急停；</li>
+<li>可以人工接管；</li>
+<li>能记录命令、反馈和异常事件。</li>
+</ul>
+<h2 id="5-分级部署">5. 分级部署</h2>
+<p>建议按风险递增：</p>
+<ol>
+<li>离线数据和动作范围检查；</li>
+<li>纯软件动作映射回环；</li>
+<li>仿真无接触回放；</li>
+<li>仿真接触任务；</li>
+<li>真机通信和只读状态核验；</li>
+<li>真机低速单关节测试；</li>
+<li>空载低速运动；</li>
+<li>低风险软质物体操作；</li>
+<li>完整任务测试；</li>
+<li>多场景、长时间和鲁棒性测试。</li>
+</ol>
+<p>每一步都需要明确通过标准和停止条件。</p>
+<h2 id="6-在线安全机制">6. 在线安全机制</h2>
+<p>至少考虑：</p>
+<ul>
+<li>位置、速度和加速度限幅；</li>
+<li>工作空间限制；</li>
+<li>碰撞和接触约束；</li>
+<li>通信超时处理；</li>
+<li>状态异常检测；</li>
+<li>动作跳变保护；</li>
+<li>人工急停；</li>
+<li>模型输出异常时停止或回退；</li>
+<li>记录实际反馈与下发命令。</li>
+</ul>
+<p>安全机制应独立于 VLA 模型，不能依赖模型“自己知道不要危险动作”。</p>
+<h2 id="7-sim-to-real-的边界">7. Sim-to-Real 的边界</h2>
+<p>仿真成功可以说明策略在当前仿真模型和测试分布中可执行，但不能证明：</p>
+<ul>
+<li>真实机械结构与仿真完全一致；</li>
+<li>真实摩擦、柔顺和接触参数正确；</li>
+<li>相机标定和延迟一致；</li>
+<li>真机动作映射正确；</li>
+<li>真机安全机制已经通过验证。</li>
+</ul>
+<h2 id="8-部署结论应分层报告">8. 部署结论应分层报告</h2>
+<p>不要只写“部署成功”。应分别报告：</p>
+<ul>
+<li>模型推理通过；</li>
+<li>数据映射通过；</li>
+<li>仿真执行通过；</li>
+<li>真机控制链路通过；</li>
+<li>真机任务成功；</li>
+<li>安全机制验证通过。</li>
+</ul>
+<hr/>
+<h1 id="13实验管理与检查清单">13｜实验管理与检查清单</h1>
+<h2 id="a-实验元信息">A. 实验元信息</h2>
+<pre><code class="language-yaml">experiment_id: &lt;unique_id&gt;
+experiment_name: &lt;name&gt;
+date: &lt;YYYY-MM-DD&gt;
+purpose: &lt;one primary research question&gt;
+
+repository: &lt;repo&gt;
+code_commit: &lt;commit&gt;
+environment_lock: &lt;path_or_hash&gt;
+
+base_checkpoint: &lt;path_or_id&gt;
+checkpoint_type: &lt;base_or_downstream&gt;
+dataset_release: &lt;version&gt;
+train_manifest: &lt;path&gt;
+validation_manifest: &lt;path&gt;
+test_manifest: &lt;path&gt;
+
+robot_config_version: &lt;version&gt;
+camera_config_version: &lt;version&gt;
+normalization_stats: &lt;path_and_hash&gt;
+
+training_config: &lt;path&gt;
+random_seed: &lt;seed&gt;
+</code></pre>
+<h2 id="b-数据合同">B. 数据合同</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task / Language</td>
+<td></td>
+</tr>
+<tr>
+<td>Observation Features</td>
+<td></td>
+</tr>
+<tr>
+<td>State Features</td>
+<td></td>
+</tr>
+<tr>
+<td>Action Features</td>
+<td></td>
+</tr>
+<tr>
+<td>维度与顺序</td>
+<td></td>
+</tr>
+<tr>
+<td>单位与坐标系</td>
+<td></td>
+</tr>
+<tr>
+<td>Absolute / Relative</td>
+<td></td>
+</tr>
+<tr>
+<td>Action Frequency</td>
+<td></td>
+</tr>
+<tr>
+<td>Chunk Horizon</td>
+<td></td>
+</tr>
+<tr>
+<td>Camera Keys</td>
+<td></td>
+</tr>
+<tr>
+<td>图像分辨率</td>
+<td></td>
+</tr>
+<tr>
+<td>时间戳来源</td>
+<td></td>
+</tr>
+<tr>
+<td>Robot Config</td>
+<td></td>
+</tr>
+<tr>
+<td>Calibration Version</td>
+<td></td>
+</tr>
+<tr>
+<td>Padding / Mask</td>
+<td></td>
+</tr>
+<tr>
+<td>UNKNOWN 项</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="c-数据质量">C. 数据质量</h2>
+<ul>
+<li>[ ] Episode manifest 已生成</li>
+<li>[ ] Train/Val/Test 已按 Episode 或场景划分</li>
+<li>[ ] 没有相邻帧泄漏</li>
+<li>[ ] 视频可解码</li>
+<li>[ ] 图像与状态/动作时间戳已核验</li>
+<li>[ ] State/Action 维度与顺序正确</li>
+<li>[ ] 动作语义明确</li>
+<li>[ ] 成功/失败标签有定义</li>
+<li>[ ] 重复数据已检查</li>
+<li>[ ] License 和来源已记录</li>
+<li>[ ] 数据哈希已保存</li>
+</ul>
+<h2 id="d-训练配置">D. 训练配置</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>微调方式</td>
+<td></td>
+</tr>
+<tr>
+<td>冻结模块</td>
+<td></td>
+</tr>
+<tr>
+<td>LoRA/PEFT（如适用）</td>
+<td></td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td></td>
+</tr>
+<tr>
+<td>Learning Rate</td>
+<td></td>
+</tr>
+<tr>
+<td>Scheduler</td>
+<td></td>
+</tr>
+<tr>
+<td>Micro Batch</td>
+<td></td>
+</tr>
+<tr>
+<td>Global Batch</td>
+<td></td>
+</tr>
+<tr>
+<td>Gradient Accumulation</td>
+<td></td>
+</tr>
+<tr>
+<td>Loss Type</td>
+<td></td>
+</tr>
+<tr>
+<td>Normalization</td>
+<td></td>
+</tr>
+<tr>
+<td>Action Chunk</td>
+<td></td>
+</tr>
+<tr>
+<td>Precision</td>
+<td></td>
+</tr>
+<tr>
+<td>Gradient Checkpointing</td>
+<td></td>
+</tr>
+<tr>
+<td>Max Steps / Epochs</td>
+<td></td>
+</tr>
+<tr>
+<td>Save Interval</td>
+<td></td>
+</tr>
+<tr>
+<td>Early Stop Rule</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="e-smoke-test">E. Smoke Test</h2>
+<ul>
+<li>[ ] 数据读取成功</li>
+<li>[ ] 模型加载成功</li>
+<li>[ ] 输入输出 Shape 正确</li>
+<li>[ ] Loss 有限</li>
+<li>[ ] 梯度存在且有限</li>
+<li>[ ] 目标参数发生更新</li>
+<li>[ ] 冻结参数没有意外更新</li>
+<li>[ ] Optimizer / Scheduler 正常</li>
+<li>[ ] Checkpoint 保存成功</li>
+<li>[ ] Checkpoint 加载成功</li>
+<li>[ ] 断点恢复行为符合预期</li>
+<li>[ ] 显存和耗时已记录</li>
+</ul>
+<h2 id="f-评估结果">F. 评估结果</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">Base</th>
+<th style="text-align: right;">Fine-tuned</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train Loss</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Validation Loss</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Offline Action Metric</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Simulation Success Rate</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Real-world Success Rate</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Collision / Safety Events</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Completion Time</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Generalization Score</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="g-最终结论">G. 最终结论</h2>
+<pre><code class="language-text">本实验要回答的问题：
+已验证：
+未验证：
+数据限制：
+训练限制：
+离线结果：
+仿真结果：
+真机结果：
+泛化结果：
+主要失败：
+安全风险：
+观察到的收益：
+观察到的退化：
+下一轮唯一主要变量：
+</code></pre>
+<h2 id="h-实验管理原则">H. 实验管理原则</h2>
+<ul>
+<li>不覆盖历史实验；</li>
+<li>每个 Checkpoint 绑定数据版本和配置；</li>
+<li>记录完整训练恢复状态；</li>
+<li>评估集固定并保留；</li>
+<li>所有失败结果都保留，不只保存成功视频；</li>
+<li>结论必须说明适用范围和未验证项。</li>
+</ul>
+<hr/>
+<h1 id="14so-101-实践附录把通用后训练落到具体机器人">14｜SO-101 实践附录：把通用后训练落到具体机器人</h1>
+<p>本章是通用教程的一个案例，不应反过来限制前面章节的适用范围。</p>
+<h2 id="1-so-101-在通用体系中的位置">1. SO-101 在通用体系中的位置</h2>
+<p>SO-101 是单臂桌面操作机器人。常见数据包含机械臂关节状态和夹爪状态，但实际字段、维度、顺序和单位必须根据当前装配、LeRobot Robot Config、校准文件和实测确认。</p>
+<p>不能仅凭“SO-101”名称推断所有数据集都采用同一动作定义。</p>
+<h2 id="2-任务示例">2. 任务示例</h2>
+<p>任务可以是：</p>
+<ul>
+<li>拿起指定物体并放入目标容器；</li>
+<li>将物体从一个位置移动到另一个位置；</li>
+<li>按颜色或语言指令选择物体；</li>
+<li>开关抽屉或门；</li>
+<li>工具使用；</li>
+<li>多步骤桌面整理。</li>
+</ul>
+<p>每个任务都应独立定义初始状态、成功标准、失败标准和场景变化。</p>
+<h2 id="3-数据合同重点">3. 数据合同重点</h2>
+<p>需要确认：</p>
+<ul>
+<li>State 是否记录 Follower 的真实反馈；</li>
+<li>Action 是 Leader 输入、Follower 目标命令还是其他控制量；</li>
+<li>关节顺序是否与实际电机和 Robot Config 一致；</li>
+<li>夹爪开合值的方向和范围；</li>
+<li>角度单位；</li>
+<li>Action 是绝对目标还是相对增量；</li>
+<li>相机 key 与顶部/腕部相机的实际对应关系；</li>
+<li>时间戳是否对齐。</li>
+</ul>
+<p>Leader 输入、Follower 目标命令和 Follower 实际反馈是不同概念，不能混用。</p>
+<h2 id="4-canonical-映射">4. Canonical 映射</h2>
+<p>SO-101 的有效维度应按真实配置映射到 LingBot 的统一特征槽位。典型思路是把机械臂位置和夹爪位置映射到相应特征组，但具体切片、有效维度和 padding/mask 必须依据当前 <code>robot_config</code> 核验。</p>
+<p>不能把 55 维理解成 SO-101 的真实关节数，也不能假设前若干维天然就是 SO-101 的关节顺序。</p>
+<h2 id="5-相机与视觉">5. 相机与视觉</h2>
+<p>至少记录：</p>
+<ul>
+<li>顶部相机和腕部相机的身份；</li>
+<li>相机安装位置和视角；</li>
+<li>分辨率、帧率和曝光；</li>
+<li>图像 key；</li>
+<li>是否发生移动或重新安装；</li>
+<li>数据采集批次对应的相机配置版本。</li>
+</ul>
+<p>相机重新安装或视角改变后，应产生新配置版本并评估域差异。</p>
+<h2 id="6-数据集混合">6. 数据集混合</h2>
+<p>如果要混合多个 SO-101 数据集，逐个核对：</p>
+<ul>
+<li>机器人型号和机械结构；</li>
+<li>关节顺序和校准；</li>
+<li>夹爪类型；</li>
+<li>相机数量和视角；</li>
+<li>Action 语义；</li>
+<li>单位；</li>
+<li>任务定义；</li>
+<li>采集频率；</li>
+<li>License。</li>
+</ul>
+<p>数据集标题里出现 SO-101，并不意味着可以直接混训。</p>
+<h2 id="7-so-101-训练实验顺序">7. SO-101 训练实验顺序</h2>
+<ol>
+<li>原始 Base 模型基线；</li>
+<li>单数据源小规模烟测；</li>
+<li>单数据源正式 SFT；</li>
+<li>离线动作预测；</li>
+<li>低风险仿真或软件映射验证；</li>
+<li>真机分级测试；</li>
+<li>失败分类和定向补采；</li>
+<li>多数据源混合训练；</li>
+<li>对照不同数据配比和训练策略；</li>
+<li>在稳定基线上研究偏好优化或 RL。</li>
+</ol>
+<h2 id="8-so-101-特别安全边界">8. SO-101 特别安全边界</h2>
+<p>模型输出不能绕过机器人驱动器和安全控制。真实方向、零点、尺度、限位、夹爪标定和相机注册未被证实前，不得因为离线预测“看起来合理”就下发未经审查的动作。</p>
+<hr/>
+<h1 id="术语表与官方资料">术语表与官方资料</h1>
+<h2 id="1-术语表">1. 术语表</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VLA</td>
+<td>Vision-Language-Action，视觉—语言—动作模型</td>
+</tr>
+<tr>
+<td>Foundation Model / Base</td>
+<td>通过大规模预训练获得通用能力的模型及其基础权重</td>
+</tr>
+<tr>
+<td>Post-training</td>
+<td>使用下游数据进一步适配任务、本体或部署分布</td>
+</tr>
+<tr>
+<td>SFT</td>
+<td>Supervised Fine-Tuning，监督微调</td>
+</tr>
+<tr>
+<td>BC</td>
+<td>Behavior Cloning，行为克隆</td>
+</tr>
+<tr>
+<td>DAgger</td>
+<td>通过专家纠正模型访问状态、迭代聚合数据的方法</td>
+</tr>
+<tr>
+<td>Preference Optimization</td>
+<td>利用偏好比较优化行为或模型输出</td>
+</tr>
+<tr>
+<td>RL</td>
+<td>Reinforcement Learning，强化学习</td>
+</tr>
+<tr>
+<td>PPO</td>
+<td>Proximal Policy Optimization</td>
+</tr>
+<tr>
+<td>GRPO</td>
+<td>Group Relative Policy Optimization</td>
+</tr>
+<tr>
+<td>DPO</td>
+<td>Direct Preference Optimization</td>
+</tr>
+<tr>
+<td>Flow Matching</td>
+<td>通过学习条件速度场进行生成建模的方法</td>
+</tr>
+<tr>
+<td>Action Expert</td>
+<td>负责动作生成的模型模块</td>
+</tr>
+<tr>
+<td>MoE</td>
+<td>Mixture of Experts，混合专家结构</td>
+</tr>
+<tr>
+<td>Action Chunk</td>
+<td>一段连续预测动作序列</td>
+</tr>
+<tr>
+<td>Canonical Action Space</td>
+<td>跨本体统一的状态/动作特征空间</td>
+</tr>
+<tr>
+<td>Robot Config</td>
+<td>原始机器人数据到统一特征空间的映射配置</td>
+</tr>
+<tr>
+<td>Normalization Stats</td>
+<td>训练数据计算得到的归一化统计量</td>
+</tr>
+<tr>
+<td>Episode</td>
+<td>一次任务轨迹</td>
+</tr>
+<tr>
+<td>Frame</td>
+<td>图像或视频的时间采样</td>
+</tr>
+<tr>
+<td>Rollout</td>
+<td>策略在环境中执行并采集交互轨迹</td>
+</tr>
+<tr>
+<td>Sim-to-Real</td>
+<td>从仿真训练/验证迁移到真实机器人</td>
+</tr>
+<tr>
+<td>Physical Registration</td>
+<td>模型动作与真实机器人物理控制之间的可靠映射</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-lingbot-vla-20-官方资料">2. LingBot-VLA 2.0 官方资料</h2>
+<p>以下链接是实践时应优先核对的官方入口：</p>
+<ol>
+<li>
+<p>GitHub 仓库<br/>
+    https://github.com/Robbyant/lingbot-vla-v2</p>
+</li>
+<li>
+<p>下游数据集构建说明<br/>
+    https://github.com/Robbyant/lingbot-vla-v2/blob/main/lingbotvla/data/vla_data/README.md</p>
+</li>
+<li>
+<p>后训练配置说明<br/>
+    https://github.com/Robbyant/lingbot-vla-v2/blob/main/configs/vla/Training_Config.md</p>
+</li>
+<li>
+<p>配置参数说明<br/>
+    https://github.com/Robbyant/lingbot-vla-v2/blob/main/docs/config/lingbotvla_config_doc.md</p>
+</li>
+<li>
+<p>LeRobot LingBot-VLA 2.0 文档<br/>
+    https://huggingface.co/docs/lerobot/main/en/lingbot_vla_v2</p>
+</li>
+<li>
+<p>LeRobot 文档<br/>
+    https://huggingface.co/docs/lerobot/index</p>
+</li>
+<li>
+<p>RoboTwin 2.0<br/>
+    https://robotwin-platform.github.io/</p>
+</li>
+</ol>
+<h2 id="3-官方实现核验重点">3. 官方实现核验重点</h2>
+<p>以本教程整理日期为准，官方公开资料明确涉及：</p>
+<ul>
+<li>LeRobot v2.1/v3.0 下游数据读取；</li>
+<li>单数据集和多数据集输入；</li>
+<li>Robot Config 原始字段到统一特征空间的映射；</li>
+<li>State、Action 和 Image 特征映射；</li>
+<li>Normalization Stats；</li>
+<li>Flow Matching 相关训练 Loss；</li>
+<li>AdamW、AnyPrecision AdamW、Muon 等优化器配置；</li>
+<li>Batch、梯度累积、Checkpoint 和分布式训练参数；</li>
+<li>深度和未来视频辅助监督配置。</li>
+</ul>
+<p>具体参数是否仍然有效，应以实际仓库 commit 和当前代码为准。</p>
+<h2 id="4-版本核验规则">4. 版本核验规则</h2>
+<p>每次正式训练前：</p>
+<ol>
+<li>记录 Git commit；</li>
+<li>阅读当前版本 README 和 Training Config；</li>
+<li>检查训练入口的参数解析；</li>
+<li>检查 Robot Config 示例；</li>
+<li>检查数据加载器和统计量计算代码；</li>
+<li>用小规模数据验证配置确实生效；</li>
+<li>保存最终配置和依赖版本。</li>
+</ol>
+<p>教程中的配置名和示例用于解释概念，不应替代当前仓库的源代码核验。</p></main></body></html>

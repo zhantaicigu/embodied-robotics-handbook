@@ -1,0 +1,254 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>使用说明</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-50-期-deck-说明真机部署方法总结上部署时就能改的">第 50 期 deck 说明｜真机部署方法总结（上）：部署时就能改的</h1>
+<p>视频里用的 PPT，单文件 HTML，Chrome 打开即可。分 3 段、19 招，全是模型不重训（最多微调一下）就能改的：边做边想（异步推理、RTC、训练时 RTC、VLASH、A2C2、FASTER、RTC 调参）、算得快（推理放在有线局域网的 GPU 上、realtime-vla、bf16 + 编译、TensorRT 和低比特、少走几步去噪）、送到电机（位置目标 + 阻抗、插值升频、速度前馈、比示范跑得快、安全兜底）。每招一般两页：先讲是什么、出自哪篇，再分步讲怎么做，底下是开源情况和一个证据数。</p>
+<h2 id="怎么翻">怎么翻</h2>
+<ul>
+<li><code>→</code> / 空格下一页，<code>←</code> 上一页，<code>F</code> 全屏，左上角 <code>☰</code> 展开页面列表；地址栏加 <code>#10</code> 直接开第 10 页</li>
+<li>分步页（第 3、7、9、10、12、15、16、20、21、25、27、29、35、36、38、45 页）：在这一页按 <code>G</code> 或 <code>J</code> 走一步，<code>K</code> 退一步；没讲到的部分先淡显</li>
+</ul>
+<h2 id="页码表">页码表</h2>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>段</th>
+<th>这页讲什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>00 开场</td>
+<td>封面：50 上</td>
+</tr>
+<tr>
+<td>2</td>
+<td>00 开场</td>
+<td>钩子：同一个模型，只改跑法</td>
+</tr>
+<tr>
+<td>3</td>
+<td>00 开场</td>
+<td>这一集的 19 招落在哪</td>
+</tr>
+<tr>
+<td>4</td>
+<td>00 开场</td>
+<td>背景：动作分块</td>
+</tr>
+<tr>
+<td>5</td>
+<td>01 实时执行</td>
+<td>引导：实时执行</td>
+</tr>
+<tr>
+<td>6</td>
+<td>01 实时执行</td>
+<td>异步推理：是什么</td>
+</tr>
+<tr>
+<td>7</td>
+<td>01 实时执行</td>
+<td>异步推理：怎么做（分步）</td>
+</tr>
+<tr>
+<td>8</td>
+<td>01 实时执行</td>
+<td>RTC：是什么</td>
+</tr>
+<tr>
+<td>9</td>
+<td>01 实时执行</td>
+<td>RTC：怎么做（分步）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>01 实时执行</td>
+<td>RTC：拉一把怎么拉（分步）</td>
+</tr>
+<tr>
+<td>11</td>
+<td>01 实时执行</td>
+<td>训练时 RTC：是什么</td>
+</tr>
+<tr>
+<td>12</td>
+<td>01 实时执行</td>
+<td>训练时 RTC：怎么做（分步）</td>
+</tr>
+<tr>
+<td>13</td>
+<td>01 实时执行</td>
+<td>引导：反应更快</td>
+</tr>
+<tr>
+<td>14</td>
+<td>01 实时执行</td>
+<td>VLASH：是什么</td>
+</tr>
+<tr>
+<td>15</td>
+<td>01 实时执行</td>
+<td>VLASH：怎么做（分步）</td>
+</tr>
+<tr>
+<td>16</td>
+<td>01 实时执行</td>
+<td>VLASH：偏移增强（分步）</td>
+</tr>
+<tr>
+<td>17</td>
+<td>01 实时执行</td>
+<td>A2C2：小修正头每步补一下</td>
+</tr>
+<tr>
+<td>18</td>
+<td>01 实时执行</td>
+<td>FASTER：第一个动作先发</td>
+</tr>
+<tr>
+<td>19</td>
+<td>01 实时执行</td>
+<td>引导：RTC 怎么调</td>
+</tr>
+<tr>
+<td>20</td>
+<td>01 实时执行</td>
+<td>RTC 上真机怎么调：两个旋钮（分步）</td>
+</tr>
+<tr>
+<td>21</td>
+<td>01 实时执行</td>
+<td>RTC 上真机怎么调：怎么做（分步）</td>
+</tr>
+<tr>
+<td>22</td>
+<td>01 实时执行</td>
+<td>同一层的其他做法（了解即可）</td>
+</tr>
+<tr>
+<td>23</td>
+<td>01 实时执行</td>
+<td>这几招怎么选</td>
+</tr>
+<tr>
+<td>24</td>
+<td>02 算得快</td>
+<td>引导：算得快</td>
+</tr>
+<tr>
+<td>25</td>
+<td>02 算得快</td>
+<td>时间花在哪：一次看 → 想 → 动的账</td>
+</tr>
+<tr>
+<td>26</td>
+<td>02 算得快</td>
+<td>推理放在有线局域网的 GPU 上：是什么</td>
+</tr>
+<tr>
+<td>27</td>
+<td>02 算得快</td>
+<td>推理放在有线局域网的 GPU 上：怎么做</td>
+</tr>
+<tr>
+<td>28</td>
+<td>02 算得快</td>
+<td>realtime-vla：是什么</td>
+</tr>
+<tr>
+<td>29</td>
+<td>02 算得快</td>
+<td>realtime-vla：怎么做</td>
+</tr>
+<tr>
+<td>30</td>
+<td>02 算得快</td>
+<td>bf16 + 编译</td>
+</tr>
+<tr>
+<td>31</td>
+<td>02 算得快</td>
+<td>机载：TensorRT / 专用引擎 + 低比特</td>
+</tr>
+<tr>
+<td>32</td>
+<td>02 算得快</td>
+<td>少走几步去噪</td>
+</tr>
+<tr>
+<td>33</td>
+<td>02 算得快</td>
+<td>快慢双系统（了解）</td>
+</tr>
+<tr>
+<td>34</td>
+<td>03 送到电机</td>
+<td>引导：送到电机</td>
+</tr>
+<tr>
+<td>35</td>
+<td>03 送到电机</td>
+<td>位置目标 + 阻抗：是什么（分步）</td>
+</tr>
+<tr>
+<td>36</td>
+<td>03 送到电机</td>
+<td>位置目标 + 阻抗：怎么做</td>
+</tr>
+<tr>
+<td>37</td>
+<td>03 送到电机</td>
+<td>插值升频：是什么</td>
+</tr>
+<tr>
+<td>38</td>
+<td>03 送到电机</td>
+<td>插值升频：怎么做</td>
+</tr>
+<tr>
+<td>39</td>
+<td>03 送到电机</td>
+<td>速度前馈 + 控制器和采数据时一致</td>
+</tr>
+<tr>
+<td>40</td>
+<td>03 送到电机</td>
+<td>引导：动作本身变快</td>
+</tr>
+<tr>
+<td>41</td>
+<td>03 送到电机</td>
+<td>时间重分配 + 本地 MPC（Realtime-VLA V2）</td>
+</tr>
+<tr>
+<td>42</td>
+<td>03 送到电机</td>
+<td>比示范跑得快：DemoSpeedup / SAIL / VLASH</td>
+</tr>
+<tr>
+<td>43</td>
+<td>03 送到电机</td>
+<td>安全兜底 + 断粮保护</td>
+</tr>
+<tr>
+<td>44</td>
+<td>04 收尾</td>
+<td>引导：上真机</td>
+</tr>
+<tr>
+<td>45</td>
+<td>04 收尾</td>
+<td>上真机排查顺序</td>
+</tr>
+<tr>
+<td>46</td>
+<td>04 收尾</td>
+<td>收尾：开关清单 + 下集</td>
+</tr>
+</tbody>
+</table>
+<h2 id="素材">素材</h2>
+<ul>
+<li>视频页（第 2、6、8、14 页）：仓库里不放视频文件，换成了片段的一帧。原片在 Physical Intelligence 的 RTC 研究页（点蜡烛、同步 / 朴素异步 / RTC 对比）和 VLASH 官方 demo 视频（乒乓球、打地鼠），链接在这期的 README。</li>
+<li>论文插图取自各论文的 arXiv 原文，版权归原作者；自绘图里标「示意」的数是编的，用来一步步算给你看。</li>
+</ul></main></body></html>

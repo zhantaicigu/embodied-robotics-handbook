@@ -1,0 +1,1649 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WLA与G1动作映射</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><hr/>
+<p>aliases:
+  - G1关节与WLA动作映射</p>
+<hr/>
+<h1 id="wla-与-g1-动作映射">WLA 与 G1 动作映射</h1>
+<h2 id="部署速查">部署速查</h2>
+<p>以下以 <strong>UnifoLM-WLA-1.0 与 29 DoF G1</strong> 为例。54 维是统一动作布局，60 维是统一状态布局。对 G1 + Dex1，应以该版本的数据配置和客户端的有效槽位为准。通用槽位包含其他末端执行器或全身控制配置可用的字段。<a href="https://github.com/unitreerobotics/unifolm-wla/blob/main/docs/robot_action_state_processing.md">宇树动作与状态规范</a> · <a href="https://github.com/unitreerobotics/unifolm-wla/blob/main/docs/train_action_expert_en.md">动作专家与客户端说明</a></p>
+<table>
+<thead>
+<tr>
+<th>统一动作槽位，左闭右开</th>
+<th>含义与参考量</th>
+<th>接到哪一层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[0:6]</code> 左末端、<code>[13:19]</code> 右末端</td>
+<td>当前末端坐标系下的相对 xyz 和旋转向量。核对长度单位、TCP 和旋转弧度约定</td>
+<td>通过 Action Adapter 解释位姿，再进入 IK 或全身控制</td>
+</tr>
+<tr>
+<td><code>[6:7]</code>、<code>[19:20]</code> 夹爪；<code>[7:13]</code>、<code>[20:26]</code> 灵巧手</td>
+<td>两套独立控制语义。按末端执行器型号和有效掩码选用</td>
+<td>对应夹爪或灵巧手控制接口</td>
+</tr>
+<tr>
+<td><code>[26:29]</code> 腰；<code>[29:32]</code> 躯干</td>
+<td>三个动作分量各自按原始关节语义、单位和顺序核对</td>
+<td>对应身体控制分支</td>
+</tr>
+<tr>
+<td><code>[32:35]</code> 底盘速度；<code>[35:41]</code> 相对位姿；<code>[41:42]</code> 高度</td>
+<td>速度、相对变换和高度命令对应不同接口，需核对使用的坐标系及是否启用</td>
+<td>底盘或全身控制器</td>
+</tr>
+<tr>
+<td><code>[42:48]</code> 左腿、<code>[48:54]</code> 右腿</td>
+<td>每侧顺序为髋 pitch/roll/yaw、膝、踝 pitch/roll。状态槽位另查，状态的 <code>[48:54]</code> 对应左腿</td>
+<td>腿部动作适配器，再对照实际关节顺序</td>
+</tr>
+</tbody>
+</table>
+<p>相同长度或相同下标可能代表不同物理量。数据集/策略索引、URDF 序号、USD 运行时编号和 SDK 电机编号分别读取，再用语义关节名关联。软件版本、机器人配置、TCP、正方向、上下限与单位一并留在记录中。</p>
+<h2 id="关节映射记录模板">关节映射记录模板</h2>
+<p>原关节练习中的表格整理如下。索引在对应配置上读取，离线核对每个字段的含义。</p>
+<table>
+<thead>
+<tr>
+<th>语义名称</th>
+<th>模型数据槽位或转换</th>
+<th>URDF 名称与序号</th>
+<th>USD 运行时</th>
+<th>SDK 索引</th>
+<th>正方向及限位</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>left_hip_pitch</td>
+<td>查左腿动作字段</td>
+<td>待读取</td>
+<td>待读取</td>
+<td>待核对</td>
+<td>待核对</td>
+<td>核对角度单位</td>
+</tr>
+<tr>
+<td>left_hip_roll</td>
+<td>查左腿动作字段</td>
+<td>待读取</td>
+<td>待读取</td>
+<td>待核对</td>
+<td>待核对</td>
+<td>核对角度单位</td>
+</tr>
+<tr>
+<td>waist_yaw</td>
+<td>查腰部动作字段</td>
+<td>待读取</td>
+<td>待读取</td>
+<td>待核对</td>
+<td>待核对</td>
+<td>核对角度单位</td>
+</tr>
+<tr>
+<td>right_shoulder_pitch</td>
+<td>末端目标由 IK/WBC 转成关节目标</td>
+<td>待读取</td>
+<td>待读取</td>
+<td>待核对</td>
+<td>待核对</td>
+<td>核对角度单位</td>
+</tr>
+<tr>
+<td>right_wrist_yaw</td>
+<td>末端目标由 IK/WBC 转成关节目标</td>
+<td>待读取</td>
+<td>待读取</td>
+<td>待核对</td>
+<td>待核对</td>
+<td>核对角度单位</td>
+</tr>
+</tbody>
+</table>
+<p>在仿真加载实际资产后，枚举 <code>robot.joint_names</code> 核对运行时名称和索引。对模型动作先建立槽位到控制语义的映射，关节目标生成后再按名称映射到仿真和 SDK。具体伪代码见同页「22. 四套索引系统必须分开」。</p>
+<h2 id="原动作映射详解">原动作映射详解</h2>
+<p>首先必须区分两个完全不同的概念：</p>
+<blockquote>
+<p><strong>G1 的 29 DoF 描述的是机器人的机械自由度，而 WLA 的 54维描述的是模型统一动作空间。</strong></p>
+</blockquote>
+<p>因此：  $A_{\text{WLA}} \in \mathbb{R}^{54}$</p>
+<p>并不等于：$q_{\text{G1}} \in \mathbb{R}^{29}$</p>
+<p>更不能简单认为：</p>
+<pre><code>q_target = action[:29]
+</code></pre>
+<p>WLA 的 54维动作需要经过：</p>
+<pre><code>WLA 54D Action
+      ↓
+动作语义解析
+      ↓
+EE / 腰 / 腿 / Base / Gripper
+      ↓
+IK / WBC / Action Adapter
+      ↓
+G1 29DoF Joint Target
+      +
+Dex1 Gripper Command
+</code></pre>
+<p>因此真正的关系是：</p>
+<p>$$<br/>
+A_{\text{WLA}}<br/>
+\rightarrow<br/>
+\text{Action Adapter}<br/>
+\rightarrow<br/>
+q_{\text{G1}}<br/>
+$$</p>
+<hr/>
+<h1 id="2-g1-的-29自由度是什么">2. G1 的 29自由度是什么</h1>
+<p>G1 29DoF 身体结构可以表示为：</p>
+<table>
+<thead>
+<tr>
+<th>身体部分</th>
+<th>左侧</th>
+<th>右侧</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>腿</td>
+<td>6</td>
+<td>6</td>
+<td>12</td>
+</tr>
+<tr>
+<td>腰</td>
+<td>-</td>
+<td>-</td>
+<td>3</td>
+</tr>
+<tr>
+<td>手臂</td>
+<td>7</td>
+<td>7</td>
+<td>14</td>
+</tr>
+<tr>
+<td><strong>身体总计</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>29</strong></td>
+</tr>
+</tbody>
+</table>
+<p>因此：</p>
+<p>$$ 12_{\text{legs}} +  3_{\text{waist}}  +  14_{\text{arms}}$$
+$$</p>
+<p>也就是说：</p>
+<p>[<br/>
+q_{\text{legs}},<br/>
+q_{\text{waist}},<br/>
+q_{\text{arms}}<br/>
+]<br/>
+$$</p>
+<p>其中：</p>
+<p>$$<br/>
+q_{\text{G1}}\in\mathbb{R}^{29}<br/>
+$$</p>
+<p>注意：</p>
+<blockquote>
+<p><strong>这29个自由度不包含 Dex1 双夹爪。</strong></p>
+</blockquote>
+<p>如果机器人安装了 Dex1，则完整机器人系统应该理解为：</p>
+<pre><code>G1身体29DoF
+      +
+左Dex1
+      +
+右Dex1
+</code></pre>
+<p>WLA 本质上使用的是：</p>
+<blockquote>
+<p><strong>Hybrid Action Space，混合动作空间。</strong></p>
+</blockquote>
+<p>可以概念性表示为：$A_{\text{EE}},  A_{\text{hand}},  A_{\text{waist}},  A_{\text{base}},  A_{\text{leg}}$</p>
+<p>$$</p>
+<p>而不是：</p>
+<p>[<br/>
+q_1,q_2,\ldots,q_{54}<br/>
+]<br/>
+$$</p>
+<hr/>
+<h1 id="4-wla-54维动作空间组成">4. WLA 54维动作空间组成</h1>
+<p>WLA 的统一动作空间可以分成下面这些部分：</p>
+<table>
+<thead>
+<tr>
+<th>WLA槽位</th>
+<th>维数</th>
+<th>动作语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[0:6]</code></td>
+<td>6</td>
+<td>左末端执行器 EE 动作</td>
+</tr>
+<tr>
+<td><code>[6:7]</code></td>
+<td>1</td>
+<td>左夹爪</td>
+</tr>
+<tr>
+<td><code>[7:13]</code></td>
+<td>6</td>
+<td>左灵巧手动作</td>
+</tr>
+<tr>
+<td><code>[13:19]</code></td>
+<td>6</td>
+<td>右末端执行器 EE 动作</td>
+</tr>
+<tr>
+<td><code>[19:20]</code></td>
+<td>1</td>
+<td>右夹爪</td>
+</tr>
+<tr>
+<td><code>[20:26]</code></td>
+<td>6</td>
+<td>右灵巧手动作</td>
+</tr>
+<tr>
+<td><code>[26:29]</code></td>
+<td>3</td>
+<td>腰部动作</td>
+</tr>
+<tr>
+<td><code>[29:32]</code></td>
+<td>3</td>
+<td>躯干动作</td>
+</tr>
+<tr>
+<td><code>[32:34]</code></td>
+<td>2</td>
+<td>Base 平移速度</td>
+</tr>
+<tr>
+<td><code>[34:35]</code></td>
+<td>1</td>
+<td>Base 旋转速度</td>
+</tr>
+<tr>
+<td><code>[35:41]</code></td>
+<td>6</td>
+<td>Base 相对位姿</td>
+</tr>
+<tr>
+<td><code>[41:42]</code></td>
+<td>1</td>
+<td>身体高度</td>
+</tr>
+<tr>
+<td><strong><code>[42:48]</code></strong></td>
+<td><strong>6</strong></td>
+<td><strong>左腿</strong></td>
+</tr>
+<tr>
+<td><strong><code>[48:54]</code></strong></td>
+<td><strong>6</strong></td>
+<td><strong>右腿</strong></td>
+</tr>
+</tbody>
+</table>
+<p>维数总计：
+$$6+1+6<br/>
++6+1+6<br/>
++3+3<br/>
++2+1+6+1<br/>
++6+6  $$
+因此：$\dim(A_{\text{WLA}})=54$ </p>
+<hr/>
+<h1 id="5-最重要的区别wla没有直接输出14个手臂关节">5. 最重要的区别：WLA没有直接输出14个手臂关节</h1>
+<p>G1 双臂实际一共有：</p>
+<p>$$<br/>
+7+7=14<br/>
+$$</p>
+<p>个身体关节。</p>
+<p>也就是说：</p>
+<p>$q_{\text{arms}}\in\mathbb{R}^{14}$ </p>
+<p>但是 WLA 并没有使用14维：</p>
+<pre><code>left_shoulder_pitch
+left_shoulder_roll
+left_shoulder_yaw
+left_elbow
+left_wrist_roll
+left_wrist_pitch
+left_wrist_yaw
+
+right_shoulder_pitch
+...
+</code></pre>
+<p>这种方式直接输出手臂关节角。</p>
+<p>WLA 使用的是：</p>
+<pre><code>左末端 EE：6维
+
+右末端 EE：6维
+</code></pre>
+<p>所以：</p>
+<p>$$<br/>
+A_{\text{arms}}<br/>
+\in<br/>
+\mathbb{R}^{12}<br/>
+$$</p>
+<p>其中：
+$A_L^{EE}\in\mathbb{R}^{6}A_R^{EE}\in\mathbb{R}^{6}$</p>
+<p>这12维描述的是：</p>
+<blockquote>
+<p><strong>左右手臂应该怎么运动。</strong></p>
+</blockquote>
+<p>而不是：</p>
+<blockquote>
+<p><strong>左右肩、肘、腕分别应该转多少角度。</strong></p>
+</blockquote>
+<hr/>
+<h1 id="6-单手6维-ee-动作是什么">6. 单手6维 EE 动作是什么</h1>
+<p>一个完整刚体末端位姿有：</p>
+<ul>
+<li>3维位置；</li>
+<li>3维姿态。</li>
+</ul>
+<p>因此单个末端执行器的任务空间可以写为：</p>
+<p>$$[<br/>
+\Delta x,<br/>
+\Delta y,<br/>
+\Delta z,<br/>
+r_x,<br/>
+r_y,<br/>
+r_z<br/>
+] $$ 
+$$</p>
+<p>其中：</p>
+<ul>
+<li>
+<p>$\Delta x$：X方向位移；</p>
+</li>
+<li>
+<p>$\Delta y$：Y方向位移；</p>
+</li>
+<li>
+<p>$\Delta z$：Z方向位移；</p>
+</li>
+<li>
+<p>$r_x,r_y,r_z$：旋转表示。</p>
+</li>
+</ul>
+<p>因此：</p>
+<p>$$<br/>
+\dim(A_{EE})=6<br/>
+$$</p>
+<p>左右双手：</p>
+<p>$$<br/>
+6+6=12  </p>
+<p>所以 WLA 用12维描述双手任务空间运动。</p>
+<hr/>
+<h1 id="7-为什么6维-ee-可以控制7个手臂关节">7. 为什么6维 EE 可以控制7个手臂关节</h1>
+<p>这是 G1 手臂具有冗余自由度造成的。</p>
+<p>单条 G1 手臂：</p>
+<p>$$<br/>
+$q_{\text{arm}}\in\mathbb{R}^{7}$<br/>
+$$</p>
+<p>但是手的空间位姿只有6维：</p>
+<p>$T_{EE}\in SE(3)$ </p>
+<p>因此：$7_{\text{joint DoF}}$
+$6_{\text{task DoF}}$ </p>
+<p>这意味着：</p>
+<blockquote>
+<p>对于同一个手掌位置和姿态，可能存在多组不同的肩、肘、腕关节组合。</p>
+</blockquote>
+<p>例如，手掌保持完全相同的位置：</p>
+<pre><code>手的位置不变
+手的朝向不变
+</code></pre>
+<p>但是肘部可以：</p>
+<pre><code>稍微抬高
+稍微降低
+稍微向外
+稍微向内
+</code></pre>
+<p>仍然可以保持相同 EE 位姿。</p>
+<p>因此 WLA 只需要告诉机器人：</p>
+<pre><code>手到哪里
+手朝哪里
+</code></pre>
+<p>具体：</p>
+<pre><code>肩怎么转
+肘怎么转
+腕怎么转
+</code></pre>
+<p>由 IK ( Inverse Kinematics 逆运动学)或 WBC ( Whole-Body Control 全身控制)决定。</p>
+<hr/>
+<h1 id="8-wla-双手12维如何变成-g1-双臂14维">8. WLA 双手12维如何变成 G1 双臂14维</h1>
+<p>WLA 输出左手动作：</p>
+<p>$$
+\Delta x_L,<br/>
+\Delta y_L,<br/>
+\Delta z_L,<br/>
+r_{x,L},<br/>
+r_{y,L},<br/>
+r_{z,L} <br/>
+$$
+$$</p>
+<p>右手：</p>
+<p>[<br/>
+\Delta x_R,<br/>
+\Delta y_R,<br/>
+\Delta z_R,<br/>
+r_{x,R},<br/>
+r_{y,R},<br/>
+r_{z,R}<br/>
+]<br/>
+$$</p>
+<p>假设当前左手末端位姿为：</p>
+<p>$$<br/>
+T_{L,t}<br/>
+$$</p>
+<p>根据 WLA 动作构造相对变换：</p>
+<p>$f(A_L^{EE})$<br/>
+$$</p>
+<p>目标 EE 位姿：</p>
+<p>T_{L,t}<br/>
+\Delta T_L<br/>
+$$</p>
+<p>然后送入 IK：</p>
+<p>$IK(T_L^{*})$<br/>
+$$</p>
+<p>得到：</p>
+<p>$$<br/>
+$q_L^{*}\in\mathbb{R}^{7}$
+$$</p>
+<p>右手同理：</p>
+<p>T_{R,t}<br/>
+\Delta T_R<br/>
+$$</p>
+<p>$IK(T_R^{*})$
+$$</p>
+<p>其中：</p>
+<p>$$<br/>
+$q_R^{*}\in\mathbb{R}^{7}$
+$$</p>
+<p>因此：</p>
+<p>$$<br/>
+$12D_{\text{EE}}\rightarrow14D_{\text{arm joints}}$ </p>
+<p>实际过程是：</p>
+<pre><code>WLA双EE 12维
+      ↓
+恢复左右目标EE位姿
+      ↓
+IK / WBC
+      ↓
+左臂7关节
++
+右臂7关节
+      ↓
+14维双臂关节目标
+</code></pre>
+<hr/>
+<h1 id="9-这就是为什么-tcptool-center-point工具中心点-和-ee-frame-end-effector-frame末端执行器坐标系-极其重要">9. 这就是为什么 TCP（Tool Center Point，工具中心点） 和 EE Frame（ End-Effector Frame，末端执行器坐标系） 极其重要</h1>
+<p>WLA 输出的是末端执行器动作。</p>
+<p>问题是：</p>
+<blockquote>
+<p><strong>“末端执行器”到底指机器人上的哪个坐标系？</strong></p>
+</blockquote>
+<p>可能存在：</p>
+<pre><code>right_wrist_yaw_link
+
+right_wrist_roll_link
+
+hand_base_link
+
+gripper_base
+
+gripper_tip
+
+grasp_center
+
+virtual_EE
+
+TCP
+</code></pre>
+<p>假设 WLA 的训练数据把：</p>
+<pre><code>gripper_base
+</code></pre>
+<p>当成 EE。</p>
+<p>但是你在 Isaac Sim 中把：</p>
+<pre><code>right_wrist_yaw_link
+</code></pre>
+<p>当成 EE。</p>
+<p>那么 WLA 即使预测完全正确：</p>
+<p>$A_{\text{WLA}} = A_{\text{correct}}$  </p>
+<p>执行仍然可能错误。</p>
+<p>因为实际上执行的是：</p>
+<p>$T_{\text{wrong EE}} \neq  T_{\text{training EE}}$  </p>
+<p>执行链会变成：</p>
+<pre><code>正确WLA动作
+      ↓
+错误EE坐标系解释
+      ↓
+错误TCP Target
+      ↓
+IK成功
+      ↓
+机器人成功执行
+      ↓
+但夹爪到错位置
+</code></pre>
+<p>因此：</p>
+<blockquote>
+<p><strong>IK成功并不代表 VLA → Robot 映射正确。</strong></p>
+</blockquote>
+<p>这也是 Action Adapter 必须解决的问题。</p>
+<hr/>
+<h1 id="10-wla腿部与手臂的表示方式不同">10. WLA腿部与手臂的表示方式不同</h1>
+<p>WLA 对手臂使用：</p>
+<pre><code>EE Task Space
+</code></pre>
+<p>而对腿部则提供了12维腿部动作槽位。</p>
+<p>左腿：</p>
+<pre><code>A[42:48]
+</code></pre>
+<p>右腿：</p>
+<pre><code>A[48:54]
+</code></pre>
+<p>每条腿6维。</p>
+<p>G1 单腿也是6DoF：</p>
+<pre><code>hip_pitch
+hip_roll
+hip_yaw
+knee
+ankle_pitch
+ankle_roll
+</code></pre>
+<p>因此：</p>
+<p>$$<br/>
+A_L^{leg}\in\mathbb{R}^{6}<br/>
+$$</p>
+<p>$$<br/>
+A_R^{leg}\in\mathbb{R}^{6}<br/>
+$$</p>
+<p>双腿：</p>
+<p>$$<br/>
+A_{\text{legs}}<br/>
+\in<br/>
+\mathbb{R}^{12}<br/>
+$$</p>
+<p>这里和 G1 的：</p>
+<p>$$<br/>
+q_{\text{legs}}<br/>
+\in<br/>
+\mathbb{R}^{12}<br/>
+$$</p>
+<p>在维数上恰好一致。</p>
+<p>但是要注意：</p>
+<blockquote>
+<p><strong>维数一样，不代表索引顺序必然一样，也不代表控制语义一定是绝对关节角。</strong></p>
+</blockquote>
+<p>仍然必须确认：</p>
+<pre><code>WLA数据槽位
+      ↓
+语义关节名称
+      ↓
+USD runtime index （USD 运行时索引）
+      ↓
+SDK motor index  （SDK 电机索引）
+</code></pre>
+<hr/>
+<h1 id="11-腰部3维与-g1-腰部3dof">11. 腰部3维与 G1 腰部3DoF</h1>
+<p>WLA 中：</p>
+<pre><code>A[26:29]
+</code></pre>
+<p>对应腰部动作。</p>
+<p>也就是：</p>
+<p>$$<br/>
+A_{\text{waist}}\in\mathbb{R}^{3}<br/>
+$$</p>
+<p>G1 29DoF 身体也有：</p>
+<p>$$<br/>
+q_{\text{waist}}\in\mathbb{R}^{3}<br/>
+$$</p>
+<p>通常对应：</p>
+<pre><code>waist_yaw
+waist_roll
+waist_pitch
+</code></pre>
+<p>因此在结构上：
+$$<br/>
+3D_{\text{WLA waist}}<br/>
+\rightarrow<br/>
+3DoF_{\text{G1 waist}}<br/>
+$$</p>
+<p>相对比较直接。</p>
+<p>但是仍然要确认：</p>
+<ul>
+<li>
+<p>是绝对角度；</p>
+</li>
+<li>
+<p>是增量角度；</p>
+</li>
+<li>
+<p>是速度；</p>
+</li>
+<li>
+<p>还是其他控制目标。</p>
+</li>
+</ul>
+<p>不能仅凭维数判断。</p>
+<hr/>
+<h1 id="12-base-command-并不是机器人额外的电机">12. Base Command 并不是机器人额外的电机</h1>
+<p>WLA 中还存在：</p>
+<pre><code>A[32:34]
+</code></pre>
+<p>表示 Base 平移运动。</p>
+<p>以及：</p>
+<pre><code>A[34:35]
+</code></pre>
+<p>表示 Base 旋转运动。</p>
+<p>可以写为：</p>
+<p>$$[<br/>
+v_x,<br/>
+v_y,<br/>
+\omega_z<br/>
+]  $$
+$$</p>
+<p>这3维不是3个机器人关节。</p>
+<p>例如：</p>
+<p>$$ 
+$v_x=0.3$  </p>
+<p>表示：</p>
+<blockquote>
+<p>机器人整体向前运动。</p>
+</blockquote>
+<p>而不是：</p>
+<blockquote>
+<p>某个关节旋转0.3rad。</p>
+</blockquote>
+<p>真正过程是：</p>
+<pre><code>WLA
+ │
+ │ vx = 0.3 m/s
+ ▼
+Locomotion / WBC
+ │
+ ▼
+生成双腿运动
+ │
+ ▼
+Hip / Knee / Ankle关节运动
+ │
+ ▼
+机器人整体向前走
+</code></pre>
+<p>因此：</p>
+<p>$$<br/>
+A_{\text{base}}<br/>
+\notin<br/>
+q_{\text{G1}}<br/>
+$$</p>
+<p>它属于更高层运动命令。</p>
+<hr/>
+<h1 id="13-base-pose-6维也不是6个关节">13. Base Pose 6维也不是6个关节</h1>
+<p>WLA 中：</p>
+<pre><code>A[35:41]
+</code></pre>
+<p>可以表示 Base 的相对位姿目标。</p>
+<p>即：</p>
+<p>$$<br/>
+A_{\text{base pose}}<br/>
+\in<br/>
+\mathbb{R}^{6}<br/>
+$$</p>
+<p>可能包含：</p>
+<p>$$<br/>
+[<br/>
+\Delta x,<br/>
+\Delta y,<br/>
+\Delta z,<br/>
+r_x,<br/>
+r_y,<br/>
+r_z<br/>
+]<br/>
+$$</p>
+<p>它表示：</p>
+<blockquote>
+<p>整个机器人身体的位置与姿态应该如何变化。</p>
+</blockquote>
+<p>而机器人并不存在：</p>
+<pre><code>base_x_motor
+base_y_motor
+base_z_motor
+base_roll_motor
+base_pitch_motor
+base_yaw_motor
+</code></pre>
+<p>这些目标最终同样需要 WBC、平衡控制器和腿部控制器产生真实关节运动。</p>
+<hr/>
+<h1 id="14-身高1维也是高层控制目标">14. 身高1维也是高层控制目标</h1>
+<p>WLA：</p>
+<pre><code>A[41]
+</code></pre>
+<p>表示身体高度。</p>
+<p>可以写：</p>
+<p>$$<br/>
+A_{\text{height}}\in\mathbb{R}<br/>
+$$</p>
+<p>例如：</p>
+<p>$$<br/>
+A_{\text{height}}=-0.1<br/>
+$$</p>
+<p>可能表示让机器人降低身体高度。</p>
+<p>实际效果可能需要：</p>
+<pre><code>髋关节变化
++
+膝关节弯曲
++
+踝关节调整
+</code></pre>
+<p>因此：</p>
+<p>$$<br/>
+A_{\text{height}}<br/>
+\rightarrow<br/>
+\text{WBC}<br/>
+\rightarrow<br/>
+q_{\text{legs}}<br/>
+$$</p>
+<p>而不是：</p>
+<p>$$<br/>
+A_{\text{height}}<br/>
+\rightarrow<br/>
+q_i<br/>
+$$</p>
+<hr/>
+<h1 id="15-dex1-为什么不属于29dof">15. Dex1 为什么不属于29DoF</h1>
+<p>29DoF描述：</p>
+<pre><code>双腿12
++
+腰3
++
+双臂14
+</code></pre>
+<p>因此：</p>
+<p>$$<br/>
+12+3+14=29<br/>
+$$</p>
+<p>Dex1 是外接末端执行器。</p>
+<p>WLA 中：</p>
+<pre><code>A[6]
+</code></pre>
+<p>可以控制左夹爪。</p>
+<pre><code>A[19]
+</code></pre>
+<p>可以控制右夹爪。</p>
+<p>因此：$g_L,g_R$  </p>
+<p>其中：$A_{\text{gripper}}\in\mathbb{R}^{2}$  </p>
+<p>执行路径：</p>
+<pre><code>WLA Gripper Action
+      ↓
+Dex1 Adapter
+      ↓
+Dex1 Controller
+      ↓
+夹爪开 / 合
+</code></pre>
+<p>它不会进入 G1 身体29维数组。</p>
+<hr/>
+<h1 id="16-为什么-wla-是54维但-g1-dex1-实际不一定54维全部有效">16. 为什么 WLA 是54维，但 G1 + Dex1 实际不一定54维全部有效</h1>
+<p>WLA 的54维更像一个：</p>
+<blockquote>
+<p><strong>统一动作容器。</strong></p>
+</blockquote>
+<p>不是所有机器人都会使用所有槽位。</p>
+<p>可以定义一个动作 Mask：
+$M_A\in{0,1}^{54}$  </p>
+<p>模型动作：$$<br/>
+A_t\in\mathbb{R}^{54}<br/>
+$$</p>
+<p>有效动作：$A_t\odot M_A$  </p>
+<p>其中：</p>
+<ul>
+<li>
+<p>$M_A[i]=1$：这个槽位有效；</p>
+</li>
+<li>
+<p>$M_A[i]=0$：这个 embodiment 不使用该槽位。</p>
+</li>
+</ul>
+<p>例如：</p>
+<p>G1 + Dex1 没有使用某些灵巧手槽位，则：</p>
+<pre><code>A[7:13]   → mask = 0
+A[20:26]  → mask = 0
+</code></pre>
+<p>注意：</p>
+<blockquote>
+<p><strong>Mask=0 不代表“把这些电机控制为0”。</strong></p>
+</blockquote>
+<p>而是：</p>
+<blockquote>
+<p><strong>这些动作维度对此机器人根本不存在。</strong></p>
+</blockquote>
+<hr/>
+<h1 id="17-g1-dex1-实际有效动作维数">17. G1 + Dex1 实际有效动作维数</h1>
+<p>对于典型 G1 + Dex1 配置，可以主要使用：</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>WLA维度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左EE</td>
+<td>6</td>
+</tr>
+<tr>
+<td>右EE</td>
+<td>6</td>
+</tr>
+<tr>
+<td>左夹爪</td>
+<td>1</td>
+</tr>
+<tr>
+<td>右夹爪</td>
+<td>1</td>
+</tr>
+<tr>
+<td>腰</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Base velocity</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Height</td>
+<td>1</td>
+</tr>
+<tr>
+<td>左腿</td>
+<td>6</td>
+</tr>
+<tr>
+<td>右腿</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>有效动作合计</strong></td>
+<td><strong>33</strong></td>
+</tr>
+</tbody>
+</table>
+<p>所以：</p>
+<p>$$<br/>
+A_{\text{G1+Dex1}}<br/>
+\in<br/>
+\mathbb{R}^{33}<br/>
+$$</p>
+<p>这里指的是：</p>
+<blockquote>
+<p>54维统一容器中约33个有效动作槽位。</p>
+</blockquote>
+<p>不是说模型网络输出变成33维。</p>
+<p>网络仍然可以输出：</p>
+<p>$$<br/>
+A_{\text{WLA}}\in\mathbb{R}^{54}<br/>
+$$</p>
+<p>然后通过 Mask 选择有效部分。</p>
+<hr/>
+<h1 id="18-为什么33维又不等于29维">18. 为什么33维又不等于29维</h1>
+<p>G1身体：</p>
+<p>$12_{\text{legs}}$
++<br/>
+$3_{\text{waist}}$<br/>
++<br/>
+$14_{\text{arms}}$<br/>
+$$</p>
+<p>WLA G1 + Dex1 有效动作：</p>
+<p>12_{\text{legs}}<br/>
++<br/>
+3_{\text{waist}}<br/>
++<br/>
+12_{\text{EE}}<br/>
++<br/>
+2_{\text{gripper}}<br/>
++<br/>
+4_{\text{base}}<br/>
+$$</p>
+<p>注意这里最大的区别：</p>
+<p>G1身体里面：</p>
+<p>$$<br/>
+14_{\text{arms}}<br/>
+$$</p>
+<p>表示14个真实手臂关节。</p>
+<p>而 WLA 里面：</p>
+<p>$$<br/>
+12_{\text{EE}}<br/>
+$$</p>
+<p>表示左右手两个6维末端任务。</p>
+<p>同时 WLA 又加入：</p>
+<p>$$<br/>
+2_{\text{gripper}}<br/>
+$$</p>
+<p>和：</p>
+<p>$$<br/>
+4_{\text{base}}<br/>
+$$</p>
+<p>因此：</p>
+<p>$$<br/>
+33\neq29<br/>
+$$</p>
+<p>完全正常。</p>
+<hr/>
+<h1 id="19-wla与g1最重要的映射关系">19. WLA与G1最重要的映射关系</h1>
+<p>可以用下面这张表总结：</p>
+<table>
+<thead>
+<tr>
+<th>G1物理结构</th>
+<th>G1 DoF</th>
+<th>WLA动作表示</th>
+<th>WLA维数</th>
+<th>转换方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左腿</td>
+<td>6</td>
+<td>Left Leg</td>
+<td>6</td>
+<td>控制语义解析</td>
+</tr>
+<tr>
+<td>右腿</td>
+<td>6</td>
+<td>Right Leg</td>
+<td>6</td>
+<td>控制语义解析</td>
+</tr>
+<tr>
+<td>腰</td>
+<td>3</td>
+<td>Waist</td>
+<td>3</td>
+<td>控制语义解析</td>
+</tr>
+<tr>
+<td>左臂</td>
+<td>7</td>
+<td>Left EE</td>
+<td>6</td>
+<td><strong>IK / WBC</strong></td>
+</tr>
+<tr>
+<td>右臂</td>
+<td>7</td>
+<td>Right EE</td>
+<td>6</td>
+<td><strong>IK / WBC</strong></td>
+</tr>
+<tr>
+<td>左Dex1</td>
+<td>不属于29</td>
+<td>Left Gripper</td>
+<td>1</td>
+<td>Gripper Controller</td>
+</tr>
+<tr>
+<td>右Dex1</td>
+<td>不属于29</td>
+<td>Right Gripper</td>
+<td>1</td>
+<td>Gripper Controller</td>
+</tr>
+<tr>
+<td>身体移动</td>
+<td>多关节共同产生</td>
+<td>Base Command</td>
+<td>3~4</td>
+<td>Locomotion / WBC</td>
+</tr>
+</tbody>
+</table>
+<p>因此真正的映射关系不是：</p>
+<p>$$<br/>
+54\rightarrow29<br/>
+$$</p>
+<p>简单数组变换。</p>
+<p>而是：</p>
+<p>$$<br/>
+A_{\text{WLA}}<br/>
+\rightarrow<br/>
+\text{Semantic Parsing}<br/>
+\rightarrow<br/>
+\text{IK/WBC/Controller}<br/>
+\rightarrow<br/>
+q_{\text{G1}}<br/>
+$$</p>
+<hr/>
+<h1 id="20-为什么不能写-q_target-action29">20. 为什么不能写 <code>q_target = action[:29]</code></h1>
+<p>假设：</p>
+<pre><code>q_target = action[:29]
+</code></pre>
+<p>那么：</p>
+<pre><code>action[0]
+</code></pre>
+<p>实际上可能是：</p>
+<pre><code>Left EE Δx
+</code></pre>
+<p>而：</p>
+<pre><code>q_target[0]
+</code></pre>
+<p>可能是：</p>
+<pre><code>left_hip_pitch
+</code></pre>
+<p>于是模型原本表达：</p>
+<pre><code>左手向前移动3cm
+</code></pre>
+<p>假设：</p>
+<p>$$<br/>
+A[0]=0.03<br/>
+$$</p>
+<p>你却把它解释为：</p>
+<p>$$<br/>
+q_{\text{left hip pitch}}=0.03\text{ rad}<br/>
+$$</p>
+<p>这在语义上完全错误。</p>
+<p>因此：</p>
+<p>$$<br/>
+A[i]<br/>
+\neq<br/>
+q[i]<br/>
+$$</p>
+<p>即使：</p>
+<p>$$<br/>
+\dim(A)=\dim(q)<br/>
+$$</p>
+<p>也不能证明：</p>
+<p>$$<br/>
+A[i]\equiv q[i]<br/>
+$$</p>
+<hr/>
+<h1 id="21-即使都是29维也可能完全不一样">21. 即使都是29维，也可能完全不一样</h1>
+<p>假设某模型正好输出29维：</p>
+<p>$$<br/>
+A\in\mathbb{R}^{29}<br/>
+$$</p>
+<p>机器人也是：</p>
+<p>$$<br/>
+q\in\mathbb{R}^{29}<br/>
+$$</p>
+<p>仍然不能认为：</p>
+<p>$$<br/>
+A=q<br/>
+$$</p>
+<p>因为可能出现：</p>
+<pre><code>Policy:
+
+0  right_shoulder_pitch
+1  right_shoulder_roll
+2  right_shoulder_yaw
+...
+
+USD Runtime:
+
+0  left_hip_pitch
+1  left_hip_roll
+2  left_hip_yaw
+...
+</code></pre>
+<p>所以必须通过：</p>
+<pre><code>模型槽位
+   ↓
+语义名称
+   ↓
+USD runtime index
+   ↓
+SDK motor index
+</code></pre>
+<p>完成映射。</p>
+<hr/>
+<h1 id="22-四套索引系统必须分开">22. 四套索引系统必须分开</h1>
+<p>实际 WLA 部署过程中至少存在：</p>
+<pre><code>① Dataset / Policy Index
+
+② URDF Joint Order（以语义关节/末端名称关联）
+
+③ USD Runtime Index
+
+④ Unitree SDK Motor Index
+</code></pre>
+<p>① Dataset / Policy Index（数据集/策略索引）</p>
+<p>这是最高层的索引，存在于你的训练数据（如 LeRobot 数据集、Isaac Lab 运动跟踪数据）或 VLA/RL 策略的输出空间中。</p>
+<ul>
+<li>
+<p>含义：策略网络输出的动作向量（Action Vector）的第几位，对应数据集里的第几个“动作槽位”。</p>
+</li>
+<li>
+<p>特点：它的顺序完全由数据集制作方式或策略训练时的动作空间定义决定。例如，你在 Isaac Lab 里训练时只关心 13 个腿部关节，那么策略输出的就是 13 维向量，索引 0~12 对应这 13 个关节<a href="https://damodev.csdn.net/6a438fc310ee7a33f28516cf.html#1"></a><a href="https://blog.gitcode.com/40be67f6087be6aa3111bc0576cffb18.html"></a>。这个顺序可能是为了便于训练而人为指定的，与物理机器人无关。</p>
+</li>
+<li>
+<p>风险：如果直接把这个索引当作电机索引发给机器人，机器人会乱动。</p>
+</li>
+</ul>
+<p>② URDF Joint Order（URDF 关节顺序）与语义名称</p>
+<p>这是人类可读且跨平台稳定的标识符，是连接所有层级的“通用语言”。</p>
+<ul>
+<li>
+<p>含义：就是关节的字符串名称，例如 <code>"left_hip_pitch_joint"</code>、<code>"waist_yaw_joint"</code>，或者末端执行器的名字（如 <code>"left_hand"</code>）<a href="https://github.com/NVIDIA/Isaac-GR00T/issues/438#issue-3657304326#1"></a><a href="https://5usu.github.io/page/brainrot.html"></a>。</p>
+</li>
+<li>
+<p>核心作用：它是唯一可靠的映射锚点。无论仿真器（Isaac Sim/Isaac Lab）内部怎么排序，还是宇树 SDK 怎么编号，只要你知道“我要控制的是 <code>left_hip_pitch</code> 这个语义关节”，就能通过查找名字找到它在各自环境里的具体索引<a href="https://5usu.github.io/page/brainrot.html"></a><a href="https://blog.gitcode.com/40be67f6087be6aa3111bc0576cffb18.html"></a>。</p>
+</li>
+<li>
+<p>为什么不用索引：因为索引会变，名字不会。仿真后端换一下（PhysX 换 Newton），或者 USD 资产重新解析一遍，关节的“座位号”就可能全变了，但名字依然稳定<a href="https://5usu.github.io/page/brainrot.html"></a>。</p>
+</li>
+</ul>
+<p>③ USD Runtime Index（USD 运行时索引）</p>
+<p>这是Isaac Sim 仿真环境内部的动态索引。</p>
+<ul>
+<li>
+<p>含义：Isaac Sim 解析你的机器人 USD 资产后，根据运动学树的遍历顺序（通常是深度优先或广度优先）给每个关节分配的从 0 开始的整数<a href="https://docs.isaacsim.omniverse.nvidia.com/6.0.0/py/api/classisaacsim_1_1physics_1_1newton_1_1tensors_1_1_articulation_metatype.html"></a><a href="https://5usu.github.io/page/brainrot.html"></a>。</p>
+</li>
+<li>
+<p>特点：它是动态且不可预测的。同一个机器人，如果 USD 层级结构稍微调整，或者从 Isaac Sim 的一个版本换到另一个版本，这个索引顺序就可能改变<a href="https://github.com/NVIDIA/Isaac-GR00T/issues/438#issue-3657304326#1"></a>。</p>
+</li>
+<li>
+<p>用途：在仿真代码里操作 <code>articulation</code> 对象时使用。你必须用 <code>find_joints(..., preserve_order=True)</code> 或类似的 API，通过关节名称来获取它当前对应的运行时索引，再用这个索引去读写状态或发送指令<a href="https://5usu.github.io/page/brainrot.html"></a><a href="https://blog.gitcode.com/40be67f6087be6aa3111bc0576cffb18.html"></a>。</p>
+</li>
+</ul>
+<p>④ Unitree SDK Motor Index（宇树 SDK 电机索引）</p>
+<p>这是真实物理机器人底层驱动的固定索引。</p>
+<ul>
+<li>
+<p>含义：宇树官方 SDK 文档中定义的电机编号。对于 G1 等机器人，它通常是一个固定不变的数组下标，对应着 <code>LowCmd.motor_cmd[joint].q</code> 中的 <code>joint</code> 值<a href="https://dev.classmethod.jp/articles/unitree-g1-inspire-hand-demo-deploy/#2"></a><a href="https://support.unitree.com/home/USER/G1_developer/joint_motor_sequence"></a>。</p>
+</li>
+<li>
+<p>特点：它是物理连接的定义，相对稳定。例如在宇树 G1 的 23DOF 版本中，索引 0 永远是 <code>L_LEG_HIP_PITCH</code>，索引 15 永远是 <code>L_SHOULDER_PITCH</code><a href="https://support.unitree.com/home/USER/G1_developer/joint_motor_sequence"></a>。但注意，SDK 的索引顺序绝不等于 Isaac Sim 里的顺序，两者经常打架<a href="https://github.com/NVIDIA/Isaac-GR00T/issues/438#issue-3657304326#1"></a><a href="https://github.com/yediong/IK-humanoid/blob/main/Project%20Note.pdf?_x_output_type_b6db407c4_=embedded_pdf#1#1"></a>。</p>
+</li>
+<li>
+<p>用途：向真机发送指令时，必须按照这个索引来填充 <code>LowCmd</code> 消息。</p>
+</li>
+</ul>
+<p>因此不应该写大量：</p>
+<pre><code>action[12]
+
+joint_pos[7]
+
+motor_cmd[15]
+</code></pre>
+<p>这样的 Magic Number。</p>
+<p>应该建立显式映射：</p>
+<pre><code>policy_to_semantic = {
+    0: "left_ee_dx",
+    1: "left_ee_dy",
+    2: "left_ee_dz",
+}
+</code></pre>
+<p>机器人侧：</p>
+<pre><code>semantic_to_usd = {
+    "left_hip_pitch": ...,
+    "right_shoulder_pitch": ...,
+}
+</code></pre>
+<p>以及：</p>
+<pre><code>semantic_to_sdk = {
+    "left_hip_pitch": ...,
+    "right_shoulder_pitch": ...,
+}
+</code></pre>
+<p>最终形成：</p>
+<pre><code>Policy Slot
+    ↓
+Semantic Meaning
+    ↓
+Action Adapter
+    ↓
+USD Runtime
+    ↓
+SDK
+</code></pre>
+<hr/>
+<h1 id="23-wla实际输出的不只是单个54维动作">23. WLA实际输出的不只是单个54维动作</h1>
+<p>WLA 更典型的做法是一次预测一段未来动作。</p>
+<p>假设 Action Horizon 为：</p>
+<p>$$<br/>
+H=30<br/>
+$$</p>
+<p>那么模型实际输出可以表示成：</p>
+<p>$$<br/>
+A_t<br/>
+\in<br/>
+\mathbb{R}^{30\times54}<br/>
+$$</p>
+<p>其中：</p>
+<pre><code>A_t[0]
+A_t[1]
+A_t[2]
+...
+A_t[29]
+</code></pre>
+<p>分别对应未来连续动作。</p>
+<p>所以：</p>
+<pre><code>WLA
+ ↓
+30 × 54
+ ↓
+Action Chunk
+ ↓
+逐帧 / 重规划执行
+</code></pre>
+<p>而不是：</p>
+<pre><code>WLA
+ ↓
+一个54维向量
+ ↓
+执行完毕
+</code></pre>
+<hr/>
+<h1 id="24-从数学上完整描述-wla-g1">24. 从数学上完整描述 WLA → G1</h1>
+<p>模型输出：</p>
+<p>$$<br/>
+A_t\in\mathbb{R}^{H\times54}<br/>
+$$</p>
+<p>其中例如：</p>
+<p>$$<br/>
+H=30<br/>
+$$</p>
+<p>取第 $k$ 个待执行动作：</p>
+<p>$$<br/>
+A_t^{(k)}<br/>
+\in<br/>
+\mathbb{R}^{54}<br/>
+$$</p>
+<p>经过 Mask：</p>
+<p>$A_t^{(k)}\odot M_A$<br/>
+$$</p>
+<p>然后拆解：</p>
+<p>[<br/>
+A_L^{EE},<br/>
+A_L^{gripper},<br/>
+A_R^{EE},<br/>
+A_R^{gripper},<br/>
+A^{waist},<br/>
+A^{base},<br/>
+A_L^{leg},<br/>
+A_R^{leg}<br/>
+]<br/>
+$$</p>
+<p>对于双臂：$T_L \Delta T(A_L^{EE})$ </p>
+<p>通过 IK：$IK(T_R^{*})$ 
+$$</p>
+<p>腿部、腰部和 Base：</p>
+<p>f_{\text{WBC}}<br/>
+(<br/>
+A_L^{leg},<br/>
+A_R^{leg},<br/>
+A^{waist},<br/>
+A^{base},<br/>
+s_t<br/>
+)<br/>
+$$</p>
+<p>最终组合：</p>
+<p>$$[<br/>
+q_{\text{legs}}^{.},<br/>
+q_{\text{waist}}^{.},<br/>
+q_L^{.},<br/>
+q_R^{.}<br/>
+] $$ </p>
+<p>其中：</p>
+<p>$q_{\text{G1}}^{*} \in\mathbb{R}^{29}$ 
+$$</p>
+<p>Dex1则单独：</p>
+<p>f_{\text{gripper}}<br/>
+(<br/>
+A_L^{gripper},<br/>
+A_R^{gripper}<br/>
+)<br/>
+$$</p>
+<p>因此完整机器人命令应该理解成：</p>
+<p>$$[<br/>
+q_{\text{G1}}^{*},<br/>
+u_{\text{Dex1}}<br/>
+] $$ </p>
+<p>而不是只有：</p>
+<p>$$<br/>
+q_{\text{G1}}<br/>
+$$</p>
+<hr/>
+<h1 id="25-wla本质上是多个控制层级混合">25. WLA本质上是多个控制层级混合</h1>
+<p>这是理解54维最关键的一点。</p>
+<p>WLA的动作可以同时存在：</p>
+<table>
+<thead>
+<tr>
+<th>部位</th>
+<th>控制空间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手臂</td>
+<td>Task Space</td>
+</tr>
+<tr>
+<td>EE</td>
+<td>$SE(3)$</td>
+</tr>
+<tr>
+<td>腰</td>
+<td>Joint Space</td>
+</tr>
+<tr>
+<td>腿</td>
+<td>Joint Space</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>Velocity / Pose Space</td>
+</tr>
+<tr>
+<td>Height</td>
+<td>Body-level Command</td>
+</tr>
+<tr>
+<td>Gripper</td>
+<td>Gripper Space</td>
+</tr>
+<tr>
+<td>Dexterous Hand</td>
+<td>Hand Control Space</td>
+</tr>
+</tbody>
+</table>
+<p>因此：</p>
+<p>$$<br/>
+A_{\text{WLA}}<br/>
+$$</p>
+<p>不是单纯的：</p>
+<p>$$<br/>
+A_{\text{joint}}<br/>
+$$</p>
+<p>而是：</p>
+<p>$$A_{\text{task}}<br/>
++<br/>
+A_{\text{joint}}<br/>
++<br/>
+A_{\text{base}}<br/>
++<br/>
+A_{\text{gripper}}  $$</p>
+<p>这里的“+”表示动作空间组成关系，不表示普通数值相加。</p>
+<p>因此更准确地说：</p>
+<blockquote>
+<p><strong>WLA 54维是统一的混合动作表达空间。</strong></p>
+</blockquote>
+<hr/>
+<h1 id="26-wla-g1-真正困难的地方在哪里">26. WLA → G1 真正困难的地方在哪里</h1>
+<p>真正难的不是：</p>
+<pre><code>54维
+↓
+截取
+↓
+29维
+</code></pre>
+<p>而是：</p>
+<pre><code>54维
+ ↓
+每一维是什么
+ ↓
+属于哪个控制空间
+ ↓
+使用哪个参考坐标系
+ ↓
+是absolute还是relative
+ ↓
+单位是什么
+ ↓
+TCP在哪里
+ ↓
+旋转怎么表示
+ ↓
+IK如何求解
+ ↓
+关节顺序是什么
+ ↓
+速度限制是什么
+ ↓
+碰撞是否安全
+ ↓
+最后才成为29个Joint Target
+</code></pre>
+<p>所以真正的映射可以写为：</p>
+<p>$$F(<br/>
+A_{\text{WLA}},<br/>
+q_t,<br/>
+T_{\text{robot}},<br/>
+C_{\text{embodiment}}<br/>
+) $$ 
+其中：
+- $A_{\text{WLA}}$：WLA动作；
+- $q_t$：机器人当前状态；
+- $T_{\text{robot}}$：机器人当前运动学状态；
+- $C_{\text{embodiment}}$：具体G1 + Dex1 embodiment配置；
+- $F$：Action Adapter + IK + WBC + Controller。</p>
+<hr/>
+<h1 id="27-这就是-embodiment-aware-action-adapter">27. 这就是 Embodiment-Aware Action Adapter</h1>
+<p>可以把系统划分成三层。</p>
+<h2 id="第一层wla模型层">第一层：WLA模型层</h2>
+<p>输出：</p>
+<p>$$<br/>
+A_{\text{WLA}}\in\mathbb{R}^{54}<br/>
+$$</p>
+<p>解决：</p>
+<blockquote>
+<p>机器人“想怎么运动”。</p>
+</blockquote>
+<hr/>
+<h2 id="第二层embodiment-adapter">第二层：Embodiment Adapter</h2>
+<p>负责：</p>
+<pre><code>54D Action
+ ↓
+Mask
+ ↓
+Action Schema
+ ↓
+EE Frame
+ ↓
+TCP
+ ↓
+Relative → Absolute
+ ↓
+IK
+ ↓
+WBC
+ ↓
+Joint Mapping
+ ↓
+Joint Limit
+ ↓
+Velocity Limit
+ ↓
+Collision Check
+</code></pre>
+<p>可以抽象为：</p>
+<p>$$F_{\text{adapter}}<br/>
+(<br/>
+A_{\text{WLA}},<br/>
+s_t<br/>
+) $$ </p>
+<hr/>
+<h2 id="第三层机器人执行层">第三层：机器人执行层</h2>
+<p>最终：$q^{*}\in\mathbb{R}^{29}$ </p>
+<p>送给：</p>
+<pre><code>Isaac Sim
+
+或
+
+Unitree SDK
+
+或
+
+真实G1
+</code></pre>
+<p>Dex1则走独立末端控制链路。</p>
+<hr/>
+<h1 id="28-最简单的大白话理解">28. 最简单的大白话理解</h1>
+<p>WLA不是直接告诉机器人：</p>
+<pre><code>左髋转多少
+右髋转多少
+左肩转多少
+右肩转多少
+...
+</code></pre>
+<p>而更像是在说：</p>
+<pre><code>左手：
+向前一点
+
+右手：
+向右一点
+
+左夹爪：
+闭合
+
+右夹爪：
+打开
+
+腰：
+转一点
+
+身体：
+向前走
+
+身体：
+降低一些
+
+左腿：
+这样运动
+
+右腿：
+这样运动
+</code></pre>
+<p>然后底层 Action Adapter / IK / WBC 再把这些高级动作翻译成：</p>
+<pre><code>左髋多少rad
+左膝多少rad
+左踝多少rad
+
+腰多少rad
+
+左肩多少rad
+左肘多少rad
+左腕多少rad
+
+右肩多少rad
+右肘多少rad
+右腕多少rad
+</code></pre>
+<p>最后形成：</p>
+<p>$$q_{\text{target}}<br/>
+\in<br/>
+\mathbb{R}^{29}$$  </p>
+<hr/>
+<h1 id="29-最终关系图">29. 最终关系图</h1>
+<pre><code>               WLA
+                │
+                ▼
+         30 × 54 Action Chunk
+                │
+                ▼
+        Mask + Denormalization
+                │
+                ▼
+       Semantic Action Parsing
+                │
+       ┌────────┼────────┐
+       │        │        │
+       ▼        ▼        ▼
+      EE       Legs     Base
+    12D        12D      Command
+       │        │        │
+       ▼        │        ▼
+   IK / WBC     │   Locomotion/WBC
+       │        │        │
+       └────────┼────────┘
+                │
+                ▼
+          Joint Targets
+                │
+                ▼
+      $q_{\text{G1}}\in\mathbb{R}^{29}$
+                │
+                ▼
+             G1 Body
+
+
+与此同时：
+
+       Gripper Action
+              │
+              ▼
+        Dex1 Controller
+              │
+              ▼
+        Left / Right Dex1
+</code></pre>
+<hr/>
+<h1 id="30-最终必须记住的5条">30. 最终必须记住的5条</h1>
+<h3 id="第一条">第一条</h3>
+<p>$$<br/>
+54\neq29<br/>
+$$</p>
+<p>54是模型动作空间。</p>
+<p>29是机器人物理自由度。</p>
+<hr/>
+<h3 id="第二条">第二条</h3>
+<p>$$<br/>
+A_{\text{WLA}}\neq q_{\text{G1}}<br/>
+$$</p>
+<p>WLA动作不能直接当作机器人关节数组。</p>
+<hr/>
+<h3 id="第三条">第三条</h3>
+<p>WLA双臂使用：</p>
+<p>$$<br/>
+12D_{\text{EE}}<br/>
+$$</p>
+<p>经过 IK/WBC 变成：</p>
+<p>$$<br/>
+14D_{\text{arm joints}}<br/>
+$$</p>
+<p>即：</p>
+<p>$$<br/>
+12D_{\text{task space}}<br/>
+\rightarrow<br/>
+14D_{\text{joint space}}<br/>
+$$</p>
+<hr/>
+<h3 id="第四条">第四条</h3>
+<p>Base、Height、EE等动作都不是机器人“额外的电机”。</p>
+<p>它们属于更高层控制目标。</p>
+<hr/>
+<h3 id="第五条">第五条</h3>
+<p>真正的 WLA → G1 关系是：</p>
+<p>$$<br/>
+\boxed{<br/>
+A_{\text{WLA}}^{54D}<br/>
+\rightarrow<br/>
+\text{Action Adapter}<br/>
+\rightarrow<br/>
+\text{IK/WBC}<br/>
+\rightarrow<br/>
+q_{\text{G1}}^{29DoF}<br/>
++<br/>
+u_{\text{Dex1}}<br/>
+}<br/>
+$$</p>
+<p>所以，对于 WLA 本地部署来说，<strong>最关键的并不是如何把54维“裁剪”成29维，而是如何正确解释54维中的每一个有效动作语义，并把这些任务空间、关节空间和身体运动命令可靠地转换成 G1 的29个身体关节以及 Dex1 控制命令。</strong></p></main></body></html>

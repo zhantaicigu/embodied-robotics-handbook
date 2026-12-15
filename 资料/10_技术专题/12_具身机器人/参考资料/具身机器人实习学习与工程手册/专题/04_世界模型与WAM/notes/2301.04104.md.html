@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2301.04104</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="dreamer-v3跨尺度与跨领域稳定化">Dreamer v3：跨尺度与跨领域稳定化</h1>
+<p>Mastering Diverse Domains through World Models</p>
+<p><a href="https://arxiv.org/abs/2301.04104v2">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>奖励/观察量级、稀疏性和视觉复杂度变化时，世界模型与actor-critic需要反复调参；希望共享核心学习配方并稳定利用更多计算。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>离散RSSM预测观察、奖励与continue；critic预测回报分布。CNN/MLP从当前任务交互学习，不等于互联网视频预训练的通用生成器。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>actor同时支持离散与连续环境动作；本文采用的arXiv v2两者都用REINFORCE。动作作为动态条件，运行时actor直接选动作，无CEM搜索。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>预测loss、dyn KL和rep KL分开，权重1/1/0.1；后两者在同一KL(q||p)中选择stop-gradient对象，并以1nat free bits防止过度压缩；categorical混入1%uniform降低极端概率问题。<a href="https://arxiv.org/html/2301.04104v2">Learning world models，式1—3</a></p>
+<p>symlog/symexp和twohot稳定大范围奖励/价值目标；actor用预测λ-return减baseline、按回报5—95分位EMA范围且下限1缩放，配固定熵尺度；critic含想象及replay辅助目标与EMA正则。twohot不是动作离散化，return normalization也不是简单把稀疏噪声放大。<a href="https://arxiv.org/html/2301.04104v2">式4—11</a></p>
+<h2 id="模型结构">模型结构</h2>
+<p>确定性循环h与离散随机z、后验/先验仍是RSSM主干。真实观察训练重建等预测头；想象只滚动latent。模型规模与replay ratio可改变，不意味着所有领域同一计算预算。<a href="https://arxiv.org/html/2301.04104v2">正文与Scaling properties</a></p>
+<p>“固定超参跨150+任务”指共享学习规则的多个从零agent，不是同一组模型权重跨域部署。作者把互联网视频预训练及跨域单一世界模型列为未来研究，不能将愿景写成已完成能力。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>在线从各任务采集经验，replay中训练世界模型；想象轨迹用于行为学习。主研究没有专家示范或通用离线机器人预训练数据集，Minecraft不用人类数据/课程。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>RSSM根据新观察过滤当前状态，actor直接输出动作；critic尾项覆盖未展开未来。主文预测长度T16与实现horizon命名应核是否含起点，不直接按变量名认定两个版本相同。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>arXiv v2覆盖8领域150+任务，任务与领域预算分开；Minecraft正文称所有所训练agent在100M环境步内发现钻石。当前项目展示首次约30M步的轨迹不是每episode成功率；本轮未从正式版表格重核精确seed数/百分比，因此不补写。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>arXiv v2每agent单NVIDIA A100；Minecraft正文约1GPU/9天，不能换成真机小时。12M—400M与不同replay ratio的可扩展性实验来自Crafter和一项DMLab任务，勿说所有任务都逐规模严格单调。</p>
+<h2 id="局限">局限</h2>
+<p>模型错误、探索和价值偏差仍在；固定核心超参不意味着奖励/任务/硬件都不用设计。重建消融重要不证明已经用无标签互联网视频成功预训练。不同领域和模型预算不可静默混排。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>作者链接danijar/dreamerv3；当前JAX README自称reimplementation并说在一组环境复现结果，未安装/验证。Nature2025链接存在但本轮正文不可读，不能把它的表号/新默认值当已核。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>相对v2把重点移到symlog/twohot、KL/freebits、return normalization等跨尺度稳健性，并统一REINFORCE actor；不是latent世界模型范式突然变成语言大模型或共享权重。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>固定任务、种子与交互预算，只改变奖励倍率，分别去掉return normalization或symlog/twohot，观察学习稳定性和熵。另固定真实数据量改变replay ratio，报告样本效率与GPU墙钟，不只报最终回报。建议未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>arXiv v2 Learning world models/Critic learning/Actor learning/Robust predictions，式1—11；Experiments、Minecraft、Ablations、Scaling properties。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>机制与数字限定arXiv2301.04104v2（2024-04-17）。Nature2025发表信息由作者项目/README确认，正式版正文未核，不混表号。</p>
+<p><a href="https://arxiv.org/abs/2301.04104v2">来源1</a> · <a href="https://arxiv.org/html/2301.04104v2">来源2</a> · <a href="https://danijar.com/dreamer3">来源3</a> · <a href="https://github.com/danijar/dreamerv3">来源4</a> · <a href="https://www.nature.com/articles/s41586-025-08744-2">来源5</a></p></main></body></html>

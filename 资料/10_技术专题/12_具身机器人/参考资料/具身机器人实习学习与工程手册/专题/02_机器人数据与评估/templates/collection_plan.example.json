@@ -1,0 +1,44 @@
+{
+  "synthetic_example": true,
+  "project_id": "example-only",
+  "phase": "pilot_not_production",
+  "roles": {
+    "task_owner": null,
+    "station_engineer": null,
+    "collector_lead": null,
+    "quality_reviewer": null,
+    "data_engineer": null,
+    "model_evaluator": null
+  },
+  "task_card_versions": [],
+  "stations": [],
+  "operator_training_records": [],
+  "coverage_axes": [
+    "task",
+    "object_instance",
+    "scene",
+    "station",
+    "operator",
+    "camera",
+    "shift",
+    "software_version"
+  ],
+  "pilot_design": null,
+  "per_stratum_targets": [],
+  "change_triggers": [
+    "camera_moved",
+    "tool_changed",
+    "driver_or_controller_updated",
+    "clock_reset_or_sync_lost"
+  ],
+  "shift_reconciliation_fields": [
+    "attempted",
+    "complete_on_disk",
+    "uploaded",
+    "quarantined",
+    "reviewed",
+    "approved",
+    "released"
+  ],
+  "scale_up_decision_evidence": []
+}

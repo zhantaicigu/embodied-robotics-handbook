@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2607.08639</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="lingbot-va-20-native-video-action-pretraining-for-generalizable-robot-control">LingBot-VA 2.0 · Native Video-Action Pretraining for Generalizable Robot Control</h1>
+<p>Native Video-Action Pretraining for Generalizable Robot Control</p>
+<p><a href="https://arxiv.org/abs/2607.08639">官方发布</a> · <a href="https://arxiv.org/abs/2607.08639v2">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>通用视频压缩与双向生成结构未必适合低延迟动作；VA2研究从tokenizer、因果预训练、稀疏模型容量到多chunk监督和层级控制的一整套重构。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>视频DiT按因果chunk从头预训练，30层、视频宽2048/联合attention3072/动作768；128个路由专家top8加共享专家的稀疏MoE。约15.3B总训练参数与约2.5B/token激活量是不同量，激活少不等于权重总显存少。</p>
+<p>v2 §2.2—2.4、§4.1明确tokenizer、原生因果、多chunk和推理系统。原生因果从头训练不表示语言编码器及全栈所有组件都从零初始化；MoE也不是VA1的MoT改名。</p>
+<h2 id="输出与动作表示">输出与动作表示</h2>
+<p>视频tokenizer重建且对齐语义；latent action从相邻视觉无动作标签学习；低层原生因果VA预测视觉/机器人动作；MCP额外监督未来1—3个chunk。latent action不等于可直接发给电机的动作。</p>
+<h2 id="输入与控制接口">输入与控制接口</h2>
+<p>不同本体有专用状态/动作编码解码，原始动作统一到30维、按分位数归一化并pad/mask。统一维度不自动解决坐标和语义差异。高层VLM planner低频给结构化子任务上下文，低层VA负责连续控制；不是每个控制点调用高层推理。</p>
+<h2 id="训练目标与后训练">训练目标与后训练</h2>
+<p>tokenizer含L1、感知/GAN及冻结Perception Encoder语义对齐；latent action以IDM/FDM及输运残差、反向一致性学习；VA联合生成加MCP训练辅助。MCP标准推理不运行，不能当执行时必须展开全部未来。</p>
+<h2 id="训练数据与适配">训练数据与适配</h2>
+<p>多源机器人及人类视频参与分阶段训练，动作可用性不同。真机四任务（水果、笔、抽屉、盘子）每任务20条teleop示范适配一个generalist checkpoint；不能写成无需任何目标任务数据的零样本。</p>
+<h2 id="推理与执行">推理与执行</h2>
+<p>低频planner加低层连续VA；Foresight Reasoning重叠预测与执行，并用真实反馈/FDM重新ground缓存。MCP是独立的训练辅助机制，不是同一个异步模块。</p>
+<h2 id="结果与评估协议">结果与评估协议</h2>
+<p>MCP消融中，RoboTwin50fps的5k更新点约提升29.7个百分点；20k达到baseline约45k水平，约2.3×训练效率，是指定配置而非所有任务通用倍数。整体结果多组件同时改变，不能全部归因于某一个新设计。</p>
+<h2 id="计算频率与延迟">计算、频率与延迟</h2>
+<p>Table3：927→466→369→272→142ms/chunk，分别累计蒸馏、FP8/TensorRT、attention和runtime优化。Async Hz按(1000/t_chunk)×K且K=32计算，35→225是动作点吞吐；142ms约每秒7块，不是225次新图闭环推理。演示30/60/150Hz另有配置，不能混为一条数字。</p>
+<h2 id="证据范围">证据范围</h2>
+<p>整体系统多部件归因困难；视频/latent action与真实命令之间仍需对齐。长预测监督不保证对分布外行动的可靠反事实；异步FDM在接触偏差下会错。缺少独立统一硬件复现，本轮未测模型。</p>
+<h2 id="代码权重与许可">代码、权重与许可</h2>
+<p>查到VA2官方项目与论文，lingbot-va官方仓亦收VA2 PDF；截至2026-12-10，在所查仓/项目/HF集合未找到明确对应VA2的完整训练代码与权重发布。此为有限入口核查，不断言没有其他入口。LingBot-VLA 2.0的6B权重不能代替VA2开放证据。</p>
+<h2 id="与相邻模型的关系">与相邻模型的关系</h2>
+<p>比VA1不只是增大模型，而是针对控制重做视觉压缩、原生因果与MCP。相比Fast-WAM，VA2强调整体因果与层级系统，不构成是否需未来token的同条件单变量对照；因此两者结论可同时成立。</p>
+<h2 id="对照实验设计">对照实验设计</h2>
+<p>建议在可运行的小模型固定训练预算，单独开关MCP，分别测训练步数/墙钟与同样初态成功；再固定权重测不同延迟下异步缓存回写。报告块长K、执行前缀、t_chunk、观察年龄和尾延迟，避免只报K/t_chunk的动作点吞吐。未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>v2 §2.2 tokenizer与latent action、§2.3.1 planner、§2.3.3 MCP、§2.3.7 Foresight Reasoning、§2.4 inference；§4.1架构/训练；§4.2真机协议；Table3加速。</p>
+<h2 id="版本和来源">版本和来源</h2>
+<p>arXiv v1 2026-07-09、主用v2 2026-07-16；开放状态截至2026-12-10，仅覆盖列明入口。</p>
+<p><a href="https://arxiv.org/abs/2607.08639">来源 1</a> · <a href="https://arxiv.org/html/2607.08639v2">来源 2</a> · <a href="https://technology.robbyant.com/lingbot-va-v2?robbyant_lang=en-US">来源 3</a> · <a href="https://github.com/Robbyant/lingbot-va">来源 4</a></p></main></body></html>

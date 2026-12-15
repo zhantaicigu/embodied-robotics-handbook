@@ -1,0 +1,167 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>潜在动作世界模型</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><p>一条主线串起多模态、VLA、Diffusion、世界模型、数据与强化学习
+根据您提供的图片内容，整理如下：</p>
+<hr/>
+<h4 id="11-五个问题">1.1 五个问题</h4>
+<p>设定：
+- 当前视觉观测：( o_t )
+- 语言指令：( l )
+- 未来 ( k ) 步动作：( a_{t+1:t+k} )
+- 未来视频：( o_{t+1:t+k} )</p>
+<p>围绕任务 <strong>“把蓝杯放进篮子”</strong>，系统可以提出五个不同的概率问题：</p>
+<table>
+<thead>
+<tr>
+<th>机器人正在问什么</th>
+<th>建模形式</th>
+<th>传统名称</th>
+<th>在任务中的含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现在应该怎样动</td>
+<td>p($a_{t+1:t+k} \mid o_t, l)$</td>
+<td>VLA / policy</td>
+<td>从图像和指令直接生成 action chunk</td>
+</tr>
+<tr>
+<td>执行这组动作会看到什么</td>
+<td>p$(o_{t+1:t+k} \mid o_t, a_{t+1:t+k})$</td>
+<td>World Model</td>
+<td>预测动作造成的视觉后果</td>
+</tr>
+<tr>
+<td>已知物体这样移动，动作可能是什么</td>
+<td>p$(a_{t+1:t+k} \mid o_{t+1:t+k})$ )</td>
+<td>IDM</td>
+<td>从状态变化反推动作</td>
+</tr>
+<tr>
+<td>指令成功时，未来画面可能是什么</td>
+<td>p$(o_{t+1:t+k} \mid o_t, l)$</td>
+<td>VGM</td>
+<td>生成语言条件下的视觉计划</td>
+</tr>
+<tr>
+<td>能否让未来画面与动作一起生成</td>
+<td>p$(o_{t+1:t+k}, a_{t+1:t+k} \mid o_t, l)$</td>
+<td>Joint video-action</td>
+<td>联合约束“看起来合理”和“真的可执行”</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h4 id="12-三个espert">1.2 三个espert</h4>
+<p><img alt="Pasted image 20260906140938" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020260906140938.png"/></p>
+<p>思路：<strong>不是把所有 token 粗暴塞进一条完全共享的 Transformer</strong>，而是为不同模态/功能设计专门的专家路径，再通过联合注意力交换信息。</p>
+<table>
+<thead>
+<tr>
+<th>Expert</th>
+<th>论文采用的基座</th>
+<th>输入与输出</th>
+<th>它被称作的原因（职责）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Understanding expert</td>
+<td>Qwen3-VL-2B 的末尾对应 token，再接若干 Transformer block</td>
+<td>图像、语言 → 语义 token</td>
+<td>提取物体、指令、空间关系和场景语义</td>
+</tr>
+<tr>
+<td>Video generation expert</td>
+<td>Wan 2.2 5B</td>
+<td>noisy future-video latent → video velocity</td>
+<td>建模物体如何运动、接触后画面如何变化</td>
+</tr>
+<tr>
+<td>Action expert</td>
+<td>与 Wan 相同深度的 Transformer action branch</td>
+<td>state/noisy action → action velocity</td>
+<td>生成连续 action chunk</td>
+</tr>
+<tr>
+<td>设计原则</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>每条路径<strong>保留自己的</strong>： 归一化（normalization） Q/K/V 投影 FFN 等参数</p>
+<p>这样做的目的是避免“理解语言”或“生成视频”控制机械臂时，被迫共享完全相同的特征变换。</p>
+<p>将上述结构抽象为一层计算，可写成：</p>
+<p>$Q_m = H_m W_Q^m, \quad K_m = H_m W_K^m, \quad V_m = H_m W_V^m,$</p>
+<p>$K_{all} = [K_v; K_a; K_u], \quad V_{all} = [V_v; V_a; V_u],$</p>
+<p>$\tilde{H}<em>m = \text{softmax}\left(\frac{Q_m K</em>{all}^T}{\sqrt{d}}\right) V_{all}, \quad m \in {v, a, u}$</p>
+<p>其中 ( m ) 分别对应 video (v)、action (a)、understanding (u) 三个专家。</p>
+<h4 id="13-motus-给出的具身智能研究目录">1.3 Motus 给出的具身智能研究目录</h4>
+<p>回看三个 expert，可以引出六个核心研究方向：</p>
+<ol>
+<li><strong>understanding expert 怎样从像素获得空间和语义？</strong><br/>
+   → 通向 ViT、DINO、VLM 与多模态融合</li>
+<li><strong>action expert 如何做回归？</strong><br/>
+   → 通向 BC、action chunk、Diffusion、DiT 与 flow matching</li>
+<li><strong>video expert 为什么能帮助控制？</strong><br/>
+   → 通向视频策略、world model、IDM 与 WAM</li>
+<li><strong>action label 的视频怎样进入 action expert？</strong><br/>
+   → 通向 latent action 与可辨识性</li>
+<li><strong>三个 expert 的数据从哪里来？</strong><br/>
+   → 通向数据金字塔、仿真和跨本体对齐</li>
+<li><strong>模仿学习以后如何继续提升？</strong><br/>
+   → 通向 RL、人工干预和在线数据飞轮
+根据您的要求，将图片内容<strong>按原文摘取</strong>如下：</li>
+</ol>
+<hr/>
+<h3 id="22-语义几何和接触不是同一种视觉能力">2.2 语义、几何和接触不是同一种视觉能力</h3>
+<p>“蓝杯”要求语义识别，“杯把朝右”要求局部几何，“夹爪是否接触杯壁”要求细粒度时序和力觉。一个视觉场景很难同时把这些能力做到最好，因此现代系统常组合不同先验：</p>
+<table>
+<thead>
+<tr>
+<th>表征来源</th>
+<th>强项</th>
+<th>对抓杯任务的价值</th>
+<th>容易遗漏什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DINO / DINOv2</td>
+<td>对象区域与结构稳定</td>
+<td>跨纹理、光照识别同一对象</td>
+<td>接触力与绝对尺度</td>
+</tr>
+<tr>
+<td>SigLIP / CLIP 类</td>
+<td>图文语义对齐</td>
+<td>将“蓝杯”与“蓝手”绑定到视觉区域</td>
+<td>精细定位与动力学</td>
+</tr>
+<tr>
+<td>Video encoder</td>
+<td>运动与时序</td>
+<td>识别滑动、抓取、遮挡变化</td>
+<td>精确机器人 action semantics</td>
+</tr>
+<tr>
+<td>Depth / point cloud</td>
+<td>显式 3D 几何</td>
+<td>抓取位姿、碰撞和可达性</td>
+<td>语言语义与材质属性</td>
+</tr>
+<tr>
+<td>Proprioception / tactile</td>
+<td>本体和接触</td>
+<td>判断夹爪闭合、受力和执行状态</td>
+<td>场景级语义</td>
+</tr>
+</tbody>
+</table>
+<p>Motus 选择 Qwen3-VL-2B 作为 understanding prior，论文强调其空间理解、3D grounding 与定位能力。但即使 VLM 能准确指出杯子，它仍不知道目标机器人的关节位姿、控制频率和夹爪闭合范围。这就是从 VLM 到 VLA 必须跨越的一步。</p>
+<h2 id="23-vla让语言模型开始输出机器人动作">2.3 VLA：让语言模型开始输出机器人动作</h2>
+<p>VLA 将策略写成：</p>
+<p>$\pi_\theta(a_{t+1:t+1} | I_t^{1:t}, q_t, \epsilon, h_t, e),$</p>
+<p>其中 $( I_t^{1:t} )$ 是多视角图像，$( q_t )$是本体状态，$( h_t )$ 是历史或记忆，( e ) 描述机器人本体。视觉 encoder、projector、多模态 backbone、state/embodiment adapter 和 action head 共同把通用语义先验落到一个具体 action space。
+ <img alt="Pasted image 20260906143022" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020260906143022.png"/></p></main></body></html>

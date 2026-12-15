@@ -1,0 +1,39 @@
+{
+  "synthetic_example": true,
+  "version": "example-v0",
+  "multi_label_allowed": true,
+  "categories": {
+    "task_failure": [
+      "wrong_object",
+      "grasp_miss",
+      "drop",
+      "placement_error",
+      "contact_failure",
+      "timeout"
+    ],
+    "control_transition": [
+      "human_intervention",
+      "manual_reset",
+      "policy_handover"
+    ],
+    "recording_failure": [
+      "camera_dropout",
+      "state_dropout",
+      "clock_mapping_unknown",
+      "file_incomplete",
+      "calibration_invalid",
+      "action_semantics_unknown"
+    ],
+    "unresolved": [
+      "unknown_needs_review"
+    ]
+  },
+  "required_evidence": [
+    "episode_id",
+    "interval_or_event",
+    "reason_code",
+    "evidence_ref",
+    "review_status"
+  ],
+  "note": "采集损坏不能直接当任务失败，排除BC不等于必须删除原始记录。"
+}

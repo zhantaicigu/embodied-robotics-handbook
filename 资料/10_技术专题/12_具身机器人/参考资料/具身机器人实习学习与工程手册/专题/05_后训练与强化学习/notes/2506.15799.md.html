@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2506.15799</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="dsrl">DSRL</h1>
+<p>Steering Your Diffusion Policy with Latent Space Reinforcement Learning</p>
+<p>首发：2025/06/18；主PDF：v2；覆盖：核心方法与关键结果核验。</p>
+<p><a href="https://arxiv.org/abs/2506.15799">arXiv来源</a> · <a href="https://arxiv.org/abs/2506.15799v2">本地主PDF</a></p>
+<p>课件/核查固定版本：<a href="https://arxiv.org/abs/2506.15799v2">DSRL · 课件引用v2</a>。主PDF可能与引用版本不同，数值按阅读卡明确的版本解释。</p>
+<h2 id="1-要解决什么">1. 要解决什么</h2>
+<p>不对大VLA反向传播，通过可复用的少量真实交互改善生成动作。</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>把冻结生成器a=f(s,w)包进环境，小actor选择初始噪声w，再由生成器输出动作；学习发生在latent-action环境。DSRL-SAC用重放学习Q(s,w)和噪声actor，VLA只做前向；DSRL-NA另处理多个噪声映射同一动作的aliasing，π0实验并非NA。</p>
+<p>冻结生成器限制可达行为，但不保证所有输出绝对分布内。方法可只用输入输出；具体真机π0读取2048维VLM特征、相机和本体状态，因此不能把这一配置称纯API黑盒。小策略本地训练与远端VLA推理成本分开。<a href="https://arxiv.org/html/2506.15799v2">v2 §4—5.5及附录π0设置</a></p>
+<h2 id="3-数据观察与动作">3. 数据、观察与动作</h2>
+<p>真机π0-DROID/Franka烤面包机80局约1.1万步；勺子任务65局约1万步。LIBERO的在线样本是另一个计数单位和实验。</p>
+<h2 id="4-更新谁训练与工程成本">4. 更新谁、训练与工程成本</h2>
+<p>只训练小噪声策略/critic，不改π0；SAC经验池允许多次梯度更新。8GB RTX3070是小策略训练，π0仍远端推理。</p>
+<h2 id="5-结果与对照条件">5. 结果与对照条件</h2>
+<p>Fig.9每任务20次：烤面包机5/20→18/20，勺子15/20→19/20。LIBERO约20→100%不是65局真机成绩；生成一条latent转移可执行多步。</p>
+<h2 id="6-结论边界与失败条件">6. 结论边界与失败条件</h2>
+<p>底座行为可达性、噪声策略状态表征、交互/重置成本；不能把小网络等同无需额外硬件资源或无限扩展能力。</p>
+<h2 id="7-代码与当前入口">7. 代码与当前入口</h2>
+<p>https://github.com/ajwagen/dsrl 与π0版 https://github.com/nakamotoo/dsrl_pi0 ，已确认官方入口；只读未运行。</p>
+<h2 id="8-针对你的最小实验">8. 针对你的最小实验</h2>
+<p>固定生成器、执行长度、奖励与相同交互预算，比较原始随机噪声、训练噪声actor和等调用预算随机搜索；分别报告宏动作样本、控制步、人工重置分钟与端到端墙钟。</p>
+<h2 id="9-精读定位">9. 精读定位</h2>
+<p>arXiv v2 §4.1/4.2、§5.5、Fig.9、附录π0设置/Table11；本章§7。</p>
+<p>实验条目是本报告建议，不代表已经运行训练、代码或真机。</p></main></body></html>

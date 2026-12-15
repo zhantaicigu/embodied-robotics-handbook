@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2506.16685</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="cr-dagger">CR-DAgger</h1>
+<p>Compliant Residual DAgger: Improving Real-World Contact-Rich Manipulation with Human Corrections</p>
+<p>首发：2025/06/20；版本：v5。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2506.16685">arXiv</a> · <a href="https://arxiv.org/pdf/2506.16685">在线PDF</a> · <a href="https://arxiv.org/abs/2506.16685v5">原文（联网）</a></p>
+<h2 id="1-为什么读">1. 为什么读</h2>
+<p>接触任务切控制权可能带来突变</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p><img alt="CR-DAgger项目视频截帧：人在柔顺接口上施力纠正翻书；非独立实验记录" src="../assets/lower/dg_cr.jpg"/></p>
+<p>接触过程中直接切控制权可能造成力突变。CR-DAgger通过柔顺接口让人叠加微小修正，基础策略持续运行；训练时冻结基础策略，学习读取视觉和力反馈的小残差，输出位姿修正及期望力。它改变了学习对象：不再让少量纠正重新塑造整套基础策略，而是学习局部修正。v5说明约2MB可训练权重、每任务50–100条纠正，基础策略由150–400条示范训练；翻书40%→100%，但大变异鲁棒性仍有限，作者建议基础策略先有至少10%–20%成功率。<a href="https://arxiv.org/html/2506.16685v5">CR-DAgger v5 §3–5</a>。</p>
+<p>本地皮带20%→70%明确来自v1，不能与v5的15.6%→96.8%放在同一条曲线上。残差也不是数学上任意直接相加：位姿变换、坐标系和力控接口必须一致。没有力传感器、柔顺控制和可靠基策略时，不能只在SO101模型后面加一个MLP就称复现CR-DAgger。</p>
+<h2 id="3-训练和工程代价">3. 训练和工程代价</h2>
+<p>冻结基础策略，学习柔顺接口的小残差</p>
+<h2 id="4-结果与条件">4. 结果与条件</h2>
+<p>v5翻书40→100%；v1皮带结果另列</p>
+<h2 id="5-不能外推什么">5. 不能外推什么</h2>
+<p>需力反馈与柔顺接口，不是任意臂后接MLP</p>
+<h2 id="6-你的最小实验">6. 你的最小实验</h2>
+<p>在具备对应柔顺/力反馈接口的环境中，冻结底座并单独训练纠正残差，先回放检查残差施加的位置与单位。以相同人工纠偏预算比较是否用残差，记录接触力、接管切换、恢复和整体成功；不能省略硬件条件套用论文倍率。这是本报告建议，不是已完成实验。</p>
+<h2 id="7-精读定位">7. 精读定位</h2>
+<p>对应下集讲解章节：5.4 CR；具体原文节/表与链接见方法段。未运行代码或模型。</p></main></body></html>

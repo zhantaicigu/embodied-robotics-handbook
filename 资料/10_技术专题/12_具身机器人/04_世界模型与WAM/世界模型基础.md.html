@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>世界模型基础</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><hr/>
+<p>aliases:
+  - World Models与RSSM</p>
+<hr/>
+<h1 id="世界模型基础">世界模型基础</h1>
+<p>在只能观测到图像、关节读数或其他局部信息时，系统可以先从观测与历史推断一个状态表征，再学习“采取某个动作后，状态可能如何变化”。这样的预测能供控制、规划或策略训练使用。对机器人来说，先看两个问题：未来是在像素空间还是潜空间里预测，预测结果如何影响实际动作。</p>
+<p><img alt="Pasted image 20260915224325" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020260915224325.png"/></p>
+<h2 id="world-models">World Models</h2>
+<p>2018 年 Ha 与 Schmidhuber 的方案由 V、M、C 三个部分组成。</p>
+<ul>
+<li><strong>V（视觉编码）</strong>用卷积 VAE 把图像编码成潜变量 $z_t$。论文附录的两项实验都使用 64 × 64 RGB 输入，Car Racing 的潜向量为 32 维，Doom 为 64 维。</li>
+<li><strong>M（动态模型）</strong>用 MDN-RNN 根据 $z_t$、动作 $a_t$ 和递归状态，预测下一潜变量的概率分布。多种可能的未来可以通过采样来表示。</li>
+<li><strong>C（控制器）</strong>根据视觉潜变量和 RNN 状态产生动作。论文展示了在学到的动态模型中训练控制器的做法。<a href="https://worldmodels.github.io/#appendix">World Models 原文与附录</a></li>
+</ul>
+<p><img alt="Pasted image 20260915230743" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020260915230743.png"/></p>
+<p><img alt="Pasted image 20260921201607" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020260921201607.png"/></p>
+<h2 id="rssm">RSSM</h2>
+<p>Hafner 等人在 PlaNet 中用 RSSM 把确定性递归状态和随机潜状态结合起来。有新观测时，后验利用这一帧校正潜状态。想象或规划时，先验只依赖模型状态和动作，从当前状态往后展开。PlaNet 在这种潜空间里评估候选动作序列。读 Dreamer 系列时，可以沿用“新观测如何校正状态”“没有观测时怎样滚动”“谁消费预测结果”这三个问题。<a href="https://proceedings.mlr.press/v97/hafner19a.html">PlaNet 论文</a></p>
+<p><img alt="Pasted image 20260921202130" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020260921202130.png"/></p>
+<h2 id="相关入口">相关入口</h2>
+<p><a href="../00_%E5%85%B7%E8%BA%AB%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%9C%B0%E5%9B%BE.md.html">具身机器人地图</a> · <a href="../90_%E8%B5%84%E6%96%99%E4%B8%8E%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.md.html">世界模型与 WAM 离线报告</a>。</p>
+<p>原学习资料：<a href="https://www.36kr.com/p/3977602492300290">36 氪</a>、<a href="https://www.cie.org.cn/list_42/16653.html">中国电子学会</a>。</p>
+<h2 id="报告与实习练习">报告与实习练习</h2>
+<p><a href="../%E5%85%B7%E8%BA%AB%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%9E%E4%B9%A0%E5%AD%A6%E4%B9%A0%E4%B8%8E%E5%B7%A5%E7%A8%8B%E6%89%8B%E5%86%8C.md.html">实习学习与工程手册</a> · <a href="../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E5%85%B7%E8%BA%AB%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%9E%E4%B9%A0%E5%AD%A6%E4%B9%A0%E4%B8%8E%E5%B7%A5%E7%A8%8B%E6%89%8B%E5%86%8C/%E7%AB%A0%E8%8A%82%E5%85%A5%E5%8F%A3/WAM%20%E4%B8%8E%20VLA.html">原专题与 WAM 对比</a></p></main></body></html>

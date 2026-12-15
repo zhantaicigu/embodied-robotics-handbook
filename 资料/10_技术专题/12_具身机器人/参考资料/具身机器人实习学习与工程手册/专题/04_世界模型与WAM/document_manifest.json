@@ -1,0 +1,54 @@
+[
+  {
+    "id": "lecun2022",
+    "title": "A Path Towards Autonomous Machine Intelligence",
+    "canonical_url": "[本地路径已移除]",
+    "url": "[本地路径已移除]",
+    "fallback": "[本地路径已移除]",
+    "kind": "position_paper",
+    "note": "官方入口本轮浏览器验证；若使用镜像会保留镜像来源，不声称字节与官方一致。",
+    "status": "downloaded",
+    "source_url": "[本地路径已移除]",
+    "file": "https://openreview.net/forum?id=BZ5a1r-kVsf",
+    "pages": 62,
+    "bytes": 1641225,
+    "sha256": "5dda279009beae358f08b18b2a4374bfbe65f8c9ed773ea0b9b49f9068566022",
+    "mirror_used": true,
+    "attempts": [
+      {
+        "url": "[本地路径已移除]",
+        "returncode": 22,
+        "pdf_header": false
+      },
+      {
+        "url": "[本地路径已移除]",
+        "returncode": 0,
+        "pdf_header": true
+      }
+    ],
+    "原资料包路径": "papers/lecun2022.pdf"
+  },
+  {
+    "id": "genie4_model_card",
+    "title": "Genie 4 Model Card",
+    "canonical_url": "[本地路径已移除]",
+    "url": "[本地路径已移除]",
+    "kind": "model_card",
+    "note": "产品技术证据，不冒充完整学术论文。",
+    "status": "downloaded",
+    "source_url": "[本地路径已移除]",
+    "file": "https://deepmind.google/models/model-cards/",
+    "pages": 6,
+    "bytes": 172167,
+    "sha256": "d774538803d32931647bdeee3b70ddf755e649ad5df24864d4c0fb722d94dbbc",
+    "mirror_used": false,
+    "attempts": [
+      {
+        "url": "[本地路径已移除]",
+        "returncode": 0,
+        "pdf_header": true
+      }
+    ],
+    "原资料包路径": "papers/genie4_model_card.pdf"
+  }
+]

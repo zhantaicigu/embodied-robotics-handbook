@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2603.19312</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="leworldmodel-stable-end-to-end-joint-embedding-predictive-architecture-from-pixels">LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels</h1>
+<p>LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels</p>
+<p><a href="https://arxiv.org/abs/2603.19312v3">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>不用冻结大型视觉基础模型，直接从交互图像学习紧凑、稳定、可用于控制的端到端动作条件表征，减少训练目标复杂度和规划成本。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>编码器把图像变为紧凑全局 latent，动作条件预测器预测下一 latent 并滚动；与保留大量空间 patch 的 DINO-WM 相比，状态压缩更强。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>使用各仿真轨迹的环境动作，需保持时间窗口、frameskip、归一化与执行接口一致。它没有自动从语言推导任意新本体控制协议。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>预测 MSE + SIGReg：通过随机一维投影，让 batch latent 分布接近各向同性高斯，防止常量解。不使用 EMA 或 stop-gradient，编码器和预测器共同反传。有限投影和分布约束不等于任务充分统计量或真实物理变量识别。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>§3.1 的可训练图像编码器与动作预测器约 15M 参数，采用紧凑全局表征；SIGReg 为端到端训练提供信息保留约束，不依赖冻结 foundation encoder。</p>
+<p>§3.2 用 CEM/MPC 在 latent 空间规划，终点到目标表征的 L2 距离作为成本。可训练模型、可微模型和采用梯度优化器是三个不同属性；主要控制实验仍使用 CEM。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>Two-Room、Reacher、PushT、OGBench-Cube 等小规模仿真离线数据，各环境学习自己的模型。没有本篇统一大规模真实机器人预训练与跨本体部署证据。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>当前与目标图像编码→动作候选滚动→终点 latent 距离→CEM 更新→执行前 K 步并重规划。规划历史窗口、跨度、候选量、轮数与执行 K 均须单独报告。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>Appendix Table 5 Push-T：三训练种子、同 50 测试轨迹、25 步可达目标/50 步执行预算，LeWM 96.0±2.83、DINO-WM 92.0±1.63、PLDM 78.0±5.0。Fig.6 中并非所有环境第一，Cube 和 Two-Room 等存在弱项；这些不是 DINO-WM 原始六环境表的统一复现。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>约 15M 可训练参数、单 GPU 数小时是该模型规模的报告；§4.2/Fig.3 在固定规划设置下最高约 48× 比 DINO-WM 快、完整规划不足一秒。较少 token 和模型体量共同影响成本，不能承诺任意任务 48×；本报告没有独立测时。</p>
+<h2 id="局限">局限</h2>
+<p>小环境覆盖有限；过强分布先验可能不适合低内在维度数据，作者对此提出假说。强压缩可能舍弃复杂三维视觉细节；“一个有效损失超参”不涵盖架构、dropout、优化和 CEM 预算全部选择。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>https://github.com/lucas-maes/le-wm ，官方有配置、训练规划入口与数据/模型链接，涉及 stable-worldmodel 等依赖；核发布结构，未安装或实际跑通。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>相对 DINO-WM，用环境数据塑造小状态替代冻结大表征；相对 I-JEPA，防塌陷从 EMA/stop-gradient 转为显式分布正则；相对 Σ-LeWM，原版只有前向预测和正则，后者添加前后状态/动作约束并重测相应基线。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>项目建议：同一 PushT 数据、相同动作归一化和 CEM 预算下，对比 SIGReg 开关、latent 维度与 encoder 冻结；先监控特征方差/秩和动作响应，再看多步误差与闭环。另加入小维度简单环境，检查高斯正则是否约束过强，不只展示复杂环境正例。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>arXiv:2603.19312v3；§3.1 SIGReg/端到端、§3.2 MPC、§4.2/Fig.3 速度和 Fig.6 环境结果；Appendix D 规划设置、Table 5 训练种子/PushT、Table 10 优化器比较。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>v3，2026-06-03；本卡以该版本原文和离线全文核机制/表格，未逐版审计差异。后续 Σ 的重训基线不可替换本版原始成绩。</p>
+<p><a href="https://arxiv.org/abs/2603.19312v3">来源1</a> · <a href="https://arxiv.org/html/2603.19312v3">来源2</a> · <a href="https://github.com/lucas-maes/le-wm">来源3</a></p></main></body></html>

@@ -1,0 +1,274 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>发表信息与选材依据</title><link rel="stylesheet" href="../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-33-期-发表信息与选材依据">第 33 期 · 发表信息与选材依据</h1>
+<p>核对日期：2026-09-30；2026-10-01补审发表与开放状态。下表区分首次公开年份与正式发表；机构来自论文作者栏或官方项目，列代表机构而非完整作者名单。arXiv 行表示本轮未确认正式会议/期刊去向，不等于断言尚未发表。页面中的年份不自动代表当前数据包版本。</p>
+<h2 id="为什么详讲这些资源">为什么详讲这些资源</h2>
+<p>这里的“常用”采用代表性方法及公开代码中的实际使用作为依据，不做未经统计的引用量、下载量或使用率排名。范围主要是机器人操作 / VLA，未穷尽导航、自动驾驶或运动控制数据。</p>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>可复核的使用依据</th>
+<th>本期权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BridgeData、DROID、OXE</td>
+<td><a href="https://github.com/openvla/openvla/blob/main/prismatic/vla/datasets/rlds/oxe/configs.py">OpenVLA 数据配置</a>；<a href="https://github.com/octo-models/octo">Octo 官方代码与800k混合说明</a>；OXE 聚合源含 Bridge 等已有数据。不同模型使用子集不同。</td>
+<td>真实示教主线，分别讲采集 / 配方 / 实验</td>
+</tr>
+<tr>
+<td>robomimic</td>
+<td><a href="https://diffusion-policy.cs.columbia.edu/">Diffusion Policy 论文与项目</a>使用其操作任务；<a href="https://robomimic.github.io/docs/v0.4/datasets/robomimic_v0.1.html">robomimic 官方数据文档</a>明确 PH / MH / MG。</td>
+<td>经典模仿学习数据与实验控制，两页</td>
+</tr>
+<tr>
+<td>LIBERO</td>
+<td><a href="https://github.com/openvla/openvla">OpenVLA 官方项目</a>提供四套 LIBERO 评测；论文原始设计为 lifelong learning。</td>
+<td>数据构建、130/40任务区别，三页</td>
+</tr>
+<tr>
+<td>CALVIN</td>
+<td>公开语言条件长任务基准，强调连续五条指令的评测；<a href="http://calvin.cs.uni-freiburg.de/">官方项目</a>。</td>
+<td>两页，解释 play 与指令链</td>
+</tr>
+<tr>
+<td>RoboMIND</td>
+<td>多本体采集、质量标准、细粒度语言与失败样本有独立教学价值。</td>
+<td>两页；不声称其采用率高于 OXE</td>
+</tr>
+<tr>
+<td>RoboCasa365、RoboTwin 2.0</td>
+<td><a href="https://robocasa.ai/">RoboCasa</a>及<a href="https://robotwin-platform.github.io/">RoboTwin官方项目</a>有完整环境、生成和评测资源；与前期仿真主题衔接。</td>
+<td>各三页；区分新旧版本</td>
+</tr>
+<tr>
+<td>AgiBot、ALOHA / UMI、MimicGen</td>
+<td>分别解释大规模真实采集、采集接口、示教生成，是理解数据来源所需的方法。</td>
+<td>机制与例子展开</td>
+</tr>
+<tr>
+<td>其余近期资源</td>
+<td>新增数据模态 / 场景 / 生成方法，尚不以本轮调研断言已普遍采用。</td>
+<td>一页概述或同页合讲</td>
+</tr>
+</tbody>
+</table>
+<h2 id="年份机构与发表去向">年份、机构与发表去向</h2>
+<table>
+<thead>
+<tr>
+<th>资源 / 对应论文</th>
+<th style="text-align: right;">首次公开</th>
+<th>正式发表 / 本轮确认状态</th>
+<th>代表作者机构</th>
+<th>第一手证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BridgeData V2</td>
+<td style="text-align: right;">2023</td>
+<td>CoRL 2023</td>
+<td>UC Berkeley、Stanford、Google DeepMind、CMU</td>
+<td><a href="https://proceedings.mlr.press/v229/walke23a/walke23a.pdf">PMLR论文PDF</a></td>
+</tr>
+<tr>
+<td>DROID</td>
+<td style="text-align: right;">2024</td>
+<td>RSS 2024</td>
+<td>Stanford、UC Berkeley、TRI、CMU 等</td>
+<td><a href="https://www.roboticsproceedings.org/rss20/p120.pdf">RSS论文</a></td>
+</tr>
+<tr>
+<td>Open X-Embodiment</td>
+<td style="text-align: right;">2023</td>
+<td>ICRA 2024</td>
+<td>Google DeepMind 与国际机器人研究合作团队</td>
+<td><a href="https://www.research.ed.ac.uk/files/466209726/ONeillEtalICRA2024OpenX-Embodiment.pdf">作者机构收录论文</a>、<a href="https://github.com/google-deepmind/open_x_embodiment">官方代码</a></td>
+</tr>
+<tr>
+<td>ALOHA / ACT</td>
+<td style="text-align: right;">2023</td>
+<td>RSS 2023</td>
+<td>Stanford</td>
+<td><a href="https://tonyzhaozh.github.io/aloha/">官方项目</a></td>
+</tr>
+<tr>
+<td>UMI</td>
+<td style="text-align: right;">2024</td>
+<td>RSS 2024</td>
+<td>Stanford、Columbia、Toyota Research Institute</td>
+<td><a href="https://umi-gripper.github.io/">官方项目</a></td>
+</tr>
+<tr>
+<td>FastUMI</td>
+<td style="text-align: right;">2024</td>
+<td>arXiv；未确认正式去向</td>
+<td>上海 AI 实验室、上海交大、复旦、香港大学等</td>
+<td><a href="https://arxiv.org/abs/2409.19499">论文</a></td>
+</tr>
+<tr>
+<td>AgiBot World Colosseo</td>
+<td style="text-align: right;">2025</td>
+<td>IROS 2025</td>
+<td>Team AgiBot-World；AgiBot / OpenDriveLab 合作</td>
+<td><a href="https://www.agibot.com/research/">AgiBot研究页</a>、<a href="https://github.com/OpenDriveLab/AgiBot-World">官方引用</a></td>
+</tr>
+<tr>
+<td>RoboMIND</td>
+<td style="text-align: right;">2024</td>
+<td>RSS 2025</td>
+<td>北京人形机器人创新中心、北京大学、北京智源人工智能研究院</td>
+<td><a href="https://www.roboticsproceedings.org/rss21/p152.pdf">RSS论文</a></td>
+</tr>
+<tr>
+<td>RH20T</td>
+<td style="text-align: right;">2023</td>
+<td>ICRA 2024</td>
+<td>上海交通大学</td>
+<td><a href="https://rh20t.github.io/">官方项目与引用</a></td>
+</tr>
+<tr>
+<td>Galaxea Open-World</td>
+<td style="text-align: right;">2025</td>
+<td>arXiv；未确认正式去向</td>
+<td>Galaxea 团队</td>
+<td><a href="https://arxiv.org/abs/2509.00576">论文</a></td>
+</tr>
+<tr>
+<td>RoboCOIN</td>
+<td style="text-align: right;">2025</td>
+<td>arXiv；未确认正式去向</td>
+<td>北京智源、北京大学及合作团队</td>
+<td><a href="https://arxiv.org/abs/2511.17441">论文</a></td>
+</tr>
+<tr>
+<td>robomimic / What Matters in Learning from Offline Human Demonstrations…</td>
+<td style="text-align: right;">2021</td>
+<td>CoRL 2021；会议录出版年份可显示2022</td>
+<td>Stanford、UT Austin</td>
+<td><a href="https://robomimic.github.io/docs/v0.4/datasets/robomimic_v0.1.html">官方历史数据文档</a>、<a href="https://arxiv.org/abs/2108.03298">论文</a></td>
+</tr>
+<tr>
+<td>LIBERO</td>
+<td style="text-align: right;">2023</td>
+<td>NeurIPS 2023 Datasets &amp; Benchmarks</td>
+<td>UT Austin、清华大学、Sony AI</td>
+<td><a href="https://papers.nips.cc/paper_files/paper/2023/hash/8c3c666820ea055a77726d66fc7d447f-Abstract-Datasets_and_Benchmarks.html">NeurIPS会议页</a>、论文首页机构栏</td>
+</tr>
+<tr>
+<td>CALVIN</td>
+<td style="text-align: right;">2021</td>
+<td>IEEE RA-L 2022，7(3):7327–7334</td>
+<td>University of Freiburg</td>
+<td><a href="http://calvin.cs.uni-freiburg.de/">官方项目</a>、DOI:10.1109/LRA.2022.3180108</td>
+</tr>
+<tr>
+<td>MimicGen</td>
+<td style="text-align: right;">2023</td>
+<td>CoRL 2023</td>
+<td>NVIDIA、UT Austin</td>
+<td><a href="https://mimicgen.github.io/docs/">官方文档</a>、论文首页</td>
+</tr>
+<tr>
+<td>RoboCasa（原版）</td>
+<td style="text-align: right;">2024</td>
+<td>RSS 2024</td>
+<td>UT Austin、NVIDIA</td>
+<td><a href="https://robocasa.ai/">官方项目</a></td>
+</tr>
+<tr>
+<td>RoboCasa365</td>
+<td style="text-align: right;">2026</td>
+<td>ICLR 2026</td>
+<td>UT Austin、NVIDIA</td>
+<td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/a05003fdb1e9562ab0c0a9719ea4de10-Abstract-Conference.html">正式会议录</a>、<a href="https://robocasa.ai/assets/robocasa365_iclr26.pdf">会议论文</a></td>
+</tr>
+<tr>
+<td>RoboTwin（初代）</td>
+<td style="text-align: right;">2024</td>
+<td>CVPR 2025</td>
+<td>上海交大、香港大学等</td>
+<td><a href="https://robotwin-platform.github.io/">官方项目版本入口</a></td>
+</tr>
+<tr>
+<td>RoboTwin 2.0</td>
+<td style="text-align: right;">2025</td>
+<td>ICML 2026（依官方项目/文档标注）</td>
+<td>上海交大、香港大学、上海 AI 实验室等</td>
+<td><a href="https://github.com/RoboTwin-Platform/RoboTwin">官方代码</a>、<a href="https://robotwin-platform.github.io/doc/index.html">文档</a></td>
+</tr>
+<tr>
+<td>InternData-A1</td>
+<td style="text-align: right;">2025</td>
+<td>CVPR 2026</td>
+<td>上海 AI 实验室、北京大学</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Tian_InternData-A1_Pioneering_High-Fidelity_Synthetic_Data_for_Pre-training_Generalist_Policy_CVPR_2026_paper.html">CVF正式论文页</a></td>
+</tr>
+<tr>
+<td>GraspVLA / SynGrasp-1B</td>
+<td style="text-align: right;">2025</td>
+<td>CoRL 2025</td>
+<td>Galbot、北京大学、香港大学、智源</td>
+<td><a href="https://proceedings.mlr.press/v305/deng25a.html">正式会议录</a>、<a href="https://arxiv.org/abs/2505.03233">论文</a></td>
+</tr>
+<tr>
+<td>MolmoBot / MolmoBot-Data</td>
+<td style="text-align: right;">2026</td>
+<td>arXiv；未确认正式去向</td>
+<td>Allen AI、University of Washington、Princeton 等</td>
+<td><a href="https://arxiv.org/abs/2603.16861">论文</a></td>
+</tr>
+<tr>
+<td>Ego4D</td>
+<td style="text-align: right;">2021</td>
+<td>CVPR 2022</td>
+<td>Meta / Facebook AI 与高校联盟</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2022/html/Grauman_Ego4D_Around_the_World_in_3000_Hours_of_Egocentric_Video_CVPR_2022_paper.html">CVF正式论文</a></td>
+</tr>
+<tr>
+<td>EgoDex</td>
+<td style="text-align: right;">2025</td>
+<td>ICLR 2026</td>
+<td>Apple</td>
+<td><a href="https://machinelearning.apple.com/research/egodex-learning-dexterous-manipulation">Apple研究页</a>、2026 会议版 PDF 首页</td>
+</tr>
+<tr>
+<td>EgoScale</td>
+<td style="text-align: right;">2026</td>
+<td>arXiv；未确认正式去向</td>
+<td>NVIDIA、UC Berkeley、University of Maryland 等</td>
+<td><a href="https://arxiv.org/abs/2602.16710">论文</a></td>
+</tr>
+<tr>
+<td>R2R / Room-to-Room</td>
+<td style="text-align: right;">2017</td>
+<td>CVPR 2018</td>
+<td>ANU、University of Adelaide、QUT、Macquarie</td>
+<td><a href="https://arxiv.org/abs/1711.07280">论文</a></td>
+</tr>
+<tr>
+<td>HM3D</td>
+<td style="text-align: right;">2021</td>
+<td>NeurIPS 2021 Datasets &amp; Benchmarks</td>
+<td>Facebook AI、UT Austin、Georgia Tech、SFU、Cornell 等</td>
+<td><a href="https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/34173cb38f07f89ddbebc2ac9128303f-Abstract-round2.html">正式会议录</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="容易误报的版本差异">容易误报的版本差异</h2>
+<ul>
+<li>BridgeData V2：PMLR网页摘要仍可见53,896，会议PDF与arXiv v3采用60,096；本期以PDF为准。</li>
+<li>DROID：部分摘要为84任务；arXiv v2 的Figure 1及正文采用86 tasks / verbs。采集参与机构数与作者单位数也不是一个概念，本期不报机构总数。</li>
+<li>RoboMIND：旧版55k / 279任务与修订版107k / 479任务分开；10k是做阶段级标注的成功长任务子集。</li>
+<li>robomimic：本期讲CoRL 2021数据设计；最新robosuite转换包与原始offline_study版本的结果不能直接混报。200/300为相应PH/MH任务的数据设置，不把每个真实任务和所有子集都套同一总数。</li>
+<li>RoboCasa365：365是环境任务全集；300个任务有预训练人工示教，60个原子任务有MimicGen合成数据。两者不是365任务全覆盖的同一数据包。</li>
+<li>RoboTwin 2.0：2025是首次公开，ICML 2026来自当前官方标注；CVPR 2025属于初代。</li>
+<li>EgoDex：2025公开，2026会议；不能把Apple页面的2025日期与ICLR标签拼成“ICLR 2025”。</li>
+</ul>
+<p>使用现状、榜单协议与数据访问条件已另列于<a href="%E4%BD%BF%E7%94%A8%E7%8E%B0%E7%8A%B6%E4%B8%8E%E5%BC%80%E6%94%BE%E7%8A%B6%E6%80%81.md.html">使用现状与开放状态</a>。</p>
+<h2 id="2026新真机数据补充">2026新真机数据补充</h2>
+<p>新增 MolmoAct2-BimanualYAM、AgiBot World 2026、Unitree UnifoLM-WBT、HABIT、ABC-130K，见<a href="2026%E6%96%B0%E7%9C%9F%E6%9C%BA%E6%95%B0%E6%8D%AE%E6%A0%B8%E5%AF%B9.md.html">五项来源、规模、许可、下载与使用口径</a>。对应当前第38—47页，每项两页，并含官方视频。</p>
+<blockquote>
+<p>页码说明（2026-10-02）：基础概念已重做为第2—10页，当前共77页；历史核查条目的页码保留当时版本，现行页码见<a href="../slides/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md.html">使用说明</a>。RH20T现为第36页。</p>
+</blockquote></main></body></html>

@@ -1,0 +1,300 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>技术事实核查</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="世界模型-第-1-期-梦的开始-技术事实核查">世界模型 · 第 1 期 · 梦的开始 · 技术事实核查</h1>
+<p>口播里每个数字的出处。论文原文见各条的 arXiv 链接；调研笔记在本目录。
+「估读」= 从无数值的曲线上读的，口播里说「左右」；「代码」= 论文没写、从开源代码配置里查的。</p>
+<h2 id="world-modelsha-schmidhuberarxiv-1803101222018-03">World Models（Ha &amp; Schmidhuber，arXiv 1803.10122，2018-03）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三个模块 V（VAE）、M（MDN-RNN）、C（线性层）；C 输入 [z, h]</td>
+<td>Sec.2，Fig.4 / Fig.8</td>
+</tr>
+<tr>
+<td>画面 64×64，z 32 维（CarRacing）；M 输出 5 个高斯的混合分布</td>
+<td>Appendix A.1 / A.2</td>
+</tr>
+<tr>
+<td>参数量 VAE 4,348,547、MDN-RNN 422,368、C 867</td>
+<td>Sec.3.2 参数表</td>
+</tr>
+<tr>
+<td>训练五步：随机策略 10,000 局 → 训 V → 训 M → 定义 C → CMA-ES</td>
+<td>Sec.3.2</td>
+</tr>
+<tr>
+<td>V、M 不看 reward，只有 C 看</td>
+<td>Sec.3.1</td>
+</tr>
+<tr>
+<td>CarRacing 「解决」= 连续 100 局平均 ≥ 900</td>
+<td>Sec.3 脚注</td>
+</tr>
+<tr>
+<td>只给 z：632 ± 251；z + 隐层 788 ± 141；z 和 h：906 ± 21；DQN 343 ± 18；A3C 591 / 652；排行榜 838 ± 11</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>开车时 M 的预测头不用，C 只用 h；「击球手」比喻</td>
+<td>Sec.3.3</td>
+</tr>
+<tr>
+<td>Take Cover：活一步 +1，最长 2100 步；V 只训 1 epoch；V 连怪物数量都数不准</td>
+<td>Sec.4，Appendix A.1，Sec.4.4</td>
+</tr>
+<tr>
+<td>梦里不用 V 和游戏引擎，M 输出下一个 z 和死亡概率</td>
+<td>Sec.4.2，Appendix A.5</td>
+</tr>
+<tr>
+<td>梦里训好的 C 放回真实：100 局平均 1092 ± 556；排行榜 820 ± 58</td>
+<td>Table 2，τ = 1.15 那行</td>
+</tr>
+<tr>
+<td>τ 表：0.10 → 梦 2086 / 真实 193；1.00 → 1145 / 868；1.15 → 918 / 1092；1.30 → 732 / 753；随机策略 210 ± 108</td>
+<td>Table 2</td>
+</tr>
+<tr>
+<td>早期实验 C 找到「怪物不发火球」的对抗策略</td>
+<td>Sec.4.5，Fig.18</td>
+</tr>
+<tr>
+<td>第 5 节提出迭代流程（采集 → 训 M → 梦里训 C → 再采集），没做实验</td>
+<td>Sec.5</td>
+</tr>
+<tr>
+<td>1990 年 Schmidhuber 的 RNN 控制器 + RNN 世界模型</td>
+<td>Fig.20 / Fig.21（翻印 1990 年的图）</td>
+</tr>
+<tr>
+<td>作者自我定位：不是新方法，是 1990–2015 那一系列想法的简化演示</td>
+<td>Introduction</td>
+</tr>
+</tbody>
+</table>
+<h2 id="planethafner-等arxiv-1811045512018-11">PlaNet（Hafner 等，arXiv 1811.04551，2018-11）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RSSM：确定性 h（GRU 200 维）+ 随机 s（30 维高斯）；观测和 reward 从 (h, s) 解码</td>
+<td>Sec.3 式 (4)，Fig.2(c)</td>
+</tr>
+<tr>
+<td>先验 p(s|h) / 后验 q(s|h, o)，KL 把先验拉向后验</td>
+<td>Sec.3 式 (3)</td>
+</tr>
+<tr>
+<td>encoder、dynamics、reward 头联合训练</td>
+<td>Sec.3</td>
+</tr>
+<tr>
+<td>每步在 latent 里用 CEM：1000 条候选、往前 12 步、迭代 10 次，只执行第一步（MPC）</td>
+<td>Sec.5 / Appendix A（H = 12, I = 10, J = 1000, K = 100）</td>
+</tr>
+<tr>
+<td>6 个 DMC 任务，1,000 局 ≈ D4PG 100,000 局，平均约 200× 数据效率</td>
+<td>Table 1 及其说明</td>
+</tr>
+<tr>
+<td>纯 GRU 几乎不学（「没有随机成分 agent 就不学习」）；纯 SSM 学得慢方差大；随机性给规划加安全边际</td>
+<td>Sec.5 「Model designs」，Fig.4</td>
+</tr>
+<tr>
+<td>SSM 记不住多步信息的原因（方差学成零的解优化器找不到）</td>
+<td>Sec.3 「Deterministic path」</td>
+</tr>
+<tr>
+<td>第 10 页曲线：cheetah run，1,000 局时 GRU ≈ 30、SSM ≈ 400、RSSM ≈ 660</td>
+<td>Fig.4，估读</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dreamer-v1hafner-等arxiv-1912016032019-12">Dreamer v1（Hafner 等，arXiv 1912.01603，2019-12）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从 replay 的真实状态出发想象 H = 15 步；batch 50 × 50；每 100 次梯度更新采 1 局；5 局随机起步</td>
+<td>Algorithm 1，Appendix A</td>
+</tr>
+<tr>
+<td>critic 回归 λ-return；horizon 扫 3–40，H ≥ 10 后不敏感；「No value」强依赖 H</td>
+<td>Sec.3 式 (4)–(6)，Fig.4</td>
+</tr>
+<tr>
+<td>actor 的梯度沿可微动力学反传（主贡献）</td>
+<td>Sec.3 式 (7)</td>
+</tr>
+<tr>
+<td>20 个 DMC 视觉任务：Dreamer 823.39（5e6 步）、D4PG 786.32（1e8 步）、PlaNet 332.97</td>
+<td>Fig.6 / Appendix G</td>
+</tr>
+<tr>
+<td>赢得最多的是长程任务（Acrobot、Pendulum、Hopper Hop 等）</td>
+<td>Appendix G 表</td>
+</tr>
+<tr>
+<td>单张 V100：约 3 h / 1e6 步，PlaNet 11 h（稿里已删，备查）</td>
+<td>Sec.6 Implementation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dreamer-v2hafner-等arxiv-2010021932020-10">Dreamer v2（Hafner 等，arXiv 2010.02193，2020-10）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32 个 categorical × 32 类，展开 1024 维、恰好 32 个 1；straight-through 梯度</td>
+<td>Sec.3.2，Algorithm 1</td>
+</tr>
+<tr>
+<td>离散更好的假设之一：多模态跳变（换房间、物体消失）</td>
+<td>Sec.3.2</td>
+</tr>
+<tr>
+<td>KL balancing（α = 0.8）</td>
+<td>Algorithm 2</td>
+</tr>
+<tr>
+<td>Atari 55 游戏、200M 帧，四种汇总指标全部超过 Rainbow / IQN</td>
+<td>Table 1，Fig.1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dreamer-v3hafner-等arxiv-2301041042023-01nature-2025-版">Dreamer v3（Hafner 等，arXiv 2301.04104，2023-01；Nature 2025 版）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>symlog、twohot、free bits、回报归一化</td>
+<td>Sec.2 式 (6)–(11)</td>
+</tr>
+<tr>
+<td>8 个领域 150+ 任务，一套超参，超过各领域专用算法</td>
+<td>Fig.1 / Table 2</td>
+</tr>
+<tr>
+<td>Minecraft：不用人类数据从零挖到钻石</td>
+<td>Fig.5</td>
+</tr>
+<tr>
+<td>模型 12M → 400M 单调提升</td>
+<td>Fig.6c</td>
+</tr>
+<tr>
+<td>性能主要来自无监督重建损失，去掉 reward / value 梯度几乎不掉分</td>
+<td>Fig.6b</td>
+</tr>
+</tbody>
+</table>
+<h2 id="daydreamerwu-escontrela-hafner-goldberg-abbeelarxiv-2206141762022-06corl-2022">DayDreamer（Wu, Escontrela, Hafner, Goldberg, Abbeel，arXiv 2206.14176，2022-06，CoRL 2022）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三人共同一作；不引入新算法；基于 DreamerV2 官方实现；四个任务同一套超参</td>
+<td>Introduction 贡献一，Sec.3 Implementation</td>
+</tr>
+<tr>
+<td>不用仿真器、不用示教</td>
+<td>Abstract / Introduction</td>
+</tr>
+<tr>
+<td>learner / actor 两进程解耦，没有「训练频率」超参</td>
+<td>Sec.2，Fig.2</td>
+</tr>
+<tr>
+<td>每 20 秒同步一次 checkpoint</td>
+<td>代码：DayDreamer 开源代码的 <code>configs.yaml</code> 里机器人配置 <code>train.sync_every: 20</code>（论文没写）</td>
+</tr>
+<tr>
+<td>encoder 融合多模态成离散 z；decoder 只作训练信号；reward 头</td>
+<td>Sec.2 式 (1)，Fig.3 左</td>
+</tr>
+<tr>
+<td>想象 batch 16K（32 × 32 起点 × 15 步）；actor / critic 梯度不进世界模型</td>
+<td>Sec.2 Actor-Critic 段；Appendix 超参表（batch 32、length 32、H = 15；正文写 16）</td>
+</tr>
+<tr>
+<td>A1：12 个直驱电机、20 Hz、目标电机角 + PD；输入电机角、姿态、角速度；Butterworth 滤波</td>
+<td>Sec.3.1</td>
+</tr>
+<tr>
+<td>5 分钟翻身、20 分钟站起、约 1 小时腾跃步态；再推 10 分钟适应</td>
+<td>Sec.3.1，Fig.4 / Fig.8</td>
+</tr>
+<tr>
+<td>SAC 只学会翻身，训练中人帮它解开腿卡死；最大奖励 14；单次运行</td>
+<td>Fig.4 说明</td>
+</tr>
+<tr>
+<td>reward 五项级联，前一项 ≥ 0.7 后一项才计分</td>
+<td>Sec.3.1 式 (5)</td>
+</tr>
+<tr>
+<td>一小时 = 20 × 3600 = 72,000 步</td>
+<td>按 20 Hz 换算，我的算术</td>
+</tr>
+<tr>
+<td>UR5：2 Hz；抓住 +1、同箱松开 −1、放对箱 +10；8 h → 2.5 个/分钟；前 2 h 几乎没进展；Rainbow / PPO 抓起就丢回；人类 = 3 人 × 20 min 摇杆</td>
+<td>Sec.3.2，Fig.5</td>
+</tr>
+<tr>
+<td>XArm：0.5 Hz；软物体 + 绳子；深度图；10 h → 3.1 个/分钟 ≈ 人类；Rainbow 没学会</td>
+<td>Sec.3.3，Fig.6</td>
+</tr>
+<tr>
+<td>Sphero：2 Hz、俯视 RGB、稠密奖励（−距离）；2 h；与 DrQ-v2 相当</td>
+<td>Sec.3.4，Fig.7</td>
+</tr>
+<tr>
+<td>日出后性能跌到 0，继续训约 5 小时后恢复并超过</td>
+<td>Appendix Adaptation 节，Fig.A.1；「5 小时」估读</td>
+</tr>
+<tr>
+<td>局限：硬件磨损、单次运行、更难任务要结合仿真</td>
+<td>Discussion</td>
+</tr>
+<tr>
+<td>Z 轴只在持物时可动、到对箱上方自动松爪、绳子防卡角、场地边缘人搬回</td>
+<td>Sec.3.1–3.3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="口播里的判断不是论文原话标明是我的">口播里的判断（不是论文原话，标明是我的）</h2>
+<ul>
+<li>「τ 只是折中不是根本解，没有给模型增加真实世界的信息」——我的判断，依据是 Table 2 梦内 / 真实分数的此消彼长。</li>
+<li>「actor 去钻漏洞的那个动作本身就是在替模型采集它最缺的数据」——对 Algorithm 1 循环的解读，论文没有这么说。</li>
+<li>「为什么不用 MuJoCo」那一段的 sim-to-real 论述——综合 DayDreamer Related Work 和常识，不是论文数字。</li>
+<li>「优势只在稀疏奖励任务兑现」——从四个任务的 baseline 对比归纳（Sphero 打平，机械臂大胜），论文没有直接下这个结论。</li>
+</ul></main></body></html>

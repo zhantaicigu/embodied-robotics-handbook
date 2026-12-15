@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2509.07953</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="rac">RaC</h1>
+<p>RaC: Robot Learning for Long-Horizon Tasks by Scaling Recovery and Correction</p>
+<p>首发：2025/09/09；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2509.07953">arXiv</a> · <a href="https://arxiv.org/pdf/2509.07953">在线PDF</a> · <a href="https://arxiv.org/abs/2509.07953v1">原文（联网）</a></p>
+<h2 id="1-为什么读">1. 为什么读</h2>
+<p>糟糕状态直接救成功难以模仿</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>人常能从糟糕局面直接救成功，但这种高难纠正可能对初始策略难以模仿。RaC规定先恢复到熟悉的分布内状态，再完成当前子任务；一次纠正交回后结束该条采集，将预算留给下一次策略访问。这使数据显式包含恢复、重试与推进，而不是只有单次完美轨迹。其挂衬衫表1报告368M策略、5小时总数据、78.3%；与ALOHA Unleashed约89小时75%是不同系统的跨论文比较，不构成同硬件受控“快十倍”。<a href="https://arxiv.org/html/2509.07953v1">RaC §4、表1</a>。</p>
+<p>本地旧笔记称代码Coming Soon，现已过时：旧官网跳转<a href="https://rac.huzheyuan.io/">新官网</a>，当前有<a href="https://github.com/Leo428/RAC">官方代码</a>及T-RO 2026链接。本报告数值仍以arXiv v1为准，没有把新期刊页面可能修订的结果混进来。</p>
+<h2 id="3-训练和工程代价">3. 训练和工程代价</h2>
+<p>恢复到熟悉状态后重试子任务</p>
+<h2 id="4-结果与条件">4. 结果与条件</h2>
+<p>挂衣78.3%、5小时属于特定系统</p>
+<h2 id="5-不能外推什么">5. 不能外推什么</h2>
+<p>跨论文数据时长比较非同硬件因果结论</p>
+<h2 id="6-你的最小实验">6. 你的最小实验</h2>
+<p>把同一类失败分别用直接救回和恢复到熟悉状态后重试来收集，记录恢复/重试边界及演示时长。控制追加数据和训练预算，分别评测恢复成功、重试成功和整个任务成功，避免只统计被人救回的片段。这是本报告建议，不是已完成实验。</p>
+<h2 id="7-精读定位">7. 精读定位</h2>
+<p>对应下集讲解章节：5.3 RaC；具体原文节/表与链接见方法段。未运行代码或模型。</p></main></body></html>

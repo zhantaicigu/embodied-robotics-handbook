@@ -1,0 +1,175 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>02_后训练方法体系</title><link rel="stylesheet" href="../../../../../assets/site.css"></head><body><nav><a href="../../../../../index.html">具身机器人学习资料</a><a href="../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="02后训练方法体系sftdagger偏好优化与强化学习">02｜后训练方法体系：SFT、DAgger、偏好优化与强化学习</h1>
+<h2 id="1-先区分训练目标与参数更新方式">1. 先区分训练目标与参数更新方式</h2>
+<p>后训练方法回答“模型根据什么信号学习”；参数更新方式回答“哪些参数参与更新”。两者不是同一个维度。</p>
+<p>例如：</p>
+<ul>
+<li>SFT 可以更新整个模型，也可以冻结视觉骨干、只更新动作模块；</li>
+<li>LoRA 是参数高效更新方式，不是独立的行为学习目标；</li>
+<li>DAgger 是数据聚合策略，可以与监督学习结合；</li>
+<li>RL 是根据奖励优化策略，不等同于普通监督微调。</li>
+</ul>
+<h2 id="2-常见方法对比">2. 常见方法对比</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>主要监督信号</th>
+<th>适合解决的问题</th>
+<th>主要限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SFT / Behavior Cloning</td>
+<td>专家示教中的观测—动作对应关系</td>
+<td>建立目标任务的基础策略</td>
+<td>受示教覆盖和质量限制</td>
+</tr>
+<tr>
+<td>DAgger</td>
+<td>模型访问状态上的专家纠正动作</td>
+<td>缓解模型执行后进入训练集未覆盖状态的问题</td>
+<td>需要专家及时纠正和数据采集流程</td>
+</tr>
+<tr>
+<td>Preference Optimization</td>
+<td>两种或多种行为之间的偏好比较</td>
+<td>优化成功率、动作风格或任务偏好</td>
+<td>需要可靠偏好标注或偏好构造</td>
+</tr>
+<tr>
+<td>Offline RL</td>
+<td>固定数据中的奖励、价值或优势信息</td>
+<td>利用已有交互数据优化策略</td>
+<td>对数据覆盖、奖励和分布外动作敏感</td>
+</tr>
+<tr>
+<td>Online RL</td>
+<td>策略与环境交互得到的奖励</td>
+<td>优化任务成功率、效率等最终目标</td>
+<td>需要安全 rollout、环境和奖励设计</td>
+</tr>
+<tr>
+<td>模仿 + RL</td>
+<td>先用示教建立初始策略，再以奖励优化</td>
+<td>示教可用但仍有性能提升空间</td>
+<td>训练和评估链路更复杂</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-sft-与-behavior-cloning">2.1 SFT 与 Behavior Cloning</h3>
+<p>Behavior Cloning（BC）通常指从专家示教中学习策略：</p>
+<p>$$
+\pi_\theta(a_t\mid o_t,l,s_t)
+$$</p>
+<p>模型学习在给定观测、语言和状态时复现专家动作。SFT 是更宽泛的监督微调训练范式；在机器人 VLA 中，基于动作示教的 SFT 常以 BC 思路实现。</p>
+<p>LingBot-VLA 2.0 的动作训练使用 Flow Matching 相关目标，因此不应简单理解成逐帧普通 L1 动作回归。具体损失形式由代码和 <code>loss_type</code> 配置决定。</p>
+<h3 id="22-dagger">2.2 DAgger</h3>
+<pre><code class="language-text">当前策略执行
+     ↓
+记录模型访问到的状态
+     ↓
+专家提供正确动作或纠正
+     ↓
+将纠正样本加入训练数据
+     ↓
+重新训练或继续训练
+</code></pre>
+<p>DAgger 的价值在于补充模型实际会遇到、但原始专家示教中较少覆盖的状态。模型产生的错误动作不能直接当成正确监督标签。</p>
+<h3 id="23-偏好优化">2.3 偏好优化</h3>
+<p>偏好数据通常表达为：</p>
+<ul>
+<li>同一任务条件下，轨迹 A 优于轨迹 B；</li>
+<li>某动作更安全、更平滑或更接近目标；</li>
+<li>某种完成方式更符合任务要求。</li>
+</ul>
+<p>偏好优化需要明确比较对象、偏好标准和数据质量。不能把“成功/失败标签”未经设计就直接当作完整偏好数据。</p>
+<h3 id="24-强化学习">2.4 强化学习</h3>
+<p>RL 通过奖励或价值信号优化策略。机器人任务奖励可能包含：</p>
+<ul>
+<li>任务成功；</li>
+<li>目标物体状态；</li>
+<li>接触质量；</li>
+<li>动作平滑性；</li>
+<li>能耗或时间；</li>
+<li>碰撞、越限和安全违规惩罚。</li>
+</ul>
+<p>稀疏奖励容易导致探索困难；过度复杂的奖励又可能引入奖励投机。应先证明奖励与真实任务目标一致。</p>
+<h2 id="3-grpoppo-与-dpo-的位置">3. GRPO、PPO 与 DPO 的位置</h2>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>所属方向</th>
+<th>直观理解</th>
+<th>机器人使用时需要什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PPO</td>
+<td>On-policy RL</td>
+<td>使用策略与环境交互得到的优势信息更新策略</td>
+<td>可交互环境、奖励、rollout 和安全机制</td>
+</tr>
+<tr>
+<td>GRPO</td>
+<td>Group-based Policy Optimization</td>
+<td>对同一条件下的一组采样结果进行相对比较和更新</td>
+<td>多候选采样、可比较奖励、策略更新实现</td>
+</tr>
+<tr>
+<td>DPO</td>
+<td>Preference Optimization</td>
+<td>利用偏好对直接优化模型对偏好样本的相对倾向</td>
+<td>chosen/rejected 偏好对和匹配的模型目标</td>
+</tr>
+</tbody>
+</table>
+<p>这些算法不是可以直接互换的名称。尤其是 GRPO，不应因为语言模型领域常用，就默认它天然适合连续机器人动作或已集成到当前 LingBot-VLA 2.0 训练入口。</p>
+<p><strong>实现边界：</strong> 本教程核对的 LingBot-VLA 2.0 公开训练配置重点覆盖 LeRobot 下游数据、Flow Matching 训练目标、优化器和分布式训练参数；没有将 PPO、GRPO、DPO 描述为当前仓库可直接调用的标准训练流程。若开展这些研究，需要自行确认或实现 rollout、奖励、偏好数据和优化算法链路。</p>
+<h2 id="4-方法选择建议">4. 方法选择建议</h2>
+<table>
+<thead>
+<tr>
+<th>当前问题</th>
+<th>优先考虑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型还不会完成目标任务</td>
+<td>高质量示教 + SFT/BC</td>
+</tr>
+<tr>
+<td>模型在执行中进入陌生状态后失败</td>
+<td>DAgger / 定向纠正示教</td>
+</tr>
+<tr>
+<td>多种动作都能完成，但需要选择更安全或更高质量的行为</td>
+<td>Preference Optimization</td>
+</tr>
+<tr>
+<td>仿真环境可稳定交互，且成功奖励可信</td>
+<td>在 SFT 基础上研究 RL</td>
+</tr>
+<tr>
+<td>只有少量失败视频，没有正确纠正动作或奖励</td>
+<td>先做失败分析和补充标注，不急于 RL</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-推荐研究顺序">5. 推荐研究顺序</h2>
+<pre><code class="language-text">数据合同正确
+   ↓
+SFT / BC 建立可用策略
+   ↓
+离线和闭环评估
+   ↓
+分析主要失败模式
+   ↓
+DAgger 或定向补采
+   ↓
+策略稳定后，再研究偏好优化 / RL
+</code></pre>
+<p>不要在基础数据、动作映射和评估都未可靠时，直接叠加复杂强化学习算法。</p></main></body></html>

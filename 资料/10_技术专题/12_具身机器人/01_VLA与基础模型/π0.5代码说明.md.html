@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>π0.5代码说明</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="π05-代码说明">π0.5 代码说明</h1>
+<h2 id="官方实现边界">官方实现边界</h2>
+<p><code>openpi</code> 当前包含 π0.5 配置、JAX/PyTorch flow 模型路径、基础权重，以及 DROID/LIBERO 微调权重。官方 README 同时明确：仓库目前只支持 π0.5 的 <strong>flow-matching head</strong> 训练和推理，因此论文中完整的自回归高层子任务生成路径不能被视为已完整开源。</p>
+<h2 id="本地概念实现">本地概念实现</h2>
+<p><code>pi05_hybrid_demo.py</code> 用两个清晰接口表达论文推理过程：</p>
+<ol>
+<li><code>predict_subtask()</code>：高层 prompt/图像 → 文本子任务；</li>
+<li><code>sample_action_chunk()</code>：文本子任务/状态 → 连续动作块。</li>
+</ol>
+<pre><code class="language-powershell">python ".\代码示例\pi05_hybrid_demo.py"
+</code></pre>
+<p>阅读时先看 <code>predict_subtask()</code> 如何把宽泛目标变成文本，再看 <code>sample_action_chunk()</code> 如何以该文本为条件。尝试故意返回错误子任务，观察低层会“正确执行错误目标”；这就是层级系统的典型错误传播。</p>
+<h2 id="配套示例">配套示例</h2>
+<p>从本笔记所在的专题目录运行上面的命令。示例脚本见 <a href="%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B/pi05_hybrid_demo.py">pi05_hybrid_demo.py</a>。
+本文保留原研究包核验时的 π0.5 代码说明。</p></main></body></html>

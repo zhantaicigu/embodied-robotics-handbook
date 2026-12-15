@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>使用说明</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-21-期-vla-入门上-html-ppt-使用说明">第 21 期 VLA 入门（上）· HTML PPT 使用说明</h1>
+<p>打开方式：用 Chrome 直接打开 <code>deck.html</code>（双击即可，图片是本地文件，不需要联网）。</p>
+<p>按键：
+- <code>→</code> <code>空格</code> <code>↓</code> 下一页；<code>←</code> <code>↑</code> 上一页；<code>Home</code> <code>End</code> 首尾页
+- <strong>左上角</strong>：鼠标移过去会显示 <code>‹ 页码 ›  ☰</code>——左右箭头翻页，<code>☰</code> 展开全部页面列表点选跳转；<code>G</code> 键同样展开列表
+- <code>F</code> 全屏；<code>C</code> 显示或隐藏左下角页码；直接敲数字跳页（如 <code>1</code> <code>5</code> 跳到第 15 页）
+- 鼠标点击右侧 80% 区域下一页，左侧 20% 上一页
+- 地址栏 <code>deck.html#10</code> 直接打开第 10 页；<code>deck.html?nav=1</code> 打开时展开页面列表</p>
+<p>页码对应大纲：</p>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>大纲段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>封面</td>
+<td>RT-2 → OpenVLA → π0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0 基础</td>
+<td>VLA 任务定义：输入（相机 / 指令 / 本体状态）→ 输出动作向量，闭环</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0 基础</td>
+<td>机械臂名词：关节 / 夹爪 / 腕部相机 / 控制器 / Hz，UR5e 实物标注</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0 基础</td>
+<td>模型每一步的输入：三路相机画面、q_t 与 a_t 的 18 维构成、50 Hz</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0 基础</td>
+<td>数据格式：episode 时间轴、每帧字段、LeRobot 落盘结构</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1 RT-2 团队</td>
+<td>Google DeepMind 机器人组：SayCan → RT-1 → PaLM-E → RT-2 → OXE；四位后来创办 PI 的作者</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1 RT-2</td>
+<td>动作当文本 token 的范式；62% vs 32%；1–3 Hz；闭源</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2 OpenVLA 团队</td>
+<td>Stanford 等六家；三块积木 Prismatic VLMs / OXE / Octo；一作与资深作者</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2 OpenVLA</td>
+<td>开源 7B 同一范式；970k 条 / 64×A100 / 70.6% vs 50.6% / LoRA</td>
+</tr>
+<tr>
+<td>10</td>
+<td>3 限制</td>
+<td>自回归离散动作的四个限制 + OpenVLA 各 GPU 每秒动作数</td>
+</tr>
+<tr>
+<td>11</td>
+<td>4 π0 团队</td>
+<td>Physical Intelligence：成立、创始人、融资、π 系列时间线</td>
+</tr>
+<tr>
+<td>12</td>
+<td>4 π0 出发点</td>
+<td>三个瓶颈（规模 / 架构 / 配方）各对应一个做法 + 页码导航</td>
+</tr>
+<tr>
+<td>13</td>
+<td>4 π0 数据 ①</td>
+<td>Fig.4 数据规模与混合权重；9.03 亿步 / 1 万+ h / 7 构型 / 68 任务 / 9.1% 开源</td>
+</tr>
+<tr>
+<td>14</td>
+<td>4 π0 数据 ②</td>
+<td>遥操作采集 / 任务是大类 / n^0.43 配比 / 跨本体补零；Fig.5 七种构型 + 各构型维度表</td>
+</tr>
+<tr>
+<td>15</td>
+<td>4 π0 架构</td>
+<td>架构主图 Fig.3 + 两套权重的 token 分块</td>
+</tr>
+<tr>
+<td>16</td>
+<td>4 π0 配方</td>
+<td>预训练 vs 后训练对照表；三种用法（直接提示 / 微调 / π0-HL）；Fig.1</td>
+</tr>
+<tr>
+<td>17</td>
+<td>4 π0 特点 1</td>
+<td>动作分布多峰，L2 回归输出条件均值</td>
+</tr>
+<tr>
+<td>18</td>
+<td>4 π0 特点 2</td>
+<td>Flow matching 训练 / 推理公式，50×18 整块去噪，10 步</td>
+</tr>
+<tr>
+<td>19</td>
+<td>4 π0 特点 3</td>
+<td>三个块的 blockwise causal mask，两种注意力</td>
+</tr>
+<tr>
+<td>20</td>
+<td>4 π0 特点 4</td>
+<td>KV cache 与 Table I 时延（73 ms），0.5 s 重推理</td>
+</tr>
+<tr>
+<td>21</td>
+<td>4 π0 实验 ①</td>
+<td>Fig.7 直接提示 · Fig.9 语言跟随（-flat / -Human / -HL）</td>
+</tr>
+<tr>
+<td>22</td>
+<td>4 π0 实验 ②</td>
+<td>Fig.11 微调数据量 1/5/10 h 预训练 vs 从零 · Fig.13 复杂任务</td>
+</tr>
+<tr>
+<td>23</td>
+<td>5 收尾</td>
+<td>三站总结 + 下期预告 π0.5 → π0.6 → π0.7</td>
+</tr>
+</tbody>
+</table>
+<p>页脚的一行小字（每页底部的结论句）按 2026-09-08 的要求已整体隐藏，内容并进了口播稿。
+要恢复：删掉 <code>deck.html</code> 里 <code>.foot .cap{display:none}</code> 那一行（全部恢复），或只想恢复某一页时把那页 <code>&lt;div class="cap"&gt;</code> 加上 <code>style="display:block"</code>。</p>
+<p>素材来源（<code>media/</code>，清单见 <code>media/manifest.txt</code>）：
+- 全部图来自三篇论文的 LaTeX 源码 <code>source/figures/</code>（本地科研仓库 <code>科研/调研/robotic/related_work/</code>），PDF 图用 pdftoppm 渲染后裁白边；
+  相机画面和 UR5e 照片是从 π0 Fig.3 / Fig.5 上裁的
+- 第 17 页多峰示意图、第 18 页去噪进度条、第 19 页掩码表是自绘；第 6 / 8 / 11 页团队背景的时间线是自绘，融资数字来自媒体报道（The Robot Report、Bloomberg），不是论文数字
+- 数字出处：<code>../资料-π0精读问答.md</code>（π0 部分）和科研仓库里三篇的 <code>调研笔记.md</code>；Fig.7 / Fig.13 柱状图无数值标注，页面上没写具体数</p>
+<p>配色约定：蓝色 = VLM / 图文侧；橙色 = 动作 / action expert；绿色 = 本体状态 q_t。</p></main></body></html>

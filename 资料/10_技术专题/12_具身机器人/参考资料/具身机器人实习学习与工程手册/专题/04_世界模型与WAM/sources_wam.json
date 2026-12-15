@@ -1,0 +1,358 @@
+[
+  {
+    "id": "wam-gr1-paper-v2",
+    "title": "Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation · v2",
+    "url": "[本地路径已移除]",
+    "organization": "GR-1作者团队 / arXiv",
+    "source_type": "原始论文全文",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "人类视频预测预训练与机器人图像/动作联合微调",
+      "§3.2.2注意力掩码使动作不读取[OBS]未来查询",
+      "CALVIN第一任务成功率与平均任务链长分开"
+    ],
+    "coverage": "核读方法、mask、损失及实验/消融；作者实验结果，非本报告独立复现。采用v2而非以最新模型印象补写。"
+  },
+  {
+    "id": "wam-gr1-version",
+    "title": "GR-1 arXiv版本记录 · 2312.13139",
+    "url": "[本地路径已移除]",
+    "organization": "arXiv",
+    "source_type": "原始论文元数据",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "v1 2023-12-20、v2 2023-12-21",
+      "正式题名与作者身份"
+    ],
+    "coverage": "核身份与版本；摘要成功率须回全文区分第一任务与任务链。"
+  },
+  {
+    "id": "wam-gr1-code",
+    "title": "bytedance/GR-1 · 官方实现",
+    "url": "[本地路径已移除]",
+    "organization": "ByteDance / GR-1作者团队",
+    "source_type": "官方代码仓库",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "CALVIN评估入口",
+      "ABC、ABCD检查点链接及MAE依赖"
+    ],
+    "coverage": "核README与文件入口；未安装依赖、未运行模型、不把评估脚本当完整预训练独立复现。"
+  },
+  {
+    "id": "wam-vpp-paper-v2",
+    "title": "Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations · v2",
+    "url": "[本地路径已移除]",
+    "organization": "VPP作者团队 / arXiv",
+    "source_type": "原始论文全文",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "TVP两阶段训练与内部预测特征",
+      "Video Former聚合多视角/时空信息后扩散动作",
+      "一次视频前向而非完整多步RGB采样",
+      "附录C.2两步去噪对照与运行成本"
+    ],
+    "coverage": "核§4.1—4.2、实验及附录；训练数据来源不同，不能以条数视为同质动作标签。"
+  },
+  {
+    "id": "wam-vpp-version",
+    "title": "VPP arXiv版本记录 · 2412.14803",
+    "url": "[本地路径已移除]",
+    "organization": "arXiv",
+    "source_type": "原始论文元数据",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "v1 2024-12-19、v2 2025-05-04",
+      "ICML 2025 Spotlight标注"
+    ],
+    "coverage": "身份/版本；不与VPP2合并。"
+  },
+  {
+    "id": "wam-vpp-code",
+    "title": "roboterax/video-prediction-policy · 官方实现",
+    "url": "[本地路径已移除]",
+    "organization": "VPP作者团队",
+    "source_type": "官方代码仓库",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "TVP与动作策略训练/评估",
+      "模型下载及配置入口"
+    ],
+    "coverage": "核公开实现入口和README，未运行；不承诺所有原训练数据可直接重分发。"
+  },
+  {
+    "id": "wam-uwm-paper-v3",
+    "title": "Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets · v3",
+    "url": "[本地路径已移除]",
+    "organization": "UWM作者团队 / arXiv",
+    "source_type": "原始论文全文",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "独立视觉/动作扩散时间控制四种条件模式",
+      "策略模式仍保留高噪声视觉token",
+      "无动作视频联合学习",
+      "TableII自定义LIBERO OOD结果非标准排行榜"
+    ],
+    "coverage": "核§III方法、§IV实验、§VII限制及附录；FDM视觉展示不作为已验证规划器。"
+  },
+  {
+    "id": "wam-uwm-version",
+    "title": "UWM arXiv版本记录 · 2504.02792",
+    "url": "[本地路径已移除]",
+    "organization": "arXiv",
+    "source_type": "原始论文元数据",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "v1 2025-04-03、v3 2025-05-23",
+      "正式题名与作者"
+    ],
+    "coverage": "身份与版本；方法/数值依v3全文。"
+  },
+  {
+    "id": "wam-uwm-code",
+    "title": "WEIRDLabUW/unified-world-model · 官方实现",
+    "url": "[本地路径已移除]",
+    "organization": "WEIRD Lab / UWM作者团队",
+    "source_type": "官方代码仓库",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "预训练、cotrain、微调脚本",
+      "DROID与LIBERO90权重入口"
+    ],
+    "coverage": "核README和脚本列表；未下载检查点运行。"
+  },
+  {
+    "id": "wam-dreamzero-paper-v1",
+    "title": "World Action Models are Zero-shot Policies · DreamZero v1",
+    "url": "[本地路径已移除]",
+    "organization": "DreamZero作者团队 / arXiv",
+    "source_type": "原始论文全文",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "14B视频/动作联合flow与真实观察KV回写",
+      "Table1系统优化累计150ms配置",
+      "Table3原四步/直接一步/Flash一步性能差异",
+      "未见任务进度、成功率及跨本体适配协议不同"
+    ],
+    "coverage": "核§3—5及附录C/D；150ms与当前开源推理配置分开；不把zero-shot泛化成任意本体无数据。"
+  },
+  {
+    "id": "wam-dreamzero-version",
+    "title": "DreamZero arXiv版本记录 · 2602.15922",
+    "url": "[本地路径已移除]",
+    "organization": "arXiv",
+    "source_type": "原始论文元数据",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "2026-02-17提交v1，本轮版本页仅列v1",
+      "正式题名不是含DreamZero前缀的另一论文"
+    ],
+    "coverage": "版本与身份核查；不虚设v2。"
+  },
+  {
+    "id": "wam-dreamzero-code",
+    "title": "dreamzero0/dreamzero · 官方实现",
+    "url": "[本地路径已移除]",
+    "organization": "DreamZero作者团队",
+    "source_type": "官方代码仓库",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "当前已有训练、后训练、DROID预处理和检查点入口",
+      "README推理约0.6s GB200、3s H100不同于论文Flash150ms",
+      "部分评估仍标coming soon"
+    ],
+    "coverage": "核README News、Inference、Training/Post-training与预处理说明；未下载权重或测速。sanity check不作为完整训练复现。"
+  },
+  {
+    "id": "wam-lingbotva-paper-v2",
+    "title": "Causal World Modeling for Robot Control · LingBot-VA v2",
+    "url": "[本地路径已移除]",
+    "organization": "Robbyant / LingBot-VA作者团队 / arXiv",
+    "source_type": "原始论文全文",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "MoT视频/动作双流、交错时间结构与噪声历史增强",
+      "FDM-grounded async用真实观察及执行中动作对齐起点",
+      "Table3长时序同步93.2、grounded85.6、naive32.9"
+    ],
+    "coverage": "核§3.2—3.4、Algorithm2、Table3与采样配置；分组与总体不混读，反馈缓解不等于理论消除全部偏差。"
+  },
+  {
+    "id": "wam-lingbotva-version",
+    "title": "LingBot-VA arXiv版本记录 · 2601.21998",
+    "url": "[本地路径已移除]",
+    "organization": "arXiv",
+    "source_type": "原始论文元数据",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "v1 2026-01-29、v2 2026-03-22",
+      "原始Code链接指向官方仓"
+    ],
+    "coverage": "版本/入口身份，不把摘要的公开承诺当所有后续版本权重都已发布。"
+  },
+  {
+    "id": "wam-lingbotva-code",
+    "title": "Robbyant/lingbot-va · 官方实现",
+    "url": "[本地路径已移除]",
+    "organization": "Robbyant",
+    "source_type": "官方代码仓库",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "VA1.0代码、后训练及RoboTwin/LIBERO-LONG入口",
+      "仓库收VA2论文不等于VA2代码与权重已明确列出"
+    ],
+    "coverage": "核README News、Models与训练/评估入口，有限范围负面检索；不运行代码、不与LingBot-VLA混同。"
+  },
+  {
+    "id": "wam-lingbotva-models",
+    "title": "Robbyant · LingBot-VA官方模型集合",
+    "url": "[本地路径已移除]",
+    "organization": "Robbyant / Hugging Face",
+    "source_type": "官方模型发布入口",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "VA1.0 base与适配检查点公开入口",
+      "所查集合未明确列VA2对应完整权重"
+    ],
+    "coverage": "只核模型清单，不下载权重；未发现是入口覆盖结论，不是全网不存在证明。"
+  },
+  {
+    "id": "wam-lingbotva2-paper-v2",
+    "title": "Native Video-Action Pretraining for Generalizable Robot Control · LingBot-VA 2.0 v2",
+    "url": "[本地路径已移除]",
+    "organization": "Robbyant / LingBot-VA 2.0作者团队 / arXiv",
+    "source_type": "原始论文全文",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "语义视觉动作tokenizer、Perception Encoder监督与latent action",
+      "原生因果视频DiT、稀疏MoE与训练辅助MCP",
+      "低频planner、异步Foresight Reasoning及真实反馈",
+      "Table3 Async Hz=(1000/t_chunk)×K、K=32"
+    ],
+    "coverage": "核§2.2—2.4、§4.1—4.4与Table3；15.3B总参数/2.5B激活参数和225动作点Hz分开，不泛化为225次新图推理。"
+  },
+  {
+    "id": "wam-lingbotva2-version",
+    "title": "LingBot-VA 2.0 arXiv版本记录 · 2607.08639",
+    "url": "[本地路径已移除]",
+    "organization": "arXiv",
+    "source_type": "原始论文元数据",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "v1 2026-07-09、v2 2026-07-16",
+      "Native Video-Action Pretraining正式题名与VA2身份"
+    ],
+    "coverage": "身份/版本核查，原论文非LingBot-VLA 2.0。"
+  },
+  {
+    "id": "wam-lingbotva2-project",
+    "title": "LingBot-VA 2.0 · 官方项目页",
+    "url": "[本地路径已移除]",
+    "organization": "Robbyant",
+    "source_type": "官方项目页",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "VA2官方论文与功能演示入口",
+      "所查页面主要列Tech Report，未找到明确完整训练代码/权重链接"
+    ],
+    "coverage": "核页面可读链接/说明；演示30/60/150Hz不同于Table3动作点吞吐。不下载媒体、不把演示当独立验证。"
+  },
+  {
+    "id": "wam-fastwam-paper-v2",
+    "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination? · v2",
+    "url": "[本地路径已移除]",
+    "organization": "Fast-WAM作者团队 / arXiv",
+    "source_type": "原始论文全文",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "Fast/Joint/IDM与无视频目标的受控比较",
+      "动作不读未来mask使部署可删未来token",
+      "Table1/2成绩与单GPU190/580/810ms设置",
+      "无大规模embodied预训练、主要单chunk控制的适用范围"
+    ],
+    "coverage": "核§3方法、§4受控实验与延迟；不将重实现等同完整DreamZero/LingBot复现，也不以有限真机柱状图估计值冒充精确统计。"
+  },
+  {
+    "id": "wam-fastwam-version",
+    "title": "Fast-WAM arXiv版本记录 · 2603.16666",
+    "url": "[本地路径已移除]",
+    "organization": "arXiv",
+    "source_type": "原始论文元数据",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "v1 2026-03-17、v2 2026-03-23",
+      "原始题名与作者/项目入口"
+    ],
+    "coverage": "身份/版本核查，后续仓结果另列。"
+  },
+  {
+    "id": "wam-fastwam-code",
+    "title": "yuantianyuan01/FastWAM · 官方实现与Optional IDM更新",
+    "url": "[本地路径已移除]",
+    "organization": "Fast-WAM作者团队",
+    "source_type": "官方代码仓库及后续实验自报",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "训练/评估与官方权重入口已公开",
+      "Optional IDM同checkpoint两推理模式",
+      "LIBERO40任务×50episodes后续结果98.55与97.75",
+      "动作sigma_shift与统计JSON需配套"
+    ],
+    "coverage": "核当前README；后续作者仓数据不倒填原v2 Table2，也不视为第三方复现或统计显著性证明。"
+  },
+  {
+    "id": "wam-fastwam-models",
+    "title": "yuanty/fastwam · 官方检查点",
+    "url": "[本地路径已移除]",
+    "organization": "Fast-WAM作者团队 / Hugging Face",
+    "source_type": "官方模型发布入口",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "公开Fast-WAM模型文件入口",
+      "与代码推理选项配套"
+    ],
+    "coverage": "核文件清单/模型卡，不下载权重或测可运行性。"
+  },
+  {
+    "id": "wam-g07-paper-v2",
+    "title": "G0.7: Scaling Up a Fast World Action Model with Long Context · v2",
+    "url": "[本地路径已移除]",
+    "organization": "Galaxea / G0.7作者团队 / arXiv",
+    "source_type": "原始论文全文",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "五分钟上下文、真实视觉滑动KV与同权重随机双模式mask",
+      "人类手部显式运动对齐与多源预训练",
+      "BF16 Fast156/IDM457ms与FP8 Fast60ms口径不同",
+      "zero-shot48/54、ICL96.7/93.3、post-training进度86.9分协议"
+    ],
+    "coverage": "核§2—4及数据/速度条件；作者自报而非独立复现。ICL专门适配不冒充零样本；完整训练算力未披露时不推测。"
+  },
+  {
+    "id": "wam-g07-version",
+    "title": "G0.7 arXiv版本记录 · 2611.31822",
+    "url": "[本地路径已移除]",
+    "organization": "arXiv",
+    "source_type": "原始论文元数据",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "确认原始ID2611.31822",
+      "v1 2026-11-24、v2 2026-11-25",
+      "正式题名与官方Galaxea项目链接"
+    ],
+    "coverage": "解决二手页面ID冲突，以原始版本页身份为准。"
+  },
+  {
+    "id": "wam-g07-project",
+    "title": "G0.7 · Galaxea官方模型页",
+    "url": "[本地路径已移除]",
+    "organization": "Galaxea AI",
+    "source_type": "官方项目页/作者宣传说明",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "G0.7官方项目身份与演示入口",
+      "未在本轮所查入口找到完整可运行代码/权重"
+    ],
+    "coverage": "从原论文链接确认官方身份，并核搜索可读页面；直接页面部分读取受限，关键机制/数值依论文。不下载演示、不作为第三方验证。"
+  }
+]

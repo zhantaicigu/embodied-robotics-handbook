@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPT-6的开始</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><p>强化了空间理解，工具调用，写代码，结果查看与反馈
+大模型输出的是文字 </p>
+<p>openal GPT-6  直接接上真机 9.6日</p>
+<p>使用大模型思考，使用action 进行控制机器人
+1.直接控制（强烈依赖与大模型，但是大模型此部分能力还很弱）
+<img alt="Pasted image 20261208012141" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208012141.png"/>
+<img alt="Pasted image 20261208012305" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208012305.png"/>
+SOLVE 直接使用输出多个点（多个步 8个）
+show harness 
+<img alt="Pasted image 20261208013057" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208013057.png"/></p>
+<p>与上面很像的模型是ZAP的：在仿真中训练具体的动作（复杂动作，去进行拼接），并在千问27B（开源）
+<img alt="Pasted image 20261208013407" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208013407.png"/></p>
+<p>PEAR  使用千问27，通过GRPO的方式进行强化学习训练</p>
+<p>AURIGA 证明了原始大模型的想法是正确的，但是action能力拉低了最终的成功率
+<img alt="Pasted image 20261208013907" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208013907.png"/></p>
+<p>2.调用技能（）
+不需要自己算坐标或者处理图片（使用vla作为技能或者编写脚本）
+<img alt="Pasted image 20261208014009" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208014009.png"/>
+Harness VLA  大模型大脑 pai0.5 skill（2026-7）
+<img alt="Pasted image 20261208014622" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208014622.png"/></p>
+<p>ForceHarness 设计了几种力的表达方式</p>
+<p><img alt="Pasted image 20261208014816" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208014816.png"/></p>
+<p>银河通用Hybrid 将大模型作为上层大脑+vla  （做长时序任务）（大模型作为上层+审计）</p>
+<p><img alt="Pasted image 20261208015042" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208015042.png"/>
+<img alt="Pasted image 20261208015147" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208015147.png"/></p>
+<p>3写程序</p>
+<p><img alt="Pasted image 20261208015315" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208015315.png"/></p>
+<p>OPenRUA
+<img alt="Pasted image 20261208015623" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208015623.png"/></p>
+<p>COAP 提前写好代码 冻结文件，（因为大模型每次写的代码都有所不同）
+<img alt="Pasted image 20261208015900" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208015900.png"/>
+<img alt="Pasted image 20261208020104" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208020104.png"/></p>
+<p><img alt="Pasted image 20261208020150" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208020150.png"/></p>
+<p><img alt="Pasted image 20261208020321" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208020321.png"/></p>
+<p><img alt="Pasted image 20261208020605" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261208020605.png"/></p>
+<h2 id="相关入口">相关入口</h2>
+<p><a href="../00_%E5%85%B7%E8%BA%AB%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%9C%B0%E5%9B%BE.md.html">具身机器人地图</a> · <a href="RUA%E6%8A%80%E8%83%BD%E7%BC%96%E6%8E%92%E4%B8%8E%E5%A4%B1%E8%B4%A5%E6%81%A2%E5%A4%8D.md.html">RUA 技能编排与失败恢复</a>。</p></main></body></html>

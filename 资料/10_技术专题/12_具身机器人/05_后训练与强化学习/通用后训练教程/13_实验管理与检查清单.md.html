@@ -1,0 +1,294 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>13_实验管理与检查清单</title><link rel="stylesheet" href="../../../../../assets/site.css"></head><body><nav><a href="../../../../../index.html">具身机器人学习资料</a><a href="../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="13实验管理与检查清单">13｜实验管理与检查清单</h1>
+<h2 id="a-实验元信息">A. 实验元信息</h2>
+<pre><code class="language-yaml">experiment_id: &lt;unique_id&gt;
+experiment_name: &lt;name&gt;
+date: &lt;YYYY-MM-DD&gt;
+purpose: &lt;one primary research question&gt;
+
+repository: &lt;repo&gt;
+code_commit: &lt;commit&gt;
+environment_lock: &lt;path_or_hash&gt;
+
+base_checkpoint: &lt;path_or_id&gt;
+checkpoint_type: &lt;base_or_downstream&gt;
+dataset_release: &lt;version&gt;
+train_manifest: &lt;path&gt;
+validation_manifest: &lt;path&gt;
+test_manifest: &lt;path&gt;
+
+robot_config_version: &lt;version&gt;
+camera_config_version: &lt;version&gt;
+normalization_stats: &lt;path_and_hash&gt;
+
+training_config: &lt;path&gt;
+random_seed: &lt;seed&gt;
+</code></pre>
+<h2 id="b-数据合同">B. 数据合同</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task / Language</td>
+<td></td>
+</tr>
+<tr>
+<td>Observation Features</td>
+<td></td>
+</tr>
+<tr>
+<td>State Features</td>
+<td></td>
+</tr>
+<tr>
+<td>Action Features</td>
+<td></td>
+</tr>
+<tr>
+<td>维度与顺序</td>
+<td></td>
+</tr>
+<tr>
+<td>单位与坐标系</td>
+<td></td>
+</tr>
+<tr>
+<td>Absolute / Relative</td>
+<td></td>
+</tr>
+<tr>
+<td>Action Frequency</td>
+<td></td>
+</tr>
+<tr>
+<td>Chunk Horizon</td>
+<td></td>
+</tr>
+<tr>
+<td>Camera Keys</td>
+<td></td>
+</tr>
+<tr>
+<td>图像分辨率</td>
+<td></td>
+</tr>
+<tr>
+<td>时间戳来源</td>
+<td></td>
+</tr>
+<tr>
+<td>Robot Config</td>
+<td></td>
+</tr>
+<tr>
+<td>Calibration Version</td>
+<td></td>
+</tr>
+<tr>
+<td>Padding / Mask</td>
+<td></td>
+</tr>
+<tr>
+<td>UNKNOWN 项</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="c-数据质量">C. 数据质量</h2>
+<ul>
+<li>[ ] Episode manifest 已生成</li>
+<li>[ ] Train/Val/Test 已按 Episode 或场景划分</li>
+<li>[ ] 没有相邻帧泄漏</li>
+<li>[ ] 视频可解码</li>
+<li>[ ] 图像与状态/动作时间戳已核验</li>
+<li>[ ] State/Action 维度与顺序正确</li>
+<li>[ ] 动作语义明确</li>
+<li>[ ] 成功/失败标签有定义</li>
+<li>[ ] 重复数据已检查</li>
+<li>[ ] License 和来源已记录</li>
+<li>[ ] 数据哈希已保存</li>
+</ul>
+<h2 id="d-训练配置">D. 训练配置</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>微调方式</td>
+<td></td>
+</tr>
+<tr>
+<td>冻结模块</td>
+<td></td>
+</tr>
+<tr>
+<td>LoRA/PEFT（如适用）</td>
+<td></td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td></td>
+</tr>
+<tr>
+<td>Learning Rate</td>
+<td></td>
+</tr>
+<tr>
+<td>Scheduler</td>
+<td></td>
+</tr>
+<tr>
+<td>Micro Batch</td>
+<td></td>
+</tr>
+<tr>
+<td>Global Batch</td>
+<td></td>
+</tr>
+<tr>
+<td>Gradient Accumulation</td>
+<td></td>
+</tr>
+<tr>
+<td>Loss Type</td>
+<td></td>
+</tr>
+<tr>
+<td>Normalization</td>
+<td></td>
+</tr>
+<tr>
+<td>Action Chunk</td>
+<td></td>
+</tr>
+<tr>
+<td>Precision</td>
+<td></td>
+</tr>
+<tr>
+<td>Gradient Checkpointing</td>
+<td></td>
+</tr>
+<tr>
+<td>Max Steps / Epochs</td>
+<td></td>
+</tr>
+<tr>
+<td>Save Interval</td>
+<td></td>
+</tr>
+<tr>
+<td>Early Stop Rule</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="e-smoke-test">E. Smoke Test</h2>
+<ul>
+<li>[ ] 数据读取成功</li>
+<li>[ ] 模型加载成功</li>
+<li>[ ] 输入输出 Shape 正确</li>
+<li>[ ] Loss 有限</li>
+<li>[ ] 梯度存在且有限</li>
+<li>[ ] 目标参数发生更新</li>
+<li>[ ] 冻结参数没有意外更新</li>
+<li>[ ] Optimizer / Scheduler 正常</li>
+<li>[ ] Checkpoint 保存成功</li>
+<li>[ ] Checkpoint 加载成功</li>
+<li>[ ] 断点恢复行为符合预期</li>
+<li>[ ] 显存和耗时已记录</li>
+</ul>
+<h2 id="f-评估结果">F. 评估结果</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">Base</th>
+<th style="text-align: right;">Fine-tuned</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train Loss</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Validation Loss</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Offline Action Metric</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Simulation Success Rate</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Real-world Success Rate</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Collision / Safety Events</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Completion Time</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>Generalization Score</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="g-最终结论">G. 最终结论</h2>
+<pre><code class="language-text">本实验要回答的问题：
+已验证：
+未验证：
+数据限制：
+训练限制：
+离线结果：
+仿真结果：
+真机结果：
+泛化结果：
+主要失败：
+安全风险：
+观察到的收益：
+观察到的退化：
+下一轮唯一主要变量：
+</code></pre>
+<h2 id="h-实验管理原则">H. 实验管理原则</h2>
+<ul>
+<li>不覆盖历史实验；</li>
+<li>每个 Checkpoint 绑定数据版本和配置；</li>
+<li>记录完整训练恢复状态；</li>
+<li>评估集固定并保留；</li>
+<li>所有失败结果都保留，不只保存成功视频；</li>
+<li>结论必须说明适用范围和未验证项。</li>
+</ul></main></body></html>

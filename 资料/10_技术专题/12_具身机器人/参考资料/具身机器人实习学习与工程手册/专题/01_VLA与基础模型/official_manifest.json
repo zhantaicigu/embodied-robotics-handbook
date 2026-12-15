@@ -1,0 +1,101 @@
+[
+  {
+    "id": "groot2",
+    "title": "GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation",
+    "authors": [
+      "NVIDIA"
+    ],
+    "first_date": "2026-11",
+    "landing_url": "[本地路径已移除]",
+    "pdf_url": "[本地路径已移除]",
+    "kind": "technical_report",
+    "retrieved_at_utc": "2026-12-10T08:21:48.064739+00:00",
+    "pages": 135,
+    "status": "downloaded",
+    "file": "https://research.nvidia.com/labs/gear/gr00t-2/",
+    "bytes": 23457173,
+    "sha256": "a7316845d53aa61db023de15ca4f4fad422ed071f256d9fa7e8801aa7376dd50",
+    "原资料包路径": "papers/groot2.pdf"
+  },
+  {
+    "id": "pi06-model-card",
+    "title": "π0.6 Model Card",
+    "authors": [
+      "Physical Intelligence"
+    ],
+    "first_date": "2025-11-17",
+    "landing_url": "[本地路径已移除]",
+    "pdf_url": "[本地路径已移除]",
+    "kind": "model_card",
+    "retrieved_at_utc": "2026-12-10T08:27:11.211205+00:00",
+    "status": "downloaded",
+    "file": "https://www.pi.website/blog/pistar06",
+    "pages": 4,
+    "bytes": 1219570,
+    "sha256": "39b67dafdd0e96576f7cb68bd6208bb92965f4b1c1bcf31c17f6121866a43ce5",
+    "原资料包路径": "papers/pi06-model-card.pdf"
+  },
+  {
+    "id": "groot-n15",
+    "title": "GR00T N1.5",
+    "authors": [
+      "NVIDIA"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "kind": "official_web"
+  },
+  {
+    "id": "groot-n16",
+    "title": "GR00T N1.6",
+    "authors": [
+      "NVIDIA"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "kind": "official_web"
+  },
+  {
+    "id": "groot-n17",
+    "title": "GR00T N1.7",
+    "authors": [
+      "NVIDIA"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "kind": "official_web"
+  },
+  {
+    "id": "spirit-v18",
+    "title": "Spirit v1.8",
+    "authors": [
+      "Spirit AI"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "kind": "official_web"
+  },
+  {
+    "id": "gemini-r2",
+    "title": "Gemini Robotics 2",
+    "authors": [
+      "Google DeepMind"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "kind": "official_web"
+  },
+  {
+    "id": "gemini-r25",
+    "title": "Gemini Robotics 2.5",
+    "authors": [
+      "Google DeepMind"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "kind": "official_web"
+  },
+  {
+    "id": "pi-api",
+    "title": "Frontier Models for Every Robot: Announcing our API beta",
+    "authors": [
+      "Physical Intelligence"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "kind": "official_web"
+  }
+]

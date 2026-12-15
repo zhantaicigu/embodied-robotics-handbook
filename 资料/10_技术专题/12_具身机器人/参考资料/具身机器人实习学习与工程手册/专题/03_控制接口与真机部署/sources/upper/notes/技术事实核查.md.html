@@ -1,0 +1,3003 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>技术事实核查</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-50-期上集-v2-部署时就能改的-trick-技术事实核查">第 50 期上集 v2 · 部署时就能改的 trick · 技术事实核查</h1>
+<blockquote>
+<p>deck 和视频里每个数字的出处。「已核」= 读过原文 / 原页面 / 源码；「推算」= 按原文定义自己算的；「判断」= 归纳；「估读」= 从图上读的数。</p>
+</blockquote>
+<h2 id="第-1-页-封面">第 1 页 封面</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19 招，不重训、最多微调一下</td>
+<td>本集页码表：TRICK 01–19</td>
+<td>判断。训练时 RTC、VLASH 要微调；其余是部署参数或推理工程，不改权重</td>
+</tr>
+<tr>
+<td>底部图条</td>
+<td><code>op_candle_still</code>（PI 博客 sbs_candle 抽帧）+ 各段交的 <code>*_still.jpg</code></td>
+<td>各段素材来源见各自核查</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-2-页-钩子同一个模型只改跑法">第 2 页 钩子：同一个模型，只改跑法</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>视频：左 RTC、右同步，同一个 π0.5，划火柴点蜡烛</td>
+<td>PI 博客 https://www.pi.website/research/real_time_chunking ，<code>https://website.pi-asset.com/real_time_chunking/sbs_candle.mp4</code>（1280×480、60 fps、21.5 s）</td>
+<td>已核（v1 核过）。画面烧录字幕：左「real-time, 1x speed」、右「synchronous, 1x speed」→ 1 倍速</td>
+</tr>
+<tr>
+<td>「到二十一秒，左边早就点着了，右边还没点上」</td>
+<td>抽帧：第 15 s 左边火柴已点燃蜡烛，第 18、21 s 左边蜡烛亮着、右边没点</td>
+<td>看图（判断）；博客挑的一段并排片，不代表平均差距</td>
+</tr>
+<tr>
+<td>「每隔半秒左右就顿一下」</td>
+<td>RTC 论文 arXiv 2506.07339v2 §5.2：同步基线「executes s = 25 actions and then pauses」；Δt = 20 ms</td>
+<td>推算：25 × 20 ms = 0.5 s</td>
+</tr>
+<tr>
+<td>同一段动作快 20%</td>
+<td>RTC 论文图 1 图注「RTC performs the same robot motion 20% faster than synchronous inference」</td>
+<td>已核（自报，单局）</td>
+</tr>
+<tr>
+<td>人为加推理延迟，超过 300 毫秒也能点着</td>
+<td>RTC 论文图 1 图注「even in the presence of inference delays in excess of 300 milliseconds」；博客同</td>
+<td>已核（自报）</td>
+</tr>
+<tr>
+<td>产线插装：同一份权重只改部署参数，53% → 93%</td>
+<td>Dream Machines 博客《Empirical results fine-tuning π0.5 on a real manufacturing task》（2026-09，https://dream-machines.eu/blog/pi05-fine-tuning ）Fig. 22：同步（不开 RTC）53%（21/40）；R50-B20 93%（74/80）</td>
+<td>已核（2026-11-19 WebFetch 原页面 + 我的调研笔记）。每组约 40–80 次，95% 置信区间约 ±15 个点；部署代码没开源</td>
+</tr>
+<tr>
+<td>双臂、给一家德国制造商的产线做</td>
+<td>同上：TRLC-DK1 双臂，任务来自一家德国制造商的产线（交接后插装）</td>
+<td>已核（我的调研笔记）。博客没写 Dream Machines 自己在哪，视频里里不说「德国公司」（R2 提醒）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-3-页-一个动作从模型到电机这一集的-19-招落在哪">第 3 页 一个动作从模型到电机，这一集的 19 招落在哪</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19 招的分段和编号</td>
+<td>本集页码表；内容见 我的 trick 清单（没公开） 第 3–6 节</td>
+<td>结构页，无数字</td>
+</tr>
+<tr>
+<td>「机器人每二十毫秒就要做一个动作」</td>
+<td>50 Hz 控制（π0 附录 A-D：50 Hz 机器人；RTC 论文 Δt = 20 ms）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「想一次要上百毫秒」</td>
+<td>RTC 论文 Table 2：π0.5 整条链路 108 / 139 ms</td>
+<td>已核（v1）</td>
+</tr>
+<tr>
+<td>下集内容：相对动作、分位数归一化、少喂本体状态、腕部广角相机、延迟匹配、去静止帧、DAgger</td>
+<td>我的调研笔记（没公开）、我的调研笔记</td>
+<td>下集再核细节</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-4-页-前提一次想好一段执行一半再想">第 4 页 前提：一次想好一段，执行一半再想</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACT：斯坦福，RSS 2023</td>
+<td>ACT arXiv 2304.13705（2023-04-23）；我的调研笔记 §2.1</td>
+<td>已核（v1）</td>
+</tr>
+<tr>
+<td>同期 Diffusion Policy 也一次出一段</td>
+<td>DP arXiv 2303.04137（2023-03-07），RSS 2023</td>
+<td>已核；DP 比 ACT 早 7 周，「action chunking」这个名字是 ACT 起的（我的调研笔记 §2）</td>
+</tr>
+<tr>
+<td>ACT 段长 1 → 100，成功率 1% → 44%</td>
+<td>ACT 论文 Fig. 6(a)（关掉时间集成，k=1 → 100）</td>
+<td>已核（v1，我的调研笔记 §3.6）</td>
+</tr>
+<tr>
+<td>现在的标配：预测约 1 秒，执行一半左右</td>
+<td>π0 附录 A-D（H=50，50 Hz 机器人执行 25 步）；KIT《What Makes a VLA Reactive?》arXiv 2611.15491：预测约 1 秒最好</td>
+<td>已核（我的调研笔记 4.17）</td>
+</tr>
+<tr>
+<td>GR00T N1.7 一段 40 步</td>
+<td>Isaac-GR00T README L120–123（「action_horizon 从 16 扩到 40」）</td>
+<td>已核（我的调研笔记 §5）</td>
+</tr>
+<tr>
+<td>块内开环：执行这一段时不看新画面</td>
+<td>定义（我的调研笔记 §1）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>图里的 50 / 25 步、0.5 秒</td>
+<td>按 π0 50 Hz 的设置画的示意</td>
+<td>示意</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h1 id="第-50-期-v2-上集-01-实时执行-a第-512-页-事实核查">第 50 期 v2 上集 · 01 实时执行 A（第 5–12 页）· 事实核查</h1>
+<blockquote>
+<p>2026-11-19。标记：<strong>已核</strong>（对过原文 / 代码）、<strong>推算</strong>（由已核的数算出来）、<strong>判断</strong>（我的归纳）、<strong>估读</strong>（读图）、<strong>示意</strong>（编的或玩具模型）。</p>
+</blockquote>
+<hr/>
+<h2 id="第-5-页-引导实时执行">第 5 页 引导：实时执行</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>想一次一百多毫秒，机器人只能停着等</td>
+<td>RTC Table 2：π0.5 + RTC 整条链路 108.76 ms（固定双臂）/ 138.98 ms（移动）；同步执行做完一段停下推理（Sec. 4.2 Baselines）</td>
+<td>已核（见 v1 核查第 23、24 页）。视频里只说「一百多毫秒」</td>
+</tr>
+<tr>
+<td>对应地图上队列和接段这一块</td>
+<td>第 3 页地图（相机 → 推理 → 动作队列 → 控制器）</td>
+<td>判断</td>
+</tr>
+<tr>
+<td>这一段的顺序：异步 → RTC → 训练时 RTC → 治另外几种毛病的新招 → RTC 怎么调 → 怎么选</td>
+<td>本集页码表</td>
+<td>结构，无数字</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-6-页-异步推理是什么">第 6 页 异步推理：是什么</h2>
+<blockquote>
+<p>2026-11-20：右栏的「出处 · 治什么 · 思想」卡换成辅助卡（看左边 / 小图或对比 / 名词）。卡里的数都来自本页下面各行；出处不再上页面，只留在这里。右栏「同步和异步差在哪」三条色带是示意。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处：SmolVLA，Hugging Face，arXiv 2025-06，异步推理在第 3.3 节</td>
+<td>arXiv 2506.01844（2025-06-02）；paper.txt L300「3.3 Asynchronous inference」、Algorithm 1（L330–345）</td>
+<td>已核。会议未核，只写 arXiv</td>
+</tr>
+<tr>
+<td>视频：PI 官方 · 同步执行 · 1 倍速（收碗进水槽）</td>
+<td>PI 博客内嵌并排视频 <code>sbs_dishes.mp4</code>（1280×480，60 fps，左 RTC 右同步，画面字幕「synchronous, 1x speed」）；<strong>切第 57.0–67.0 秒，只取右半边</strong>，640×480，<code>slides/media/ra_sync.mp4</code>（= v1 的 rt_sync.mp4 原样拷贝）</td>
+<td>已核（v1 核查第 24 页）。单个视频文件直链没记录，来源页是上面的博客 URL</td>
+</tr>
+<tr>
+<td>视频里「走半秒多就顿一下」</td>
+<td>v1 逐帧算画面变化：同步那半边约每 0.70 s 整帧静止一次，每次 ≈170–230 ms</td>
+<td>估读（v1 核查第 24 页）。一段执行 25 个 = 0.5 s（RTC Sec. 4.2）</td>
+</tr>
+<tr>
+<td>治什么：同步时一段做完才去想，机器人干等，一顿一顿</td>
+<td>SmolVLA L317–319「sync … introducing blind lags due to the robot being idle while computing A」；HF 博客「During step 2 the robot is idle」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里：停下来速度归零、下一段从静止起步，训练数据里没有这种状态</td>
+<td>RTC Sec. 2「introduces visible pauses … change the dynamics of the robot, introducing distribution shift」；博客要点「每段从静止开始」「停顿不在训练数据里」；RTC Sec. 4.2「the robots use position control」</td>
+<td>已核（v1 核查第 24 页）</td>
+</tr>
+<tr>
+<td>思想：执行和推理拆成两个进程，队列快见底就把新画面发出去</td>
+<td>SmolVLA §3.3：RobotClient / PolicyServer；「</td>
+<td>A_t</td>
+</tr>
+<tr>
+<td>视频里：推理可以放到另一台带显卡的电脑上</td>
+<td>SmolVLA L326–328「allocate more computational resources on a remote policy server」；HF 博客「possibly on two different machines」</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-7-页-异步推理怎么做分步">第 7 页 异步推理：怎么做（分步）</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图：一格 = 一个控制步；一段 20 个；剩一半（第 10 步）拍照；推理 d = 5 步；新段覆盖第 10–29 步</td>
+<td>我的作图脚本</td>
+<td><strong>示意</strong>（格子数是编的）。真实设置：SmolVLA 论文 g = 0.7（L387「Asynchronous inference (g = 0.7)」），旧版 LeRobot 代码默认 0.5、HF 博客推荐 0.5；现在 LeRobot 远程推理按「剩余可播放时间 ≤ refill_seconds（默认 0.5 s）」触发（<code>inference/factory.py</code> L118）</td>
+</tr>
+<tr>
+<td>同步：执行一段 → 停下等 GPU → 再执行</td>
+<td>SmolVLA L317–321（sync 把一段用完才预测下一段）；RTC Sec. 4.2 Baselines（执行 25 个后停下推理）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>新段按拍照那一刻规划；推理期间已经执行掉的前 d 个作废</td>
+<td>RTC Sec. 2–3「The first d actions from the new chunk cannot be used」；LeRobot <code>inference/execution.py</code> L539–582 <code>_accept_aligned</code>：<code>trim = snapshot.cursor - anchor</code>，<code>future = actions[trim:]</code></td>
+<td>已核</td>
+</tr>
+<tr>
+<td>aligned：扔掉过时的，只换未来部分（LeRobot 默认）</td>
+<td>LeRobot <code>docs/source/remote_inference.mdx</code> L143「Alignment … (the <code>auto</code> default) … Remove incoming steps already passed and replace only the future」；<code>factory.py</code> L120、L151–152（auto → chunk 模式下取 aligned）；<code>execution.py</code> L577 <code>replace_future</code></td>
+<td>已核</td>
+</tr>
+<tr>
+<td>可选：前几格新旧混合（blend）</td>
+<td><code>remote_inference.mdx</code> L144、L165（<code>q_t + b_w (i_t − q_t)</code>）；<code>factory.py</code> L121–122（<code>blend_steps=0</code>、<code>blend_weight=0.5</code>，默认关）；<code>execution.py</code> L560–576</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>第 3 步旧段已执行部分变灰、新段蓝色</td>
+<td>deck 版式约定配色（旧的一段灰色、执行中蓝色）</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>一笔账：推理 1 秒、一段 1.67 秒，扔掉过时的只剩 0.67 秒，下一次 1 秒来不及，调阈值救不了；只能降延迟、加长段、或降控制频率</td>
+<td><code>remote_inference.mdx</code> L265「If inference takes 1 second out of a 1.67-second prediction, only about 0.67 seconds remain. Another 1-second request cannot fit; no refill value fixes that. Reduce turnaround, use a longer supported horizon, or validate a different action frequency.」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「50 个动作 · 30 Hz」= 1.67 秒</td>
+<td>推算：50 / 30 = 1.667 s。文档只写 1.67 秒，没写是多少个动作、多少 Hz</td>
+<td>推算。SO-100/101 常用 30 fps（SmolVLA L376「30 frames per second」），块长 50（SmolVLA §4.6）</td>
+</tr>
+<tr>
+<td>图里「下一次推理」从 1.0 秒发、2.0 秒回，1.67–2.0 秒队列空</td>
+<td>由文档那句推出：同一时间只有一个请求在路上，上一次回来才能发下一次</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>开源：LeRobot <code>--inference.type=remote</code>；默认 aligned</td>
+<td><code>factory.py</code> L100 <code>register_subclass("remote")</code>；<code>remote_inference.mdx</code> L100–115 的客户端命令；L439：旧的 <code>lerobot.async_inference</code> 已被 <code>remote_inference</code> 取代</td>
+<td>已核。取代时间 2026-10-13（PR #4937）据 我的调研笔记 6.2</td>
+</tr>
+<tr>
+<td>openpi 自带的是同步</td>
+<td>openpi <code>ActionChunkBroker</code>「只有当前块用完才发起下一次推理」</td>
+<td>据 我的调研笔记 6.1（2026-11-15 读 GitHub raw），本次没 clone openpi</td>
+</tr>
+<tr>
+<td>证据：限时 60 秒放方块，几轮合计 9 → 19</td>
+<td>SmolVLA Fig. 5(c)（L642–648：「# of Cubes — Total」Sync 9、Async 19；Avg 1.8 / 3.8）；正文 L665–671「we fix a time limit (e.g., 60 seconds) and count … 19 successful pick-and-place cycles, compared to only 9」</td>
+<td>已核。<strong>口径</strong>：9 / 19 是几轮合计（Avg 是每轮 1.8 / 3.8，按 Total ÷ Avg 推是 5 轮）；清单里「60 秒能放 9 → 19」少了「合计」二字，页面已写「几轮合计」</td>
+</tr>
+<tr>
+<td>三个任务平均成功率 78.3% → 73.3%：不管换段跳变</td>
+<td>SmolVLA Fig. 5(a)（L646–648：Sync 75 / 90 / 70 / 78.3，Async 80 / 90 / 50 / 73.3）；TT-RTC Sec. II 大意：SmolVLA 的异步没解决块间不连续</td>
+<td>已核。<strong>口径</strong>：论文正文说「comparable success rates」（L668），页面照表写数，视频里只说「反而还低了一点」</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-8-页-rtc是什么">第 8 页 RTC：是什么</h2>
+<blockquote>
+<p>2026-11-20：右栏的「出处 · 治什么 · 思想」卡换成辅助卡（看左边 / 小图或对比 / 名词）。卡里的数都来自本页下面各行；出处不再上页面，只留在这里。右栏「换段那一下」小图是示意，按第 8 页视频里「旧段从上面绕、新段可能从下面绕」画。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处：Physical Intelligence + UC Berkeley · NeurIPS 2025</td>
+<td>RTC 首页作者单位；arXiv 2506.07339 首发 2025-06-09；arXiv comment「published in NeurIPS 2025」</td>
+<td>已核（v1 核查第 26 页）</td>
+</tr>
+<tr>
+<td>英文 real-time chunking</td>
+<td>论文标题与正文</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>上视频：朴素实时执行 · ≈200 ms 延迟 · 1 倍速（叠衬衫，衣服被甩来甩去）</td>
+<td>PI 博客内嵌视频 <code>TE_fail.mp4</code>（960×720，60 fps，13.1 s，画面字幕「~200ms latency」「1x speed, naive real-time」）。<strong>切第 5.0–13.1 秒</strong>，裁 960×540（y 从 80 起，去掉上下两行英文字幕），30 fps，去音轨，<code>slides/media/ra_naive.mp4</code>（1.6 MB）</td>
+<td>已核（看帧）。<strong>口径</strong>：画面字幕写的是「naive real-time」；博客正文说这两段视频是「用 ACT 的时间集成去平滑不连续、做实时推理」的结果（博客要点），所以视频里说「朴素的实时执行，还加了 ACT 的时间集成」</td>
+</tr>
+<tr>
+<td>下视频：RTC · ≈200 ms 延迟 · 1 倍速（插网线）</td>
+<td>PI 博客开头混剪 <code>sizzle.mp4</code>（1280×720，60 fps）。<strong>切第 22.0–31.6 秒</strong>（第 27.58 秒有一次剪切，全景切到网口特写），裁 988×556（x 180、y 78，去掉左上「~200ms latency」、左下「1x speed, real-time autonomous」和右上角标）→ 960×540，30 fps，<code>slides/media/ra_rtc200.mp4</code>（0.9 MB）</td>
+<td>已核（看帧，v1 核查第 26 页同一段）。博客讲的就是 RTC，混剪画面字幕是「real-time autonomous」</td>
+</tr>
+<tr>
+<td>治什么：新旧两段各自生成，换段那一下会跳</td>
+<td>RTC Sec. 1「adjacent chunks may jump between different modes (or "strategies")」；Fig. 2（旧段从上面绕、新段从下面绕，a10 跳到 a′11）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里：取平均也救不了，上下一平均撞上去</td>
+<td>RTC Sec. 4.1「averages of valid actions are not necessarily valid」；Fig. 2 时间集成撞进障碍；真机 +100 / +200 ms 时两种时间集成振荡到触发保护停机（Fig. 6 说明）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>思想：推理期间一定会执行的几步当已知条件，把新段剩下的补出来（inpainting）</td>
+<td>RTC Sec. 3「much like inpainting a section of an image that has been removed」；博客要点「把实时分块当成补全问题」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里：不用重训，flow / 扩散策略直接用</td>
+<td>RTC 摘要「applicable to any diffusion- or flow-based VLA out of the box with no re-training」</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-9-页-rtc怎么做分步">第 9 页 RTC：怎么做（分步）</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真机设置：π0.5，一段 50 个，50 Hz（一格 20 ms），每段执行 25 个，去噪 5 步</td>
+<td>RTC tex L280「π0.5 (H = 50, Δt = 20ms) with n = 5 denoising steps」；附录 Table 4（H 50、s_min 25、b 10、β 5）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>第 25 步醒来，拍照开始想</td>
+<td>RTC Algorithm 1：推理线程等到 t ≥ s_min = 25</td>
+<td>已核（精读第 5 节）</td>
+</tr>
+<tr>
+<td>估延迟：最近 10 次推理取最大，折成控制步，d = 6</td>
+<td>Algorithm 1「d ← max(Q)」，Q 存最近 b = 10 次实测延迟（Table 4）；tex L280「giving a starting inference delay around d ≈ 6」</td>
+<td>已核。d = 6 是论文给的约数</td>
+</tr>
+<tr>
+<td>权重柱：前 6 个 = 1；中间 19 个 1 → 0 指数衰减；最后 25 个 = 0；标的数 0.88 / 0.49 / 0.19 / 0.04</td>
+<td><code>ra_rtc.py</code> 照 Kinetix <code>src/model.py</code> L40–63 <code>get_prefix_weights</code> 用 numpy 重写，<code>assert</code> 和论文式 (5) 一致。H = 50、s = 25、d = 6 → i=6 0.877、10 0.488、15 0.189、20 0.041</td>
+<td>已核（真算）。页面两位小数</td>
+</tr>
+<tr>
+<td>「这些柱子是照 PI 开源代码里的函数算出来的」</td>
+<td>同上</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>权重是给新段每个位置打的分，不是模型参数；冻结说的是前 d 个<strong>动作</strong></td>
+<td>RTC tex L177「freeze those actions to the values that we know will be executed」；式 (5) 的 W 是长度 H 的向量；Algorithm 1 里 W 只出现在误差项 e 里</td>
+<td>已核。「冻结的权重」容易被理解成冻结模型权重，所以页面和视频里都改成「前 6 个动作冻结：权重 1」</td>
+</tr>
+<tr>
+<td>软掩码 soft masking</td>
+<td>tex L201「our proposed soft masking method」、Sec. 4.2 标题</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>每个去噪步：一步外推估干净动作 → 按权重和旧段比差 → 一次反向传播变修正，加到速度上</td>
+<td>RTC 式 (2)–(4)；Kinetix <code>model.py</code> L236–251（<code>jax.vjp</code>、<code>error = (y − x_1) * weights</code>、<code>vjp_fun(error)</code>、<code>v_t + guidance_weight * pinv_correction</code>）</td>
+<td>已核（精读第 2 节）</td>
+</tr>
+<tr>
+<td>图里的曲线、「第 2 步想往下绕」「第 3 步起贴上旧段」、红虚线「不加引导：另一种走法，接缝一跳」</td>
+<td><code>ra_rtc.py</code> 玩具模型：1 个关节、一段 50 步；新段的示范分布 = 两种走法各 50%（顺着旧段 / 往下绕），每种内部加高斯过程小抖动；flow matching 最优速度场闭式解 v = (E[A</td>
+<td>A^τ] − A^τ)/(1 − τ)；引导照论文式 (2)–(4)，雅可比数值差分，n = 5，β = 5，种子 4。打印：每步估计在第 6 个位置 0.326 / 0.047 / 0.720 / 0.729 / 0.731；加引导 B[6] = 0.726（旧段下一步 A[31] = 0.72，接缝那一步 0.046），不加引导 B[6] = 0.026（跳 0.654）</td>
+</tr>
+<tr>
+<td>从第 d 个开始执行，前 d 个时刻已过</td>
+<td>Algorithm 1「t ← t − s」，下一次 GetAction 取新段第 d 个；新段前 d 个被引导拉成和旧段一致、本身不执行</td>
+<td>已核。<strong>口径</strong>：推理时 RTC 的「冻结」是用权重 1 的引导去拉，不是硬替换（我的调研笔记 8.2 第 3 条）</td>
+</tr>
+<tr>
+<td>## 第 10 页 RTC：拉一把怎么拉（分步）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一步去噪拆成四件事：前向估终稿 → 和旧段比差、乘权重 → 反向传播变修正 → 修正乘强度加到速度上、走 1/n</td>
+<td>RTC 式 (2)–(4)（tex L188–196）；Algorithm 1 <code>GuidedInference</code>（alg_main.tex L46–54）；Kinetix <code>model.py</code> L236–251</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「说白了，就是在正常去噪之外，再对带噪的动作做一步梯度下降」</td>
+<td>推算：修正 g = (Y − Â)ᵀ diag(W) ∂Â/∂A^τ，正好是 ½ (Y − Â)ᵀ diag(W) (Y − Â) 对 A^τ 的负梯度；更新 A ← A + (v + c·g)/n</td>
+<td>推算（代数）</td>
+</tr>
+<tr>
+<td>反向传播求的是对输入动作的导数，模型参数不更新、算完就扔</td>
+<td>Algorithm 1「g = e · ∂f/∂A′ at A′ = A^τ … via autodiff」；Kinetix L241 <code>jax.vjp(denoiser, x_t)</code> 只对 x_t 求导；推理时没有优化器、不写回参数</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「权重只用在量差这一步」</td>
+<td>Kinetix L245 <code>error = (y - x_1) * weights[:, None]</code>；Algorithm 1 的 e</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「差是在终稿上量的，能改的只有带噪的这份，中间隔着模型，所以要顺着模型往回求导」</td>
+<td>tex L196「the guidance term is a vector-Jacobian product and can be computed using backpropagation」；式 (3) Â 是 A^τ 经过网络算出来的</td>
+<td>已核（原文） + 判断（人话的说法）</td>
+</tr>
+<tr>
+<td>动作专家 action expert</td>
+<td>RTC 附录 Table 1 表注「two copies of the action expert (300M parameters)」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「第 2 步：八成还是噪声」</td>
+<td>第 2 步 τ = 0.2；A^τ = τ·A + (1 − τ)·ε（π0 / RTC 的时间约定，τ = 0 是噪声）</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>图：上排 50 个点、蓝虚线终稿「想往下绕」、加权的差、权重柱、修正箭头、「权重是 0 的后 25 个也被挪了」、「再估：贴着旧段往上走」</td>
+<td>我的作图脚本：和第 9 页同一局玩具模型（种子 4），放大第 2 步（τ = 0.2，强度 c = 4.25），按式 (2)–(4) 真算，雅可比用数值差分。打印：加权的差前 25 个最大 0.65（第 8 个）；修正 c·g/n 全 50 个都 &gt; 0，后 25 个最小 0.498；挪完再估的终稿和旧段前 25 个最大差 0.027</td>
+<td><strong>示意（玩具模型，不是 π0.5）</strong>。上排修正箭头按比例放大 1.8 倍，只为看得清；扇形连线是示意「模型把 50 个位置连在一起」，不是真实的网络结构</td>
+</tr>
+<tr>
+<td>「哪个位置该跟着动多少只有模型知道」</td>
+<td>判断。玩具模型里雅可比是满的（两种走法的混合权重随输入变），所以没有权重的后 25 个也拿到修正；不穿过模型的近似（单位阵）只改前 25 个</td>
+<td>判断。玩具模型里单位阵近似最后也能拉回旧段（种子 4：接缝 0.066 vs 0.046），只是慢一步，所以视频里没说「不反传就不行」</td>
+</tr>
+<tr>
+<td>代价：看图和读指令那部分不受影响，5 步去噪 14 → 35 ms，整次推理 76 → 97 ms</td>
+<td>RTC 附录模型耗时拆分表（tex L655–664：SigLIP 18 / 18 ms、Gemma 2B 预填充 44 / 44 ms、去噪 ×5 14 / 35 ms、合计 76 / 97 ms；单次 profiling，4090）；表注「RTC incurs a 2.5x latency increase per denoising step」；Table 1 表注「RTC slows down inference due to backpropagating through each denoising step」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>开源：LeRobot <code>--inference.type=rtc</code></td>
+<td>LeRobot <code>inference/factory.py</code> L78 <code>register_subclass("rtc")</code>；<code>docs/source/rtc.mdx</code> L37</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Pi0、Pi0.5、SmolVLA 等能用</td>
+<td>LeRobot 定义了 <code>supports_rtc</code> 的策略：pi0、pi05、smolvla、groot、evo1、lingbot_vla_v2、molmoact2（<code>policies/*/modeling_*.py</code>，本次 grep）</td>
+<td>已核（代码）。合入时间 2025-11（PR #1698）据 我的调研笔记</td>
+</tr>
+<tr>
+<td>官方仓库只有仿真（JAX）</td>
+<td>Physical-Intelligence/real-time-chunking-kinetix：MIT，JAX，只有 Kinetix 仿真实验</td>
+<td>已核（精读 + 我的调研笔记 3.6）</td>
+</tr>
+<tr>
+<td>视频里：execution horizon = 论文的 H − s，和每段执行几个是两回事</td>
+<td>LeRobot <code>policies/rtc/modeling_rtc.py</code> L210（作为权重函数的 end）；<code>configuration_rtc.py</code> L76（默认 10）；<code>rtc.mdx</code> L115</td>
+<td>已核（精读 6.5）</td>
+</tr>
+<tr>
+<td>视频里：guided 模式反向传播没穿过网络</td>
+<td><code>modeling_rtc.py</code> L216–223 先前向后开梯度；v1 自写小实验 我的小实验脚本：这种写法 correction 与加权误差完全相等</td>
+<td>已核（读代码 + 小实验）。没在真机上比效果；文档 <code>rtc.mdx</code> L97 说是原版雅可比引导，和代码对不上。页面不放</td>
+</tr>
+<tr>
+<td>证据：+200 ms，人为加延迟吞吐不掉；同步一路往下掉</td>
+<td>tex L280（+100 / +200 ms 注入延迟，d ≈ 11 / 16）、L320「RTC is completely robust to injected delay, showing no degradation, whereas synchronous degrades linearly」；6 个真机任务（Sec. 4.2 Tasks）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>吞吐 = 完成比例 ÷ 用时</td>
+<td>Fig. 6 说明（tex L314）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>代价：π0.5 一次推理 76 → 97 ms</td>
+<td>附录 Table 1（tex L620–625；RTX 4090、bf16、n = 5，纯模型、10 次平均）</td>
+<td>已核。第 10 页证据条和视频里念这个数；第 11 页视频里再提一次</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-11-页-训练时-rtc是什么">第 11 页 训练时 RTC：是什么</h2>
+<blockquote>
+<p>2026-11-20：右栏的「出处 · 治什么 · 思想」卡换成辅助卡（看左边 / 小图或对比 / 名词）。卡里的数都来自本页下面各行；出处不再上页面，只留在这里。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处：Training-Time Action Conditioning for Efficient Real-Time Chunking · Physical Intelligence · arXiv 2025-12</td>
+<td>arXiv 2512.05964（2025-12-05），作者 Kevin Black、Allen Z. Ren、Michael Equi、Sergey Levine</td>
+<td>已核。会议未核</td>
+</tr>
+<tr>
+<td>π0.7 已采用</td>
+<td>π0.7 pi07.txt L166「π0.7 also employs the training-time version of real-time action chunking (RTC) … During training, we simulate delays of 0 to 12 timesteps」；Algorithm 1「Async w/ RTC」（L211）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>治什么：推理时 RTC 每个去噪步多一次反传，π0.5 上 76 → 97 ms</td>
+<td>RTC 附录 Table 1；Table 1 说明「RTC slows down inference due to backpropagating through each denoising step」；TT-RTC 摘要 / Sec. I「introduces additional computational overhead — and hence latency」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>左图：做浓缩咖啡 · π0.6、折纸箱 · π0.6</td>
+<td>TT-RTC Fig. 4（LaTeX 源码 <code>coffee.png</code>、<code>box.png</code>，v1 缩到 900 宽：<code>slides/media/ra_tt_coffee.jpg</code>、<code>ra_tt_box.jpg</code>）；Sec. V-B「build on the π0.6 base model … box building and espresso making」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里：推理放在远程的 GPU 上</td>
+<td>TT-RTC paper.txt L162–163「remote H100 server with 5 denoising steps」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>思想：训练时假装有 d 步延迟，前 d 步给真值、只学后面，用的时候塞旧段</td>
+<td>TT-RTC Sec. IV（paper.txt L119–135）：learn p(A_{t+d:H}</td>
+<td>o_t, A_{t:t+d})，前缀和后缀取自同一条真值动作块；推理接口同推理时 RTC</td>
+</tr>
+<tr>
+<td>视频里：代价是要微调</td>
+<td>TT-RTC Sec. VI；我的调研笔记 3.7</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-12-页-训练时-rtc怎么做分步">第 12 页 训练时 RTC：怎么做（分步）</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一条样本：录像里接下来 1 秒的 50 个真值动作</td>
+<td>π0.5 / π0.6 一段 50 个、50 Hz（RTC tex L280；TT-RTC 用 π0.6、50 Hz，paper.txt L160–162「maximum latency of 200ms on a 50Hz robot」）</td>
+<td>已核。曲线是编的（<code>ra_ttrtc.py</code>），示意</td>
+</tr>
+<tr>
+<td>抽延迟 d：真机 0–10 步，π0.7 0–12 步</td>
+<td>TT-RTC paper.txt L160–161「We sample delays uniformly between 0 and 10 during training, which supports a maximum latency of 200ms on a 50Hz robot」；π0.7 L166「0 to 12 timesteps … 240ms」</td>
+<td>已核。<strong>口径</strong>：论文 Algorithm 1 代码写 <code>randint(0, max_delay)</code>（不含上端），正文说 0 到 10；Kinetix 仿真是 0–4 指数递减（<code>model.py</code> L280–282，64% 抽到 0）；LeRobot 是 0…max 含两端（精读 6.6）</td>
+</tr>
+<tr>
+<td>这条抽到 d = 5</td>
+<td><code>ra_ttrtc.py</code></td>
+<td>示意</td>
+</tr>
+<tr>
+<td>前 d 格放真值，τ = 1（已经去完噪）；后面照常加噪，τ 随机（这条 0.3）</td>
+<td>TT-RTC Sec. IV 第 2 条（paper.txt L101–104「Use ground-truth, non-noisy actions for the prefix, and set the corresponding flow matching timesteps to 1」）；Kinetix <code>model.py</code> L283–285</td>
+<td>已核。τ = 0.3 是示意</td>
+</tr>
+<tr>
+<td>网络让每个位置读自己的 τ，adaLN 按位置算，参数不加（π0.6 动作专家这类）</td>
+<td>TT-RTC Sec. IV 第 1 条（L93–100「simply allow the scale, shift, and gate to differ between tokens. This does not change the number of learnable parameters」）；Fig. 2 说明（π0.6 action expert）</td>
+<td>已核。页面没放，只在视频里和步骤条</td>
+</tr>
+<tr>
+<td>损失只算后面 45 个</td>
+<td>TT-RTC Sec. IV 第 3 条（L107–108）；Kinetix <code>model.py</code> L288–289</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>用的时候：前 d 格换成旧段的动作、τ = 1，正常去噪 5 步，每步换回，没有反传</td>
+<td>TT-RTC Algorithm 1 <code>sample_actions</code>；Kinetix <code>model.py</code> L253–257；LeRobot <code>policies/common/flow_matching.py</code> L370–376、L415–416（每步开始前和更新后都把前缀写回去）</td>
+<td>已核（精读 2、6.6）</td>
+</tr>
+<tr>
+<td>小对比：推理时 RTC 去噪 5 步 35 ms（每步前向 + 反传）</td>
+<td>RTC 附录 Table 3（tex L660–662；去噪 ×5：原版 14 ms、RTC 35 ms；RTX 4090）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>每步宽度：前向 2.8 ms、反传 4.2 ms</td>
+<td>推算：14 / 5 = 2.8；(35 − 14) / 5 = 4.2</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>训练时 RTC ≈ 14 ms，和原版一样</td>
+<td>推算：推理时不做反向传播，只多一次把前缀写回去，按原版去噪时间算。依据：π0.7 L768「training-time RTC … unlike test-time RTC, incurs no additional inference-time overhead」；TT-RTC 摘要「without any inference-time computational overhead」</td>
+<td>推算（标了 ≈）。没有直接测 π0.5 + 训练时 RTC 的去噪耗时</td>
+</tr>
+<tr>
+<td>页面角标「π0.5 · 去噪 5 步 · RTX 4090」</td>
+<td>RTC Table 1 / 3 的设置</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>开源：LeRobot <code>--inference.rtc.mode=trained</code></td>
+<td>LeRobot <code>docs/source/rtc.mdx</code> L186–188；<code>policies/rtc/configuration_rtc.py</code> L70（mode 默认 guided，另一个 trained）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Pi0.5 训练时设 <code>rtc_training_max_delay</code></td>
+<td><code>policies/pi05/configuration_pi05.py</code> L79（默认 0，要求 &lt; chunk_size，L133–136）</td>
+<td>已核。LeRobot 合入时间 2026-08-21（PR #4056）据 我的调研笔记 6.2，本次 depth 1 没核</td>
+</tr>
+<tr>
+<td>Kinetix 仓库也有</td>
+<td>Kinetix README L40「Change <code>simulated_delay</code> in the model config to 5」；<code>model.py</code> L253–257、L280–289；2025-12 加入</td>
+<td>已核（README + 代码）。加入日期据精读（commit 2025-12-07）</td>
+</tr>
+<tr>
+<td>视频里：只认前 d 个硬前缀、没有软过渡、延迟范围要提前定</td>
+<td>TT-RTC Sec. VI</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>证据：38 ms，π0.7 正式采用，单张 H100 最小配置</td>
+<td>π0.7 pi07.txt L768「inference time of the minimal variant of π0.7 down to 38ms with 3 camera inputs, 5 denoising steps, and training-time RTC」</td>
+<td>已核。<strong>口径</strong>：38 ms 是最小配置；开 MEM 视觉编码 + 子目标图最坏 127 ms（同段）；38 ms 也包含 RTC 之后的其他优化，训练时 RTC 的作用是「不增加开销」</td>
+</tr>
+<tr>
+<td>π0.6 真机端到端 108 ms，推理时 RTC 135 ms</td>
+<td>TT-RTC paper.txt L162–165「averaging 108ms of end-to-end latency for training-time RTC (d ≈ 5) and 135ms for inference-time RTC (d ≈ 7)」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里：两种 RTC 的成功率和用时打平</td>
+<td>TT-RTC Sec. V-B、Fig. 5 说明</td>
+<td>已核（数只在图里，见 v1 核查第 34 页的读图）</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="素材清单第-511-页">素材清单（第 5–11 页）</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>来源</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>slides/media/ra_sync.mp4</code> / <code>.jpg</code></td>
+<td>PI 博客 sbs_dishes 第 57.0–67.0 秒右半（同步），1 倍速</td>
+<td>v1 rt_sync 原样拷贝（640×480，1.0 MB）</td>
+</tr>
+<tr>
+<td><code>slides/media/ra_naive.mp4</code> / <code>.jpg</code></td>
+<td>PI 博客 TE_fail 第 5.0–13.1 秒（~200 ms，naive real-time，1 倍速）</td>
+<td>裁 960×540 去字幕，30 fps，CRF 24，去音轨，faststart，1.6 MB；poster = 第 0 帧</td>
+</tr>
+<tr>
+<td><code>slides/media/ra_rtc200.mp4</code> / <code>.jpg</code></td>
+<td>PI 博客 sizzle 第 22.0–31.6 秒（~200 ms，real-time autonomous，1 倍速）</td>
+<td>裁 988×556 去字幕 → 960×540，30 fps，CRF 24，0.9 MB；poster = 第 0 帧</td>
+</tr>
+<tr>
+<td><code>slides/media/ra_tt_coffee.jpg</code>、<code>ra_tt_box.jpg</code></td>
+<td>TT-RTC 论文 Fig. 4</td>
+<td>v1 拷贝（900 宽）</td>
+</tr>
+<tr>
+<td><code>slides/media/ra_still.jpg</code></td>
+<td>sizzle 第 30.0 秒网口特写，800×750</td>
+<td>v1 rt_still 拷贝，给封面图条</td>
+</tr>
+<tr>
+<td>deck 源文件、<code>ra_rtc.svgfrag</code>、<code>ra_ttrtc.svgfrag</code></td>
+<td>我的作图脚本、<code>ra_rtc.py</code>、<code>ra_ttrtc.py</code></td>
+<td><code>cd ppt &amp;&amp; python3 tools/ra_xxx.py</code> 重跑；媒体 <code>zsh tools/ra_media.sh</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="还没核清的">还没核清的</h2>
+<ol>
+<li>SmolVLA「限时 60 秒」的 9 / 19 是几轮合计：按 Total ÷ Avg 推是 5 轮，论文没直说轮数。</li>
+<li>第 12 页「训练时 RTC ≈ 14 ms」是推算，没有直接的实测。</li>
+<li>LeRobot 合入 RTC（2025-11）、训练时 RTC（2026-08）、remote_inference 取代 async_inference（2026-10）的日期据 我的调研笔记，本次是 depth 1 的 clone，没核提交历史。</li>
+<li>openpi 默认同步：据 我的调研笔记，本次没 clone openpi。</li>
+<li>TE_fail 视频是「朴素实时 + 时间集成」：画面字幕只写 naive real-time，「加了时间集成」来自博客正文（博客要点文件转述）。</li>
+</ol>
+<hr/>
+<h2 id="第-13-页-引导反应更快">第 13 页 引导：反应更快</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>过渡页，页面只有「反应更快」四个字</td>
+<td>2026-11-20 加的过渡页</td>
+<td>结构</td>
+</tr>
+<tr>
+<td>异步剩下的三样毛病：状态过期、段内看不到新画面、第一个动作要等整段去完噪</td>
+<td>第 23 页第三方横评把朴素异步的毛病分成跳变 / 过期 / 段内开环三种；首个动作时间（TTFA）见第 18 页 FASTER</td>
+<td>判断（归纳）。VLASH 治过期、A2C2 治段内开环、FASTER 治首个动作慢</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-14-页-vlash按开始执行那一刻的状态来规划">第 14 页 VLASH：按开始执行那一刻的状态来规划</h2>
+<blockquote>
+<p>2026-11-20：右栏的「出处 · 治什么 · 思想」卡换成辅助卡（看左边 / 小图或对比 / 名词）。卡里的数都来自本页下面各行；出处不再上页面，只留在这里。右栏「差在喂哪个状态」小图是示意。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上：乒乓球视频 <code>rb_pingpong.mp4</code></td>
+<td>MIT HAN Lab 官方 YouTube「VLASH Demo」https://www.youtube.com/watch?v=IgN7CNicJS8 （mit-han-lab/vlash README 里的 Demo 链接；2025-12-12 上传，1920×1080、60 fps、243 s）。切 5.3–20.3 s（15 s），裁 y 150–914，缩到 1280 宽、30 fps、去音轨</td>
+<td>已核。画面烧录字「autonomous, 1x video speed」→ 1 倍速。原片存 原始素材（没放进仓库）</td>
+</tr>
+<tr>
+<td>下：打地鼠视频 <code>rb_mole.mp4</code>，左同步、中朴素异步、右 VLASH</td>
+<td>同一视频 41.0–56.0 s，裁 y 200–970。三栏标题 Sync / Naive Async / Ours（Ours = VLASH）</td>
+<td>已核（抽帧）。字幕「two incorrect presses result in failure」；Naive Async 约 35.5 s 判负，Ours 51.5 s 到 29 分「Win!」，Sync 约 53.5 s「Failed due to timeout」</td>
+</tr>
+<tr>
+<td>三台都是 π0.5</td>
+<td>视频 0–4 s 字幕「All demos are run on the π0.5 model, achieving 15 Hz inference frequency on a laptop RTX 5090 GPU」；论文附录 II 同</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>MIT 韩松组等，2025-11，今年 7 月更新 v2</td>
+<td>arXiv 2512.01031：v1 2025-11-30，v2 2026-07-26；作者 Jiaming Tang … Song Han；单位 MIT、NVIDIA、清华、UC Berkeley、UCSD、Caltech（v2 首页）</td>
+<td>已核（arXiv API + PDF 首页）。PDF 在 原始素材（没放进仓库）（v2）、<code>paper_v1.pdf</code></td>
+</tr>
+<tr>
+<td>治什么：新段按拍照那一刻的状态规划，执行时机器人已经走出去一截</td>
+<td>论文 Sec. III-c、Fig. 2：预测区间 [t, t+K)，执行区间 [t+Δ, t+Δ+K)；Fig. 2 原话「Inference runs on stale observations」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「按错两次就出局」</td>
+<td>视频字幕</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「换成同步，它一个球都接不到」</td>
+<td>Table III：Ping-Pong 单回球命中 Sync 0/20</td>
+<td>已核（所有方法都开 q = 2 动作量化）</td>
+</tr>
+<tr>
+<td>思想：用旧段剩下的动作把状态往前推</td>
+<td>Sec. IV-A「roll the robot state forward with the previous action chunk」</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-15-页-怎么做把推理期间要走的几步先加到状态上">第 15 页 怎么做：把推理期间要走的几步，先加到状态上</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图：一个关节、d = 3、s(t+3) = s(t) + a1 + a2 + a3（2026-11-20 起只留部署四步，偏移增强挪到第 16 页）</td>
+<td>论文 Fig. 3(c)（原图 Δ = 2：s3 = s1 + a1 + a2）；Sec. IV-A</td>
+<td>示意（d 取 3 是为了好画）</td>
+</tr>
+<tr>
+<td>delta 动作直接累加，绝对动作取最后一个目标点</td>
+<td>Sec. IV-A「For delta actions… accumulating the action deltas onto the current state; for absolute actions, the last action in the executed sequence directly serves as the estimated future state」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>喂（t 时刻画面，s(t+3)），模型结构和推理流程不动</td>
+<td>Sec. IV-A、附录 III「requires no architectural modifications」</td>
+<td>已核。附录 III 另说：π0.5 把状态写成文字 token，加一个零初始化的状态投影层会更平滑（可选）</td>
+</tr>
+<tr>
+<td>红虚线：朴素异步按 s(t) 规划，接上差一截</td>
+<td>Fig. 3(b)「predicts based on stale state s1 while execution begins at future state s3」</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>开源：mit-han-lab/vlash，Apache-2.0，接 LeRobot；<code>vlash train examples/train/pi05/async.yaml</code>、<code>vlash run examples/inference/async.yaml</code></td>
+<td>GitHub README（2026-11-19 拉取，存 原始素材（没放进仓库））：「Seamless integration with LeRobot datasets (v2.1, v3.0), models and robots」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>证据：乒乓球 0 → 11/20</td>
+<td>Table III：Ping-Pong 单回球命中 Sync 0/20、Naive Async 0/20、RTC 0/20、VLASH 11/20（55%），每种 20 次；Whack-a-Mole 平均分 3.2 / 8.6 / 11.0 / 28.8；都用 q = 2</td>
+<td>已核（自报）</td>
+</tr>
+<tr>
+<td>「任务完成快一倍左右，主要靠动作量化」</td>
+<td>v2 摘要「With action quantization, it further achieves 1.5–2.0× task completion speedup」；Sec. V-B「q ∈ [1.5, 2] achieves 1.5–2.0× speedup」</td>
+<td>已核。<strong>口径更新</strong>：我的 trick 清单 和 我的调研笔记 4.9 引的是 v1（2.03× / 2.67× / 反应延迟 17.4× / 94% vs 83% vs 89.7%），这些数在 v2 里都没有了。v2 是：反应延迟最多降 11.8×（Table II，H100：同步 546.4 ms → VLASH 46.4 ms）、动作量化另快 1.5–2.0×</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-16-页-偏移增强同一张图答案只随状态变">第 16 页 偏移增强：同一张图，答案只随状态变</h2>
+<p>第 15 页下半「同一张图配 s(t+δ)」为什么能逼模型看状态，单独拆成这一页（2026-11-20）。图：我的作图脚本。</p>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「现在的 VLA 不怎么用状态输入」</td>
+<td>v2 Sec. IV-B「current VLAs tend to under-utilize the robot state in practice」</td>
+<td>已核。v1 的说法是 π0.5 在 LIBERO 上不给状态反而更好（我的调研笔记 4.9 按 v1）</td>
+</tr>
+<tr>
+<td>时间偏移增强：同一张图配 s(t+δ)，学从 t+δ 开始的段</td>
+<td>Sec. IV-B (i)(ii)：δ ∈ {0 … Δmax}，(o_t, s_{t+δ}) → a_{(t+δ):(t+δ+H−1)}</td>
+<td>已核。部署时「select the smallest offset δ that is greater than the measured inference latency Δ」</td>
+</tr>
+<tr>
+<td>第三方提醒：偏移范围按部署延迟定</td>
+<td>横评 arXiv 2605.08168 Sec. 4「Practical takeaway. For VLASH, dmax must be tuned to the expected deployment delay」；Fig. 2–3：范围放大，高延迟变好、低延迟掉</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>关节例子：t 时刻 10°，每步 +2°，四行 δ = 0–3，答案 12/14/16 …</td>
+<td>自己编的示意</td>
+<td>示意。动作按绝对目标点算，从 t+δ 起的段 = 下一刻起的角度；四行对应论文效率实验 Δmax = 3（δ ∈ {0,1,2,3}）</td>
+</tr>
+<tr>
+<td>平时：图和状态同一时刻，画面里看得见手臂在哪 → 状态多余，模型只盯画面</td>
+<td>v2 Sec. IV-B「current VLAs tend to under-utilize the robot state in practice」；v1 Sec. 4.2「current VLAs appear to largely rely on visual input and under-utilize the robot state」</td>
+<td>「为什么」是判断（捷径学习）；论文只说现象。v2 Sec. IV-B 另说状态有用的场合：腕部相机对着白墙时同一张图对应很多位置</td>
+</tr>
+<tr>
+<td>第一版实验：π0.5 在 LIBERO 上去掉状态 96.8 → 97.7%</td>
+<td>v1（2025-11-30）Table 1：Sync 平均 96.8%，Sync (w/o state) 97.7%（+0.9），延迟 0、同步推理</td>
+<td>已核（v1 原文）。<strong>v2 删了这句和这一行</strong>，所以视频里明说「论文第一版」</td>
+</tr>
+<tr>
+<td>只看图：取中间 15/17/19，四行差 3/1/1/3°；「最多对一行」</td>
+<td>推算</td>
+<td>示意。按均方误差训，只看图的最优解是四行的平均；π0.5 是流匹配（生成式），只看图会学成四行混在一起、随机挑一行，也最多对一行。两种情况都写成「最多对一行」</td>
+</tr>
+<tr>
+<td>看状态：唯一不同的输入是状态 → 不看就答不对；学会「画面和状态对不上时以状态为准」</td>
+<td>Sec. IV-B「the same image o_t can correspond to different ground-truth actions depending on the offset robot state… the VLA is forced to attend to the state input rather than overfitting purely to visual features. In particular, it learns to interpret s_{t+δ} as a meaningful future state」</td>
+<td>已核。「以状态为准」是对这句的意译</td>
+</tr>
+<tr>
+<td>这样配不算教错：答案是示范里真的；旧图 + 新状态就是部署时的输入；偏移几步里桌上东西基本没动</td>
+<td>Sec. IV-B (i)「on the same trajectory」；Sec. IV-A 部署时喂 (o_t, s_{t+Δ})</td>
+<td>前两条已核；第三条是判断（论文没这么写；偏移只有几个控制步，一般在几百毫秒以内）</td>
+</tr>
+<tr>
+<td>人的比方：看到的世界慢半拍，但清楚自己的手在哪</td>
+<td>Sec. IV-A「we react to the world with slightly outdated visual input, but use our internal body state to anticipate…」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>δ 取范围不取定值：不同硬件延迟不同；含 0 同步不掉点</td>
+<td>Sec. IV-B「the same VLA may be deployed on hardware with different compute budgets… compatible with different inference delays while preserving performance in the synchronous case」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>代价：五个偏移拼一条序列，650 → 850 token（+31%），图只编码一次</td>
+<td>Sec. IV-C「Packing N_δ = 5 offsets into a single sequence therefore increases the token length by only ∼31% (from 650 to 850 tokens)」；块稀疏注意力，各分支只看图和自己</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>同样批量下每步快 3.26×，前期收敛慢，3 万步追平</td>
+<td>Table IV（LIBERO，π0.5，4×H100，有效批量 64，Δmax = 3）：每步 420.99 → 129.29 ms；10K / 20K / 30K 步 原版 94.1 / 97.1 / 96.8，VLASH 87.1 / 94.4 / 96.6</td>
+<td>已核。两边都用同步推理测</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-17-页-a2c2大模型照常出段小修正头每一步补一下">第 17 页 A2C2：大模型照常出段，小修正头每一步补一下</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>东京大学，2025-09</td>
+<td>arXiv 2509.23224（2025-09-27）；Kohei Sendai、Maxime Alvarez、Tatsuya Matsushima、Yutaka Matsuo、Yusuke Iwasawa，PDF 首页单位 The University of Tokyo</td>
+<td>已核。会议未核</td>
+</tr>
+<tr>
+<td>治什么：一段开环执行，延迟越大、段越长越糟</td>
+<td>摘要「action chunking harms reactivity under inference delay and long horizons」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>修正头每个控制步跑一次，输出残差 Δa，执行 a_base + Δa</td>
+<td>Sec. 3.1，式 (4)(5)：Δa_{t+k} = π_a2c2(o_{t+k}, a^base_{t+k}, τ_k, z_{t+k}, l)</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>吃四样：最新画面、底座这一步的动作、段里第几步、底座特征</td>
+<td>同上；τ_k = (sin 2πk/H, cos 2πk/H)；另外还吃语言指令 l（页面没写）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>底座冻结，只训修正头；学示范动作和底座预测动作之差</td>
+<td>摘要「requires no retraining of the base policy」；Sec. 3.2：Δa_residual = a − â，â 是底座从 k 步前的观测预测的第 k 个动作，MSE</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>左图：目标挪了、每步补一点</td>
+<td>示意，不是论文里的任务</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>开源：k1000dai/a2c2-libero（基于 SmolVLA）、a2c2-kinetix</td>
+<td>论文附录 A.3；打开仓库核过（a2c2-libero 基于 LeRobot + SmolVLA，Apache-2.0；a2c2-kinetix MIT）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>≈ 4.7 ms / 步，≈ 101 ms / 次</td>
+<td>附录 A.5、Table 8：SmolVLA（450M）101 ms，修正头（32M）4.7 ms，100 次平均，笔记本 RTX 5080（16 GB）</td>
+<td>已核（自报）</td>
+</tr>
+<tr>
+<td>64 → 84%（LIBERO，执行 40 步、延迟 10 步）</td>
+<td>Table 1（LIBERO Spatial，每任务 50 回合）：Naive 64.4% → A2C2 84.2%</td>
+<td>已核。正文写「naive 67%」对应附录 Table 7（每任务 10 回合）的 0.67，页面用 Table 1</td>
+</tr>
+<tr>
+<td>只有仿真，没有真机</td>
+<td>实验只有 Kinetix、LIBERO Spatial</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>下图：底座每 10 步一段</td>
+<td>示意</td>
+<td>示意</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-18-页-faster让第一个动作先去完噪先发出去">第 18 页 FASTER：让第一个动作先去完噪、先发出去</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>香港大学 + ACE Robotics，2026-03</td>
+<td>arXiv 2603.19199（2026-03-19 首发，v3 2026-05-16），PDF 首页</td>
+<td>已核。我的 trick 清单 写的「机构推断是港大」可以改成已核</td>
+</tr>
+<tr>
+<td>一般走 10 步去噪</td>
+<td>Sec. 3.1「a typical value of 10 in practice」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>TTFA，类比大模型的首 token 时间</td>
+<td>Sec. 2「analogous to Time to First Token (TTFT)」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>两张格子图</td>
+<td>按论文式 (5)(6) 真算：u_i = (1 − (i/(H−1))^α)·u0，τ_i^j = max(0, (ρ_j − u_i)/(1 − u_i))；H = 50、N = 10、α = 0.6、u0 = 0.9（附录 E 默认 α = 0.6；N = 10 时 u0 = (N−1)/N）。每个动作去完噪的步数：第 1 个 1 步、第 2 个 2 步、第 3–4 个 3 步 … 最后 9 个 10 步（我的作图脚本 打印）</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>微调时一半样本换成按位置的时间表</td>
+<td>Sec. 3.3 Mixed Schedule：概率 p 用新时间表；附录 E 默认 p = 0.5</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>服务端去完一个发一个，执行段够了就提前停</td>
+<td>Sec. 3.3「Streaming Client-Server Interface」「early-stopping strategy」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>没找到代码；项目页 404</td>
+<td>arXiv comment「Project page: https://innovator-zero.github.io/FASTER」；2026-11-19 打开 404</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>10 → 1 步（首个动作的去噪）</td>
+<td>摘要「compressing the denoising of the immediate reaction by tenfold (e.g., in π0.5 and X-VLA) into a single step」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>π0.5 · RTX 4090：首个动作 80 → 62 ms</td>
+<td>Table 2：π0.5 TTFA Sync / Async 80.0 ± 1.6 ms，FASTER 62.1 ± 3.1 ms（1.29×）；X-VLA 113.7 → 44.8 ms（2.54×）</td>
+<td>已核（自报）</td>
+</tr>
+<tr>
+<td>VLM 预填充省不掉</td>
+<td>Sec. 3.3：TTFA ≈ Δt_VLM + N·Δt_AE → Δt_VLM + Δt_AE</td>
+<td>已核。底部条是示意，不按比例</td>
+</tr>
+<tr>
+<td>第三方（KIT）：和 RTC 打平</td>
+<td>arXiv 2611.15491 Table 3「RTC matches FASTER despite FASTER's lower latency」</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-19-页-引导rtc-怎么调">第 19 页 引导：RTC 怎么调</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>过渡页，页面只有「RTC 怎么调」</td>
+<td>2026-11-20 加的过渡页</td>
+<td>结构</td>
+</tr>
+<tr>
+<td>RTC 是现在真机上用得最多的一招</td>
+<td>第 23 页横评和 KIT 研究都拿它当基线；LeRobot、openpi 的 issue 里官方的标准回答（第 45 页）</td>
+<td>判断</td>
+</tr>
+<tr>
+<td>同一份权重，部署参数调好调坏，成功率差出四成</td>
+<td>Dream Machines 博客 Fig. 22：同步 53%（21/40）→ R50-B20 93%（74/80），见第 2、19 页</td>
+<td>已核。每组 40–80 次，误差约 ±15 个点</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-20-页-rtc-上真机怎么调部署参数和训练一样值钱">第 20 页 RTC 上真机怎么调：部署参数和训练一样值钱</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dream Machines 公司技术博客，2026-09；任务来自德国制造商产线：双臂交接后插装</td>
+<td>https://dream-machines.eu/blog/pi05-fine-tuning （原网页文本存 上集第一版的核查（没公开））：「a real-world task from a German manufacturer」；托盘 135 孔</td>
+<td>已核。<strong>博客没写公司本身在哪</strong>，所以视频里写「Dream Machines 这家公司」；第 2 页视频里「德国有一家公司叫 Dream Machines」要改成「任务来自德国一家制造商」</td>
+</tr>
+<tr>
+<td>50 Hz，一段 50 步 = 1 秒，推理约 140 ms = 7 步</td>
+<td>Sec. 2.10「Our setup runs at 50 Hz with an action chunk of 50 actions (1s)… Inference takes about 140ms」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>reinfer = 队列剩几个时请求下一段；blend = 新段开头多少步往旧段上拉；默认 R30、B16</td>
+<td>Sec. 2.10「reinfer is the number of actions left in the queue when the next chunk is requested, and blend is how many of the new chunk's first actions are guided towards the overlapping actions of the previous chunk. Our default so far was reinfer = 30 and blend = 16」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>图：新段前 7 冻结、接着 9 个往旧段上拉、剩下 34 自由；到手时旧段还剩 23</td>
+<td>Fig. 21 说明「A new chunk is requested when 30 actions remain in the queue and arrives 7 ticks later, with 23 of them still queued. Of its 50 actions, the first 7 are frozen to the old chunk, the next 9 are blended towards it and the remaining 34 are free」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>blend 对应 LeRobot 的 execution_horizon</td>
+<td>LeRobot <code>docs/source/inference.mdx</code> L321「Steps to blend with previous chunk」；<code>configuration_rtc.py</code> L76 默认 10（快照 fe1c545，2026-11-13）</td>
+<td>判断（按定义对上，博客没写框架和参数名）</td>
+</tr>
+<tr>
+<td>柱子：同步 53%、默认 76%、R50 时 B1 80 / B16 88 / B20 93 / B25 85 / B50 55%、B25 编译后 73%</td>
+<td>Fig. 22：同步 53%（21/40）；R30-B16 76%（91/120）；R50-B1 80%（32/40）；R50-B16 88%（35/40）；R50-B20 93%（74/80）；R50-B25 85%（68/80）；R50-B50 55%（22/40）；R50-B25 compiled 73%（29/40）</td>
+<td>已核。没上页面的：R25-B50 50%（20/40）；21h + 1h 模型用 R50-B20 98%（39/40）</td>
+</tr>
+<tr>
+<td>「R50：新段一到就要下一段」</td>
+<td>博客「reinfer = 50 therefore behaves like reinfer = 43」（推理占掉 7 步）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>reinfer 影响小、越早越好；blend 影响大</td>
+<td>Sec. 2.10「Changing the reinference frequency had little effect, although more frequent reinference performed slightly better… Blend mattered much more」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「拉满 50 步，整段被旧计划拴住」</td>
+<td>B50 55%（R25-B50 50%）；「拴住」是解读</td>
+<td>判断（我的调研笔记 同）</td>
+</tr>
+<tr>
+<td>同一份权重、都开着 RTC，差将近 40 个点</td>
+<td>R50-B50 55% vs R50-B20 93%，差 38 个点</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>编译后推理更快，没变好，85 → 73%（2026-11-20 起不再说「没重调就掉点」）</td>
+<td>Fig. 22 R50-B25 85% vs 编译后 73%；正文「We also compiled the model to shorten the inference delay… This didn't help. The compiled arm… lands below its uncompiled twin」</td>
+<td>已核。「推理速度一变就得重调」是我们的建议，博客的说法是「beyond a point, reinferring faster may not buy much」</td>
+</tr>
+<tr>
+<td>每柱约 40 次，误差约 ±15 个点</td>
+<td>「binomial 95% confidence intervals (Wilson score)… about ±15 pp at n = 40」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>部署代码没开源</td>
+<td>我的调研笔记 ⚠️：没找到</td>
+<td>判断（没找到 ≠ 确认没有）；VR 遥操作套件和数据是开源的</td>
+</tr>
+<tr>
+<td>右栏（2026-11-20 替掉出处卡）：两个旋钮白话；reinfer 影响小、blend 影响大</td>
+<td>同上 Sec. 2.10</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>右栏 blend 三小图：太少接缝跳 80%、刚好 93%、太多新画面白看 55%</td>
+<td>Fig. 22 R50 那组 B1 / B20 / B50</td>
+<td>数已核；线形是示意；「接缝跳」「新画面白看」是解读（博客只给数）</td>
+</tr>
+<tr>
+<td>「默认 76% 和 B16 88% 差十几个点，在误差内」</td>
+<td>两根 blend 都是 16，只差 reinfer 30 / 50；n = 120 / 40</td>
+<td>推算；博客「little effect」</td>
+</tr>
+<tr>
+<td>「85 → 73 在误差里」</td>
+<td>n ≈ 80 / 40，±15 个点</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>出处（页面上不再放，视频里第二段说）</td>
+<td>Dream Machines《Empirical results fine-tuning π0.5 on a real manufacturing task》，公司技术博客，2026-09</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-21-页-怎么做引导再狠一点上限跟着去噪步数走">第 21 页 怎么做：引导再狠一点，上限跟着去噪步数走</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alexander Soare，2025-08-05，当时在 Cobot</td>
+<td>《Smooth-As-Butter Robot Policies》https://alexander-soare.github.io/robotics/2025/08/05/smooth-as-butter-robot-policies.html （原文存 上集第一版的核查（没公开）；图存 原始素材（没放进仓库））：「Lately at Cobot…」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>LeRobot 的 RTC 文档列为参考</td>
+<td>LeRobot <code>docs/source/rtc.mdx</code> L237</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>提前推理：推理 90 ms，当前段还剩 90 ms 以上就送；每格 5 个动作 = 100 ms</td>
+<td>博客 RTC 示意图说明 (a)–(d)</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>引导权重公式里假设 σd = 1；给定画面后合理动作范围很窄</td>
+<td>博客「In the RTC paper… σd is not mentioned as it is just assumed to be 1」；「the conditioned prior distribution… has a much smaller variance than the full dataset」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>曲线（σd = 1 灰、σd = 0.2 蓝）</td>
+<td>按博客式 (3)(8) 真算：w = (1−τ)/(τ·r²)，r² = (1−τ)²σd² / ((1−τ)² + σd²τ²)，化简 w = (1−τ)/(σd²τ) + τ/(1−τ)；纵轴对数，τ 从 0（纯噪声）到 1（去完）（我的作图脚本）</td>
+<td>推算；形状和博客 image 4 一致</td>
+</tr>
+<tr>
+<td>σd = 0.2 时曲线最低点正好是 10，截完是一条贴着上限的直线</td>
+<td>由上式：最小值 2/σd（σd = 1 → 2；σd = 0.2 → 10，在 τ = 5/6）</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>β ≈ n，10 步取 10</td>
+<td>博客「since the denoising update step multiplies v by 1/n, we can safely scale β with n」「Generally our rule of thumb is to stick with the β = n scaling」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>β = 14 真机动作异常</td>
+<td>博客 Sweeping β「with β=14 causing erratic robot movements」；离线 n = 10 时 β ∈ [10, 16] 指标都好</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>离线调参：示范里 50 个动作当旧段，第 25 步画面生成新段，延迟 9 步、第 34 步切换，量末端 xyz 距离</td>
+<td>博客 Experiments（<code>np.linalg.norm(blue_xyz - red_xyz)</code>，多段、两只手求均值和标准差）</td>
+<td>已核。右上小图是示意曲线</td>
+</tr>
+<tr>
+<td>0.40 → 0.27 → 0.14 cm</td>
+<td>博客 image 10：n = 10 σd = 1 β = 5 ≈ 0.40；β = 10 ≈ 0.27；σd = 0.2 β = 10 ≈ 0.135</td>
+<td>估读</td>
+</tr>
+<tr>
+<td>只在一个任务上验证过（π0、ALOHA、叠餐巾）</td>
+<td>博客 Caveat「one task, just a handful of episodes」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>LeRobot 默认 max_guidance_weight = 10（= 10 步时 β = n）</td>
+<td><code>src/lerobot/policies/rtc/configuration_rtc.py</code> L75（快照 fe1c545）；<code>docs/source/rtc.mdx</code> L123「For 10 steps flow matching (SmolVLA, Pi0, Pi0.5), a value of 10.0 is an optimal value」</td>
+<td>已核。<code>inference.mdx</code> 的表里写「default: varies by policy」，快照里没找到各策略改这个值</td>
+</tr>
+<tr>
+<td>σd 没进 LeRobot 主干</td>
+<td>我的调研笔记：PR #2499 从 2025-11-21 起没合并（WebFetch）；快照里搜不到 sigma_d</td>
+<td>已核（快照）+ 转引</td>
+</tr>
+<tr>
+<td>离线调参脚本 examples/rtc/eval_dataset.py</td>
+<td>LeRobot 快照里有</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>HF 叠衣服：execution_horizon = 20，插值 30 → 90 Hz；RTC 至少是同步的两倍快</td>
+<td>《Unfolding Robotics》https://huggingface.co/spaces/lerobot/robot-folding ：「All experiments use RTC with an action queue size of 30 and a maximum action horizon of 20, along with action interpolation (upsampling from 30 Hz to 90 Hz)」；命令 <code>--rtc.execution_horizon=20 --interpolation_multiplier=3</code>；「RTC sped up our rollouts by at least a factor of 2」</td>
+<td>已核（原网页文本）；「两倍」是定性说法，没给表</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-22-页-其他做法多是-2026-年的新论文了解即可">第 22 页 其他做法：多是 2026 年的新论文，了解即可</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BID：斯坦福，ICLR 2025；每步采 16 条，挑接得上的</td>
+<td>arXiv 2408.17355；我的调研笔记 BID 卡片（§4 算法 1，N = 16）</td>
+<td>已核（我的调研笔记）</td>
+</tr>
+<tr>
+<td>BID ≥ 2 倍；算力约翻倍</td>
+<td>我的调研笔记：动态真机两个任务「成功率至少是其他方法的 2 倍」（Fig. 8/9）；VQ-BeT 上 1 → 16 条，单步 13.2 → 25.9 ms（Table 2）</td>
+<td>已核（我的调研笔记）</td>
+</tr>
+<tr>
+<td>Legato：RSS 2026；去噪起点是已知动作和噪声按时间表混合；比 RTC 平滑度、完成时间各好约 10%（5 个真机任务）</td>
+<td>arXiv 2602.12978 comment「Accepted by RSS 2026」；摘要</td>
+<td>已核（摘要，2026-11-19 arXiv API）</td>
+</tr>
+<tr>
+<td>FreeBar：CoRL 2026；闭式求解不用反传；每段推理延迟比 RTC 低 45% 以上</td>
+<td>arXiv 2610.14997 comment「Accepted By CoRL 2026」；摘要「decreasing inference latency per action chunk over 45% than RTC」</td>
+<td>已核（摘要）</td>
+</tr>
+<tr>
+<td>DiscreteRTC：2026-04；接段 0 行额外代码；真机冰球防守比 flow 版 RTC 高 65%</td>
+<td>arXiv 2604.25050 摘要「0 lines of additional code」「65% higher success rate in real-world hockey defend task compared with flow-matching RTC」</td>
+<td>已核（摘要原话）；没说清是相对还是百分点</td>
+</tr>
+<tr>
+<td>ACG：KAIST，ICRA 2026；真机摘草莓 43.6 → 74.4%</td>
+<td>arXiv 2510.22201 comment「Accepted to ICRA 2026」；PDF Table I：Three Strawberries Vanilla GR00T-N1 43.6% → ACG 74.4%（SO-101，3 轮 × 10 次）</td>
+<td>已核（PDF，原始素材（没放进仓库））。正文另写「9.6% on average」，和表里平均 38.8 → 53.6 对不上（我的调研笔记已记）</td>
+</tr>
+<tr>
+<td>ABPolicy：2026-02；B 样条控制点；KIT 传送带 95%，几种方法里最好</td>
+<td>arXiv 2602.23901 摘要；KIT arXiv 2611.15491 Fig. 3c（ABPolicy 95%，只在 s = 9 测）、Table 3「ABPolicy is the best method」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>REACT · FlashVLA · RAVEL：滚动缓冲，近处少去噪先执行；REACT 是 CoRL 2026 Spotlight；FlashVLA 单卡 ≥ 30 Hz</td>
+<td>arXiv 2610.12007 comment「Accepted to CoRL 2026 as Spotlight」；2608.27384 摘要「≥30 Hz control frequency on a single GPU」；2609.34170 摘要「near-term actions to be executed after a single denoising step」</td>
+<td>已核（摘要）</td>
+</tr>
+<tr>
+<td>PACT-VLA：2026-10；用推理期间新来的画面挑候选段；真机 60 → 82%（对比朴素异步，π0.5）</td>
+<td>arXiv 2610.28019 摘要「On three real-robot tasks, it raises average success from 60% to 82% over naive asynchronous execution with the same frozen π0.5 checkpoint」</td>
+<td>已核（摘要）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-23-页-怎么选先认清是哪种病跑法和模型一样要紧">第 23 页 怎么选：先认清是哪种病；跑法和模型一样要紧</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第三方横评，2026-05，单作者、本科毕业论文</td>
+<td>arXiv 2605.08168（2026-05-04），Ayoub Agouzoul（École polytechnique，交换期在 ETH Zürich）；致谢「based on a bachelor's thesis」</td>
+<td>已核（PDF，原始素材（没放进仓库））</td>
+</tr>
+<tr>
+<td>三种毛病：换段会跳 / 画面、状态过期 / 段内开环；两个 RTC 治接缝、VLASH 治过期、A2C2 治段内开环</td>
+<td>Sec. 2.1–2.2「chunk-boundary discontinuity, observation staleness, open-loop degradation」「Four Methods, Four Failure Modes」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>怎么选四条</td>
+<td>Sec. 8「In practise: if retraining is infeasible and the expected delay is low, IT-RTC is a sensible drop-in; if fine-tuning is possible and chunks are short, TT-RTC offers a near-free fix; on long-chunk VLA settings, A2C2 is the most reliable choice and naturally composes with the other methods. VLASH remains a strong choice provided an accurate forward state model is available and one can commit to an expected delay range at fine-tune time.」</td>
+<td>已核（作者原话的意译）</td>
+</tr>
+<tr>
+<td>仿真为主（Kinetix、LIBERO + SmolVLA）</td>
+<td>摘要、Limitations（没做真机）；LIBERO 上的 VLASH 用的是真值未来状态</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>KIT，2026-11，CoRL workshop</td>
+<td>arXiv 2611.15491（2026-11-11），KIT Intuitive Robots Lab；comment「CoRL 2026 Workshop」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「反应能力既看模型，也同样看执行管线」</td>
+<td>摘要「Reactivity depends on the execution pipeline as much as on the policy, so both should be evaluated together」</td>
+<td>已核（意译）</td>
+</tr>
+<tr>
+<td>π0.5、Franka 真机三个动态任务</td>
+<td>Sec. 2：moving-cup placement、rolling-can grasping、conveyor-belt picking，Franka Panda</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>传送带每段执行 10 步：同步 20%，异步 60–75%</td>
+<td>Table 3「At s=10, the synchronous π0.5 and PUMA policies succeed in only 20% of trials, while the asynchronous methods reach 60–75% (Fig. 3c)」</td>
+<td>已核。条形图按这句话画；DynamicVLA 在别的执行长度上有 55%，没算进来</td>
+</tr>
+<tr>
+<td>RTC 和 FASTER 打平，虽然 FASTER 延迟更低</td>
+<td>Table 3「RTC matches FASTER despite FASTER's lower latency」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>不训练、只换执行长度 71%；DSRL 64–69%</td>
+<td>Table 4「It lifts the 1k checkpoint to 64–69%, but the same checkpoint reaches 71% at s=5 with no training at all」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>预测 1 秒左右最好；执行几步看检查点</td>
+<td>Table 2</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>每组 15–20 次</td>
+<td>Sec. 4「Real-robot comparisons use 15–20 trials per setting」</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="第-24-页-引导算得快">第 24 页 引导：算得快</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>引导页只放段名，过渡的话在视频里里</td>
+<td>deck 版式约定</td>
+<td>无数字</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-25-页-时间花在哪vla-花在看世界模型花在想象">第 25 页 时间花在哪：VLA 花在看，世界模型花在想象</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PI 固定双臂：模型 97.4 + 网络 6.9 + 缩图 1.4 + 其他 3.0 = 108.8 ms</td>
+<td>RTC 论文 arXiv 2506.07339v2 附录「latency breakdown」表，non-mobile 列：97.43 ± 0.28 / 6.89 ± 2.39 / 1.44 ± 0.27 / 3.00 ± 0.68，合计 108.76 ± 2.34 ms（上集第一版的核查（没公开） L639–644）</td>
+<td>已核（读 LaTeX 源）。真机一局里 50 次推理的均值；π0.5 + RTC，bf16，5 步去噪；页面四舍五入到一位小数</td>
+</tr>
+<tr>
+<td>两套都是网线连同一个局域网，模型在另一台 4090 工作站上</td>
+<td>同表图注「both connected to the same LAN via a wired Ethernet connection … the model runs on a separate workstation with an NVIDIA RTX 4090 GPU」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>PI 移动机器人：96.9 + 21.2 + 11.2 + 9.7 = 139.0 ms；缩图在机载小电脑上</td>
+<td>同表 mobile 列（96.89 / 21.20 / 11.22 / 9.67 = 138.98）；图注：mobile 是 Intel NUC（i7-1260P），non-mobile 是台式机（Ryzen 9 7950X）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「模型外面 42 ms，占三成」</td>
+<td>138.98 − 96.89 = 42.09 ms；42.09 / 138.98 = 30.3%</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>π0.5 模型本身 76 ms = 视觉编码 18 + 语言模型预填充 44 + 去噪 5 步 14</td>
+<td>RTC 论文附录「model latency breakdown」表（tex L658–662）：SigLIP 18 / Gemma 2B prefill 44 / Denoising step (x5) 14 / Total 76（不开 RTC）；开 RTC 是去噪 35、合计 97</td>
+<td>已核。单次 profiling，4090</td>
+</tr>
+<tr>
+<td>「视觉编码 + 预填充 62 ms 才是大头」「去噪只占不到两成」</td>
+<td>18 + 44 = 62；14 / 76 = 18.4%</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>下半（2026-11-20 替掉原力灵机那段）：Fast-WAM 同一个 6B 模型三种推理方式 190 / 580 / 810 ms</td>
+<td>Fast-WAM，arXiv 2603.16666（2026-03）exp.tex 真机叠毛巾：「Fast-WAM retains low inference latency (190 ms), whereas the imagine-then-execute variants are substantially slower, especially Fast-WAM-IDM at 810 ms」；580 ms 是 Fast-WAM-Joint，见图 method_scatter_latency 右图及世界模型第 4 期核查第 8 节</td>
+<td>已核（190、810 原文；580 读图，第 4 期核查同数）。模型：Wan2.2-5B 视频 DiT + 1B 动作专家 = 6B，推理 10 步去噪、CFG 1.0。<strong>论文没写用的什么卡</strong></td>
+</tr>
+<tr>
+<td>「想象未来：多 390 / 多 620」</td>
+<td>580 − 190、810 − 190</td>
+<td>推算。把 190 当共同底子是解读：三种做法结构不同，多出来的时间都来自生成未来视频</td>
+</tr>
+<tr>
+<td>三种成功率只差 1 个多点：RoboTwin 91.8 / 90.6 / 91.3</td>
+<td>世界模型第 4 期核查第 8 节（Fast-WAM 消融表）</td>
+<td>已核（第 4 期核过）</td>
+</tr>
+<tr>
+<td>DreamZero 14B 单卡朴素 5.7 s / 段</td>
+<td>DreamZero arXiv 2602.15922 real_time.tex「A naive implementation … on a single GPU requires approximately 5.7 seconds per action chunk」：16 步去噪 × 14B DiT + 同步执行</td>
+<td>已核（LaTeX 源，2026-11-20 下载）</td>
+</tr>
+<tr>
+<td>「只出动作、不出视频也快不了，时间几乎全在去噪步数 × 大模型层数」</td>
+<td>同节脚注「generating only actions (not video) … the speed gain is minimal—the number of diffusion steps and the number of DiT blocks dominate latency」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>压到 150 ms（GB200）：去噪砍到 1 步 + 双卡 CFG 并行、DiT 缓存、编译、NVFP4 量化</td>
+<td>同节表 inference_speedup：38×，5.7 s → 150 ms；Flash 1 步 350 → 150 ms</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「VLA 里大模型只跑一次、去噪交给 300M 小动作专家；世界模型里视频大模型本身就是去噪器」</td>
+<td>π0.5：RTC 附录表 3（Gemma 预填充一次 + 动作专家 5 步）；Fast-WAM method.tex「video DiT … single forward pass」 vs Joint / IDM 要对未来视频 token 迭代去噪</td>
+<td>判断（按两边结构归纳）</td>
+</tr>
+<tr>
+<td>几张卡不一样，只比结构和量级</td>
+<td>π0.5 4090；DreamZero H100 / GB200；Fast-WAM 没写</td>
+<td>口径</td>
+</tr>
+<tr>
+<td>原力灵机那几条（55 / 33 / 50 / 150 ms）页面上不再放</td>
+<td>下面那行出处照留，下集讲延迟匹配时可用</td>
+<td>—</td>
+</tr>
+<tr>
+<td>原力灵机自家双臂：相机曝光提前 55、图像读出 33、关节读数 50、位置环跟踪 150 ms</td>
+<td>Realtime-VLA V2，arXiv 2603.26360（2026-03-27，Dexmal）§3.1 末的测量表：t_readout 33 ms、t_camera 55 ms、t_proprio. 50 ms、t_motion 150 ms；平台 DOS W1（RealSense D435 + AIRBOT Play）（2026-11-19 下载 arXiv HTML，原始素材（没放进仓库））</td>
+<td>已核。定义（§3.1 原文）：t_camera 是真正曝光早于相机时间戳的量；t_readout 是图像比时间戳晚到手；t_proprio. 是关节读数的滞后；t_motion 是位置环（PD）跟踪造成的、匀速运动下实际位置落后指令的时间。<strong>各段分开量，不能相加</strong>；论文说跟理想情况的总差距是 t_motion + t_proprio. + t_readout</td>
+</tr>
+<tr>
+<td>（已不上页面）「位置环跟踪 150 ms，比模型推理还长」</td>
+<td>150 vs PI 固定双臂那行的模型 97.43</td>
+<td>判断（两套不同的机器人，只比量级）</td>
+</tr>
+<tr>
+<td>视频里里的粗说法：「一百一十毫秒左右」「网络、缩图这些加起来十毫秒出头」「整条长了三十毫秒左右」「小电脑缩一次图十来毫秒」</td>
+<td>108.76；6.89 + 1.44 + 3.00 = 11.33；138.98 − 108.76 = 30.22；11.22</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>（2026-11-20 起视频里里删了）「相机和电机那几截，要靠延迟标定和控制层」</td>
+<td>延迟标定：下集「延迟匹配」（我的 trick 清单）；控制层：第 03 段（第 34–43 页）</td>
+<td>判断</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-26-页-推理放网线另一头机器人只管相机和电机">第 26 页 推理放网线另一头：机器人只管相机和电机</h2>
+<blockquote>
+<p>2026-11-20：右栏的「出处 · 治什么 · 思想」卡换成辅助卡（看左边 / 小图或对比 / 名词）。卡里的数都来自本页下面各行；出处不再上页面，只留在这里。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处：PI 的真机实验就是这么部署的</td>
+<td>π0 arXiv 2410.24164 附录 D（移动机器人外接推理）；RTC 论文附录 latency breakdown 表图注（两套真机都是网线连另一台 4090 工作站）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>openpi、LeRobot、GR00T 都带服务端</td>
+<td>openpi <code>docs/remote_inference.md</code>（<code>scripts/serve_policy.py</code>，默认端口 8000）；LeRobot <code>pyproject.toml</code> L426 <code>lerobot-policy-server</code>；Isaac-GR00T README L408–431（<code>gr00t/eval/run_gr00t_server.py</code>，ZMQ，默认端口 5555）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「VLA 一般是 3B 左右的参数」</td>
+<td>π0 = PaliGemma 3B + 3 亿参数的动作专家（realtime-vla 论文 §2）</td>
+<td>已核（以 π0 为例）</td>
+</tr>
+<tr>
+<td>图：机器人端缩到 224 × 224、转 uint8 再发</td>
+<td>openpi <code>docs/remote_inference.md</code> L45–54：「Resize images on the client side to minimize bandwidth / latency. Always return images in uint8 format」，<code>resize_with_pad(img, 224, 224)</code></td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「一张 4090」</td>
+<td>RTC 论文表图注</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里：「一张图也就一百多 KB」</td>
+<td>224 × 224 × 3 字节 = 150,528 字节 ≈ 147 KB</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>左边的架构动画</td>
+<td>自绘</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>视频里：RoboArena 七所学校、策略放在远程服务器、静态任务多出来的延迟可以忽略</td>
+<td>RoboArena arXiv 2506.18123 摘要（seven academic institutions）、§4.1「Remote hosting may, however, introduce additional latency … negligible for the static manipulation tasks」</td>
+<td>已核（上集第一版的核查（没公开） L100、L181）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-27-页-怎么做起服务插网线先缩图网络只多几毫秒">第 27 页 怎么做：起服务、插网线、先缩图，网络只多几毫秒</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同一个 π0、同一张 4090：机载 73 ms；挪到外面走 Wi-Fi 86 ms，网络 13 ms</td>
+<td>π0 附录 D 表 I（image encoders 14 / observation forward 32 / ×10 action forward 27 / network latency (if off-board) 13 / on-board 73 / off-board 86 ms，3 路相机）；正文「For the mobile robot, inference was done off-board over a Wi-Fi connection」</td>
+<td>已核（π0 全文）。<strong>口径</strong>：RTC 论文 §3 把这 13 ms 写成「wired connection」，以 π0 原文的 Wi-Fi 为准（我的调研笔记口径 1）</td>
+</tr>
+<tr>
+<td>固定双臂 · 网线：108.8 = 97.4 + 6.9 + 1.4 + 3.0；移动机器人 · 网线：139.0 = 96.9 + 21.2 + 11.2 + 9.7</td>
+<td>RTC 论文附录 latency breakdown 表</td>
+<td>已核（见第 25 页）</td>
+</tr>
+<tr>
+<td>「缩图 11.2 ms（台式机 1.4）」</td>
+<td>同表 + 图注（NUC i7-1260P vs Ryzen 9 7950X）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Jetson AGX Thor，π0.5，LeRobot 原样 405 ms（第三方）</td>
+<td>VLA-HWBench arXiv 2610.34717 附录 F 表 12（eager LeRobot，Thor 上 405 ms）</td>
+<td>已核。<strong>口径</strong>：405 是 LeRobot 出厂工作量（块长 50，π0.5 编 3 个图像槽，提示词补到 200 token）；和 FlashRT 的 44 ms（10 个动作、2 个图像槽）工作量不同。同一工作量的对比是 318 → 44 ms（论文 §5.2），第 31 页用的是这一组</td>
+</tr>
+<tr>
+<td>图里 Thor 那根截断画到 150 ms</td>
+<td>画不下</td>
+<td>示意（标了「太长，截断画」）</td>
+</tr>
+<tr>
+<td>openpi 文档：推理慢、不稳，先换有线（每块 0.5–1 s 延迟算正常）</td>
+<td>上集第一版的核查（没公开） L53</td>
+<td>已核。是 DROID 例子的排错表里「Policy inference is slow / inconsistent」那一行</td>
+</tr>
+<tr>
+<td>相机直接出接近 224 的分辨率（如 240 × 320），手写缩图 &lt; 60 µs</td>
+<td>realtime-vla 论文 §3.3</td>
+<td>已核（台式 x86 CPU 上测的）</td>
+</tr>
+<tr>
+<td>开源：openpi <code>serve_policy.py</code>；LeRobot <code>lerobot-policy-server</code>；GR00T <code>run_gr00t_server.py</code>（ZMQ）</td>
+<td>同第 26 页</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>证据：有线局域网网络开销 6.9 ms（π0.5 + RTC 整条 108.8 ms，50 次均值）</td>
+<td>RTC 论文附录表 non-mobile：network 6.89 ± 2.39 ms</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里的粗说法：「只差了十几毫秒」「网络只占不到 7 毫秒」「台式机一毫秒多」「400 毫秒左右」</td>
+<td>13；6.89；1.44；405</td>
+<td>已核数的粗说</td>
+</tr>
+<tr>
+<td>第 4 条「机载 Jetson 不做优化，一次要几百毫秒」</td>
+<td>VLA-HWBench 表 12（405 ms）；FlashRT README（Thor 上 openpi / LeRobot 原样 266.0 / 303.6 ms）</td>
+<td>已核；两处配置不同，只说量级</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-28-页-realtime-vlaπ0-的时间大半花在发任务上">第 28 页 realtime-vla：π0 的时间，大半花在发任务上</h2>
+<blockquote>
+<p>2026-11-20：右栏的「出处 · 治什么 · 思想」卡换成辅助卡（看左边 / 小图或对比 / 名词）。卡里的数都来自本页下面各行；出处不再上页面，只留在这里。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出处：《Running VLAs at Real-time Speed》，arXiv 2510.26742，2025-10-30；原力灵机 Dexmal + 阶跃星辰 StepFun</td>
+<td>arXiv abs 页（2026-11-19 下载，原始素材（没放进仓库））；论文首页作者单位</td>
+<td>已核。作者 Yunchao Ma、Yizhuang Zhou、Yunhuan Yang、Tiancai Wang、Haoqiang Fan；会议未核（comment 只写代码地址）</td>
+</tr>
+<tr>
+<td>左边动画：接下落的笔，7 帧</td>
+<td>官方 README 图 <code>images/realdemo.png</code>（8313×2397，就是论文图 1 的高清版），下载在 原始素材（没放进仓库）；我的作图脚本 按像素检测切出 7 帧（每帧 1003×1438）</td>
+<td>已核。<strong>仓库和论文都没有接笔视频</strong>（GitHub API 列目录只有 matflow.png、realdemo.png；arXiv comment 无项目页），所以用这 7 帧做慢放</td>
+</tr>
+<tr>
+<td>「放慢约 15 倍」</td>
+<td>原图是 30 fps 连拍，相邻两帧 33 ms；页面每帧停 0.5 s</td>
+<td>推算：500 / 33.3 ≈ 15</td>
+</tr>
+<tr>
+<td>时间线：相机读出 66 ms、VLA 推理 &lt; 33 ms、夹子合上 60 ms</td>
+<td>论文图 1 下方标注（camera readout 66ms / inference &lt; 33ms / movement 60ms）；§7.1：相机延迟约两帧，夹子 60 ms 内开合（≈ 两帧）</td>
+<td>已核。图上按 1 ms = 2.5 单位画</td>
+</tr>
+<tr>
+<td>「看到 → 接住 &lt; 200 ms，和普通人差不多」</td>
+<td>图 1 图注「the end-to-end reaction time can be shorter than 200 ms. This is on par with an average human in this test.」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「30 fps 相机，一帧 33 ms」</td>
+<td>§7.1「A 30 FPS 720P USB camera」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>治什么：π0 官方 JAX 版 53.7 ms；照着结构直接写的 PyTorch 版 106.5 ms（4090 · 2 路相机）</td>
+<td>论文表 1：naive torch 106.5、openpi/jax 53.7、ours 27.3 ms（2 views；空提示词、块长 63）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「一次推理要往 GPU 发 1000 多个小任务（kernel）」</td>
+<td>§3.1「the total number of kernels launched per inference step is estimated to be more than a thousand」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里：「留给模型的只剩相机的一帧，三十多毫秒」「π0 官方的版本想一次要五十多毫秒」</td>
+<td>1000 / 30 = 33.3；表 1 openpi/jax 53.7</td>
+<td>推算 + 已核</td>
+</tr>
+<tr>
+<td>标题「大半花在发任务上」</td>
+<td>CUDA Graph 一步去掉 106.5 − 43.5 = 63 ms，占 59%</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>思想：整串录下来重放，再合并计算、手写内核</td>
+<td>论文 §3（CUDA Graph、化简计算图）、§4（内核）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>右栏「为什么慢：GPU 在等命令」：原版 CPU 一道一道发、GPU 算一下等一下；CUDA Graph 整串一次交过去</td>
+<td>论文 §3.1：kernel 由 Python 逐个发，「more than a thousand」个；CUDA Graph 消掉启动开销</td>
+<td>示意（7 格，不按真实比例）</td>
+</tr>
+<tr>
+<td>「原版 106.5 ms 里约 63 ms 是 GPU 在空等」</td>
+<td>106.5 − 43.5（只加 CUDA Graph 那一级，论文图 2）= 63 ms</td>
+<td>推算。也包括 Python 本身的开销，不全是驱动；见第 29 页同一行</td>
+</tr>
+<tr>
+<td>视频里：「每发一个都要过 Python、PyTorch 的调度、驱动」「机器人一次只处理一帧，很多 kernel 几微秒就算完」</td>
+<td>§3.1；表 3 小实验：连发 1378 个极小 kernel 多花 12.92 ms（约 9 µs 一个）</td>
+<td>判断 + 已核。「一次一帧、kernel 小」是对开销占比高的解释，论文没这么归纳</td>
+</tr>
+<tr>
+<td>厨师和传菜员（炒菜 3 秒、跑一趟 10 秒）</td>
+<td>—</td>
+<td>比方，数是编的，只为说明「算得快、等得久」</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-29-页-怎么做三步把-1065-毫秒压进一帧">第 29 页 怎么做：三步把 106.5 毫秒压进一帧</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四级：原版 106.5 → CUDA Graph 43.5 → 化简计算图 35.7 → 手写内核 27.3 ms（4090，2 路相机）</td>
+<td>论文图 2，2 views 那根柱上的标注值（上集第一版的核查（没公开）；PDF 第 2 页）</td>
+<td>已核（读图上标注的数）</td>
+</tr>
+<tr>
+<td>−63 / −7.8 / −8.4 ms</td>
+<td>相邻两级之差</td>
+<td>推算；§3.2 原话「these modifications reduce the inference time by 7-8 ms」</td>
+</tr>
+<tr>
+<td>理论下限 20.6 ms，「按 4090 的带宽和算力算」</td>
+<td>§5.1 roofline（1.01 TB/s，加速频率 2.79 GHz 下 91.4 TMAC/s）得 19.7 ms，§5.2 再加同步开销 0.86 ms → 20.6 ms</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「相机一帧 33 ms」蓝色虚线</td>
+<td>1000 / 30 = 33.3 ms</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>图里的格子：19 格（视觉 3、语言模型 6 → 4、动作专家 10 步），原版每格前一个空隙、一个小三角</td>
+<td>我的作图脚本 ladder()：每级总长用图 2 真值；三段比例按论文表 2 实测 4.06 : 12.50 : 11.00 缩放；原版空隙总长 = 106.5 − 43.5 = 63 ms，均分 19 份</td>
+<td><strong>示意</strong>（页面右上标了「一格代表几十个小任务」）。真实 kernel 数是 1000 多个</td>
+</tr>
+<tr>
+<td>CUDA Graph：录一次完整推理，之后只拷新输入、整串重放</td>
+<td>代码 上集第一版的核查（没公开）：L1734–1735 建 <code>torch.cuda.CUDAGraph()</code> 并录制；L1751–1773 <code>record_infer_graph()</code> 先空跑 3 遍再 capture；L1775–1780 <code>forward()</code> 把图像、状态、噪声 <code>copy_</code> 进固定缓冲区后 <code>infer_graph.replay()</code></td>
+<td>已核（只读未跑）</td>
+</tr>
+<tr>
+<td>「每次输入的形状和内存地址都得一样」</td>
+<td>§3.1「all kernel codes and buffer pointers are constant from run to run」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「π0 版的提示词得写死，换一句指令要重新转」</td>
+<td><code>convert_from_jax.py</code> L270 <code>--prompt</code> 必填，L277 <code>prepare_prompt</code> 把提示词的 embedding 存进转换后的权重；README 里 π0.5 版的 <code>forward</code> 才带 <code>task_prompt</code> 参数</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>化简计算图：RMSNorm 缩放并进下一层；Q/K/V 拼成一个；时间编码查表（推理只有 10 个固定时间步）</td>
+<td>§3.2、图 3（另有动作-时间编码两层线性合一、RoPE 预计算并入）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>手写内核：Triton 调切块（约 1.5 ms）、门控两路矩阵乘合一（1.7 ms）、bias / 残差 / 激活并进矩阵乘（约 4 ms）</td>
+<td>§4.1、§4.2、§4.4（另有：语言模型最后一层不用算，省约 0.7 ms）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「GPU 大半时间在等」；视频里「时间直接少了一大半」</td>
+<td>63 / 106.5 = 59%</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>视频里：「平均下来每个任务光是发出去就要几十微秒」</td>
+<td>63 ms ÷ 「1000 多个」kernel ≈ 几十 µs</td>
+<td>推算（粗算）。论文表 3 的小实验里，PyTorch 连发 1378 个极小的 kernel 多花 12.92 ms（约 9 µs 一个），真实模型里每个算子前后的 Python 开销更大；只说「几十微秒」这个量级</td>
+</tr>
+<tr>
+<td>开源：<code>Dexmal/realtime-vla</code>，MIT；支持 π0、π0.5；用法是把 <code>pi0_infer.py</code> / <code>pi05_infer.py</code> 拷进工程</td>
+<td>README（2026-11-19）；GitHub API：license = MIT，最近推送 2026-09-30</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>openpi、LeRobot 都没内置</td>
+<td>我的调研笔记</td>
+<td>已核（我的调研笔记）</td>
+</tr>
+<tr>
+<td>证据 27.3 ms，比官方 JAX 版（53.7 ms）快一倍</td>
+<td>表 1；53.7 / 27.3 = 1.97</td>
+<td>已核 + 推算</td>
+</tr>
+<tr>
+<td>接下落的笔，连续 10 次全接住</td>
+<td>§7.3「We perform 10 consecutive experiments to test the system, and all catches are successful (100% success rate)」</td>
+<td>已核。论文自己也说这个任务从学习角度很简单，验证的是延迟</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-30-页-bf16-编译最便宜的一步开完要重新验收">第 30 页 bf16 + 编译：最便宜的一步，开完要重新验收</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>openpi 的 PyTorch 版（2025-09 发布）默认 bf16 + torch.compile（max-autotune）</td>
+<td>openpi README L16「[Sept 2025] We released PyTorch support in openpi」；<code>src/openpi/models/pi0_config.py</code> L20 <code>dtype = "bfloat16"</code>、L35 <code>pytorch_compile_mode = "max-autotune"</code>；<code>models_pytorch/pi0_pytorch.py</code> L112–113</td>
+<td>已核（本地快照）。compile 模式可配是 2026-03 的提交（我的调研笔记）</td>
+</tr>
+<tr>
+<td>LeRobot 的 π0 / π0.5 默认 float32、不编译</td>
+<td>LeRobot 快照 fe1c545（2026-11-13）：<code>policies/pi0/configuration_pi0.py</code> L35 <code>dtype = torch.float32</code>、L83 <code>compile_model = False</code>；<code>pi05/configuration_pi05.py</code> L35、L102；<code>rollout/configs.py</code> L353 <code>use_torch_compile = False</code></td>
+<td>已核</td>
+</tr>
+<tr>
+<td>怎么做：训练 <code>--policy.dtype=bfloat16</code>，部署 <code>--use_torch_compile=true</code></td>
+<td>同上；我的调研笔记</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>bf16：1 符号 + 8 指数 + 7 尾数；float32：1 + 8 + 23；指数位一样，范围不变，每个数小一半</td>
+<td>bfloat16 / IEEE 754 单精度格式定义</td>
+<td>常识</td>
+</tr>
+<tr>
+<td>编译：π0.5（LeRobot）一次推理 kernel 启动 1.3 万次 → 15 次（整个调用录成一张 CUDA graph）</td>
+<td>VLA-HWBench §5.2「LeRobot's compile option captures the whole π0.5 call in one CUDA graph, cutting its kernel launches from 13k to 15」</td>
+<td>已核。图里 150 根竖线是示意</td>
+</tr>
+<tr>
+<td>证据 405 → 159 ms（π0.5，Jetson Thor，第三方）</td>
+<td>VLA-HWBench 表 12「π0.5, compile (max-autotune, shipped)」405 → 159</td>
+<td>已核。同一工作量（出厂配置）；论文说 compile 同时把 FP32 矩阵乘换成了 TF32</td>
+</tr>
+<tr>
+<td>坑：同一帧画面，两次编译的结果，夹爪一个合上一个张开</td>
+<td>VLA-HWBench 附录 F 正文 + 表 14：π0.5 两个分别编译的进程，同一帧动作最多差 2.0（a flipped gripper command），同一进程重复调用只差 0.07</td>
+<td>已核。图里的夹爪是示意</td>
+</tr>
+<tr>
+<td>坑：同一套 RTC 设置，产线插装，编译后推理更快、成功率没变好（85% vs 73%；2026-11-20 起视频里不再说「掉了十多个点」，在 ±15 误差里，和第 20 页口径一致）</td>
+<td>Dream Machines 博客 Fig. 22：R50-B25 不编译 85%（68/80），编译 73%（29/40）（上集第一版的核查（没公开） L411、L435–437）</td>
+<td>已核。作者原话：编译让重推更频繁，「beyond a point, reinferring faster may not buy much」；编译组只有 40 次，差距在误差边缘</td>
+</tr>
+<tr>
+<td>视频里的粗说法：「一万多个 → 十几个」「降到了原来的四成左右」</td>
+<td>13k → 15；159 / 405 = 39%</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>GR00T 部署脚本自带对比</td>
+<td>Isaac-GR00T n1.6 部署文档 Benchmarks 表（eager / torch.compile / TensorRT 三档）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里讲的：浮点数像科学计数法，一位符号、指数管数量级（范围）、尾数管有效数字（精细）</td>
+<td>IEEE 754 / bfloat16 格式定义</td>
+<td>常识</td>
+</tr>
+<tr>
+<td>圆周率：float32 存成 3.1415927，bf16 存成 3.140625</td>
+<td>按格式算：π = 1.5707963 × 2¹，bf16 尾数 7 位：0.5707963 × 128 = 73.06 → 73，(1 + 73/128) × 2 = 3.140625；float32 最接近 π 的值 3.14159274…</td>
+<td>推算（已手算核对）</td>
+</tr>
+<tr>
+<td>「每个数小一半，从显存搬得快，显卡算 16 位也快得多」「模型对这点误差一般不敏感」</td>
+<td>常识；openpi、GR00T 默认就用 bf16 推理</td>
+<td>判断</td>
+</tr>
+<tr>
+<td>量化：降到 8 位、4 位，一般用整数存再配缩放系数</td>
+<td>常见 INT8 / INT4 量化定义（FP8 / NVFP4 也是低比特浮点 + 缩放）；第 31 页机载那招</td>
+<td>常识；视频里说「一般」</td>
+</tr>
+<tr>
+<td>编译：先把整个计算看一遍画成计算图 → 合并小运算 → 生成针对这块显卡的代码 → 录成 CUDA Graph 重放；第一次要多花时间</td>
+<td>torch.compile 文档（TorchDynamo 抓图 + Inductor 生成 Triton 代码；mode="reduce-overhead" / "max-autotune" 用 CUDA Graph）；VLA-HWBench §5.2 整个调用录成一张 CUDA graph</td>
+<td>常识 + 已核</td>
+</tr>
+<tr>
+<td>「编译会调整计算顺序，有时换成更快、精度略低的算法；末几位差一点，累积下来可能翻过门槛」</td>
+<td>VLA-HWBench：compile 同时把 FP32 矩阵乘换成 TF32；附录 F 两个编译进程同一帧夹爪翻转</td>
+<td>已核 + 判断（「换顺序末位不同」是浮点运算常识）</td>
+</tr>
+<tr>
+<td>同声传译 vs 提前翻好整篇视频里</td>
+<td>—</td>
+<td>比方</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-31-页-机载-jetson编成专用引擎再降位数快三倍">第 31 页 机载 Jetson：编成专用引擎再降位数，快三倍</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GR00T N1.7 · Jetson AGX Thor（MAXN）：PyTorch 106.8 / torch.compile 100.5 / TensorRT 76.8 / TensorRT + 4 比特（optimized + mixed NVFP4）35.6 ms</td>
+<td>Isaac-GR00T main 分支 <code>scripts/deployment/README.md</code>「Benchmark Results」（本地 上集第一版的核查（没公开） L176–201）</td>
+<td>已核。LIBERO 检查点，batch 1，块长 40，4 步去噪，2 路 256² 图；含前后处理、不含 RPC；文档原话「they do not measure closed-loop task success」</td>
+</tr>
+<tr>
+<td>「快 3 倍」</td>
+<td>106.8 / 35.6 = 3.0</td>
+<td>推算</td>
+</tr>
+<tr>
+<td>治什么：一次一百到三百多毫秒；上一代 Orin 358 ms</td>
+<td>同表：Thor 106.8、Orin（MAXN）357.9 ms</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>π0.5 换 FlashRT + 4 比特：318 → 44 ms（第三方，Thor，同一工作量）</td>
+<td>VLA-HWBench §5.2「In total, π0.5 falls from 318 to 44 ms on the Jetson」；表 12：FlashRT FP16 → NVFP4 72.8 → 44.4 ms</td>
+<td>已核。318 = eager LeRobot 跑 FlashRT 的工作量（10 个动作、2 个图像槽）</td>
+</tr>
+<tr>
+<td>「动作专家每次只处理几十个 token，卡在读权重」</td>
+<td>VLA-HWBench §5.3：去噪一步只处理 10–41 个 token，受显存带宽限制（memory-bound）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>坑 1：4 比特会改动作，π0.5 最差一帧余弦相似度 0.934；8 比特 0.998</td>
+<td>VLA-HWBench 表 14：π0.5 FlashRT FP16 → NVFP4 0.93429（11 帧里最差的）；§5.2 FP8 ≥ 0.998</td>
+<td>已核。FlashRT README 自报对 openpi 的余弦 0.9997（NVFP4），那是平均值，口径不同</td>
+</tr>
+<tr>
+<td>坑 2：OpenVLA bf16 71.3%、int8 58.1%（int4 71.9%），真机</td>
+<td>OpenVLA arXiv 2406.09246 表 2：8 个 BridgeData V2 任务、每种精度 80 回合（WidowX）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「int8 在那张卡上 1.2 Hz，采数据时 5 Hz；做完一步再推下一步就一样了」</td>
+<td>OpenVLA §5.3「on the A5000 GPU … we can only run the model at 1.2Hz … the 5Hz non-blocking controller」；附录 D.4 表 11（阻塞控制下三种精度差不多）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>怎么做：<code>build_trt_pipeline.py</code>；Thor 上 <code>--quantization mixed_nvfp4</code></td>
+<td><code>deployment_README.md</code> L148–172（optimized profile，要用目标机器人数据校准）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>开源：FlashRT Apache-2.0，支持 π0、π0.5、GR00T，能挂到 LeRobot、openpi 上</td>
+<td>FlashRT README L21（支持的模型）、L63 / L107（FlashRT Structures 不改源码挂到 lerobot、Isaac-GR00T、openpi）；GitHub API license = Apache-2.0</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>证据下的小字：没有 TensorRT 的真机成功率对比</td>
+<td>GR00T N1.7 部署文档只给了 LIBERO 仿真一个任务 20 回合：PyTorch 100%、TRT 95%（L253–262）</td>
+<td>已核（我的调研笔记：没找到真机对比）</td>
+</tr>
+<tr>
+<td>视频里的粗说法：「一次一百多毫秒 / 三百多毫秒」「一共快了三倍」「快了七倍多」「掉了十几个点」「一秒只能推一次多」「和原来的输出差得比较明显」</td>
+<td>106.8 / 357.9；106.8 / 35.6 = 3.0；318 / 44.4 = 7.2；71.3 − 58.1 = 13.2；1.2 Hz；余弦 0.934（FP8 是 0.998）</td>
+<td>推算；最后一条是判断</td>
+</tr>
+<tr>
+<td>出处：第三方测评 VLA-HWBench，2026-10</td>
+<td>arXiv 2610.34717，2026-10-26，新加坡国立大学等（我的调研笔记）</td>
+<td>已核（我的调研笔记）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-32-页-少走几步去噪步数减半只省十几毫秒">第 32 页 少走几步去噪：步数减半，只省十几毫秒</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>π0：视觉 14 + 预填充 32 + 去噪 10 步 27 = 73 ms（4090，3 路相机）</td>
+<td>π0 附录 D 表 I（image encoders 14 / observation forward pass 32 / x10 action forward pass 27）</td>
+<td>已核。表里叫「observation forward pass」，就是预填充</td>
+</tr>
+<tr>
+<td>π0.5：视觉 18 + 预填充 44 + 去噪 5 步 14 = 76 ms（4090）</td>
+<td>RTC 论文附录 model latency breakdown 表</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「10 步减到 5 步，大约省 10–15 ms」</td>
+<td>π0 的 27 ms 减半约 13.5 ms</td>
+<td>推算（我的调研笔记 结论）</td>
+</tr>
+<tr>
+<td>PI 真机实验全用 5 步：RTC、π0.7</td>
+<td>RTC 论文表图注（n = 5 denoising steps）；π0.7 arXiv 2604.15483 Sec VII「For all experiments we use 5 denoising steps」（上集第一版的核查（没公开） L181）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>openpi / LeRobot 默认 10 步，GR00T 默认 4 步</td>
+<td>openpi <code>src/openpi/models/pi0.py</code> L222 <code>num_steps = 10</code>；LeRobot <code>configuration_pi05.py</code> L61、<code>configuration_pi0.py</code> L46 <code>num_inference_steps = 10</code>；Isaac-GR00T n1.6 部署文档 L103 <code>--denoising-steps 4</code></td>
+<td>已核</td>
+</tr>
+<tr>
+<td>怎么做：openpi <code>num_steps=5</code>（<code>sample_kwargs</code>）；LeRobot <code>--policy.num_inference_steps=5</code>；开着 RTC 时 β 跟着改</td>
+<td>我的调研笔记；β = n 见 Soare 博客（第 20–21 页，我的调研笔记）</td>
+<td>已核（我的调研笔记）</td>
+</tr>
+<tr>
+<td>下图：OpenVLA-OFT 扩散版，LIBERO-Long：50 步 91.1、10 步 91.0、5 步 90.0、2 步 85.7、1 步 0.0%</td>
+<td>OpenVLA-OFT arXiv 2502.19645 表 II（训练 50 步，测试用 DDIM 少走几步）</td>
+<td>已核。<strong>仿真</strong></td>
+</tr>
+<tr>
+<td>证据下的小字：没找到 10 步 vs 5 步的真机成功率对比</td>
+<td>我的调研笔记</td>
+<td>判断（检索过，没找到）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-33-页-快慢双系统要换模型结构部署时开不了">第 33 页 快慢双系统：要换模型结构，部署时开不了</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figure Helix：慢层是机载 7B 视觉语言模型，7–9 Hz；快层 8000 万参数，200 Hz；慢层把语义压成一个连续隐向量交给快层，快层拿最新观测 + 最新隐向量出动作</td>
+<td>Figure 官方博客 figure.ai/news/helix（2025-02-20；2026-11-19 下载原页面，原始素材（没放进仓库））</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「两层都在机器人上」</td>
+<td>同上，S2「An onboard internet-pretrained VLM」；我的调研笔记 5.1：两层各占一块机载低功耗嵌入式 GPU</td>
+<td>已核（S2 机载是原文；S1 据 我的调研笔记）</td>
+</tr>
+<tr>
+<td>Helix、GR00T 的两层一起训练</td>
+<td>Helix「trained end-to-end to communicate」；GR00T N1「tightly coupled and jointly optimized during training」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>GR00T N1：慢层 VLM 10 Hz（L40），快层 DiT 120 Hz</td>
+<td>GR00T N1 arXiv 2503.14734 §1</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Gemini Robotics：大模型在云上，一次 &lt; 160 ms；机载解码器；端到端约 250 ms；等效 50 Hz</td>
+<td>Gemini Robotics arXiv 2503.20020「a VLA backbone hosted in the cloud … query-to-response latency … under 160ms … end-to-end latency … approximately 250ms … effective control frequency is 50Hz」（2026-11-19 下载 HTML，原始素材（没放进仓库））</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「都是 2025 年 2–3 月」</td>
+<td>Helix 2025-02-20；GR00T N1 arXiv 2025-03；Gemini Robotics arXiv 2025-03-25</td>
+<td>已核（GR00T N1 日期据 我的调研笔记）</td>
+</tr>
+<tr>
+<td>开源：GR00T 开源（Isaac-GR00T），Helix、Gemini Robotics 没开源</td>
+<td>Isaac-GR00T 仓库；Figure、Google 的页面都没放权重</td>
+<td>判断</td>
+</tr>
+<tr>
+<td>视频里：「一秒想七八次」「控制照样能做到每秒 50 次」「GR00T N1 也是一慢一快」</td>
+<td>Helix 7–9 Hz；Gemini Robotics 等效 50 Hz；GR00T N1 10 / 120 Hz</td>
+<td>已核数的粗说</td>
+</tr>
+<tr>
+<td>左边：慢层每 125 ms「想一次」（8 Hz），快层每 5 ms 一根</td>
+<td>按 Helix 的 7–9 Hz / 200 Hz 画</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>「了解即可：换成这种结构的模型才有」</td>
+<td>我的 trick 清单「这是模型结构层面的选择，不是部署时打开就能用的 trick」</td>
+<td>判断</td>
+</tr>
+</tbody>
+</table>
+<h2 id="素材">素材</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>来源</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>media/sp_pen1.jpg</code> … <code>sp_pen7.jpg</code></td>
+<td>github.com/Dexmal/realtime-vla <code>images/realdemo.png</code>（论文图 1 高清版），我的作图脚本 切帧，宽 700</td>
+<td>官方图，未改内容</td>
+</tr>
+<tr>
+<td><code>media/sp_still.jpg</code>（800 × 750）</td>
+<td>同上第 7 帧（笔已接住），裁夹子和笔那一块</td>
+<td>给封面图条</td>
+</tr>
+<tr>
+<td>deck 源文件</td>
+<td>我的作图脚本 按上表数字生成</td>
+<td>可重跑：<code>python3 -I tools/sp_charts.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="第-34-页-引导送到电机">第 34 页 引导：送到电机</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>这一段管「目标点 → 电机」：怎么跟、点之间怎么走、离谱的点怎么拦</td>
+<td>我的 trick 清单（没公开） 第 5、6 节；我的调研笔记 0.1 节的链路图（调研笔记–调研笔记 落在「插值 / 限幅 / 后处理 → 底层控制器 → 电机」）</td>
+<td>结构页，无数字</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-35-页-vla-只管去哪多大劲交给底层控制器">第 35 页 VLA 只管去哪，多大劲交给底层控制器</h2>
+<blockquote>
+<p>2026-11-20：右栏的「出处 · 治什么 · 思想」卡换成辅助卡（看左边 / 小图或对比 / 名词）。卡里的数都来自本页下面各行；出处不再上页面，只留在这里。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PI：模型每秒发 50 个目标，「简单 PD 控制器」跟踪，「不做额外的轨迹规划和碰撞检测」</td>
+<td>π0.5 arXiv 2504.16054 §IV-E 原文：「directly commands target poses for the arms … at 50 Hz (with action chunking). These targets are tracked with simple PD controllers, without any additional trajectory planning or collision detection」；本地 原始素材（没放进仓库） L130</td>
+<td>已核。图 5 图注写的是「controls the joints」，所以说「关节目标」；π0.7 §VIII（<code>pi07.txt</code> L222–223）同样是 simple PD，末端目标先用数值 IK 换成关节角</td>
+</tr>
+<tr>
+<td>图里链条「VLA · 50 Hz」</td>
+<td>同上（π0.5 的设置）</td>
+<td>已核。UR5e 上 π0.7 是 20 Hz，别的机器人 50 Hz（π0.7 L222）</td>
+</tr>
+<tr>
+<td>「底层控制器 1 kHz」、视频里「Franka 这种是每秒一千次」</td>
+<td>UMI <code>franka_interpolation_controller.py</code> L80 <code>frequency=1000</code>（注释「1000 for franka」）；libfranka 1 kHz 实时环</td>
+<td>已核（Franka）。舵机、UR 的内环频率各不相同，页面写的是 Franka 这类的典型值</td>
+</tr>
+<tr>
+<td>DROID、UMI 的控制代码也是「位置目标 + 底层跟踪」</td>
+<td>DROID <code>robot.py</code> L82–99：关节速度 → 每步关节增量 → <code>start_cartesian_impedance()</code> + <code>update_desired_joint_positions()</code>；UMI <code>franka_interpolation_controller.py</code> L268–271 笛卡尔阻抗</td>
+<td>已核（代码）</td>
+</tr>
+<tr>
+<td>ACP：斯坦福 + 丰田研究院，ICRA 2025</td>
+<td>arXiv 2410.09309；项目页 adaptive-compliance.github.io 的 BibTeX「2025 IEEE International Conference on Robotics and Automation (ICRA), pp. 4829–4836」</td>
+<td>已核（2026-11-19 读项目页）。我的调研笔记写「会议未核」，这次补上了</td>
+</tr>
+<tr>
+<td>「拉力 = 刚度 × 离目标多远」</td>
+<td>阻抗控制的定义：F = K(x_d − x) + D(ẋ_d − ẋ)（速度前馈论文 §I 也这么写，arXiv 2603.16218）</td>
+<td>已核（定义）。页面省掉了阻尼项，只讲弹簧那一项</td>
+</tr>
+<tr>
+<td>2026-11-20 改成分步页（4 步）：这页本质是介绍两种控制模式。下半改成 PD / 阻抗左右对照</td>
+<td>—</td>
+<td>结构</td>
+</tr>
+<tr>
+<td>PD：力矩 = Kp ×（目标角 − 当前角）+ Kd ×（目标速度 − 当前速度），每个关节各一份</td>
+<td>关节空间 PD 的标准写法；π0.5 §IV-E「simple PD controllers」跟关节目标</td>
+<td>已核（定义）。Kp 相当于每个关节上的扭簧刚度、Kd 相当于阻尼</td>
+</tr>
+<tr>
+<td>「最常见的写法里目标速度当成零，D 项就是转得越快越往回收」</td>
+<td>速度前馈论文 §I：现有 VLA 的实现「set ẋ_d = 0」（arXiv 2603.16218）</td>
+<td>已核（第 39 页同一出处）</td>
+</tr>
+<tr>
+<td>视频里算例「目标 30 度、现在 20 度、正往上转」</td>
+<td>编的数</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>「增益一般调得高：跟得准，偏硬」「舵机里面多半就是这种控制」</td>
+<td>位置控制的常见调法；SO 系列舵机走位置环，LeRobot 默认 P = 16（第 36 页核查）</td>
+<td>判断（控制常识）。LeRobot 为防抖把 P 降了一半，说明舵机也是调软一点会更稳，所以说「一般」</td>
+</tr>
+<tr>
+<td>阻抗：力 = K ×（目标位置 − 末端位置）+ D ×（目标速度 − 末端速度），再换算成各关节力矩</td>
+<td>阻抗控制定义 F = K(x_d − x) + D(ẋ_d − ẋ)，关节力矩 τ = Jᵀ F</td>
+<td>已核（定义）</td>
+</tr>
+<tr>
+<td>「要能直接控力矩的臂，比如 Franka」</td>
+<td>libfranka 提供 1 kHz 力矩控制接口，DROID / UMI 的阻抗控制都跑在 Franka 上</td>
+<td>已核（Franka）。只能发位置的臂也有导纳控制这种变通，页面不讲</td>
+</tr>
+<tr>
+<td>「两种底子一样：都是弹簧 + 阻尼，差在挂在哪、调多硬」</td>
+<td>关节 PD 等价于关节空间的阻抗；笛卡尔阻抗把弹簧放在末端</td>
+<td>判断（控制常识）</td>
+</tr>
+<tr>
+<td>下图：机械臂示意（PD 每个关节一根扭簧拉向虚线目标臂；阻抗末端一根弹簧连目标点）</td>
+<td><code>ct_figs.py</code> <code>fig_chain</code></td>
+<td>示意。原来那两根刚度高 / 低的弹簧动画删了，刚 / 柔的对比在第 36 页</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-36-页-怎么做碰到东西时阻抗像弹簧一样让一下">第 36 页 怎么做：碰到东西时，阻抗像弹簧一样让一下</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接触时 VLA 的目标常常「压在物体里面一点」</td>
+<td>ACP 论文 §IV-A Findings：基线策略「effectively applies a force when the predicted trajectory is in collision with a deformable item」</td>
+<td>判断（位置策略靠「目标穿进物体」来出力，是 ACP 讨论的现象；视频里里「示范里人就是压着做的」是推理）</td>
+</tr>
+<tr>
+<td>刚 vs 柔：力柱的高低</td>
+<td><code>ct_figs.py</code> <code>fig_contact</code></td>
+<td>示意，没有数值</td>
+</tr>
+<tr>
+<td>PI 自家双臂：关节位置 + 简单 PD，不做轨迹规划，50 Hz</td>
+<td>见第 35 页</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>ALOHA（openpi 例子）：每 20 ms 直接发关节角，不插值</td>
+<td>openpi <code>examples/aloha_real/main.py</code> L41 <code>max_hz=50</code>；<code>real_env.py</code> L154–155 <code>set_joint_positions(..., blocking=False)</code></td>
+<td>已核（代码）</td>
+</tr>
+<tr>
+<td>SO-100 / 101：舵机位置模式，P 增益 32 → 16 防抖</td>
+<td>LeRobot <code>robots/so_follower/so_follower.py</code> L149–152（写入 position 模式和 P / I / D）；<code>config_so_follower.py</code> L45–47 <code>P=16, I=0, D=32</code>；「出厂 32、降 P 防抖」是 v0.3.3 <code>so100_follower.py</code> L158 的注释（我的调研笔记）</td>
+<td>已核（当前代码 16）；「32」引 我的调研笔记</td>
+</tr>
+<tr>
+<td>Franka（DROID / UMI）：阻抗控制跟踪位置目标；UMI 1 kHz</td>
+<td>DROID <code>robot.py</code> L89–99；UMI <code>franka_interpolation_controller.py</code> L80、L108–109（Kx = [750,750,750,15,15,15]、Kxd = [37,37,37,2,2,2]）、L268–271</td>
+<td>已核（代码）</td>
+</tr>
+<tr>
+<td>UR5 / UR5e：RTDE <code>servoL</code>，lookahead 0.1 s，125–500 Hz</td>
+<td>UMI <code>rtde_interpolation_controller.py</code> L33–35（<code>frequency=125</code>、<code>lookahead_time=0.1</code>、<code>gain=300</code>）、L51（「CB2=125, UR3e=500」）、L275–279</td>
+<td>已核（代码）</td>
+</tr>
+<tr>
+<td>部署时的控制模式和增益要和采数据时一样</td>
+<td>我的 trick 清单「怎么做」第 1 条；证据见第 39 页（速度前馈论文 Table II 的消融，10.01 s）</td>
+<td>已核（证据在第 39 页）</td>
+</tr>
+<tr>
+<td>视频里「采数据用软阻抗、部署换硬位置环，同样的目标就变成硬顶」</td>
+<td>—</td>
+<td>判断（举例说明，没有对应实验）</td>
+</tr>
+<tr>
+<td>LeRobot SO 系列默认 <code>position_p_coefficient=16</code></td>
+<td><code>config_so_follower.py</code> L45</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Franka 阻抗：Polymetis、CRISP（MIT）</td>
+<td>DROID / UMI 都 import Polymetis；CRISP github.com/learnsyslab/crisp_controllers（MIT）见 我的调研笔记</td>
+<td>已核（CRISP 引 我的调研笔记）</td>
+</tr>
+<tr>
+<td>ACP：UR5e 翻物体 100 次：刚 14%、统一柔 23%、按任务学刚度 96%</td>
+<td>ACP arXiv 2410.09309 Table I「Flipping-up Success Rates」All 列：Stiff Policy 14、Compliant Policy 23、ACP 96（ACP w/o FFT 95）；§IV：5 种场景 × 20 次 = 100 次 / 方法；机器人 UR5e（§IV 开头）</td>
+<td>已核（2026-11-19 读 arXiv HTML，项目页同表）</td>
+</tr>
+<tr>
+<td>「统一柔」= 底层统一刚度 500 N/m</td>
+<td>同上 §IV：Compliant policy「uniform stiffness k=500 N/m」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>「小模型，不是 VLA」</td>
+<td>ACP 的基线是「Diffusion policy with additional force input」，ACP 本身是 Diffusion Policy 级的模型</td>
+<td>已核。我的调研笔记口径 9：别说成「VLA 用阻抗成功率翻几倍」</td>
+</tr>
+<tr>
+<td>擦花瓶任务里刚性策略弄坏了工具</td>
+<td>ACP §IV-B、Fig. 8</td>
+<td>已核（页面没上，视频里也没讲，备用）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-37-页-插值升频两个动作之间补几个中间点">第 37 页 插值升频：两个动作之间，补几个中间点</h2>
+<blockquote>
+<p>2026-11-20：右栏的「出处 · 治什么 · 思想」卡换成辅助卡（看左边 / 小图或对比 / 名词）。卡里的数都来自本页下面各行；出处不再上页面，只留在这里。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LeRobot 的插值器</td>
+<td><code>utils/action_interpolator.py</code> L24 <code>class ActionInterpolator</code>（「produces N actions per policy action by linearly interpolating between the previous and current action」）</td>
+<td>已核（代码）</td>
+</tr>
+<tr>
+<td>HF《Unfolding Robotics》，2026，所有实验都开 30 → 90 Hz 插值</td>
+<td>https://huggingface.co/spaces/lerobot/robot-folding ；本地 原始素材（没放进仓库） L148：「All experiments use RTC … along with action interpolation (upsampling from 30 Hz to 90 Hz) which makes the robot much quieter and smoother.」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Diffusion Policy、UMI 的机械臂控制器带插值</td>
+<td>DP 论文源码 <code>text/supp.tex</code> L164、<code>evaluation.tex</code> L136；UMI <code>franka_interpolation_controller.py</code>、<code>rtde_interpolation_controller.py</code></td>
+<td>已核</td>
+</tr>
+<tr>
+<td>LiPo，2025-06</td>
+<td>arXiv 2506.05165（2025-06-05），韩国光云大学</td>
+<td>已核（我的调研笔记）</td>
+</tr>
+<tr>
+<td>30 Hz 直接发，电机一顿一顿、有噪音</td>
+<td>我的 trick 清单；HF 原文反过来说开了插值「much quieter and smoother」</td>
+<td>已核（定性）</td>
+</tr>
+<tr>
+<td>底层 1 kHz 控制器拿到跳变的目标，还可能保护停机</td>
+<td>我的 trick 清单 / 我的调研笔记；libfranka <code>robot.h</code> L171：控制环遇到运动生成相关错误会抛 <code>ControlException</code> 停下；libfranka 为此提供 <code>limit_rate</code> 和 100 Hz 低通（<code>robot.h</code> L166–169、<code>lowpass_filter.h</code> L21）</td>
+<td>判断（具体报错名在 libfranka 的 errors.h，没下载；没有对应实测）</td>
+</tr>
+<tr>
+<td>视频里「一次推理就要上百毫秒，模型出不了每秒九十个点」</td>
+<td>RTC 论文 Table 2：π0.5 整条链路 108 / 139 ms（见第 25 页核查）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里「插值在机器人这边的电脑上算，几乎不花时间」</td>
+<td>我的调研笔记 6.1 总表：线性插值的代价「几乎为零」</td>
+<td>判断</td>
+</tr>
+<tr>
+<td>左图：30 Hz 台阶 vs 插成 90 Hz、加速度条</td>
+<td><code>ct_figs.py</code> <code>fig_stairs</code>：目标 3u² − 2u³（0.3 s），二阶伺服 ωn = 2π×22 Hz、ζ = 0.6；下面一条是按时间对齐的线性插值再零阶保持；两条加速度用同一个比例尺</td>
+<td>示意</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-38-页-怎么做一个参数就能开动态任务换五次样条">第 38 页 怎么做：一个参数就能开，动态任务换五次样条</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--interpolation_multiplier=3</code>，30 Hz → 90 Hz；默认 1 = 不插</td>
+<td>LeRobot <code>rollout/configs.py</code> L321–325（<code>interpolation_multiplier: int = 1</code>，注释「commands go to the robot at fps × multiplier Hz while policy inference and dataset recording stay at fps Hz」）；HF 博客命令 <code>robot-folding.txt</code> L461–467</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>录数据还是 30 Hz</td>
+<td><code>action_interpolator.py</code> L48–50 注释「Recording stays at the base FPS」；<code>configs.py</code> 同上</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>线性插值 = 两点之间连直线取点</td>
+<td><code>action_interpolator.py</code> L101–121 <code>add()</code>：<code>prev + t * (action - prev)</code>，t = 1/3、2/3，最后一个是动作本身</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Franka / UR 用独立高频进程，每个动作带时间戳按时间插</td>
+<td>UMI <code>eval_real.py</code> L503–524（<code>action_timestamps = arange(len(action)) * dt + obs_timestamps[-1]</code>，丢掉已过时的，<code>exec_actions(..., timestamps=...)</code>）；<code>franka_interpolation_controller.py</code> L213 <code>schedule_waypoint(pose, target_time)</code>、L257 起 1 kHz 主循环按当前时刻取插值</td>
+<td>已核（代码）</td>
+</tr>
+<tr>
+<td>DP 10 → 125 Hz</td>
+<td>DP 源码 <code>text/evaluation_v2.tex</code> L209「predicts robot commands at 10 Hz and these commands then linearly interpolated to 125 Hz」；<code>supp.tex</code> L164（UR5，限速 0.43 m/s）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>UMI 1 kHz</td>
+<td><code>franka_interpolation_controller.py</code> L80</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>Ruckig：按速度、加速度、jerk 上限在线生成轨迹</td>
+<td>Ruckig arXiv 2105.04830（RSS 2021）；franky 默认用 Ruckig（我的调研笔记）</td>
+<td>已核（引 我的调研笔记）</td>
+</tr>
+<tr>
+<td>五次样条：速度、加速度都连续</td>
+<td>LiPo §III-C：「Quintic polynomials offer continuity up to the second derivative … smooth velocity and acceleration profiles」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>LiPo 扔球：线性插值 60%、五次样条 90%，各 10 次</td>
+<td>LiPo Table I：LiPo+Quintic 90%、LiPo+Linear 60%（另有 Raw+Quintic 80%、Raw+Linear 70%，TE 没法跑完）；§IV「10 trials per condition」；本地 原始素材（没放进仓库） L340–360</td>
+<td>已核。<strong>两组都先做了 LiPo 平滑，只差插值方式</strong>，页面写「同样做了平滑」。策略 30 Hz、控制环 400 Hz、ACT 底座</td>
+</tr>
+<tr>
+<td>视频里「线性插值看着更顺，球却经常扔不准」</td>
+<td>LiPo §IV：「While linear interpolation after optimization yields visually smoother motions, it often fails to produce dynamically effective throws」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>HF：「安静得多、顺得多」</td>
+<td>见第 37 页</td>
+<td>已核（定性，没给对比数）</td>
+</tr>
+<tr>
+<td>openpi 客户端没有插值</td>
+<td>我的调研笔记：ALOHA 例子每 20 ms 直接发关节角，DROID 例子 15 Hz 发关节速度</td>
+<td>已核（引 我的调研笔记 + 第 36 页的 openpi 代码）</td>
+</tr>
+<tr>
+<td>坑：LeRobot 晚 2/3 个周期 ≈ 22 ms</td>
+<td><code>action_interpolator.py</code> L101–136：每个策略周期开头取新动作 a_k，三个小格依次发 a_{k−1} + (1/3, 2/3, 1)·(a_k − a_{k−1})，到第三小格（t_k + 2T/3）才发出 a_k</td>
+<td><strong>推算</strong>：比直接发晚 (N−1)/N 个周期，N = 3、T = 33.3 ms → 22.2 ms。清单 / 我的调研笔记写的「晚一个策略周期」是近似说法（N 越大越接近一个周期），页面按精确值写</td>
+</tr>
+<tr>
+<td>「按时间戳插没有这个问题」</td>
+<td>UMI 的插值器按动作自己的时间戳走，到 t_k 正好在 a_k（同上代码）</td>
+<td>判断（读代码得出；前提是一段动作的后续点已经知道）</td>
+</tr>
+<tr>
+<td>右图：×3 台阶、按时间戳插、五次样条、速度、播放头</td>
+<td><code>ct_figs.py</code> <code>fig_interp</code>：7 个策略点是编的值，×3 台阶按 LeRobot 的规则算，五次样条用 <code>scipy.interpolate.make_interp_spline(k=5)</code></td>
+<td>示意</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-39-页-速度前馈柔着也跟得上采数据和部署要一致">第 39 页 速度前馈：柔着也跟得上，采数据和部署要一致</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>西门子 + 纽伦堡工业大学，arXiv 2026-03</td>
+<td>arXiv 2603.16218（2026-03-17），《Enabling Dynamic Tracking in Vision-Language-Action Models via Time-Discrete and Time-Continuous Velocity Feedforward》，Hechtl、Schmitt、von Wichert、Burgard</td>
+<td>已核（我的调研笔记 + 2026-11-19 读 arXiv HTML）；会议未核</td>
+</tr>
+<tr>
+<td>VLA 只给位置不给速度：柔顺控制器调硬才跟得上，调软就落后</td>
+<td>论文 §I：「Without accurate ẋ_d and ẍ_d, the controller relies entirely on the stiffness term … to minimize tracking error (lag), one must increase stiffness, thereby reducing compliance」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里「阻尼那一项还一直按目标速度是零往回拽」</td>
+<td>论文 §I：现有 VLA 的阻抗实现「employ zeroth-order control laws or set ẋ_d = 0」；阻抗律 F = K(x_d − x) + D(ẋ_d − ẋ)</td>
+<td>判断（由定义推出）</td>
+</tr>
+<tr>
+<td>做法：相邻两点差分 ÷ 时间间隔 = 分段常数的目标速度，和位置一起发</td>
+<td>论文贡献 1、图 1(b) 图注「Finite-difference approximation assumes linear interpolation between positions, providing piecewise-constant velocities」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>采数据也用带前馈的控制器</td>
+<td>论文 Table I：遥操作时带速度前馈的控制器完成时间显著更短（所有频率 p &lt; 0.001）；训练数据就是这样采的</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>模型不用改，只改遥操作、数据处理和底层控制器</td>
+<td>摘要「requiring modifications only to teleoperation, data processing, and the low-level controller」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>没找到代码</td>
+<td>论文 HTML 全文没有代码链接（只引了 Polymetis）</td>
+<td>已核「没找到」；不等于确定没开源</td>
+</tr>
+<tr>
+<td>π0.5 插 1 mm 间隙的孔</td>
+<td>摘要 + §III：「cube-in-hole task」「1 mm tolerance」，微调 π0.5</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>平均完成时间：纯位置 7.35 s、差分前馈 6.05 s、B 样条 7.45 s、数据带前馈部署去掉 10.01 s</td>
+<td>Table II：Baseline 7.35（N = 71）、Finite Difference 6.05（N = 70，p &lt; 0.001）、Cubic B-Spline 7.45（N = 94，p = 0.626，不显著）、Ablation「Velocity-Feedforward Dataset, Position Only Rollout」10.01（N = 49）</td>
+<td>已核。N 是表里的样本数，页面没上</td>
+</tr>
+<tr>
+<td>10.01 s 是所有组里最慢的，成功率也最低</td>
+<td>正文：「slowest mean execution time of 10.01 seconds … achieves the lowest overall success rate among the evaluated models」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里「P 项看位置、D 项看速度，像闭门器」；「目标速度当成零，D 项一路踩刹车」</td>
+<td>阻抗律 F = K(x_d − x) + D(ẋ_d − ẋ)；论文 §I「set ẋ_d = 0」</td>
+<td>判断（由定义推出，2026-11-20 重写视频里时补的白话）</td>
+</tr>
+<tr>
+<td>视频里算例「两点差 1 度、隔 20 毫秒 → 每秒 50 度」</td>
+<td>编的数，只为说明差分怎么算</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>视频里「B 样条 7.45 秒，没比纯位置快」</td>
+<td>Table II：B 样条 p = 0.626，和基线差异不显著</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>上图：只给位置 vs 加速度前馈的跟踪</td>
+<td><code>ct_figs.py</code> <code>fig_vff</code>：m = 1、K = 60、D = 2√K（临界阻尼），目标每 0.1 s 一个点（最小 jerk 搬运），前馈用差分速度</td>
+<td>示意。前馈那条末尾的小过冲是分段常数速度带来的，真实系统也会有</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-40-页-引导动作本身变快">第 40 页 引导：动作本身变快</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>过渡页，页面只有「动作本身变快」</td>
+<td>2026-11-20 加的过渡页</td>
+<td>结构</td>
+</tr>
+<tr>
+<td>接下来两招：模型想得一样快，让动作本身走得更快、不丢精度</td>
+<td>第 41 页 Realtime-VLA V2（只改每一步走多久）、第 42 页 DemoSpeedup / SAIL / VLASH 动作量化</td>
+<td>判断（归纳）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-41-页-realtime-vla-v2路径不动只改每一步走多久">第 41 页 Realtime-VLA V2：路径不动，只改每一步走多久</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原力灵机 Dexmal，arXiv 2026-03</td>
+<td>arXiv 2603.26360v1（2026-03-27），作者单位 Dexmal</td>
+<td>已核；会议未核</td>
+</tr>
+<tr>
+<td>治什么：直接压缩动作块，轻量机械臂在急加速处发抖、失稳</td>
+<td>论文 §1：「they do not endure abrupt acceleration or jerky motion. When we speed-up the action chunk, the hardware system itself begins to be unstable, especially for the popular QDD-based light-weight arms that are usually low in stiffness」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>思想：路径点不动，只重排每一步时长；先平顺才能快</td>
+<td>§4.1：「operates on the temporal profile of the trajectory, without changing the shape of the path」；§4：「smoothness of the trajectory is the most critical aspect in high speed execution」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>服务器端：速度模型给倍数 + 二次规划把加速度摊匀（OSQP）</td>
+<td>§4.1 式 (1)–(5)：以每步时长的倒数为变量，目标贴近参考速度 + 加速度小，约束步长上下界和最大速度；§5.2：速度模型是人用「油门」实时加减速采数据、每天回归训练一次</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>机器人端：MPC 算上电机滞后</td>
+<td>§4.2：一阶滞后模型 q(k+1) = a·q(k) + (1 − a)·y(k)，acados 的 SQP-RTI 模式</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>预放大：位置环滞后提前发没用，放大指令幅度</td>
+<td>§3.2：「sending the VLA commands ahead of time does not help … pre-amplify the target positions」；图 3</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>开源 <code>dexmal/realtime-vla-v2</code>（MIT）：π0.5 服务端 + MPC 客户端</td>
+<td>GitHub API：license MIT（2026-11-19 查）；README：<code>server/</code> 有 π0.5 JAX / Triton 后端和时间轴规划，<code>client/</code> 有执行器和 MPC</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>README 称比标准执行快约 3 倍</td>
+<td>README：「the robot can execute about 3x faster than a standard baseline」；项目页同句</td>
+<td>已核（自述）</td>
+</tr>
+<tr>
+<td>论文只给了时间对比，没有成功率表</td>
+<td>§6 只有图 1 的计时，§7 图 8 是速度 / 加速度 / jerk 曲线</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>下图：叠衣服 示范 75.3 s / VLA 18.9 s / 人 19.0 s；放进治具 89.5 / 37.8 / 37.6；取放 + 锁扣 98.6 / 42.6 / 36.0</td>
+<td>论文图 1（原始素材（没放进仓库），图上印着秒数）；§6：「We time the execution of a typical tele-operation based demonstration, a VLA model run, and the execution by a human」</td>
+<td>已核（读图上印的数）。<strong>都是单次计时</strong>，人被要求用和机器人一样的动作方式、舒服的速度。我的调研笔记写「图 1 秒数没读」，这次读了</td>
+</tr>
+<tr>
+<td>任务名：放进治具 = place-into-fixture（PCB 装进屏蔽罩再放进治具，余量约 0.2 mm）；取放 + 锁扣 = pick-and-latch</td>
+<td>§6</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里「速度模型的数据：人一边看机器人动作，一边拿像油门的东西实时加速、减速」</td>
+<td>§5.2（速度模型用人实时加减速采的数据回归）</td>
+<td>已核（「油门」是论文的说法）</td>
+</tr>
+<tr>
+<td>视频里「二次规划：贴着参考速度、加速度尽量小；每步不能太长太短、速度不超上限」</td>
+<td>§4.1 式 (1)–(5)</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>视频里「MPC 算出来的指令往往比目标多给一点，这叫预放大」</td>
+<td>§3.2 提出预放大，§4.2 用 MPC 按一阶滞后模型算指令</td>
+<td>判断（把两节连起来说的）</td>
+</tr>
+<tr>
+<td>视频里算例「想停在 30 度，发 31 度」、推重车的比方</td>
+<td>编的数和比方，只为说明预放大</td>
+<td>示意</td>
+</tr>
+<tr>
+<td>视频里「放进治具从一分半降到 38 秒，和人差不多」</td>
+<td>图 1：89.5 → 37.8 s，人 37.6 s</td>
+<td>已核（单次计时）</td>
+</tr>
+<tr>
+<td>上图：直接压缩 vs 重排时间、速度上限</td>
+<td><code>ct_figs.py</code> <code>fig_retime</code>：13 个路径点，按速度上限拉长急的那几步、其余步匀出时间、总时长不变</td>
+<td>示意（代替论文的二次规划，不是论文结果）</td>
+</tr>
+<tr>
+<td>视频</td>
+<td>原想用 README 里的演示视频；README / 项目页链接的 dexbotic.com 视频地址 2026-11-19 只返回一段跳转到 <code>/lander</code> 的网页，下不到，所以这页改用自绘图 + 图 1 数据</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-42-页-比示范跑得快变快的是动作本身">第 42 页 比示范跑得快：变快的是动作本身</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三种办法都是让动作本身变快，不是推理加速</td>
+<td>清单第 6 节开头；我的调研笔记 4.5、4.7、4.9</td>
+<td>判断（归类）</td>
+</tr>
+<tr>
+<td>整段按倍数直接加速不行，精细的地方一快就出错（视频里）</td>
+<td>Realtime-VLA V2 §5 图 5：1×、2×、3× 跑叠衣服，倍数越高人工接管越多，且集中在少数几个精细阶段；DemoSpeedup 摘要：熵低的帧「call for … higher-precision operations」</td>
+<td>已核（两篇各自的观察），合起来是判断</td>
+</tr>
+<tr>
+<td>示范普遍偏慢，学出来的策略也慢</td>
+<td>DemoSpeedup 摘要「commonly tardy demonstrations collected by human operators」；SAIL 摘要「confined to executing the task at the same speed as shown in demonstration data」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>DemoSpeedup：清华叉院许华哲组等，2025-06</td>
+<td>arXiv 2506.05064（2025-06-05），末位作者 Huazhe Xu；arXiv HTML 单位：清华交叉信息研究院、上海期智研究院、上海人工智能实验室、电子科技大学</td>
+<td>已核（2026-11-19 读 arXiv HTML；我的调研笔记写的「推断」现在核实了）</td>
+</tr>
+<tr>
+<td>做法：估每帧动作的熵，熵低（精细）少加速、熵高（随意）多降采样，再用加速后的示范重训</td>
+<td>摘要</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>执行最多快 3 倍，成功率不降</td>
+<td>摘要「execute up to 3 times faster while maintaining the task completion performance」</td>
+<td>已核（自报）</td>
+</tr>
+<tr>
+<td>开源 lingxiao-guo/DemoSpeedup</td>
+<td>项目页 demospeedup.github.io 的代码链接；GitHub API：MIT</td>
+<td>已核（2026-11-19）</td>
+</tr>
+<tr>
+<td>SAIL：佐治亚理工，CoRL 2025</td>
+<td>arXiv 2506.11948 comment「Accepted to CoRL 2025」；HTML 脚注「All authors are with the Georgia Institute of Technology」</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>四件一起改：新段接旧段、训练目标换成实际到达的位姿 + 高增益控制器、对准时慢别处快、推理时继续走旧计划</td>
+<td>摘要四个组件；细节 我的调研笔记 4.7（SAIL §4）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>真机最多快 3.2 倍，仿真最多 4 倍</td>
+<td>摘要「up to a 4x speedup over demonstration speed in simulation and up to 3.2x speedup in the real world」（12 个任务、两种真机）</td>
+<td>已核（自报）</td>
+</tr>
+<tr>
+<td>开源 nadunRanawaka1/SAIL</td>
+<td>项目页 nadunranawaka1.github.io/sail-policy 的代码链接（GitHub 200）；项目页上另一个 gt-robot-learning/sail 链接 2026-11-19 是 404</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>VLASH 动作量化：相对动作直接相加，q 个小步并成一步</td>
+<td>VLASH arXiv 2512.01031 §IV-D：「for delta actions, this is simply â_i = a_iq + … + a_(i+1)q−1」，图 5</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>VLASH：MIT 韩松组，arXiv v2（2026-07）</td>
+<td>arXiv 2512.01031v2（2026-07-26；v1 2025-11-30），末位作者 Song Han；代码 github.com/mit-han-lab/vlash</td>
+<td>已核（本地 原始素材（没放进仓库） 是 v2，<code>paper_v1.txt</code> 是 v1）</td>
+</tr>
+<tr>
+<td>动作量化让任务完成再快 1.5–2 倍，精度基本不掉；每个任务挑不掉精度的最大 q</td>
+<td><strong>arXiv 2512.01031v2（2026-07-26）</strong>摘要「1.5–2.0× task completion speedup with minimal accuracy loss」；§V-B「we can select the largest q that does not degrade accuracy … q ∈ [1.5, 2] achieves 1.5–2.0× speedup without degrading accuracy」</td>
+<td>已核。<strong>更正</strong>：清单和 我的调研笔记里的「最多 2.67 倍、得分降 4.7 个点」是 v1（2025-11-30）的说法（v1：q = 2 最多 2.03×，q = 3 最多 2.67×、平均得分降 4.7%）；v2 重做了真机实验（每任务 20 次、加了 RTC 基线和 GR00T N1.6），不再报 2.67×。页面按 v2 写。v2 另一个主数「反应延迟最多降 11.8 倍」（v1 是 17.4 倍）是异步推理的效果，归第 12–13 页，这页不用</td>
+</tr>
+<tr>
+<td>三家的倍数不能横着比</td>
+<td>三家任务、机器人、基线都不同</td>
+<td>判断</td>
+</tr>
+<tr>
+<td>三张小图</td>
+<td><code>ct_figs.py</code> <code>fig_fast</code></td>
+<td>示意</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-43-页-安全兜底模型和电机之间加一层硬规则">第 43 页 安全兜底：模型和电机之间，加一层硬规则</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单步限幅：目标离当前位置太远，每个关节各自裁到上限；默认关</td>
+<td>LeRobot <code>robots/so_follower/config_so_follower.py</code> L33–36（<code>max_relative_target … = None</code>）；<code>robots/utils.py</code> L137–172 <code>ensure_safe_goal_position()</code>：每个电机 <code>min(diff, max_diff)</code> / <code>max(…, −max_diff)</code>（L156–157），裁了就打 warning</td>
+<td>已核（代码）。各自裁会改变方向，所以拿来和 DROID 对比</td>
+</tr>
+<tr>
+<td>DROID：超速时整个向量按同一比例缩，方向不变；每步 ≤ 0.2 rad、15 Hz</td>
+<td>DROID <code>robot_ik_solver.py</code> L10–15（<code>relative_max_joint_delta = 0.2</code>、<code>control_hz = 15</code>）；L88–100 <code>joint_velocity_to_delta()</code>：算各维超限比例的最大值，整个向量除以它（L93–96）</td>
+<td>已核（代码）</td>
+</tr>
+<tr>
+<td>UMI 防撞桌：指尖低于高度下限就抬起来</td>
+<td>UMI <code>eval_real.py</code> L64–74 <code>solve_table_collision()</code>：夹爪指尖 4 个关键点（指厚 25.5 mm），最低点低于 <code>height_threshold</code> 就把末端抬高差值</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>UMI 两臂碰撞球：一重叠各退一半</td>
+<td>同文件 L76–106 <code>solve_sphere_collision()</code>：<code>sphere_radius</code>、<code>sphere_center</code>，距离小于半径和时 <code>half_delta = (threshold − distance) / 2</code>，两边各退</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>HIL-SERL 工作空间盒：位置裁进 xyz 盒子、姿态裁进角度范围</td>
+<td>HIL-SERL <code>franka_env.py</code> L185–207 <code>clip_safety_box()</code>（第一个欧拉角在 ±π 处不连续，单独按绝对值裁）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>断粮保护：队列空了原地保持最后一个目标，默认等 1 s，等不来就停机、回初始位</td>
+<td>LeRobot <code>inference/factory.py</code> L91（RTC）、L129（remote）<code>action_starvation_grace_s: float = 1.0</code>；<code>remote_inference/README.md</code> L251–261（保持驱动实际发过的最后目标；「defaults to one second」）；<code>rollout/configs.py</code> L350 <code>return_to_initial_position: bool = True</code></td>
+<td>已核（代码 + 文档）</td>
+</tr>
+<tr>
+<td>这些都在各家开源代码里</td>
+<td>同上各仓库</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>没找到「加不加限幅」的成功率对比</td>
+<td>我的调研笔记「没有找到『加不加限幅』的任务成功率对比」</td>
+<td>已核（没找到 ≠ 没有）。CRISP 的误差裁剪 0.81 vs 4.73 mm 是跟踪误差，不是成功率，页面没上</td>
+</tr>
+<tr>
+<td>五张小图</td>
+<td><code>ct_figs.py</code> <code>fig_safe</code></td>
+<td>示意</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="第-44-页-引导上真机">第 44 页 引导：上真机</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>过渡页，页面只有「上真机」</td>
+<td>2026-11-20 加的过渡页</td>
+<td>结构</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-45-页-上真机先同步跑通一次只改一个">第 45 页 上真机：先同步跑通，一次只改一个</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>来源：LeRobot 部署文档、Seeed 中文课程、openpi / LeRobot 高频 issue</td>
+<td>我的调研笔记（LeRobot <code>docs/source/inference.mdx</code>、<code>remote_inference.mdx</code>、<code>rtc.mdx</code>）、调研笔记（Seeed reBot 第 22 章，2026-10-09 更新）、调研笔记（issue 列表）</td>
+<td>已核（我的调研笔记）</td>
+</tr>
+<tr>
+<td>看节拍日志：循环频率、超预算次数、推理最坏值</td>
+<td>LeRobot rollout 每 5 秒打印节拍日志（调研笔记、调研笔记）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>控制频率 = 录制频率；分辨率、帧率、编码一致</td>
+<td>Seeed 第 22 章（调研笔记 第 1 条）</td>
+<td>已核（厂商教程，经验）</td>
+</tr>
+<tr>
+<td>Piper 套了 ALOHA 的夹爪换算，夹爪一直不张开</td>
+<td>openpi #405（2025-03-26）社区讨论</td>
+<td>✅*（WebFetch 转述读到）；个人经验</td>
+</tr>
+<tr>
+<td>把推理时的原始观测打印出来和训练分布比</td>
+<td>openpi #906（2026-03-21）社区建议</td>
+<td>✅*；经验</td>
+</tr>
+<tr>
+<td>抖 / 停的标准回答是 RTC</td>
+<td>openpi #393（2025-03-20）：Kevin Black 直接贴 PI 的 RTC 博客链接，2025-07-10 关闭</td>
+<td>✅*</td>
+</tr>
+<tr>
+<td>推理 1 秒、一段 1.67 秒，裁掉过时的只剩 0.67 秒</td>
+<td>LeRobot <code>remote_inference.mdx</code>（我的调研笔记 6.2、调研笔记 第 4 条）</td>
+<td>已核</td>
+</tr>
+<tr>
+<td>首次上机：降增益、限速、清空桌面、人在旁边</td>
+<td>Seeed 第 22 章第 5 条；RoboArena §4.2 的上线流程（调研笔记 第 6 条）</td>
+<td>已核（经验）</td>
+</tr>
+<tr>
+<td>同一份数据 openpi → LeRobot 训出来变抖，未定论</td>
+<td>LeRobot #2559（2025-12-01）、#5335（2026-11-12）社区猜测</td>
+<td>✅*；未解决</td>
+</tr>
+<tr>
+<td>知乎</td>
+<td>我的调研笔记 4 次中文检索没搜到可核实的部署帖</td>
+<td>没有用</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-46-页-部署时先开这九个开关">第 46 页 部署时，先开这九个开关</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>异步：60 秒放方块 9 → 19 个</td>
+<td>SmolVLA arXiv 2506.01844 Fig. 5（SO-100）</td>
+<td>已核（我的调研笔记 4.4）；三任务平均成功率反而 78.3 → 73.3</td>
+</tr>
+<tr>
+<td>RTC：+200 ms 吞吐不掉</td>
+<td>RTC 论文真机实验 + PI 博客（注入 +100 / +200 ms）</td>
+<td>已核（我的调研笔记 §3.5、§7）；具体数值在图里</td>
+</tr>
+<tr>
+<td>训练时 RTC：π0.7 在用</td>
+<td>π0.7 arXiv 2604.15483 Sec VI-B、附录 A-D（训练模拟 0–12 步延迟，单 H100 最小配置 38 ms）</td>
+<td>已核（我的调研笔记 3.7）</td>
+</tr>
+<tr>
+<td>VLASH：乒乓 0 → 11/20</td>
+<td>VLASH arXiv 2512.01031<strong>v2</strong>（2026-07-26）Table III：单回球命中 Sync / Naive Async / RTC 都是 0/20，VLASH 11/20；都开了动作量化 q = 2</td>
+<td>已核（R2 段核查第 15 页）。我的调研笔记 4.9 和我的 trick 清单 的 94 / 83 / 89.7%、2.03× / 2.67×、17.4× 是 v1 的数，v2 里没有了</td>
+</tr>
+<tr>
+<td>RTC 怎么调：53 → 93%</td>
+<td>Dream Machines 博客 Fig. 22</td>
+<td>已核（见开场第 2 页）</td>
+</tr>
+<tr>
+<td>CUDA Graph + 融合：106.5 → 27.3 ms</td>
+<td>《Running VLAs at Real-time Speed》arXiv 2510.26742 Fig. 2（4090，2 路相机）</td>
+<td>已核（我的调研笔记；deepxiv 摘要 27.3 ms）</td>
+</tr>
+<tr>
+<td>有线局域网：网络 6.9 ms</td>
+<td>RTC 论文 Table 2（固定双臂，4090 工作站有线）</td>
+<td>已核；π0 走 Wi-Fi 是 13 ms（我的调研笔记口径 1）</td>
+</tr>
+<tr>
+<td>位置目标 + 阻抗：14 / 23 / 96%</td>
+<td>ACP arXiv 2410.09309 Table I（UR5e 翻物体，100 次）</td>
+<td>已核（调研笔记）；ACP 是小模型不是 VLA</td>
+</tr>
+<tr>
+<td>插值升频：30 → 90 Hz</td>
+<td>LeRobot <code>--interpolation_multiplier=3</code>；HF《Unfolding Robotics》所有实验开 30 → 90 Hz</td>
+<td>已核（调研笔记）</td>
+</tr>
+<tr>
+<td>「同一个模型能从五成多调到九成多」</td>
+<td>同 Dream Machines Fig. 22</td>
+<td>已核</td>
+</tr>
+</tbody>
+</table></main></body></html>

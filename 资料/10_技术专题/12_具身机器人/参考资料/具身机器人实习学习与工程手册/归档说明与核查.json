@@ -1,0 +1,110 @@
+{
+  "manifest_pdf_records": 257,
+  "pdf_source_files": 259,
+  "unique_pdfs": 228,
+  "removed_duplicates": 31,
+  "duplicate_bytes": 413906630,
+  "topic_files": 1074,
+  "original_body_char_counts": {
+    "vla_foundation/阅读报告.html": 133473,
+    "dataset_operations/阅读报告.html": 89022,
+    "vla_deployment/阅读报告.html": 107025,
+    "world_models/阅读报告.html": 158570,
+    "embodied_rl/阅读报告.html": 204945,
+    "robotics_agent_2026Q4/阅读报告.html": 112957,
+    "商用统一修改报告/阅读报告.html": 12437
+  },
+  "source_missing_or_excluded": [
+    {
+      "file": "dataset_operations/source_course/notes/技术事实核查.md",
+      "reference": "../slides/media/interndata-tasks.png",
+      "exists": false
+    },
+    {
+      "file": "robotics_agent_2026Q4/阅读报告.html",
+      "reference": "notes/",
+      "exists": true
+    },
+    {
+      "file": "robotics_agent_2026Q4/研究综述.md",
+      "reference": "notes/",
+      "exists": true
+    },
+    {
+      "file": "robotics_agent_2026Q4/sources/course53/README.md",
+      "reference": "notes/技术事实核查.md",
+      "exists": false
+    },
+    {
+      "file": "robotics_agent_2026Q4/sources/course53/README.md",
+      "reference": "slides/deck.html",
+      "exists": false
+    },
+    {
+      "file": "robotics_agent_2026Q4/sources/course53/README.md",
+      "reference": "slides/使用说明.md",
+      "exists": false
+    },
+    {
+      "file": "robotics_agent_2026Q4/sources/course53/README.md",
+      "reference": "slides/预览-全部页面.png",
+      "exists": false
+    }
+  ],
+  "topic_paths": {
+    "vla_foundation": "01_VLA与基础模型",
+    "dataset_operations": "02_机器人数据与评估",
+    "vla_deployment": "03_控制接口与真机部署",
+    "world_models": "04_世界模型与WAM",
+    "embodied_rl": "05_后训练与强化学习",
+    "robotics_agent_2026Q4": "06_Robotics Agent与RUA",
+    "商用统一修改报告": "07_商用工位与交付"
+  },
+  "validation": {
+    "all_local_html_links": 2454,
+    "pdf_hash_verified": 228,
+    "html_files": 23,
+    "original_body_char_counts": {
+      "01_VLA与基础模型": 133473,
+      "02_机器人数据与评估": 89022,
+      "03_控制接口与真机部署": 107025,
+      "04_世界模型与WAM": 158570,
+      "05_后训练与强化学习": 204945,
+      "06_Robotics Agent与RUA": 112957,
+      "07_商用工位与交付": 12437
+    },
+    "offline_browser_checks": 23
+  },
+  "vault_note_paths": [
+    "首页.md",
+    "10_技术专题/12_具身机器人/00_具身机器人地图.md",
+    "10_技术专题/12_具身机器人/90_资料与证据索引.md",
+    "20_项目/22_SO101操作与后训练/00_项目首页.md",
+    "10_技术专题/12_具身机器人/01_VLA与基础模型/VLA技术综述.md",
+    "10_技术专题/12_具身机器人/02_机器人数据与评估/机器人数据与评估.md",
+    "10_技术专题/12_具身机器人/03_控制接口与真机部署/控制接口与真机部署索引.md",
+    "10_技术专题/12_具身机器人/04_世界模型与WAM/世界模型基础.md",
+    "10_技术专题/12_具身机器人/05_后训练与强化学习/VLA强化学习策略.md",
+    "10_技术专题/12_具身机器人/06_Robotics Agent与RUA/RUA技能编排与失败恢复.md",
+    "10_技术专题/12_具身机器人/具身机器人实习学习与工程手册.md"
+  ],
+  "post_archive_audit": {
+    "scope": "手册 HTML、七份报告、课件与章节入口、相关 Markdown 及 SO-101 项目内链；外部网站未逐条复查",
+    "html_files": 31,
+    "html_local_references": 2470,
+    "markdown_files": 467,
+    "markdown_local_references": 1100,
+    "wiki_file_targets_verified": 240,
+    "pdf_sha256_verified": 228,
+    "repairs": {
+      "chapter_links": 8,
+      "restored_course53_text_pages": 50
+    },
+    "desktop_reproduction": "Obsidian 外部 file 链接将 #route 重复传给 Windows，Windows 报文件不存在",
+    "verified_from_obsidian_into_edge": [
+      "四周练习 → #route",
+      "按现象排错 → #diagnose"
+    ],
+    "missing_local_targets_after_repairs": 0
+  }
+}

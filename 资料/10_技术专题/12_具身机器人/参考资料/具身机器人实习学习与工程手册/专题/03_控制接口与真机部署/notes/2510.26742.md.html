@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2510.26742</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="running-vlas-at-real-time-speed">Running VLAs at Real-time Speed</h1>
+<p>Running VLAs at Real-time Speed</p>
+<p>首发：2025/10/30；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2510.26742">arXiv</a> · <a href="https://arxiv.org/pdf/2510.26742">在线PDF</a> · <a href="https://arxiv.org/abs/2510.26742v1">原文（联网）</a></p>
+<h2 id="1-为什么读">1. 为什么读</h2>
+<p>压缩框架与GPU执行开销</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>原论文把CUDA Graph重放、计算图简化、算子融合与内核优化用于π0。在单张4090、两视图、空文字提示、chunk长度63的测量中，naive PyTorch106.5ms、openpi/JAX53.7ms、优化实现27.3ms。比较基线要写出来：相对naive约3.9倍，相对JAX约2倍。<a href="https://arxiv.org/html/2510.26742v1">Running VLAs at Real-time Speed，Table1</a></p>
+<p><img alt="Realtime-VLA接落笔案例的末帧" src="../assets/upper/sp_pen7.jpg"/></p>
+<p>该图是课件截取的官方接落笔序列末帧。十次成功是受限装置的概念验证，不能等同于十种开放环境抓取任务；30Hz完整推理和最高480Hz轨迹频率也不是同一个量。学习时应先profile CPU发射间隙、kernel数量和GPU占用，确认瓶颈后再决定编译或手写内核，而不是看到“GPU未满”就增加批量。机器人在线请求通常batch很小，吞吐优化可能增加单请求等待。</p>
+<p>bf16、torch.compile、TensorRT和低比特是另一组工程选择。课件的Jetson/GR00T与VLA-HWBench数字来自各自平台、检查点和工作量，不能与4090的27.3ms拼成统一排名。本次没有重新跑这些引擎测试。量化输出余弦相似度高，也不能代替接触任务成功率；少数夹爪翻转或关键时刻偏差可能决定整局失败。应该用固定离线观测对照输出，再以同种子、交错试验检查闭环行为。</p>
+<h2 id="3-训练和工程代价">3. 训练和工程代价</h2>
+<p>CUDA Graph/算子等工程优化</p>
+<h2 id="4-结果与条件">4. 结果与条件</h2>
+<p>4090双视图、空提示、chunk63，106.5→27.3ms</p>
+<h2 id="5-不能外推什么">5. 不能外推什么</h2>
+<p>基线JAX53.7ms；倍率依基线与硬件</p>
+<h2 id="6-你的最小实验">6. 你的最小实验</h2>
+<p>使用相同输入形状、精度、去噪步数与batch，先保存未优化动作，再逐一加入编译、图捕获或算子优化。分别测冷启动和稳态p50/p95，检查数值差异及闭环成功，先定位瓶颈再选择工程改动。这是本报告建议，不是已完成实验。</p>
+<h2 id="7-精读定位">7. 精读定位</h2>
+<p>对应上集讲解章节：8. Realtime；具体原文节/表与链接见方法段。未运行代码或模型。</p></main></body></html>

@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>数据集基本情况速查</title><link rel="stylesheet" href="../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-33-期-数据集基本情况速查">第 33 期 · 数据集基本情况速查</h1>
+<p>2026-10-01 整理。按选数据时最关心的本体、形式、场景、开放情况列表。slides 里展开讲的是 Bridge、DROID、OXE、UMI、AgiBot、RoboMIND、robomimic、LIBERO、CALVIN、RoboCasa、RoboTwin、EgoDex；其余在本表保留概况。各项的论文、项目页和下载链接汇总在本期 README。</p>
+<p>“数据形式”先说明记录的内容，再注明常见容器格式。平台支持的模态、本体与某个公开包实际包含的内容需要分别看。详细许可和当前成绩见<a href="%E4%BD%BF%E7%94%A8%E7%8E%B0%E7%8A%B6%E4%B8%8E%E5%BC%80%E6%94%BE%E7%8A%B6%E6%80%81.md.html">使用现状与开放状态</a>。</p>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>本体/采集对象</th>
+<th>形式</th>
+<th>场景</th>
+<th>开放情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BridgeData V2</td>
+<td>WidowX单臂</td>
+<td>RGB、状态、动作、语言；原始包/RLDS</td>
+<td>桌面、玩具厨房、水槽等</td>
+<td>数据/代码/权重公开；数据CC BY 4.0</td>
+</tr>
+<tr>
+<td>DROID</td>
+<td>Panda + Robotiq夹爪</td>
+<td>多视角图像、状态、动作、语言；原始包/RLDS</td>
+<td>真实厨房、办公室、住宅</td>
+<td>数据/采集代码公开，有调试包</td>
+</tr>
+<tr>
+<td>OXE</td>
+<td>论文22种本体，子集决定</td>
+<td>RLDS/TFRecord；模态与动作异构</td>
+<td>操作为主，当前目录类别更广</td>
+<td>索引/代码公开，逐子集核对条件</td>
+</tr>
+<tr>
+<td>ALOHA / ACT</td>
+<td>主从双臂采集，ViperX从臂</td>
+<td>相机、关节状态/动作；任务示教</td>
+<td>桌面双臂精细操作</td>
+<td>硬件与代码公开，真机数据按任务查</td>
+</tr>
+<tr>
+<td>UMI</td>
+<td>人持夹爪；部署机器人另适配</td>
+<td>第一视角、重建末端位姿、夹爪</td>
+<td>便携采集，杯子/叠布/清洗等</td>
+<td>处理/训练代码及实验数据公开</td>
+</tr>
+<tr>
+<td>FastUMI</td>
+<td>手持采集装置，机器人端需适配</td>
+<td>视频与重建动作轨迹</td>
+<td>多场景操作；早期22任务</td>
+<td>采集/转换代码及数据公开，版本分开</td>
+</tr>
+<tr>
+<td>AgiBot World</td>
+<td>AgiBot G1，双臂移动平台</td>
+<td>多视角、状态/动作、任务/步骤语言</td>
+<td>家居、零售、工业、餐饮、办公室</td>
+<td>Alpha/Beta、GO-1公开，CC BY-NC-SA</td>
+</tr>
+<tr>
+<td>RoboMIND</td>
+<td>Panda、UR5e、AgileX、天工</td>
+<td>RGB-D、状态/动作、语言；真实+仿真</td>
+<td>桌面、柜体和双臂/灵巧操作</td>
+<td>HF gated；数据卡Apache 2.0</td>
+</tr>
+<tr>
+<td>RH20T</td>
+<td>Franka、UR5、Flexiv、KUKA；7配置</td>
+<td>RGB-D10Hz、状态/动作、六维力/力矩100Hz、声音；Cfg7指尖触觉200Hz</td>
+<td>11万+真机操作序列，147任务/42技能，另配人类示范</td>
+<td>数据/API公开；C为CC BY-SA4.0，NC为CC BY-NC4.0</td>
+</tr>
+<tr>
+<td>Galaxea Open-World</td>
+<td>Galaxea移动双臂平台</td>
+<td>真实多视角操作与状态/动作、语言</td>
+<td>真实生活场景与移动操作</td>
+<td>HF gated，数据CC BY-NC-SA</td>
+</tr>
+<tr>
+<td>RoboCOIN</td>
+<td>论文15种平台，多品牌双臂</td>
+<td>统一组织的多平台示教与动作</td>
+<td>多任务双臂操作</td>
+<td>官方数据需申请，工具/LeRobot接口公开</td>
+</tr>
+<tr>
+<td>robomimic</td>
+<td>Panda，单臂/双臂Transport</td>
+<td>HDF5，图像/低维观测、动作，PH/MH/MG</td>
+<td>桌面操作，5仿真+3真机任务</td>
+<td>代码/历史数据/部分模型公开</td>
+</tr>
+<tr>
+<td>LIBERO</td>
+<td>Panda单臂</td>
+<td>HDF5示教+语言任务；另有转换包</td>
+<td>MuJoCo家居布置中的物体操作</td>
+<td>环境MIT、数据CC BY 4.0</td>
+</tr>
+<tr>
+<td>CALVIN</td>
+<td>Panda单臂</td>
+<td>连续play，静态/腕部观测、状态/动作，部分语言</td>
+<td>PyBullet操作台A/B/C/D</td>
+<td>环境、数据与评测公开</td>
+</tr>
+<tr>
+<td>MimicGen</td>
+<td>随任务配置，如Panda、Sawyer、IIWA</td>
+<td>种子示教，经分段变换与执行生成轨迹</td>
+<td>仿真拿放、插入、装配等</td>
+<td>生成系统与CoRL2023数据公开</td>
+</tr>
+<tr>
+<td>RoboCasa365</td>
+<td>论文为Panda + Omron底盘</td>
+<td>人工/合成仿真示教，状态、动作、相机、语言</td>
+<td>厨房原子与组合任务</td>
+<td>代码MIT、资产/数据CC BY 4.0</td>
+</tr>
+<tr>
+<td>RoboTwin 2.0</td>
+<td>Aloha-AgileX、Piper、Franka、UR5、ARX-X5</td>
+<td>SAPIEN生成，模态按配置选</td>
+<td>桌面双臂任务与域随机化</td>
+<td>环境、生成器、评测与预采集数据公开</td>
+</tr>
+<tr>
+<td>InternData-A1</td>
+<td>Genie-1、Panda、Split Aloha、ARX Lift-2</td>
+<td>高保真仿真轨迹，LeRobot格式</td>
+<td>刚体、关节物体、柔性/流体操作</td>
+<td>HF gated；统一许可及完整流水线未核实</td>
+</tr>
+<tr>
+<td>SynGrasp-1B / GraspVLA</td>
+<td>主要Panda抓取设置，另有适配实验</td>
+<td>合成RGB、动作及几何等标注，1B帧</td>
+<td>物体抓取，外观与布局变化</td>
+<td>代码/权重/数据入口公开；许可分别看</td>
+</tr>
+<tr>
+<td>MolmoBot-Data</td>
+<td>Franka FR3、Rainbow RB-Y1</td>
+<td>程序生成轨迹，相机、关节/底盘动作、语言</td>
+<td>桌面及移动操作</td>
+<td>代码/生成工具/数据/权重公开；数据ODC-By</td>
+</tr>
+<tr>
+<td>Ego4D</td>
+<td>人类第一视角</td>
+<td>生活视频与各基准标注，无统一机器人动作</td>
+<td>日常活动，多地域多场景</td>
+<td>视频需协议与凭证；工具公开</td>
+</tr>
+<tr>
+<td>EgoDex</td>
+<td>人类双手，Vision Pro采集</td>
+<td>MP4 + HDF5头/手追踪与语言</td>
+<td>桌面精细操作</td>
+<td>数据CC BY-NC-ND，脚本公开</td>
+</tr>
+<tr>
+<td>EgoScale</td>
+<td>人类动作与机器人迁移研究</td>
+<td>人类动作预训练、人机对齐与机器人后训练</td>
+<td>论文中的操作任务</td>
+<td>论文/项目公开，全量语料与完整实现未核实</td>
+</tr>
+<tr>
+<td>R2R</td>
+<td>导航智能体，无固定真实机械臂</td>
+<td>语言指令、离散导航图与路径</td>
+<td>Matterport3D真实室内扫描</td>
+<td>任务/代码公开，场景另需协议</td>
+</tr>
+<tr>
+<td>HM3D</td>
+<td>场景资产，机器人由下游任务定义</td>
+<td>三维重建室内环境</td>
+<td>大规模室内导航场景</td>
+<td>学术非商业访问，资产与模拟器许可分开</td>
+</tr>
+</tbody>
+</table>
+<h2 id="oxe专门材料">OXE专门材料</h2>
+<p><a href="OXE%E5%AD%90%E9%9B%86%E4%B8%8EOpenVLA%E9%85%8D%E6%96%B9.md.html">OXE完整子集索引与OpenVLA的27项配方</a>，含72项当前目录条目、本体、采集方式、场景、RLDS注册名与版本差异。</p>
+<h2 id="本轮重点纠正">本轮重点纠正</h2>
+<p>RoboMIND修订版的成功示教总量含仿真：26,856 Panda + 15,187人形 + 10,269 AgileX + 25,170 UR5e = 77,482真机，另有30,035仿真，共107,517。另约5k真实失败案例。来自<a href="https://arxiv.org/abs/2412.13877">论文</a>引言及Data Collection and Storage；不把107k全称真机数据。</p>
+<h2 id="原始证据">原始证据</h2>
+<p>各数据集的官方链接汇总在本期 README。数据集论文及原文定位见<a href="%E6%8A%80%E6%9C%AF%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5.md.html">技术事实核查</a>；开放状态见<a href="%E4%BD%BF%E7%94%A8%E7%8E%B0%E7%8A%B6%E4%B8%8E%E5%BC%80%E6%94%BE%E7%8A%B6%E6%80%81.md.html">使用现状与开放状态</a>。OXE目录是官方可编辑索引，快照保留原始字段，不把所有元数据都当成原论文最新精确统计。</p>
+<h2 id="2026新真机数据补充">2026新真机数据补充</h2>
+<p>新增 MolmoAct2-BimanualYAM、AgiBot World 2026、Unitree UnifoLM-WBT、HABIT、ABC-130K，见<a href="2026%E6%96%B0%E7%9C%9F%E6%9C%BA%E6%95%B0%E6%8D%AE%E6%A0%B8%E5%AF%B9.md.html">五项来源、规模、许可、下载与使用口径</a>。对应当前第38—47页，每项两页，并含官方视频。</p>
+<blockquote>
+<p>页码说明（2026-10-02）：基础概念已重做为第2—10页，当前共77页；历史核查条目的页码保留当时版本，现行页码见<a href="../slides/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md.html">使用说明</a>。RH20T现为第36页。</p>
+</blockquote></main></body></html>

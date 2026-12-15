@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2404.08471</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="v-jepa-revisiting-feature-prediction-for-learning-visual-representations-from-video">V-JEPA: Revisiting Feature Prediction for Learning Visual Representations from Video</h1>
+<p>Revisiting Feature Prediction for Learning Visual Representations from Video</p>
+<p><a href="https://arxiv.org/abs/2404.08471v1">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>不靠文本或像素重建，从视频学习兼具外观和运动信息的可迁移视觉表示。问题仍然是视频表征，而非已完成机器人动作条件建模。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>对被遮挡的时空位置预测目标编码器的特征，tube/multi-block masks 使输入保留部分视频上下文。可见上下文可以位于目标时间之前和之后，不能一概称为严格因果未来预测。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>没有机器人动作、末端状态或控制频率输入。视频中的人类行为与物体变化提供运动关联，但不能单独标定机器人动作坐标或识别所有反事实响应。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>§3.1 以 L1 特征预测损失训练在线编码器和预测器；目标分支 stop-gradient，参数 EMA 更新。原文的简化分析和经验结果说明机制动机，不等于任意数据、容量和优化下都无塌陷。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>视频 ViT 编码可见 token，较小预测器结合目标时空位置还原缺失特征。目标骨干处理完整视频作为监督，模型不必输出可播放视频。</p>
+<p>冻结编码器后可以训练专门的下游读出模块；冻结不意味着所有下游任务完全零训练。分类、物理推断与机器人决策应分别描述输入和评价指标。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>VideoMix2M 规模的视频预训练；不使用文本、像素重建目标或对比负样本。Kinetics、SSv2 等评估涉及各自任务标签和读出训练，不应将评测监督误说成预训练目标。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>原始模型没有给定目标图像后执行动作的规划器。未来的 V-JEPA 2-AC 另加机器人动作条件预测器，不能把该后续能力倒写成本篇已经具有。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>摘要中的冻结骨干示例：Kinetics-400 81.9、SSv2 72.2、ImageNet 77.9；这些是对应配置下的识别结果，不是模型物理正确率或实机成功率。多种骨干、probe 和数据设置不可交叉拼接。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>视频 ViT 的骨干规模、clip 长度与训练策略决定成本；本卡未独立汇总整个项目 GPU 小时。不能将一次冻结 probe 的成本当全量预训练成本，也不能推断机器人规划延时。</p>
+<h2 id="局限">局限</h2>
+<p>无动作条件、训练目标不必时间因果、可能忽略对语义识别无关但对接触重要的变量。表征距离的绝对值未天然校准为真实任务进度或不确定性。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>官方仓库 https://github.com/facebookresearch/jepa ，可由原论文入口交叉定位；本报告核模型机制与发布入口，未安装环境或运行视频/机器人评估。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>I-JEPA→V-JEPA 是静态到视频，不是从视觉到机器人控制的完整跨越；V-JEPA→2-AC 才增加明确动作接口和交互数据。与生成视频模型相比省去像素生成成本，但不意味着自动得到可控性与坐标语义。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>项目建议：选相同物体在两种动作下出现不同后果的短视频，冻结编码器进行未来位置和接触状态探针；再打乱动作标签训练一个小预测器作为对照。若打乱后规划几乎不变，要检查预测器是否只利用视频惯性，忽略了动作。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>arXiv:2404.08471v1；§3.1 objective/EMA，§3.2 spatiotemporal masking，§4 视频表示评估；摘要冻结骨干结果。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>v1，2024-04-12。数值限该版本的指定冻结骨干评估，不代表后续 V-JEPA 2/2.1。</p>
+<p><a href="https://arxiv.org/abs/2404.08471v1">来源1</a> · <a href="https://arxiv.org/html/2404.08471v1">来源2</a> · <a href="https://github.com/facebookresearch/jepa">来源3</a></p></main></body></html>

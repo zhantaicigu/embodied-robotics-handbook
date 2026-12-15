@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2505.23705</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="knowledge-insulation控制新专家的梯度路径">Knowledge Insulation｜控制新专家的梯度路径</h1>
+<p>Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, Generalize Better</p>
+<p><a href="https://arxiv.org/abs/2505.23705">官方发布</a> · <a href="https://arxiv.org/abs/2505.23705v1">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>机器人连续动作 expert 从随机参数开始，天真的端到端反传可能伤害已有 VLM 的语义能力及训练效率。怎样保留快的动作 expert 又让骨干学会机器人任务？</p>
+<h2 id="模型结构">模型结构</h2>
+<p>视觉语言骨干预测离散语言/机器人动作 token。连续 expert 仍使用骨干表示作为条件，但在两者连接处对该分支梯度 stop-gradient。骨干自身通过离散 token 任务更新。</p>
+<h2 id="输出与动作表示">输出与动作表示</h2>
+<p>同学离散输出和连续 chunk。训练时双目标，部署主要用连续 expert，避开需要逐个生成大量动作 token 的路径。</p>
+<h2 id="输入与控制接口">输入与控制接口</h2>
+<p>离散动作监督可使用 FAST。连续动作的执行接口由机器人本体规定。研究的关键自变量是读取骨干表示与向骨干回传之间的区别。</p>
+<h2 id="训练目标与后训练">训练目标与后训练</h2>
+<p>离散 token CE + flow matching。只阻断 flow loss 经过条件连接回传到 VLM 的梯度，VLM 仍可由 FAST、语言和图文数据更新。论文对 joint、frozen backbone 与数据共训进行对照。</p>
+<h2 id="训练数据与适配">训练数据与适配</h2>
+<p>机器人动作、文本子任务与视觉语言数据共训。分别研究单一目标本体 specialist 和多本体 generalist。DROID 与 LIBERO 使用各自设置。</p>
+<h2 id="推理与执行">推理与执行</h2>
+<p>先缓存 VLM 语义条件，再连续生成动作 chunk。对已经训练的骨干无需外加文字动作回归头来实现连续控制。</p>
+<h2 id="结果与评估协议">结果与评估协议</h2>
+<p>Fig. 4 items-in-drawer 联合训练及冻结骨干的条件对照显示策略语义和完成度折衷。DROID 同批任务得分 0.55±0.09，对照 π0 0.49±0.09、π0-FAST 0.45±0.09；分数与误差不能直接读作显著领先。LIBERO 模型另做下游微调。</p>
+<h2 id="计算频率与延迟">计算、频率与延迟</h2>
+<p>Fig. 5 table bussing 同时看完成度、语言跟随和完成墙钟。FAST 方案完成约用该方法的 2 倍时长，包含回合执行，非单步推理倍率。</p>
+<h2 id="证据范围">证据范围</h2>
+<p>隔离的是一个梯度路径，依赖训练时仍提供足够的离散机器人监督。过度冻结、减弱视觉语言任务，效果可能随所用混合改变。</p>
+<h2 id="代码权重与许可">代码、权重与许可</h2>
+<p>论文解释 π 系列后续配方的设计动机。openpi/其他实现的梯度行为要对实际训练代码确认，不能用仓库里存在 pi05 权重推断某个 checkpoint 监督细节。</p>
+<h2 id="与相邻模型的关系">与相邻模型的关系</h2>
+<p>π0.5 首阶段离散训练、后阶段带连续专家。KI 强调在同一次训练更新中让两路目标隔离，π*0.6 及 π0.7 披露沿用此设计。</p>
+<h2 id="对照实验设计">对照实验设计</h2>
+<p>在同一数据、底座和专家容量下做 2×2 消融，比较 flow 是否 stop-gradient 与是否搭配 FAST 监督，并测语言跟随、动作精度和 GPU 训练时。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>§4–5、Fig. 2–3、loss 方程；§6/Fig. 4–6/Table 1。</p>
+<h2 id="版本和来源">版本和来源</h2>
+<p>arXiv v1，2025-05-29。是专门研究训练机制的论文。</p>
+<p><a href="https://arxiv.org/abs/2505.23705">来源 1</a> · <a href="https://www.physicalintelligence.company/download/pi05_KI.pdf">来源 2</a> · <a href="https://github.com/Physical-Intelligence/openpi">来源 3</a></p></main></body></html>

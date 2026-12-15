@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1",
+  "synthetic_example": true,
+  "episode_id": "demo_ep_0001",
+  "task": {
+    "id": "demo_pick_sku",
+    "card_version": "example-v0"
+  },
+  "station": {
+    "id": "demo_station_01",
+    "robot_profile_version": "example-only",
+    "calibration_id": "demo_calib_001",
+    "calibration_verification_id": "not_measured_example"
+  },
+  "clock": {
+    "unit": "ns",
+    "reference": "synthetic_host_monotonic",
+    "mapping_id": "demo_mapping_not_measured"
+  },
+  "start_time_ns": 1000000000,
+  "end_time_ns": 1400000000,
+  "action_spec": {
+    "representation": "cartesian_target",
+    "reference_frame": "demo_robot_base",
+    "translation_unit": "m",
+    "rotation_representation": "not_present_in_fixture",
+    "gripper_semantics": "not_present_in_fixture",
+    "label_stage": "requested"
+  },
+  "outcome": {
+    "status": "unknown",
+    "evidence_type": "synthetic_fixture_only",
+    "reviewer_id": "demo_reviewer"
+  },
+  "quality": {
+    "policy_id": "example_policy_unconfigured",
+    "automatic_checks": "pending",
+    "human_review": "pending",
+    "release_state": "draft",
+    "rights_review": "pending",
+    "task_thresholds_frozen": false
+  },
+  "provenance": {
+    "source_session_id": "demo_session_001",
+    "raw_lineage_id": "synthetic_fixture_v0",
+    "canonicalizer_commit": "not_a_real_commit_example"
+  },
+  "split": {
+    "name": "train",
+    "group_id": "demo_session_001",
+    "registry_version": "example-v0"
+  },
+  "segments": [
+    {
+      "start_time_ns": 1000000000,
+      "end_time_ns": 1400000000,
+      "control_mode": "teleop"
+    }
+  ],
+  "files": [
+    {
+      "path": "example_payload/telemetry.jsonl",
+      "bytes": 806,
+      "sha256": "51bd04f82fe83f47ae0f9a5e0d127943bbdb2f43298bbe9b304d4bfd142ef70f"
+    },
+    {
+      "path": "example_payload/calibration.json",
+      "bytes": 182,
+      "sha256": "3e075a47b862b50cf3c9c6d2361406d52349d8029a92462f392343680e279b4e"
+    }
+  ]
+}

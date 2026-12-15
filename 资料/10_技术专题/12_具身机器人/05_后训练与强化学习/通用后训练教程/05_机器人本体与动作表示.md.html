@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>05_机器人本体与动作表示</title><link rel="stylesheet" href="../../../../../assets/site.css"></head><body><nav><a href="../../../../../index.html">具身机器人学习资料</a><a href="../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="05机器人本体与动作表示">05｜机器人本体与动作表示</h1>
+<h2 id="1-为什么本体映射是后训练的核心环节">1. 为什么本体映射是后训练的核心环节</h2>
+<p>不同机器人可能具有不同的：</p>
+<ul>
+<li>自由度数量；</li>
+<li>关节排列；</li>
+<li>关节单位和范围；</li>
+<li>末端执行器；</li>
+<li>灵巧手结构；</li>
+<li>移动底盘和躯干自由度；</li>
+<li>相机数量与安装位置；</li>
+<li>控制频率和动作接口。</li>
+</ul>
+<p>因此，“两个数据集的 Action 都是 6 维”并不意味着两者动作语义相同。</p>
+<h2 id="2-state-与-action">2. State 与 Action</h2>
+<ul>
+<li><strong>State：</strong> 机器人当前观测到的状态。</li>
+<li><strong>Action：</strong> 模型需要预测或控制器需要执行的动作。</li>
+</ul>
+<p>数据合同至少说明：</p>
+<ul>
+<li>字段名称与维度；</li>
+<li>维度顺序；</li>
+<li>单位；</li>
+<li>参考坐标系；</li>
+<li>绝对值还是相对增量；</li>
+<li>位置、速度、力矩还是末端位姿；</li>
+<li>夹爪开合语义；</li>
+<li>时间戳和控制频率；</li>
+<li>无效维度如何 mask。</li>
+</ul>
+<h3 id="常见动作类型">常见动作类型</h3>
+<table>
+<thead>
+<tr>
+<th>动作表示</th>
+<th>含义</th>
+<th>需要注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joint Position</td>
+<td>关节目标位置</td>
+<td>单位、零点、方向和限位</td>
+</tr>
+<tr>
+<td>Joint Delta</td>
+<td>相对当前状态的关节增量</td>
+<td>需要与当前 State 一致</td>
+</tr>
+<tr>
+<td>Joint Velocity</td>
+<td>关节速度命令</td>
+<td>时间步长和速度单位</td>
+</tr>
+<tr>
+<td>Joint Torque</td>
+<td>关节力矩</td>
+<td>力矩单位、底层控制模式和安全边界</td>
+</tr>
+<tr>
+<td>End-effector Pose</td>
+<td>末端位姿</td>
+<td>坐标系、旋转表示和 IK</td>
+</tr>
+<tr>
+<td>Gripper Position</td>
+<td>夹爪开合量</td>
+<td>开合方向、范围和标定</td>
+</tr>
+<tr>
+<td>Base / Mobility</td>
+<td>底盘或移动信号</td>
+<td>速度坐标系和控制周期</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-absolute-与-relative-action">3. Absolute 与 Relative Action</h2>
+<p>绝对动作：</p>
+<p>$$
+a_t=q_{target}
+$$</p>
+<p>相对动作：</p>
+<p>$$
+a_t=q_{target}-q_t
+$$</p>
+<p>训练与推理必须采用相同语义。不能把绝对关节目标误当作增量，也不能把弧度误当成舵机原始刻度。</p>
+<p>LingBot 的 robot config 中，动作映射可通过 <code>subtract_state</code> 等配置表达是否从动作中减去当前状态。该字段应依据数据真实语义设置，不能照搬其他数据集配置。</p>
+<h2 id="4-lingbot-vla-20-的-canonical-action-space">4. LingBot-VLA 2.0 的 Canonical Action Space</h2>
+<p>官方仓库描述了 55 维统一 State/Action 表示，主要槽位包括：</p>
+<table>
+<thead>
+<tr>
+<th>特征组</th>
+<th style="text-align: right;">维度容量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arm.position</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>end.position</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>effector.position</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>hand.position</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>waist.position</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>head.position</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>base.position</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>reserved</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>55</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>55 维不是某一台机器人的真实自由度。</strong> 它是跨本体统一表达中的特征容量。具体机器人只映射实际存在且定义明确的有效维度；未使用维度必须按实现要求处理，不能参与错误的损失计算或动作下发。</p>
+<h2 id="5-robot-config-的作用">5. Robot Config 的作用</h2>
+<p>Robot Config 负责将原始数据字段映射到统一特征空间，通常需要描述：</p>
+<ol>
+<li>State：原始状态字段及切片顺序；</li>
+<li>Action：原始动作字段及切片顺序；</li>
+<li>Action 语义：是否相对当前状态；</li>
+<li>Images：原始相机 key 到模型相机 key 的映射；</li>
+<li>Normalization：统计量文件及相关配置。</li>
+</ol>
+<p>State 和 Action 必须分别定义。不能因为它们维度相同，就假设字段顺序和切片必然相同。</p>
+<h2 id="6-相机映射">6. 相机映射</h2>
+<p>多相机数据应明确：</p>
+<ul>
+<li>相机 ID；</li>
+<li>安装位置；</li>
+<li>图像分辨率；</li>
+<li>内参和外参（如任务需要）；</li>
+<li>图像方向和裁剪方式；</li>
+<li>相机时间戳；</li>
+<li>图像是否与动作/状态同步。</li>
+</ul>
+<p><code>camera_top</code>、<code>camera_wrist_left</code> 等名称是数据合同的一部分，不是可随意互换的标签。</p>
+<h2 id="7-映射检查">7. 映射检查</h2>
+<p>建议至少完成：</p>
+<ul>
+<li>原始 State → Canonical State；</li>
+<li>原始 Action → Canonical Action；</li>
+<li>Canonical Action → 反归一化；</li>
+<li>Canonical Action → 原始动作空间；</li>
+<li>检查维度、顺序、单位、mask 和数值范围；</li>
+<li>对代表性轨迹做逐维对照。</li>
+</ul>
+<p>Round-trip 检查只能证明软件映射链路内部一致，不能证明机器人真实零点、方向、尺度或控制接口正确。</p>
+<h2 id="8-多本体混训的前提">8. 多本体混训的前提</h2>
+<p>至少需要满足：</p>
+<ul>
+<li>各本体的 Robot Config 正确；</li>
+<li>State/Action 语义清晰；</li>
+<li>单位和坐标系明确；</li>
+<li>不同本体映射到正确的统一槽位；</li>
+<li>不存在未处理的 padding/mask；</li>
+<li>相机名称和图像预处理一致；</li>
+<li>各数据源的归一化策略经过设计。</li>
+</ul>
+<p>如果动作空间无法建立可信映射，应先单独训练或排除该数据源，而不是强行拼接。</p></main></body></html>

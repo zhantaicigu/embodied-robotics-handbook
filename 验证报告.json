@@ -1,0 +1,10 @@
+{
+  "checked_local_references": 6810,
+  "broken_local_references": [],
+  "missing_html_anchors": [],
+  "valid_dynamic_slide_references": 221,
+  "privacy_pattern_matches": [],
+  "external_urls_count": 1179,
+  "external_urls_online_checked": false,
+  "note": "检查本地文件、HTML 锚点与指定个人信息模式；课件数字锚点按脚本约定和实际页数验证；外部关联的 50 张图片已做缩略图人工检查，其余图片与视频未逐帧审查。"
+}

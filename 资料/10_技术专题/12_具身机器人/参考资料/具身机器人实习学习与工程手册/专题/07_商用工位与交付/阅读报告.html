@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>机器人商用化统一修改报告</title><style>
+:root{--ink:#193448;--muted:#617687;--accent:#08758c;--line:#dce6ed;--paper:#fff;--bg:#f1f5f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.9 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #00a7bd;outline-offset:3px}header{position:sticky;top:0;z-index:10;background:#123d52;color:#fff;padding:14px max(24px,calc((100vw - 1480px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 2px 10px #123d5220}header b{font-size:18px}nav{display:flex;gap:23px;flex-wrap:wrap}nav a{color:#dff8fc;font-size:14px}.layout{max-width:1480px;margin:30px auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:26px;padding:0 22px}aside{position:sticky;top:90px;align-self:start;max-height:84vh;overflow:auto;padding:16px 10px;font-size:13px}aside summary{cursor:pointer;color:#123d52;font-weight:bold;margin-bottom:12px}aside a{display:block;border-left:2px solid #dce6ed;color:#526e80;padding:7px 10px;line-height:1.5}aside a.sub{padding-left:20px;font-size:12px}aside a:hover{border-color:#08758c;background:#e5eff4;text-decoration:none}main{background:#fff;border:1px solid #e1eaf0;border-radius:15px;padding:42px 46px;min-width:0}h1{font-size:31px;line-height:1.5;letter-spacing:-.4px;margin:0 0 22px}h2{font-size:24px;line-height:1.6;margin-top:2.6em;padding-bottom:10px;border-bottom:2px solid #deebf2;scroll-margin-top:90px}h3{font-size:19px;line-height:1.7;margin-top:2em;scroll-margin-top:90px}p{margin:1em 0}strong{color:#15364b}.eyebrow{font-size:12px;letter-spacing:2px;color:#548093;text-transform:uppercase}.lead{font-size:18px;line-height:1.85}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}.fact{background:#edf4f8;border-radius:8px;padding:15px;text-align:center}.fact b{display:block;font-size:25px;color:#08677e}.fact span{font-size:12px;color:#617687}.update{background:#edf7f6;border-left:4px solid #178a85;padding:16px 20px;border-radius:0 8px 8px 0;font-size:14px}.chapter-kicker{color:#08758c;font-size:12px;font-weight:700;letter-spacing:2px;margin-top:55px}.scroll{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.8}th,td{padding:13px 14px;border-bottom:1px solid var(--line);border-right:1px solid #e5edf2;vertical-align:top;min-width:110px}th{background:#eaf2f6;text-align:left;color:#153f55}tr:nth-child(even){background:#f9fbfc}.scroll table tr:last-child td{border-bottom:0}pre{overflow:auto;background:#122b3a;color:#d7ebf5;padding:21px;border-radius:9px;font:13px/1.8 Consolas,monospace}code{font: .88em/1.8 Consolas,monospace;background:#edf3f6;padding:2px 5px;border-radius:4px}pre code{background:none;padding:0}figure{margin:24px 0;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:12px}figure img{display:block;width:100%;height:auto;background:#fff}figcaption{color:#657c8c;font-size:12px;margin-top:10px;line-height:1.7}.bullet{padding-left:10px}.architecture{background:#edf5fa;border-left:4px solid #08758c;padding:25px;display:flex;gap:10px;flex-direction:column;text-align:center}.library-tools{display:flex;gap:12px;flex-wrap:wrap;position:sticky;top:65px;background:#fff;padding:15px 0;z-index:5}.library-tools input{flex:1;min-width:210px}.library-tools input,.library-tools select,.library-tools button{border:1px solid #c9dae4;border-radius:6px;background:#fff;font:14px "Microsoft YaHei",sans-serif;padding:10px 12px;color:#244c62}.library-tools button{cursor:pointer;background:#edf5f8}.count{color:#607b8b;font-size:13px}.paper-card{margin:15px 0;border:1px solid #dce6ed;border-radius:9px;overflow:hidden}.paper-card summary{cursor:pointer;list-style:none;background:#f8fbfd;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}.paper-card summary::-webkit-details-marker{display:none}.paper-card summary:before{content:'＋';color:#08849b;font-size:20px;line-height:1.6}.paper-card[open] summary:before{content:'−'}.paper-card summary b{font-size:17px}.paper-card summary small{display:block;font-size:12px;color:#698294;margin-top:3px}.paper-body{padding:8px 24px 22px}.paper-body h3{font-size:19px;margin-top:20px}.paper-card[hidden]{display:none}.foot{font-size:13px;color:#6d8190;border-top:1px solid #dce6ed;margin-top:50px;padding-top:20px}.backtop{position:fixed;right:20px;bottom:20px;padding:8px 14px;border-radius:30px;background:#17495e;color:#fff;box-shadow:0 3px 10px #123d5222;font-size:13px}
+@media(max-width:1000px){.layout{grid-template-columns:190px minmax(0,1fr);gap:10px;padding:0 12px}main{padding:28px}header{padding:12px 20px}nav{gap:14px}h1{font-size:27px}.facts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:740px){header{position:static;display:block}header nav{margin-top:10px;font-size:12px}.layout{display:block;margin:10px auto;padding:0 8px}aside{position:static;max-height:230px;padding:8px 12px;margin-bottom:10px}main{padding:22px 18px;border-radius:8px}h1{font-size:25px}h2{font-size:21px}.library-tools{position:static}.facts{gap:8px}.fact{padding:10px}.scroll{margin-right:-4px}figure{padding:5px}.paper-body{padding:5px 16px 18px}.backtop{right:12px;bottom:12px}}
+@media print{header,aside,.backtop,.library-tools{display:none}.layout{display:block;margin:0;padding:0}body{background:white;font-size:11px}main{padding:0;border:0}figure,tr{break-inside:avoid}h2,h3{break-after:avoid}.scroll{overflow:visible}table{font-size:9px}a{color:#193448}details:not([open]) .paper-body{display:block}summary{list-style:none}.paper-card{break-inside:auto}}
+@media(max-width:740px){main>h1,section>h1{text-wrap:balance}}
+main{overflow-wrap:anywhere}
+
+:root{--ink:#132941;--muted:#52677d;--accent:#0a6b67;--line:#dbe4e9;--bg:#eef3f6}
+html{scroll-padding-top:76px}header{background:#173347}
+header nav a{color:#e0f5f2}.layout{grid-template-columns:205px minmax(0,1fr);max-width:1480px}
+main{padding:39px 42px}h1{font-size:clamp(25px,4vw,39px);line-height:1.35;margin-bottom:12px}
+.eyebrow{color:#39706e;letter-spacing:1px}.top-links{display:flex;flex-wrap:wrap;gap:10px}
+.top-links a{border:1px solid #c7dedb;background:#edf7f4;padding:6px 14px;border-radius:5px}
+.scope-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.scope-facts div{padding:12px 14px;background:#edf5f4;border-radius:8px;color:#4a646d;font-size:13px}
+.scope-facts b{display:block;color:#0a625b;font-size:25px}
+h2{margin-top:2.5em;scroll-margin-top:0}body{line-height:1.85}
+.scroll{scrollbar-color:#8baab2 #eff4f6}.scroll table{min-width:620px}
+th,td{min-width:88px;padding:11px 13px}th{background:#e9f2f3}
+td p{margin:0}.intro{border-bottom:1px solid var(--line);padding-bottom:10px}
+.calculator{border:1px solid #cfe0e4;background:#f2f8f8;border-radius:9px;padding:18px;margin:18px 0 26px}
+.calculator h4{margin:0 0 7px}.calculator p{margin:5px 0 12px}
+.calculator .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.calculator label{font-size:13px;color:#354f61}
+.calculator input{width:100%;display:block;padding:7px 9px;margin-top:4px;border:1px solid #bbcfd6;border-radius:5px;color:var(--ink);background:#fff;font:inherit}
+.calculator output{display:block;font-weight:700;color:#0a625b;margin-top:14px}
+.calculator button{cursor:pointer;background:#e4f0f0;color:var(--ink);border:1px solid #bfdae0;border-radius:5px;padding:6px 12px;margin-top:8px}
+@media(max-width:1000px){.layout{grid-template-columns:168px minmax(0,1fr)}main{padding:30px}}
+@media(max-width:740px){html{scroll-padding-top:10px}.layout{display:block}main{padding:20px 15px}
+header nav{gap:12px}.scope-facts{gap:5px}.scope-facts div{padding:8px;font-size:11px}
+.scope-facts b{font-size:21px}.calculator .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.top-links,.calculator{display:none}.scroll table{min-width:0}}
+</style></head>
+<body id="top"><div style="padding:10px 18px;background:#e7f3f4;font:14px/1.5 system-ui"><a href="../../../../../../../index.html">公开学习资料首页</a> · 公开整理版：论文原文需联网；个人记录未收录。</div>
+<header><b>机器人工作站 · 商用化审计</b><nav><a href="#audit">六包审计</a><a href="#workcell">系统流程</a><a href="#acceptance">验收与成本</a><a href="#revisions">修改任务</a><a class="handbook-return" href="../../%E5%85%B7%E8%BA%AB%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%9E%E4%B9%A0%E5%AD%A6%E4%B9%A0%E4%B8%8E%E5%B7%A5%E7%A8%8B%E6%89%8B%E5%86%8C.html">返回实习工程手册</a></nav></header>
+<div class="layout"><aside aria-label="阅读目录"><details id="toc" open=""><summary>阅读目录</summary><a href="#audit">六份资料的审计结果</a><a href="#commercial">现有商用案例给出了哪些依据</a><a href="#workcell">一条工位流程容纳六条技术线</a><a href="#data">从数据、真机失败到更新</a><a href="#acceptance">用工位验收和经济性作决策</a><a href="#revisions">新版目录与修改任务</a><a href="#library">六个原始入口与核查件</a></details></aside>
+<main>
+<div class="intro"><p class="eyebrow">2026-12-10　·　资料审计及实施计划</p><h1>机器人商用化统一修改报告</h1>
+<div class="scope-facts"><div><b>6</b>份专题</div><div><b>257</b>个校验通过的 PDF 记录</div><div><b>21</b>个跨包重复的 arXiv 基号</div></div>
+<div class="top-links"><a href="#revisions">打开修改清单</a><a href="#acceptance">试点验收</a><a href="#library">回查原始资料</a></div>
+<p>审计与外部资料核查日期为 <strong>2026‑12‑10</strong>。覆盖 VLA 基础、世界模型与 WAM、机器人数据、真机部署、具身 RL、Robotics Agent／RUA 六套资料。比较的是资料、公开证据和商用准备度。当前未指定客户、机器人型号、预算或现场验收门槛，文中的工位和成本数据均为设计算例。</p>
+<p><strong>建议把新版写成一条工位交付流程。</strong> 先明确客户每班需要多少合格件、允许哪些人工处理、现场如何验收。用现有机械臂、视觉、夹具和状态机做基线，再根据同一工位的失败记录决定哪里需要 VLA、低频 RUA 或其他学习方法。六套报告可以直接作为这条流程的技术依据。</p>
+<p class="bullet">• <strong>首个项目优先选边界清楚、判定客观的工位。</strong> 例如已知 SKU 的多品种分拣入盘，有独立扫码或视觉核验，有现有人工或规则自动化作对照。工厂有哪个工位、是否有稳定订单和真实成本数据，先由现场确认。</p>
+<p class="bullet">• <strong>把 VLA 放在可替换的技能层。</strong> 先证明它能在相同设备和数据预算下减少重教、人工接管或返工。RUA 放在异常分流、技能选择和恢复建议上，依据现场失效分布决定是否升级到有限执行。</p>
+<p class="bullet">• <strong>把主要投入放到数据、真机执行和验收。</strong> WAM 优先支持训练和离线测试。RL 在稳定执行、失败可重现、结果可独立测量后再评估。论文用于解释机制和提供对照，工位证据记录合格产出、节拍、恢复和维护成本。</p></div>
+<section id="audit"><h2>六份资料的审计结果</h2><p>逐一检查了章节、核心对照、日志或模板与证据说明。还从六套下载清单复算 <strong>257 个 PDF 记录的 SHA‑256</strong>，均与清单一致。检查六个 HTML 入口中 <strong>1,702 处本地引用</strong>，目标文件或页内锚点均存在。范围是主入口和清单内 PDF，源课件内部引用、外部网站可用性和各项实机实验单独计。可见同一 arXiv 基号的记录有 252 条、219 个不同基号，其中 <strong>21 个基号跨资料包重复</strong>。对应的 21 组跨包重复均有相同 PDF 哈希，多出的副本约 348 MiB。归并时以论文身份连到不同主题，用哈希识别同一 PDF。保留安装包中已有相对路径，先做索引映射，再决定新发布版怎样分发。 <a href="%E8%B5%84%E6%96%99%E5%AE%A1%E8%AE%A1.json">逐项审计与重复映射</a></p>
+<div class="scroll"><table>
+<tr><th>资料包</th><th>已有可复用的证据</th><th>审计发现与具体修改</th><th>新版位置</th></tr>
+<tr><td><a href="../01_VLA%E4%B8%8E%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">VLA 基础模型</a> · 39 份 PDF</td><td>π 系列、LingBot‑VLA 2.0、GR00T N1.7／2 的机制、输入输出和权重入口。已有 RoboColosseum 的同数据预算真机比较。</td><td>当前最清楚的是论文和实验之间的区别。增加 <strong>本体适配卡</strong>，记录目标本体、相机与动作协议、数据预算、实际可取得的 checkpoint、依赖、精度和许可证。每项指定现有规则或示教基线。迁移收益用真实新 SKU、新批次与换型耗时衡量。</td><td>工位选型、技能策略</td></tr>
+<tr><td><a href="../04_%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E4%B8%8EWAM/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">世界模型／WAM</a> · 40 份 PDF</td><td>已分清训练中未来监督、推理中预测/规划和模拟环境。Fast‑WAM、DreamZero、G0.7、Praxis‑1 有可追溯的对照。</td><td>先按用途取数。教师/数据增强看同预算下目标工位收益。离线模拟看失败与接触是否能复现、策略排序是否保持。在线 WAM 看真实反应性、尾延迟和降级。Dreamer、JEPA 基础与 Genie、Atlas 留作技术附录，主报告按工位问题链接。</td><td>离线改进，按需进入技能评审</td></tr>
+<tr><td><a href="../02_%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AF%84%E4%BC%B0/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">数据采集与验收</a> · 6 份背景 PDF</td><td>已有任务卡、动作与时钟契约、失败原因、数据验收与采购。NIST 样例把工件、工艺事件与机器人事件对应。</td><td>把这篇提升为统一的数据入口。补 <strong>工单、件、尝试、决策、实际执行和独立检验</strong>的关联。报每覆盖单元成本、通过验收的样本和对工位回归的帮助。继续保留原始失败与人工介入。</td><td>任务定义、数据合同、证据库</td></tr>
+<tr><td><a href="../03_%E6%8E%A7%E5%88%B6%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%9C%9F%E6%9C%BA%E9%83%A8%E7%BD%B2/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">真机部署</a> · 64 份 PDF</td><td>已区分一次推理、端到端周转、观察年龄、预测时域、开放执行时域和控制器频率。有相对动作锚点、RTC、等待和阻抗的排查路线。</td><td>升为统一的运行规范。补队列超时、指令过期、设备重启、手自动切换、PLC 工艺握手、回退和复产条件。将六项研究时序接到按工单计的停机、产出和接管。</td><td>真机执行、验收、运维</td></tr>
+<tr><td><a href="../05_%E5%90%8E%E8%AE%AD%E7%BB%83%E4%B8%8E%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">具身强化学习</a> · 72 份 PDF，含版本与讲义</td><td>已区分 BC、DAgger、残差修正、PPO/GRPO 与模型式 RL，有成本/统计和实验记录。</td><td>商用主线保留 <strong>怎样发现重复失败、该用补数据还是在线试验、如何冻结和回归</strong>。把四足与模仿动作的数学和 benchmark 移到专题入口。把人时、重置、报废、磨损和安全约束计入交互预算。</td><td>从失效到更新，RL 专题附录</td></tr>
+<tr><td><a href="../06_Robotics%20Agent%E4%B8%8ERUA/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">Robotics Agent／RUA</a> · 36 份 PDF</td><td>已区分直接动作、技能调度、代码开发。已有冻结 VLA、规则恢复和 Agent 恢复的最小实验，记录相等预算和独立判定。</td><td>延用三路对照。新增批准的技能合约、状态/观察版本、工具调用时限、幂等确认、恢复退出、证据与工单结果。按业务接口检查臂、夹具、扫码、传感器和控制器可见性。另补 uni‑robot‑agent、无特权评估、真实时间和估算 API 成本。</td><td>工位编排、异常恢复、离线技能开发</td></tr>
+</table></div>
+<p><strong>先统一这三处口径。</strong></p>
+<p class="bullet">• <strong>同篇论文保留一条证据主记录。</strong> π0.5、π*0.6 各散在三套包。DreamZero 同时在 VLA、WAM、真机篇。RTC 在基础与真机篇，DROID 在数据与真机篇。让不同章节引用同一版本、表号和实验条件，再写自己的应用解释。原文的主记录键为 <code>arXiv 基号 + 版本</code>，PDF 用 <code>SHA‑256</code>，模型另有 <code>checkpoint + runtime + 许可证</code>。</p>
+<p class="bullet">• <strong>统一运行日志和测试结果。</strong> 当前数据合同的 <code>episode_id</code>、设备/标定和 ns 钟域可作主记录，Agent 练习的 <code>state_version</code>、<code>request_id</code> 与独立判定并入事件子表。以秒保存的记录带着原单位、设备时钟与映射来源导入。跨设备比较前验证时钟偏移及其误差。 <a href="../02_%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AF%84%E4%BC%B0/templates/episode_manifest.schema.json">数据 schema</a> · <a href="../06_Robotics%20Agent%E4%B8%8ERUA/practice/episode_record.example.json">Agent 日志样例</a></p>
+<p class="bullet">• <strong>统一成绩的适用范围。</strong> 论文结果一律保留任务、本体、训练曝光、测试输入、成功定义、样本量、控制/墙钟预算。比如 RoboColosseum 每任务 100 条示范的对照中，N1.7 在 SO‑101 上领先，π0.5 在 Franka 和双臂 YAM 上领先。同数据量并未消除本体与任务差异。论文分数用于筛选候选，现场小样和按班次记录用于决定进场。 <a href="https://arxiv.org/abs/2611.02497">原文 Table 2</a> · <a href="../01_VLA%E4%B8%8E%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/05_%E5%90%8C%E5%8D%8F%E8%AE%AE%E5%AF%B9%E6%AF%94%E4%B8%8E%E5%AE%9E%E9%AA%8C%E6%96%B9%E6%A1%88.md.html">本地对照</a></p>
+<p>型号和时序也需写进索引。LingBot‑VLA 2.0 是 VLA 系列，LingBot‑VA 2.0 是 WAM 系列。VA 2.0 的 142 ms/chunk、每块 32 个动作点对应约 225 动作点/秒、约 7 次块生成/秒。工位表既要保存这个测量口径，也要另填实际新观测到动作的时延和真实周期。 <a href="https://arxiv.org/abs/2607.06403">VLA 2.0 原文</a> · <a href="https://arxiv.org/html/2607.08639v2">VA 2.0 v2 的 Table 3</a></p></section><section id="commercial"><h2>现有商用案例给出了哪些依据</h2><div class="scroll"><table>
+<tr><th>实际证据</th><th>可借鉴的交付方式</th><th>缺哪些项目数据</th></tr>
+<tr><td><strong>CNC 上下料与传统工位。</strong> Universal Robots 的 FT‑Produktion 案例描述双夹具在同一次机械臂动作中上下料。Mech‑Mind 公开了车桥壳的 3D 识别与抓取方案。两者是供应商案例。 <a href="https://www.universal-robots.com/case-stories/ft-produktion/">UR</a> · <a href="https://www.mech-mind.com/cases/machine-tending-of-axle-housings">Mech‑Mind</a></td><td>先用现成视觉、夹具、轨迹和工艺握手报价或做样件。将出错后送人工复核及换型纳入流程。</td><td>客户自己的节拍、并线影响、良率、备件、人力和维护成本。</td></tr>
+<tr><td><strong>Amazon Vulcan。</strong> Amazon 披露 Spokane 与 Hamburg 站点使用触觉机器人处理货格上排、下排的部分作业。 <a href="https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch">Amazon 运营记录</a></td><td>明确限定机器人能处理的货物、货格和可达范围，同时设计人员分工和异常分流。接触传感可以成为独立的工艺条件。</td><td>每 SKU、班次成功与恢复分布、精确接管率和站点成本。</td></tr>
+<tr><td><strong>BMW × Figure 02。</strong> BMW 对 Spartanburg 试点披露约 1,250 个运行小时、搬运超过 90,000 个部件，工序是钣金件定位并提供给焊接。 <a href="https://www.press.bmwgroup.com/global/article/detail/T0455864EN/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-">BMW 客户公告</a></td><td>有效证据是现有工序中的作业、运行时间、接口与班次组织。初期就需要生产 IT、工艺、物流与安全共同接入。</td><td>该工序的对照成本、退件、人时与问题处置台账。规模效益要看继续复制的证据。</td></tr>
+<tr><td><strong>DeepMind／Apptronik × Mercedes‑Benz。</strong> 2026 年 11 月官方披露在现有厂线做套件拣放概念验证，特定试点报告 96% 成功率，ER 跟踪流程、VLA 执行动作。 <a href="https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/">DeepMind 官方案例</a></td><td>借鉴高层进度跟踪与低层操作的分工，验收时把拣对、放对、顺序、缺件和恢复分开。</td><td>成功判据、抽样时段、长尾、夜班运维、合同与全成本数据。按概念验证入库。</td></tr>
+</table></div>
+<h3>模型选择以本体和采购条件为入口</h3>
+<div class="scroll"><table>
+<tr><th>交付路径</th><th>目前能用来做什么</th><th>真正进入本项目的条件</th></tr>
+<tr><td>工业机械臂 + 相机 + 确定性控制</td><td>固定工位上料、搬运、分拣、码垛等已有商业路径，可向集成方提供样件测线。</td><td>设备可达、夹具可靠，节拍/质量接口能接入，异常可恢复，部署总成本合适。</td></tr>
+<tr><td>可取得权重的策略</td><td>openpi、LingBot‑VLA 2.0 或 N1.7 可作为复现或适配候选。从与本体和数据接口匹配的 checkpoint 开始。 <a href="https://github.com/Physical-Intelligence/openpi">openpi</a> · <a href="https://github.com/Robbyant/lingbot-vla-v2">LingBot‑VLA 2.0</a> · <a href="https://huggingface.co/nvidia/GR00T-N1.7-3B">N1.7 模型卡</a></td><td>分别核对代码、权重、底座/教师、部署地区、数据出域与再分发许可。验收必须落到实际相机、机器人、GPU 和控制栈。</td></tr>
+<tr><td>托管或伙伴方案</td><td>Pi API Beta 官方披露上传数据、托管微调和推理，Gemini Robotics 2.5 通过伙伴推出。 <a href="https://www.pi.website/blog/api-beta">Pi API</a> · <a href="https://deepmind.google/models/gemini-robotics/">Gemini Robotics</a></td><td>在 PoC 前明确服务和版本、数据控制与退出、网络预算、断网行为、可锁定的发布版本、现场支持和费用。</td></tr>
+<tr><td>研究型模型与接口</td><td>GR00T 2／Turbo 公开技术报告，核查日项目页列代码发布计划。RUA 公开评估可提炼工具与预算设计。 <a href="https://research.nvidia.com/labs/gear/gr00t-2/">GR00T 2</a> · <a href="https://openrua.ai/uni-robot-agent">uni‑robot‑agent</a></td><td>放入观察清单，标注可取得的代码/权重和真实验证范围。取得目标配置后再进入同工位试点。</td></tr>
+</table></div>
+<p>选用顺序按约束减少复杂度。<strong>固定 SKU、固定工装、位置稳定</strong>的工位，优先量具、夹具、视觉规则。<strong>多 SKU、姿态/遮挡变化且换型频繁</strong>的工位，适合测 VLA 或学习感知能否覆盖传统方案的失败区间。<strong>反复发生语义错配、步骤遗漏或异常套件</strong>而基础动作已可靠时，适合测 RUA 的恢复价值。<strong>连接器或柔性件</strong>先打通工装、力/位姿与可靠验收，再决定需要什么学习。任务明显需要移动或全身可达性时，才把移动底座或人形本体列入同工位经济比较。</p>
+<p>在总目录给每项能力保留四类证据标签：<strong>仿真/离线评估、实验室真机、客户现场试点、在役运行记录</strong>。每条证据另列来源是作者、供应商、客户或独立评审，附版本、任务范围、数量、运行时长与可复核材料。用这个字段判断能支持的说法，例如“有公开权重”说明复现入口存在，“某工序试点运行”说明该现场有证明，是否值得复制仍看验收台账和合同范围。对外报价宜按明确工位及任务范围给设备/集成、站点数据适配、运维与支持，允许客户用实际产出、停机和接管验证收益。</p></section><section id="workcell"><h2>一条工位流程容纳六条技术线</h2><p>建议以客户的工件和合格标准贯穿整套资料。例如选一台固定六轴机械臂，从料箱识别并拿取指定刚性零件，按工单放进料盘槽位。颜色或视觉可参与定位，最后通过条码/工装状态/独立视觉检查件号、槽位与在位，漏件、错件和无法确认的工件分到复核位。这个示例便于先测一类常见的现有商用形态。</p>
+<pre>工单／工艺配方 → 工位状态机 → 选定技能 → 执行网关 → 机器人与末端工具
+                     ↑              ↑            ↓
+            RUA：异常建议        规则或 VLA      传感器、设备状态
+                     │                           ↓
+                 超时／接管 ← 工艺验收 ← 结果、原因、墙钟与人工时间
+
+独立的工位安全功能监控设备状态，模型服务按许可的工位状态提出请求。
+事件与检验 → 数据分层／版本登记 → 示教补齐、离线 WAM 或 RL → 回归 → 候选发布</pre>
+<div class="scroll"><table>
+<tr><th>层</th><th>生产职责</th><th>接入规则</th></tr>
+<tr><td>工艺编排</td><td>接收 <code>job_id</code>、目标 SKU、槽位、节拍与处理规则。状态机管理 ready/active/done/abort，处理上游缺料和下游阻塞。</td><td>MES/WMS 或工位 PLC 给业务条件。工位确认结果后才推进工单。Ack 表示收到，独立的结果状态表示执行及质检。</td></tr>
+<tr><td>可替换技能</td><td>保持抓取、放置、视觉定位或局部恢复等接口稳定。传统规则、提供动作块的 VLA、受控接触器可按技能替换。</td><td>输入写明观察、坐标、工具、最大周期与前置状态，输出有动作模式、轨迹锚点、有效期和执行回执。夹爪开合、单位、归一化版本随 checkpoint 锁定。</td></tr>
+<tr><td>RUA 编排</td><td>在已验证的异常类型上，从允许的技能中选重观测、换可抓点、分流或请求人工，先以只读建议/影子执行验证。</td><td>只使用现场可用观察和批准的参数范围。限定调用次数与墙钟，过期前置状态时丢弃或重验。收到重复请求先核对执行号；一次动作是否完成不明时先查状态。程序生成的用处优先放在离线开发、回归与版本发布。</td></tr>
+<tr><td>执行与安全</td><td>本地控制器做时序、运动和工艺反馈，独立的安全功能负责人员、运动边界与要求的停机状态。</td><td>现场集成与安全负责人根据实际任务和法规确认设计、试验与恢复授权。软件动作校验提供工艺保护。恢复前核对夹持物、夹具、当前位置、在途工件与控制权。控制服务器断网时按实际状态环节进入已验证的保持/停止/人工流程。</td></tr>
+<tr><td>验收与学习</td><td>把工艺结果记为独立证据。失败转为可复盘样本，审核后决定补场景、修接口、改工装、训练或更换技能。</td><td>训练、开发调试和冻结验收数据分区。影子日志有版本和影子标志。任何新模型、控制器或技能依变更范围回归校验后才提请现场切换。</td></tr>
+</table></div>
+<p>工业工作单元参考 ISO 10218‑2:2025 的集成范围，以及 ISO 12100 的危险识别和风险降低方法。项目适用的地区规则、机器人类型、环境、工具和人机交互方式决定要履行的评估与验证。文献中的机器人、软件监控或论文成绩不能单独提供工位安全结论。 <a href="https://www.iso.org/standard/73934.html">ISO 10218‑2:2025</a> · <a href="https://www.iso.org/standard/51528.html">ISO 12100:2010 与修订状态</a></p>
+<h3>RUA 从论文变成商用组件需要哪些验证</h3>
+<p>RUA 是 <strong>Robot‑Use Agent</strong> 的研究方向。用代码式 Agent 在机器人原生接口执行的 OpenRUA（2610.02459）与 Open‑RUA 团队的 uni‑robot‑agent（2611.01560）是不同工作。前者 CaP‑Bench、LIBERO‑PRO 高分来自仿真协议，原资料已标注推理时仿真暂停。后者公开了选定双臂实机的 19 个评估项，包含中间进度计分，Agent 和部分基线的输入传感也有差异。仿真主设置允许 3 小时墙钟上限，项目页还有按参考 API 费率估出的成本。这些都是评估条件，工位需要由订单节拍反推自己允许的延迟、调用量和退出规则。 <a href="https://arxiv.org/abs/2610.02459">OpenRUA 原文</a> · <a href="../06_Robotics%20Agent%E4%B8%8ERUA/notes/2610.02459_OpenRUA.md.html">本地阅读卡</a> · <a href="https://openrua.ai/uni-robot-agent">uni‑robot‑agent 方法与协议</a></p>
+<p>本工位的 RUA 会先记录它<strong>挽回多少基线失败，同时损失多少本来可以完成的件</strong>。例如 RoboHarness‑Zero 作者在 RoboCasa365 的 200 个场景中，冻结 XR‑1 原成功 115 局，引入 harness 后保留其中 104 局，救回 37 局，成功率从 57.5% 到 70.5%。这个分解比单独的 +13 个百分点更适合设计新工位回归。跨平台迁移还要加同传感、同节拍、同失败预算与独立工艺验收。 <a href="https://arxiv.org/abs/2611.30550">RoboHarness‑Zero</a></p>
+<p>每个技能回执要明确是否<strong>接收、执行、结束、达到工艺标准</strong>。真实生产本来就可以给模型相机、现场扫码、力反馈等可用信号，实验允许同条件使用。模拟器里的隐含物体真值或评测器自动终止单独封存，真机用于最终判定的工件质量证据和线上正常信号分开留档。规则恢复与 Agent 恢复使用同一传感、技能、工时与重试机会，分别记录请求、后续复位和误恢复。 <a href="../06_Robotics%20Agent%E4%B8%8ERUA/%E6%9C%80%E5%B0%8F%E5%AE%9E%E9%AA%8C%E6%96%B9%E6%A1%88.md.html">现有对照方法</a> · <a href="https://openrua.ai/revisiting-rua">Revisiting RUA 评估协议</a></p></section><section id="data"><h2>从数据、真机失败到更新</h2><p>统一记录按 <strong>工单 → 工件 → 尝试 → 事件</strong>组织。相同工件多次重抓仍是一件，尝试号递进。业务与控制数据用工件和执行回执关联，形成能回查的证据链。在一个工件的离线样例上先打通读取与计算，再决定采多少数据。</p>
+<div class="scroll"><table>
+<tr><th>记录</th><th>统一的最小字段</th><th>从现有资料继承什么</th></tr>
+<tr><td>工单与工件</td><td><code>job_id</code>、<code>part_id</code>、SKU/批次、槽位、任务版本、是否在服务范围、计划班次</td><td>数据篇任务卡、采购范围与覆盖配额，增加生产系统的主键。</td></tr>
+<tr><td>站点与版本</td><td><code>station_id</code>、机器人/末端/夹具、标定、控制配置、<code>model_id</code>、prompt/技能与软件版本、数据集版本</td><td>数据篇 station/clock schema 和部署篇动作变换登记。变更后只用对应版本解释结果。</td></tr>
+<tr><td>一次观察到行为</td><td><code>attempt_id</code>、<code>observation_id</code>、状态版本、请求和回执、观察原时钟、映射及时钟误差、采集/发送/完成/实际执行时刻</td><td>真机篇观察年龄和动作队列，加 Agent 事件。保存请求动作、实际执行动作和本体状态。失败恢复时可判断等待、偏差或旧观察。</td></tr>
+<tr><td>一次检验与处置</td><td>首检/复检、通过/拒收/不确定、证据、已确认的失败类别、人工起止、复位或停机、工件去向</td><td>数据篇 quality/outcome 与 Agent 独立评估。把客观现象和推断原因分字段。</td></tr>
+<tr><td>分组及导出</td><td>原始谱系、站点/日期/工件批次、用途、冻结版本、敏感字段处理与许可</td><td>先留原始证据，训练格式从规范层导出。冻结测试以订单、物料批次或会话分组，隔离相邻窗口和同工件重复拍摄。</td></tr>
+</table></div>
+<h3>哪一类数据先采</h3>
+<div class="scroll"><table>
+<tr><th>数据源</th><th>解决的问题</th><th>目前的用途</th></tr>
+<tr><td>工艺事件、扫码、设备日志和实际动作</td><td>是否拿错、没有放到位、超时和什么时候发生。构建 A 基线及客观验收。</td><td>第一优先。先把每次生产尝试留在日志中，测漏检和误判。</td></tr>
+<tr><td>本体动作示教、干预和可解释的恢复段</td><td>新 SKU 的示范，以及旧策略访问到的典型失败状态。</td><td>把示范、人工接管和自动恢复分段，先问现有动作与数据格式能否对齐，再决定 SFT/DAgger。</td></tr>
+<tr><td>UMI、人类视频或外部机器人轨迹</td><td>增加动作模式与观察覆盖，降低现场纯示教时间。</td><td>小批对照，明确可恢复动作、传感缺口、手和夹爪迁移。无控制标签的视频主要提供表征或教师监督。</td></tr>
+<tr><td>仿真、生成视频、WAM rollout</td><td>注入遮挡、延迟、布局变化，补回归样例和策略筛选。</td><td>在所覆盖的状态、动作与失败类型上比对真机。仿真补充测试，最终按外部质量证据验收。</td></tr>
+<tr><td>工厂活动数据、长日志和工件证据</td><td>分布漂移、异常排队和运维成本。</td><td>按数据归属、脱敏、保留期与跨域要求存放。区分交付训练资产和仅可现场使用的日志。</td></tr>
+</table></div>
+<h3>看失败决定改哪里</h3>
+<div class="scroll"><table>
+<tr><th>现场现象</th><th>第一轮排查或改造</th><th>何时引入新方法</th></tr>
+<tr><td>总朝同一方向偏，夹爪开合反了</td><td>校准工具和相机、核对坐标系、姿态表示、动作反变换与负载。</td><td>固定接口后还有跨批次可复现的系统误差，再做数据对齐或合适的小幅纠偏。</td></tr>
+<tr><td>静态任务成功，等推理或重规划时错过工件</td><td>分解采集、排队、推理、传输和执行，给动作标记寿命，先固定控制器和起点。</td><td>同一 checkpoint 下测 RTC、排程、轻量模型的观察年龄与错误动作。提高控制器频率只是其中一项。</td></tr>
+<tr><td>基本抓放成功，新批次频繁退件</td><td>先排查外观和夹具，按 SKU × 材料 × 初态审查数据覆盖，保留失败段。</td><td>补示教或用 DAgger 聚合部署状态，固定独立测试。B 分支控制数据和接口变量。</td></tr>
+<tr><td>多段技能都可靠，任务还是常漏一步或拿错对象</td><td>测明确的状态机重观测、扫码和人工分流。检查中间状态、目标绑定与验收反馈。</td><td>C 分支对照低频 RUA，只有恢复净增益大于等待、人工和推理成本时才扩大。</td></tr>
+<tr><td>接触质量反复不稳</td><td>机械公差、工装与控制先建立可重复的过程。引入力/位姿与外部工艺验收。</td><td>候选为任务特定残差或冻结底座的小头。先在离线/仿真比较，现场交互受已有安全和工艺限制。</td></tr>
+<tr><td>真机试错昂贵，策略换版本后错误难预见</td><td>先收集一小批带动作、结果与失败类别的真实对照。</td><td>WAM 离线验证需要看同一初态不同动作的后果、失败保真度和策略排序。可先将它用作测试/训练教师，再单独论证在线 WAM。</td></tr>
+</table></div>
+<p>RL 主线应满足四个可查条件：已知稳定基线、可重置的任务、可重复的反馈、固定的交互和评测预算。审查更新是否保持原来的成功件，是否在某一批次学到捷径，是否把节省的单次动作时间变成更多重试。 <a href="../../../../../../../%E8%AF%B4%E6%98%8E.html#privacy">RL 实验设计</a> · <a href="../04_%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E4%B8%8EWAM/06_%E6%88%90%E5%AF%B9%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1.md.html">WAM 对照</a> · <a href="../03_%E6%8E%A7%E5%88%B6%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%9C%9F%E6%9C%BA%E9%83%A8%E7%BD%B2/%E7%B3%BB%E7%BB%9F%E5%9C%B0%E5%9B%BE%E4%B8%8E%E5%AE%9E%E9%AA%8C%E8%B7%AF%E7%BA%BF.md.html">真机时序与接口</a></p></section><section id="acceptance"><h2>用工位验收和经济性作决策</h2><h3>一套分母贯穿测试与生产</h3>
+<div class="scroll"><table>
+<tr><th>验收量</th><th>统一口径</th><th>要一起看什么</th></tr>
+<tr><td>服务覆盖</td><td>进入合同任务范围的件数／全部系统收到的工单件数，另列拒收原因。</td><td>把支持的 SKU、视角、器具和异常写在任务卡上，避免扩大范围时分母漂移。</td></tr>
+<tr><td>自主首遍合格率</td><td>首次尝试、零人工且独立检验合格的件数／范围内已下发的全部件数。</td><td>自主最终合格、人工后最终合格、超时、废品、未判明。重试只记一次工件，独立保留尝试次数。</td></tr>
+<tr><td>每计划小时合格件</td><td>独立检验通过的不同工件数／工位计划运行小时。人工与自主完成分别列出。</td><td>等料、停机、换型、接管、复位都分开计时，计划时间口径冻结。结果与需求量和峰值节拍一起看。</td></tr>
+<tr><td>节拍与策略响应</td><td>工件到达可处理状态至放行/退出的时间，对所有终态列 P50/P95 及超时数量。执行另计 observation age、队列等待、一次推理和控制器周期。</td><td>成功件单独一组，超时和失败明确保留。不同钟域先验证映射，分批次和班次统计。</td></tr>
+<tr><td>可用、接管、可恢复</td><td>工位可运行时间／约定计划时间，另报每百件人工分钟、人工接管次数、恢复 P95 与未恢复事件。</td><td>人工审看、手动重置、补料、驻场和多站看护分别核算，停机原因归业务或设备。</td></tr>
+<tr><td>质量及安全验证</td><td>独立检测的取样、误放行和误拒收。同时记录越界拒绝、保护停机、触发条件、验收证据与复产。</td><td>先验证检验器本身，现场安全功能由相应负责人验证，罕见危险分别覆盖。</td></tr>
+<tr><td>每千合格件成本</td><td>项目相关资本、软件/算力、人工、集成、维护、返工和耗材按时段分摊，除以通过量再乘 1,000。</td><td>用相同需求和产能约束比方案。停机损失与已经计入的返工/人工逐项核对，独立记录真实订单影响。</td></tr>
+</table></div>
+<p>验收前先确定工艺界限、样本量、允许人工方式和失败处置。做 A/B/C 时采用同一初始条件池、同样目标件、同样传感与工艺判定，并按批次随机或配对安排测试。模型更新前保留盲评。给<strong>件数/次数、区间、按班次和异常分层的结果</strong>。例如在独立、同分布和零失败假设下，300 件测试的一侧 95% 失败率上界仍约为 0.99%。现场的批次相关和工况漂移需要在实际测线中覆盖，安全功能另做相应验证。</p>
+<h3>首台工位的对照顺序</h3>
+<div class="scroll"><table>
+<tr><th>阶段</th><th>做法</th><th>进入下一阶段需要的证据</th></tr>
+<tr><td>立项与测线</td><td>从生产与质检拿样件、工艺和有代表性的基线。合同任务卡明确件号、容错、良品和人工替代能力。</td><td>存在可量化的质量、换型或人工瓶颈。确认现有自动化报价与同条件基线。</td></tr>
+<tr><td>A · 规则基线</td><td>固定机械臂与夹具、商业视觉或固定识别器、状态机、重观测和人工分流。先过接口回放、校准、异常复位，再测按班次结果。</td><td>得到失败分布和节拍台账。若 A 已满足成本、质量和节拍即可交付适用范围。</td></tr>
+<tr><td>B · 局部加入 VLA</td><td>在同一工位，仅将最影响结果的一个感知/动作技能替换为适配后的策略。影子记录用于分析建议和覆盖，再做固定版本的受控真机。</td><td>同类件同预算比较，保持基线成功范围，节拍与质量满足约定，接管或换型有明确净收益。</td></tr>
+<tr><td>C · 增加异常 RUA</td><td>固定 B 的模型和控制器，同预算对照规则恢复与 Agent 恢复。先看低频的换目标、复核、分流或恢复建议。</td><td>分开列救回、破坏原成功、误判断、超时和算力成本。加上真实设备和人力占用后仍优于 B。</td></tr>
+<tr><td>交付与续运</td><td>FAT 在集成方环境用代表工件及故障注入，SAT 在目标站连接真实机器人、传感器、上下游和实际物料。之后观察约定班次/批次。</td><td>客户见证工艺结果、异常动作、停机恢复、维护、报警与回退。按冻结版本移交，记录拒收项和后续验证。</td></tr>
+</table></div>
+<p>上线后保留按班次的质量、停机、纠偏、人工与开销看板。更换相机、镜头、夹具、控制器、动作变换、权重或云服务版本均进入变更记录。试点报告要有替代工位或人工分流的已验证路径。软件版本可回退，硬件变更时重新核对校准与工位条件。按合同确定响应时间、备件、值班角色和数据保留，保证客户能恢复作业并查到每件证据。</p>
+<h3>等产出情景的成本试算</h3>
+<p>以下为<strong>虚构算例</strong>。A/B/C 都完成每月 10,000 个合格件、200 小时计划时长，各方案相同的机械臂、场地与能耗省去。假设每小时 80 元的人工节省可兑现。若节省仅转化为可调配时间，就在经营分析中列为容量收益，另外测实际现金流。</p>
+<div class="scroll"><table>
+<tr><th>项目</th><th>A 传统基线</th><th>B 加局部 VLA</th><th>C 再加 RUA</th></tr>
+<tr><td>监看、接管、返工的人时／月</td><td>70</td><td>30</td><td>22</td></tr>
+<tr><td>项目新增运行费／月</td><td>0 元</td><td>1,200 元</td><td>2,200 元</td></tr>
+<tr><td>相对 A 增量投入</td><td>0 元</td><td>42,000 元</td><td>至少 42,000 元，另计 C 的额外集成</td></tr>
+<tr><td>可比月运行费（人时加新增运行费）</td><td>5,600 元</td><td>3,600 元</td><td>3,960 元</td></tr>
+<tr><td>以 24 个月摊销的可比成本／千合格件</td><td>560 元</td><td>535 元</td><td>至少 571 元</td></tr>
+</table></div>
+<p>在这组假设下，B 相对 A 月净省 2,000 元，简单回收期 21 个月。C 相对 B 每月省 8 人时、价值 640 元，新增 1,000 元运行费。它在计入集成费用以前已经增加 360 元/月。C 相对 B 每月至少要省 <strong>12.5 人时</strong>，才能覆盖增量运行费。现场填表时还应比较淡旺季、节拍尾部、少量高价值异常、合同成本和实际可减少的劳动。</p>
+<form aria-label="VLA 增量回收试算" class="calculator" id="cost">
+<h4>试填 A 到 B 的真实成本</h4>
+<p>默认值取自上方算例。保持合格产出和统计周期一致，填写可兑现人工节省。</p>
+<div class="fields">
+<label>基线人时／月<input min="0" name="a" required="" step="any" type="number" value="70"/></label>
+<label>VLA 人时／月<input min="0" name="b" required="" step="any" type="number" value="30"/></label>
+<label>可兑现人工单价（元／时）<input min="0" name="wage" required="" step="any" type="number" value="80"/></label>
+<label>VLA 新增运行费（元／月）<input min="0" name="opex" required="" step="any" type="number" value="1200"/></label>
+<label>VLA 增量投入（元）<input min="0" name="capex" required="" step="any" type="number" value="42000"/></label>
+</div>
+<output aria-live="polite" id="cost-result">月净节省 2,000 元 · 简单回收期 21 个月</output>
+<button type="reset">恢复算例</button>
+</form>
+</section><section id="revisions"><h2>新版目录与修改任务</h2><p>建议统一入口标题用 <strong>《机器人商用部署与工位验收》</strong>。下面是新版目录，阅读者可以从一个真实或代表性工位沿着流程填写结果。每章末尾固定保留「需要的输入、交付物、证据和退出条件」，论文卡按章节引用。</p>
+<div class="scroll"><table>
+<tr><th>新版章节</th><th>主内容来源</th><th>应交付的工作产物</th></tr>
+<tr><td>01 客户任务与商业基线</td><td>数据篇工业交付、近期商业案例</td><td>工位/SKU/班次任务卡、现行人机工作流、样件及基线节拍、关联系统、合格件/返工成本台账</td></tr>
+<tr><td>02 工位契约与运行架构</td><td>真机部署 + Agent 系统基础</td><td>图像、状态、工具、控制与检验接口，工艺状态机、异常流转、网关时钟和回退路径</td></tr>
+<tr><td>03 采集、质量与验证数据</td><td>数据篇为主，继承部署时间与 Agent 日志</td><td>工单—工件—尝试—事件 schema、目标覆盖配额、本体与标定档案、独立验收与冻结划分</td></tr>
+<tr><td>04 策略和模型选型</td><td>VLA 基础、WAM 的代表性控制工作</td><td>按硬件与许可筛选的候选卡，固定 A 与局部 B，比较日志和目标服务水平</td></tr>
+<tr><td>05 工位编排与异常恢复</td><td>RUA、规则恢复最小实验</td><td>状态机基线、允许调用的技能契约、影子日志、C 对比与运行/回退条件</td></tr>
+<tr><td>06 从失败到更新</td><td>数据、RL 和 WAM</td><td>故障/质量周报、分诊矩阵、干预回流、训练与回归数据版本，WAM/RL 实验预算</td></tr>
+<tr><td>07 验收、经济性与复制</td><td>数据篇采购验收 + 真机日志 + 本报告指标</td><td>FAT/SAT、质量和班次报告、成本计算、交付权限与值守、第二站点复验</td></tr>
+<tr><td>附录 论文与公开方案</td><td>六套原档与原始来源</td><td>统一证据索引、文献版本/哈希、开源或商用状态、例子与适用条件</td></tr>
+</table></div>
+<h3>修改优先级与完成条件</h3>
+<div class="scroll"><table>
+<tr><th>优先级</th><th>修改任务</th><th>谁应提供输入</th><th>完成标志</th></tr>
+<tr><td><strong>P0</strong></td><td>建统一首页、客户任务卡与“工位基线 vs AI 增量”决策表。选一个代表工位，给出在范围内及处理不了的件型。</td><td>现场工艺、生产、质量与项目负责人。</td><td>一页信息能指导是否进入试点，说明样件与现成可用方案。</td></tr>
+<tr><td><strong>P0</strong></td><td>用数据篇 schema 扩充统一日志，接上真机与 Agent 字段。定义一个失败示例的完整记录。</td><td>数据/平台、机器人集成、质检。</td><td>同一个工件从工单、观察、请求、实际动作、恢复到结果能查清，A/B/C 指标可由同一日志算出。</td></tr>
+<tr><td><strong>P0</strong></td><td>将现有部署实验改成验收计划，加入工艺检查、人工接管、断网/异常后的路径与成本记录。</td><td>控制、自动化、现场安全、客户质量。</td><td>FAT/SAT 范围、样本、回退、班次验收和责任清楚，A 基线足以测出真实瓶颈。</td></tr>
+<tr><td><strong>P1</strong></td><td>合并候选模型与能力记录，写权重/服务可得性、本体动作接口、部署开销。明确 RUA 作为技能调度层的候选。</td><td>模型、IT、集成方、采购。</td><td>给定一个工位的签收条件，能从目录查到可实际试跑的 B/C、配置版本及技术和商务待核项。</td></tr>
+<tr><td><strong>P1</strong></td><td>建主文献索引并统一证据分级。文献身份、试验身份、模型版本和工位测量分别建键，统一回链。</td><td>资料维护、实验审核人员。</td><td>RTC 等跨主题文献能跳同一原文，统计数字旁有来源/版本/试验条件，专题复用共同索引。</td></tr>
+<tr><td><strong>P2</strong></td><td>将 WAM 和 RL 写成按价值启用的深度专题，提交离线回归、排序保真或交互收益的可证伪对照。</td><td>算法和生产工程。</td><td>先测离线可行性和增量成本。出现明确剩余瓶颈且小规模收益成立后，才评估更重的在线方案。</td></tr>
+</table></div>
+<p>建议先完成 P0 的任务卡、统一事件记录和验收草案。下一次现场对齐只需要拿到四类实数：<strong>物料与批次覆盖、当前节拍与失败分布、人工介入/恢复工时、实际集成和维保成本</strong>。拿到这些数后，B/C 就可以按同一份报告填写，保留失败原因和选择依据。</p></section><section id="library"><h2>六个原始入口与核查件</h2><p class="bullet">• <a href="../01_VLA%E4%B8%8E%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">VLA 基础模型</a> · <a href="../04_%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E4%B8%8EWAM/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">世界模型与 WAM</a> · <a href="../02_%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AF%84%E4%BC%B0/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">数据采集治理</a></p>
+<p class="bullet">• <a href="../03_%E6%8E%A7%E5%88%B6%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%9C%9F%E6%9C%BA%E9%83%A8%E7%BD%B2/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">真机部署</a> · <a href="../05_%E5%90%8E%E8%AE%AD%E7%BB%83%E4%B8%8E%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">具身 RL</a> · <a href="../06_Robotics%20Agent%E4%B8%8ERUA/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html">Robotics Agent／RUA</a></p>
+<p class="bullet">• <a href="%E8%B5%84%E6%96%99%E5%AE%A1%E8%AE%A1.json">审计结果与重复归档明细</a></p></section>
+</main></div><a class="backtop" href="#top">回到顶部</a>
+<script>
+const form = document.getElementById('cost');
+const result = document.getElementById('cost-result');
+const format = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 2});
+function showCost() {
+  if (!form.checkValidity()) {
+    result.textContent = '请填写有效的非负数值。';
+    return;
+  }
+  const value = name => form.elements.namedItem(name).valueAsNumber;
+  const savings = (value('a') - value('b')) * value('wage') - value('opex');
+  const months = savings > 0 ? value('capex') / savings : null;
+  if (!Number.isFinite(savings) || (months !== null && !Number.isFinite(months))) {
+    result.textContent = '请核对数值范围。';
+    return;
+  }
+  result.textContent = savings > 0
+    ? '月净节省 ' + format.format(savings) + ' 元 · 简单回收期 ' + format.format(months) + ' 个月'
+    : '月净节省 ' + format.format(savings) + ' 元 · 当前条件下无正向回收';
+}
+form.addEventListener('submit', event => event.preventDefault());
+form.addEventListener('input', showCost);
+form.addEventListener('reset', () => setTimeout(showCost, 0));
+if (matchMedia('(max-width:740px)').matches) document.getElementById('toc').open = false;
+showCost();
+</script></body></html>

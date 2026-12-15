@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2611.02497</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="robocolosseum跨站点真机评测">RoboColosseum｜跨站点真机评测</h1>
+<p>RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild</p>
+<p><a href="https://arxiv.org/abs/2611.02497">官方发布</a> · <a href="https://arxiv.org/abs/2611.02497v1">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>对照不同 VLA 和通用智能体在真实任务及有监督适配后的能力。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>多站点共享机器人接口与策略服务，包含 Open Track 与 Fine‑tune Track。对照 SO‑101、Franka、YAM、Unitree G1。</p>
+<h2 id="输出与动作表示">输出与动作表示</h2>
+<p>不训练新的 VLA 基座。观测各系统的成功计数、标准化进度、配对偏好与不确定性。</p>
+<h2 id="输入与控制接口">输入与控制接口</h2>
+<p>按 embodiment 固定观察与动作规范；前沿模型智能体经 API 参加 Open Track，和 VLA 检查点有不同动作决策路径。</p>
+<h2 id="训练目标与后训练">训练目标与后训练</h2>
+<p>基准论文。Fine‑tune 固定每任务 100 条示范与训练框架，保留模型超参数；Open Track 用成对比较估计 DCR。</p>
+<h2 id="训练数据与适配">训练数据与适配</h2>
+<p>Fine‑tune 四本体各 5 项任务，每任务 100 demo、25 个评估名额。Open Track 为 124 个站点、5,699 场配对。</p>
+<h2 id="推理与执行">推理与执行</h2>
+<p>Open Track VLA 已有本体适配 checkpoint，任务在运行时由现场定义。Fine‑tune 测固定示范预算下的特定任务学习。</p>
+<h2 id="结果与评估协议">结果与评估协议</h2>
+<p>Table 2：SO‑101 N1.7 82.4%、π0.5 77.6%；Franka 与 YAM π0.5 84.0%、93.6%；G1 所有策略严格完成 0%。文内附完整五模型表。</p>
+<h2 id="计算频率与延迟">计算、频率与延迟</h2>
+<p>标准训练与服务减少部分系统差异，仍需读 Table 3/4 的训练设置与超参数。论文主要提供成功率和进度，并非时延控制实验。</p>
+<h2 id="证据范围">证据范围</h2>
+<p>YAM 两处安全停止，余下试验名额计零。开放任务依赖站点与任务抽样，DCR 估计不能和成功百分比换算。</p>
+<h2 id="代码权重与许可">代码、权重与许可</h2>
+<p>arXiv 与 RoboColosseum 的 HF 任务模型可查。引用注明 Open 或 Fine‑tune，并附 checkpoint。</p>
+<h2 id="与相邻模型的关系">与相邻模型的关系</h2>
+<p>与 RoboArena 的配对思路相通。与仿真 RoboColiseum 名称接近，实验证据属于不同平台。</p>
+<h2 id="对照实验设计">对照实验设计</h2>
+<p>直接读取每本体各任务 PS/SR 和不确定性，排查同一模型高进度低成功的任务。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>§3/4、Table 2–4 与 Appendix C。</p>
+<h2 id="版本和来源">版本和来源</h2>
+<p>以归档的 arXiv 版本为准</p>
+<p><a href="https://arxiv.org/abs/2611.02497">来源 1</a> · <a href="https://huggingface.co/RoboColosseum/BimanualYAM-models">来源 2</a></p></main></body></html>

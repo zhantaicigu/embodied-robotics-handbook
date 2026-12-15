@@ -1,0 +1,252 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>研究综述</title><link rel="stylesheet" href="../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="robotics-agent-近三个月文献综述从-vla-进入闭环机器人智能体">Robotics Agent 近三个月文献综述：从 VLA 进入闭环机器人智能体</h1>
+<p>检索与整理截止：2026-12-09（Asia/Shanghai）。主窗口：2026-09-09—2026-12-09；向前补充9月初背景、Harness VLA和ASPIRE。论文时间线按arXiv首次提交日期记录，修订日期另列；不以编号前缀或网页抓取日期代替首发日期。</p>
+<p>本报告基于用户附件与笔记，检索原始论文、作者项目和代码说明。本轮加入第53期50页讲解资料、逐页核查笔记与本地原图，新增<a href="%E8%AE%B2%E8%A7%A3%E8%A1%A5%E5%BC%BA.md.html">讲解补强：三条路线走同一任务、混合架构与评测规则</a>。它是定向文献综述，非穷尽系统综述。量化结果均为作者报告，未在本机复现实验。</p>
+<h2 id="1-先建立适合-vla-学习者的理解">1. 先建立适合 VLA 学习者的理解</h2>
+<p><strong>Robotics Agent 是组织观察、决策、执行、检查和恢复的系统方式；VLA 是其中一种动作策略。</strong> 两者可以组合，也可以分别存在。把 Agent 理解为单纯更强的语言模型，会遗漏最关键的执行接口与反馈设计。</p>
+<p>你原有的 VLA 视角通常研究 <code>图像＋语言＋机器人状态 → 动作块</code>。进入 Agent 领域后，还需要研究：何时再观察，调用哪个执行器，一次执行多长，如何确认进展，何时中止、恢复或交回控制权。现代 VLA 也可以包含记忆、推理、任务分解或闭环机制，所以不能用“VLA没有反馈，Agent才有反馈”划绝对边界。<a href="https://arxiv.org/abs/2607.08448">Harness VLA</a>、<a href="https://arxiv.org/abs/2610.14117">PICA</a></p>
+<p>“大模型输出文字”描述的是模型接口：输出可以是JSON里的数值、工具调用参数或Python程序。这些内容由解析器、运动学、轨迹生成器和控制器执行。<strong>文字不是电机控制信号，但可以编码明确的动作。</strong> 需要逐篇追问：模型决定到哪一层，外部系统又替它完成了什么？<a href="https://arxiv.org/abs/2609.10522">Show-Harness</a>、<a href="https://arxiv.org/abs/2611.18562">PEAR</a></p>
+<h3 id="11-三条路线与两个贯穿问题">1.1 三条路线与两个贯穿问题</h3>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>模型实际输出</th>
+<th>下层主要负责</th>
+<th>代表工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接生成动作</td>
+<td>末端位姿、增量、语义动作、稀疏关键姿态</td>
+<td>解析、IK、插值、伺服</td>
+<td>Unexpected Robot Policy、Show-Harness、SOLVE、ZAP、PEAR</td>
+</tr>
+<tr>
+<td>调用技能或审查策略</td>
+<td>技能名和参数、对子策略动作的批准/修正</td>
+<td>VLA或手工/学习控制原语</td>
+<td>Harness VLA、Galbot Hybrid、PICA、ForceHarness</td>
+</tr>
+<tr>
+<td>生成和改进程序</td>
+<td>感知/控制代码、有状态策略、修复技能</td>
+<td>程序运行时和机器人API</td>
+<td>OpenRUA、COAP、ASPIRE、EmbodiedSWE</td>
+</tr>
+</tbody>
+</table>
+<p>贯穿问题一是<strong>可观测性</strong>：模型能否拿到足够准确的空间、触觉、执行证据？贯穿问题二是<strong>运行组织</strong>：模型、程序、低层控制分别以什么频率运行，在哪个层级检查结果？SpatialHarness与ToaSt分别提供空间和触觉的例子。<a href="https://arxiv.org/abs/2610.12457">SpatialHarness</a>、<a href="https://arxiv.org/abs/2612.10533">ToaSt</a></p>
+<p>这些分类用于阅读，不是互斥标签：Auriga既支持工具动作也支持合成程序；SOLVE既有直接位姿输出也有几何查询；技能也可能来自VLA、程序或力控制器。<a href="https://arxiv.org/abs/2611.01112">Auriga</a>、<a href="https://arxiv.org/abs/2611.34750">SOLVE</a></p>
+<h3 id="12-一张接口图">1.2 一张接口图</h3>
+<pre><code class="language-mermaid">flowchart TD
+  U[任务指令] --&gt; B[Agent：选择、推理、检查、恢复]
+  O[图像 / 关节状态 / 几何 / 力触觉] --&gt; B
+  M[任务历史 / 技能 / 经验] &lt;--&gt; B
+  B --&gt; A[动作参数 / 关键位姿]
+  B --&gt; S[VLA / 力原语 / 技能]
+  B --&gt; P[控制程序]
+  A --&gt; E[运动学 / 轨迹 / 控制器]
+  S --&gt; E
+  P --&gt; E
+  E --&gt; R[机器人或仿真环境]
+  R --&gt; O
+  R --&gt; F[执行误差 / 成功证据]
+  F --&gt; B
+</code></pre>
+<p>这是一张阅读用概念图，不代表所有论文都有全部模块。尤其不要把大模型的调用周期当作低层伺服周期。</p>
+<h2 id="2-对附件和笔记的逐项核查">2. 对附件和笔记的逐项核查</h2>
+<table>
+<thead>
+<tr>
+<th>原笔记或附件表述</th>
+<th>核查后的写法</th>
+<th>对应来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“OpenAI GPT-6，9.6直接接真机”</td>
+<td>GPT-6 Astra官方发布日期为9/3。新课件提供的Robocurve第三方报告发表于9/4；9/6还有ARX展示线索，不能统称OpenAI在9/6发表真机控制论文。</td>
+<td><a href="https://openai.com/index/safety-overview-gpt-6-astra/">OpenAI日期</a>；<a href="https://openai.robocurve.org/gpt-6-astra/">Robocurve报告</a></td>
+</tr>
+<tr>
+<td>“SOLVE输出多个点，8步”</td>
+<td>常规每轮最多5个6DoF关键位姿，绘画上限30；8对应归纳出的通用经验规则数。</td>
+<td><a href="https://arxiv.org/html/2611.34750v1">SOLVE §4/Appendix E</a></td>
+</tr>
+<tr>
+<td>“ZAP仿真训练复杂动作，再拼接”</td>
+<td>在简单任务仿真中后训练动作能力；没有预制抓取宏或motion primitive库。底座为Qwen3.6-27B。</td>
+<td><a href="https://arxiv.org/html/2610.35817v3">ZAP v3</a></td>
+</tr>
+<tr>
+<td>“PEAR千问27B＋GRPO”</td>
+<td>对应Qwen3.8-27B，仿真RL、无示范/SFT；仍依赖IK和控制器。</td>
+<td><a href="https://arxiv.org/html/2611.18562v2">PEAR v2</a></td>
+</tr>
+<tr>
+<td>“AURIGA证明原始想法正确，action拖后腿”</td>
+<td>特权实验支持规划—执行差距，但76.2%是绕过机械臂的对象移动诊断，不能证明计划总正确。</td>
+<td><a href="https://arxiv.org/html/2611.01112v1">Auriga Table 2</a></td>
+</tr>
+<tr>
+<td>“Harness VLA：大脑＋π0.5，2026-7”</td>
+<td>首发7/9，窗口内9/24有v5；不同实验后端还含RLDX-1、LingBot-VLA，不能统一写成π0.5。</td>
+<td><a href="https://arxiv.org/html/2607.08448v5">Harness VLA v5</a></td>
+</tr>
+<tr>
+<td>“ForceHarness：几种力的表达”</td>
+<td>不止表达格式，还含12类自终止力原语和物理参数估计；FR3有关节力矩传感器。</td>
+<td><a href="https://arxiv.org/html/2611.21099v1">ForceHarness</a></td>
+</tr>
+<tr>
+<td>“银河通用Hybrid”</td>
+<td>是Galbot六域评测中的控制条件，重点是对子策略提案的审查/修正，不是独立基础模型。</td>
+<td><a href="https://arxiv.org/html/2609.38537v1">Galbot</a></td>
+</tr>
+<tr>
+<td>“OPenRUA”</td>
+<td>对应terminalworld/OpenRUA，主实验是仿真；与另一Open-RUA组织的uni-robot-agent不能混同。</td>
+<td><a href="https://github.com/terminalworld/OpenRUA">OpenRUA</a></td>
+</tr>
+<tr>
+<td>“COAP提前写代码冻结，因为每次代码不同”</td>
+<td>核心是将改进放到离线，测试运行跨episode共享的有状态程序；在线不调用VLM/VLA。</td>
+<td><a href="https://arxiv.org/html/2610.12369v1">Embodied Turing Machines</a></td>
+</tr>
+<tr>
+<td>附件把ASPIRE当后续新进展</td>
+<td>首发6/30，10/20有修订；11月workshop PDF日期不是首发日期。</td>
+<td><a href="https://arxiv.org/abs/2607.00272">ASPIRE</a></td>
+</tr>
+<tr>
+<td>附件将Claude Plays Robotics与本轮新作并列</td>
+<td>官方文章发表于7/9，属于前置背景。它较早系统比较直接关节、代码、RL和预训练策略监督接口，不应计入三个月新发论文。</td>
+<td><a href="https://www.anthropic.com/research/claude-plays-robotics">Anthropic原文</a></td>
+</tr>
+</tbody>
+</table>
+<p>此前笔记中按时间命名的相对路径图片仍未逐一映射；本轮已读取新课件的50页文字和逐页出处，查看并纳入六张方法图。本报告标注图源与版本，不把课件示意坐标、伪代码或视频帧当真实试验记录。附件提到的硬件配置和既有训练成果仍只视为背景。</p>
+<h2 id="3-三个月内技术重点如何变化">3. 三个月内，技术重点如何变化</h2>
+<p>9月的代表工作首先检验通用模型能否生成可执行动作，继而暴露语义理解、几何定位、精细接触和动态控制之间的不均衡。Unexpected Robot Policy的全任务评估，比选取成功视频更适合作基线；Galbot的六域评测则揭示协作策略的收益随任务而变。<a href="https://arxiv.org/abs/2609.24170">Unexpected Robot Policy</a>、<a href="https://arxiv.org/abs/2609.38537">Galbot</a></p>
+<p>10月的工作更明确地探索接口和运行方式：ROS终端中的在线编程、离线固定程序、VLA选择性呼叫推理模型、仿真后训练开放模型。这不是全领域按月份统一换代，而是本次文献样本中出现的并行趋势。<a href="https://arxiv.org/abs/2610.02459">OpenRUA</a>、<a href="https://arxiv.org/abs/2610.12369">COAP</a>、<a href="https://arxiv.org/abs/2610.14117">PICA</a>、<a href="https://arxiv.org/abs/2610.35817">ZAP</a></p>
+<p>11月至12月初，新增工作集中回答执行为什么失败、怎样降低调用成本、怎样增加接触信息：Auriga重构测量与恢复，ForceHarness组织力控制，PEAR训练原生robot-use能力，SOLVE减少动作决策频率，ToaSt把触觉转为程序状态。<a href="https://arxiv.org/abs/2611.01112">Auriga</a>、<a href="https://arxiv.org/abs/2611.21099">ForceHarness</a>、<a href="https://arxiv.org/abs/2611.18562">PEAR</a>、<a href="https://arxiv.org/abs/2611.34750">SOLVE</a>、<a href="https://arxiv.org/abs/2612.10533">ToaSt</a></p>
+<p>完整日期与版本请看<a href="%E8%AE%BA%E6%96%87%E5%AF%B9%E6%AF%94%E7%9F%A9%E9%98%B5.md.html">论文对比矩阵</a>；两个综述类条目是术语和问题地图，不与实证方法混为性能证据。</p>
+<h2 id="4-关键比较论文到底在改善哪个瓶颈">4. 关键比较：论文到底在改善哪个瓶颈</h2>
+<h3 id="41-动作表示密集动作语义增量关键位姿">4.1 动作表示：密集动作、语义增量、关键位姿</h3>
+<p>Show-Harness用可解释的离散动作词汇连接推理和本体执行；SOLVE改用稀疏位姿、执行后再观察。两者共同提示：对通用模型，怎样描述动作本身就是方法的一部分。选择粒度时，要同时考虑空间精度、调用次数、无观察执行时长及失误后恢复成本。<a href="https://arxiv.org/abs/2609.10522">Show-Harness</a>、<a href="https://arxiv.org/abs/2611.34750">SOLVE</a></p>
+<p>NVIDIA Astranomy提供同一研究内的对照：RoboLab-120中，Direct末端动作66.3%，Agentic74.8%，Orchestrated66.5%；Direct关节位置为50.2%。它说明接口、历史上下文和系统组织会影响结果，也说明接入专用模型未必增益。该官方网页报告不是本次核实的独立arXiv论文，不虚构其PDF或代码入口。<a href="https://research.nvidia.com/labs/srl/projects/astranomy/">NVIDIA官方报告</a></p>
+<h3 id="42-zap-与-pear从仿真训练开放模型">4.2 ZAP 与 PEAR：从仿真训练开放模型</h3>
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>ZAP</th>
+<th>PEAR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底座</td>
+<td>Qwen3.6-27B</td>
+<td>Qwen3.8-27B</td>
+</tr>
+<tr>
+<td>训练</td>
+<td>自身成功轨迹→SFT→GRPO</td>
+<td>仿真RL，无示范/SFT</td>
+</tr>
+<tr>
+<td>感知辅助</td>
+<td>分割和深度提供3D读数</td>
+<td>无额外感知工具/技能库</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>绝对末端位姿、夹爪</td>
+<td>末端位姿增量JSON</td>
+</tr>
+<tr>
+<td>真机主统计</td>
+<td>10任务×3次，29/30</td>
+<td>两类任务共30次，18/30</td>
+</tr>
+<tr>
+<td>对VLA研究的启发</td>
+<td>语义能力与动作落地可分开训练</td>
+<td>robot-use后训练也可作为基础模型能力训练</td>
+</tr>
+</tbody>
+</table>
+<p>表中真机数字来自不同任务和设置，<strong>不能据29/30与18/30判定ZAP整体更强</strong>。两项都在通用模型后训练与机器人策略之间架桥；按宽泛的视觉—语言—动作定义，也与VLA有重叠。阅读时应比较动作头/词元、训练目标和推理回路，避免只按作者标签分阵营。<a href="https://arxiv.org/abs/2610.35817">ZAP</a>、<a href="https://arxiv.org/abs/2611.18562">PEAR</a></p>
+<h3 id="43-harness-vlagalbot-hybridpica控制权谁持有">4.3 Harness VLA、Galbot Hybrid、PICA：控制权谁持有</h3>
+<p>三者的关键区别是调度方向。Harness VLA由Agent管理任务、用VLA解决局部接触；Galbot让Agent审查/修正学习策略动作；PICA让VLA常态运行，轻量CALL判断是否求助，再尽早交回。你已有VLA经验，因此建议从这组切入，而不是立即训练整个开放推理模型。<a href="https://arxiv.org/abs/2607.08448">Harness VLA</a>、<a href="https://arxiv.org/abs/2609.38537">Galbot</a>、<a href="https://arxiv.org/abs/2610.14117">PICA</a></p>
+<p>不要预设“混合一定更好”：Galbot在一个RoboLab十任务子集里Direct98%，Hybrid92%。而PICA的SO101结果是每方法30次，不能把小样本、简单任务上的增益当开放环境普遍优势。真正的问题是介入位置、错误识别率、介入成本和交回后的状态是否仍在VLA可执行范围内。<a href="https://arxiv.org/html/2609.38537v1">Galbot实验</a>、<a href="https://arxiv.org/html/2610.14117v2">PICA实验</a></p>
+<h3 id="44-openruacoapaspireembodiedswe代码在什么时候变化">4.4 OpenRUA、COAP、ASPIRE、EmbodiedSWE：代码在什么时候变化</h3>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>改代码发生在何时</th>
+<th>结果如何保存</th>
+<th>最需要检查的泛化边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenRUA</td>
+<td>单次任务在线观察、编写、调试</td>
+<td>当前会话程序</td>
+<td>每个episode重新求解；预算与推理等待</td>
+</tr>
+<tr>
+<td>COAP</td>
+<td>离线开发，测试冻结</td>
+<td>共享有状态策略代码库</td>
+<td>离线任务调优与测试信息隔离</td>
+</tr>
+<tr>
+<td>ASPIRE</td>
+<td>搜索程序与经验证修复</td>
+<td>技能知识库、执行轨迹</td>
+<td>失败归因是否正确；技能是否适用新条件</td>
+</tr>
+<tr>
+<td>EmbodiedSWE</td>
+<td>Agent先求解，再扩增轨迹</td>
+<td>程序＋VLA训练数据</td>
+<td>实例解能否生成足够多样且正确的监督</td>
+</tr>
+</tbody>
+</table>
+<p>代码提供可检查的控制流，但可读不等于正确；在线模型调用少，也不等于离线求解成本低。对于VLA研究者，EmbodiedSWE特别值得补读，因为Agent与VLA可以形成数据生产和部署的关系。<a href="https://arxiv.org/abs/2610.02459">OpenRUA</a>、<a href="https://arxiv.org/abs/2610.12369">COAP</a>、<a href="https://arxiv.org/abs/2607.00272">ASPIRE</a>、<a href="https://arxiv.org/abs/2609.27308">EmbodiedSWE</a></p>
+<h3 id="45-空间力触觉反馈需要变成可执行信息">4.5 空间、力、触觉：反馈需要变成可执行信息</h3>
+<p>SpatialHarness增加虚拟视角和显式几何；ForceHarness让力控制原语返回物理量及不确定度；ToaSt让触觉解释器输出程序可分支的状态。这三者改善的环节不同，不能概括成“给大模型更多信息”或“把传感器变文字”。<a href="https://arxiv.org/abs/2610.12457">SpatialHarness</a>、<a href="https://arxiv.org/abs/2611.21099">ForceHarness</a>、<a href="https://arxiv.org/abs/2612.10533">ToaSt</a></p>
+<p>ForceHarness的七种反馈从无力、事件词、曲线、原始值、派生信号到物理量及不确定度逐步变化。更有用的研究问题是：Agent需要哪个层级的信息？哪个判断应由本地控制器立即执行？ToaSt目前只有仿真触觉证据，不能与ForceHarness真机结果直接比较。<a href="https://arxiv.org/html/2611.21099v1">ForceHarness消融</a>、<a href="https://arxiv.org/abs/2612.10533">ToaSt</a></p>
+<h2 id="5-怎样读成功率才能避免错误结论">5. 怎样读成功率，才能避免错误结论</h2>
+<p>本次不建立跨论文单一排行榜。比较数字至少要同时保留：任务全集/子集、机器人、原始RGB或额外3D工具、训练和任务经验、推理预算、暂停仿真与否、每任务试验次数、成功定义、SR/Score以及离线开发费用。</p>
+<p>典型陷阱有：RoboDojo Score不是成功率；Galbot的RoboLab十任务子集不是NVIDIA的全120任务；ZAP又是双臂改版；Harness VLA的任务记忆、SOLVE的guides、OpenRUA每episode新会话也不是同一种“零样本”。相关条件都保存在逐篇卡片中。<a href="https://arxiv.org/abs/2609.24170">Unexpected</a>、<a href="https://arxiv.org/abs/2609.38537">Galbot</a>、<a href="https://arxiv.org/abs/2610.35817">ZAP</a>、<a href="https://arxiv.org/abs/2607.08448">Harness VLA</a>、<a href="https://arxiv.org/abs/2611.34750">SOLVE</a>、<a href="https://arxiv.org/abs/2610.02459">OpenRUA</a></p>
+<p>必须区分<strong>仿真时间、动作执行时间和真实墙钟时间</strong>。Galbot的一次30秒仿真行走用了250次调用、平均39.86秒/次，且推理时暂停物理；这说明能力测试成立的条件，与实时部署条件相距很远。<a href="https://arxiv.org/abs/2609.38537">Galbot</a></p>
+<p>Astranomy还报告Direct单次推理平均18.56秒，Agentic每成功episode估计30.9M tokens、$36.40。成本须附原研究计费与缓存口径，不能当2026-12-09实时API报价，也不能直接对比另一论文按普通episode或租卡时价的费用。<a href="https://research.nvidia.com/labs/srl/projects/astranomy/">NVIDIA运行时分析</a></p>
+<p>另两处保留原始证据差异：Harness VLA旧摘要、主文及表格有不同数字，本整理采用有计数的v5 Appendix H；ForceHarness论文ForceBench开发种子增益17.5pp，代码页held-out种子增益20pp，两批都保留条件，不自行混合。<a href="https://arxiv.org/html/2607.08448v5">Harness VLA v5</a>、<a href="https://github.com/showlab/ForceHarness">ForceHarness代码</a></p>
+<h2 id="6-对现阶段发展能下什么判断">6. 对现阶段发展能下什么判断</h2>
+<p><strong>已得到多项实验支持：</strong> 通用多模态模型可以通过合适接口生成机器人动作、程序或技能调用；空间/执行证据和动作粒度常会显著改变结果；开放模型的robot-use能力可以通过仿真后训练改善。这些结论限于已测任务和相应支撑系统。<a href="https://arxiv.org/abs/2609.10522">Show-Harness</a>、<a href="https://arxiv.org/abs/2611.01112">Auriga</a>、<a href="https://arxiv.org/abs/2610.35817">ZAP</a>、<a href="https://arxiv.org/abs/2611.18562">PEAR</a></p>
+<p><strong>仍需条件化理解：</strong> Agent+VLA并非总胜过直接动作；经验与程序复用能节约交互，但也可能复用错误假设；反馈更多不保证修复更正确。九任务、631配置、28K rollouts的Controlled Study特别适合用来检验“加反馈就会改进”的直觉。<a href="https://arxiv.org/abs/2609.38537">Galbot</a>、<a href="https://arxiv.org/abs/2611.09030">Controlled Study</a></p>
+<p><strong>本次证据不足以支持：</strong> 通用模型已替代实时控制、所有Agent都无需机器人训练数据、任意真机可无标定可靠部署、持续自主自我改进已解决。路线图和EVA论文分别属于观点与早期概念，不能填补这些实证缺口。<a href="https://arxiv.org/abs/2611.18359">Envisioning Agentic Robotics</a>、<a href="https://arxiv.org/abs/2611.39809">Self-Improving Embodied Agents</a></p>
+<h2 id="7-给-vla-背景读者的阅读和实验顺序">7. 给 VLA 背景读者的阅读和实验顺序</h2>
+<p>第一组先读 <strong>Galbot Hybrid → Harness VLA → PICA</strong>：回答谁规划、谁执行、谁判断失败、谁获得控制权。PICA与SO101尤其贴近，但公开代码入口本次未确认，论文结果不等于现成可运行项目。</p>
+<p>第二组读 <strong>Unexpected Robot Policy → Show-Harness → SOLVE → Auriga</strong>：回答动作表示、决策频率、几何和恢复怎样影响执行。可把这些作为直接动作路线的对照。</p>
+<p>第三组读 <strong>ZAP → PEAR</strong>：回答为什么通用语义知识还不足以可靠执行，仿真后训练改了什么。若要动手，先核对PEAR部署接口和训练成本，再决定是否复现27B后训练。</p>
+<p>第四组读 <strong>OpenRUA → COAP → ASPIRE → EmbodiedSWE</strong>：回答程序何时变化、如何保存经验，以及Agent怎样帮助VLA产生监督。最后补 <strong>ForceHarness／SpatialHarness／ToaSt</strong>，理解传感器与执行闭环。</p>
+<p>这些顺序是本报告针对VLA背景的建议，不是领域公认课程。所有论文、出处与开源状态见<a href="%E8%AE%BA%E6%96%87%E5%AF%B9%E6%AF%94%E7%9F%A9%E9%98%B5.md.html">矩阵</a>和<a href="notes/index.html">逐篇阅读卡</a>。</p>
+<h3 id="71-建议的第一个可复现实验">7.1 建议的第一个可复现实验</h3>
+<p>建议先研究“<strong>固定VLA上，按需调用Agent是否改善受扰动任务，且维持可接受的墙钟时间？</strong>”这是本报告提出的实验建议，不是某篇论文已经证实的新颖研究问题。</p>
+<p>在已可运行的VLA与同一机器人上，对照五种配置：VLA单独执行、固定频率Agent检查、风险触发检查、风险触发＋经验检索、相同接口的直接Agent动作。若CALL学习尚未实现，先用显式状态/超时规则建基线，并明确其人工成分。</p>
+<p>选择少量可重复任务：目标物更换、布局改变、抓取失败、放置偏移、任务次序变化。将开发场景与测试场景分离；使用匹配起点、物体条件与随机种子。先用小规模试运行估计方差，再确定正式样本量。报告成功率及区间、完成时间、Agent调用数、动作接管比例、恢复成功率、无效/回归修复、每次成功成本。保持VLA权重固定，才能解释调度贡献。<a href="https://arxiv.org/abs/2610.14117">PICA启发</a>、<a href="https://arxiv.org/abs/2611.09030">Controlled Study启发</a></p>
+<p>如果继续研究力反馈，先确认实际设备提供什么测量。ForceHarness在FR3上的效果不能直接移植到只读舵机位置或电流的机械臂；需要相应估计、标定或传感器。此阶段最有价值的接口输出是结构化证据：时间戳、目标/实际状态、接触判断及置信度、超时/终止原因，而不只是“成功/失败”。<a href="https://arxiv.org/abs/2611.21099">ForceHarness</a></p>
+<h2 id="8-检索资料与核查说明">8. 检索、资料与核查说明</h2>
+<p>检索从用户给出的SOLVE、ZAP、PEAR、Auriga、Harness VLA、ForceHarness、Hybrid、OpenRUA、COAP及附件四篇核心工作出发，结合“robot-use agent / embodied harness / code policy / agentic robotics”等词扩展；优先arXiv原文、作者机构报告、项目与GitHub。社区索引仅用于发现线索，不替代论文证据。</p>
+<p>纳入：通用模型参与操作决策、直接动作、技能调度、程序控制、经验改进，或直接分析这些系统的评测/综述。排除：只做VLA架构改进而与Agent闭环无明确关系、只有媒体转述而无法定位原始工作、无证据的同名推断。由于采用定向检索，未报告伪造的PRISMA全库命中数，也不声称覆盖全部近三月工作。</p>
+<p>资料包以<code>download_manifest.json</code>记录实际下载成功/失败、PDF页数、字节数和SHA-256；<code>sources/</code>保留元数据与机器抽取文本，<code>papers/</code>保存原始PDF，<code>notes/</code>保存阅读卡，<code>references.bib</code>供文献管理。下载不等于复现；代码链接不等于已下载、安装或验证可运行。没有确认源码入口的条目明确标注。</p>
+<p>AI辅助披露：本报告由Codex完成检索、整理、交叉核查和文字分析，包含同一模型体系的并行文献核实；不构成独立团队复现或跨模型盲审。主张核查重点为原始出处、方法、量化条件和局限，不给预印本自动附加同行评审身份。</p></main></body></html>

@@ -1,0 +1,785 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VLA+RL+真机</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="vla-强化学习真机成本经验复用与人机协作"><strong>VLA 强化学习：真机成本、经验复用与人机协作</strong></h1>
+<h3 id="1-两个核心难点"><strong>1. 两个核心难点</strong></h3>
+<table>
+<thead>
+<tr>
+<th>难点</th>
+<th>图片原文</th>
+<th>技术问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>难点一：真机贵</td>
+<td>一小时只有一小时，不能从同一个起点重来，没有仿真替你判成败</td>
+<td>真机交互不可无限并行，实验结果难以复现，失败成本高</td>
+</tr>
+<tr>
+<td>难点二：模型大</td>
+<td>几十亿参数，在线改太慢；Flow 头算不出动作的概率；一改容易把本事改坏</td>
+<td>大模型在线更新成本高，连续动作生成不方便直接进行策略梯度优化，容易出现灾难性遗忘</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-针对真机成本的解决方案"><strong>2. 针对真机成本的解决方案</strong></h3>
+<table>
+<thead>
+<tr>
+<th>技术路线</th>
+<th>图片中的描述</th>
+<th>核心思想</th>
+<th>主要解决的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GR-RL</td>
+<td>在线边跑边练，数据进池子反复抽</td>
+<td>在线采集机器人经验，放入经验池，重复用于训练</td>
+<td>减少一次采集只能使用一次的问题</td>
+</tr>
+<tr>
+<td>RECAP</td>
+<td>采一批，离线练完，再采下一批</td>
+<td>分批采集数据，离线训练后再开展下一批实验</td>
+<td>降低持续在线训练的设备占用</td>
+</tr>
+<tr>
+<td>HIL-SERL</td>
+<td>人随时接管，纠正的数据也拿来练</td>
+<td>人类介入机器人执行，纠正失败动作</td>
+<td>减少无效试错</td>
+</tr>
+<tr>
+<td>RECAP</td>
+<td>专家的纠正进训练数据</td>
+<td>将专家干预和修正后的轨迹作为训练样本</td>
+<td>利用专家经验提高策略质量</td>
+</tr>
+<tr>
+<td>RL Token</td>
+<td>人按按钮判成败</td>
+<td>人类直接提供成功或失败反馈</td>
+<td>降低奖励函数设计难度</td>
+</tr>
+<tr>
+<td>RECAP + GR-RL</td>
+<td>学一个价值，估离成功还有多远</td>
+<td>学习价值函数，评估当前策略与成功目标之间的距离</td>
+<td>为策略优化提供更丰富的反馈</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-针对模型过大的解决方案"><strong>3. 针对模型过大的解决方案</strong></h3>
+<table>
+<thead>
+<tr>
+<th>技术路线</th>
+<th>图片中的描述</th>
+<th>核心思想</th>
+<th>优点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RECAP</td>
+<td>把“好/坏”写成一句话喂给 VLA，整个模型照监督学习练</td>
+<td>将机器人反馈转换成语言化监督信号</td>
+<td>不需要直接计算动作概率</td>
+</tr>
+<tr>
+<td>RECAP</td>
+<td>不用在线改，不用算概率，跟平时微调一样稳</td>
+<td>使用离线监督学习方式更新模型</td>
+<td>避免在线策略梯度的复杂性</td>
+</tr>
+<tr>
+<td>GR-RL</td>
+<td>大模型不动，训一个小网络挑起点噪声</td>
+<td>冻结大模型，学习如何选择或调整探索噪声</td>
+<td>降低大模型更新成本</td>
+</tr>
+<tr>
+<td>DSRL</td>
+<td>第二期讲过这个思路</td>
+<td>在冻结的扩散策略上学习潜空间探索</td>
+<td>保留基础策略能力</td>
+</tr>
+<tr>
+<td>RL Token</td>
+<td>大模型不动，小网络在它给的动作旁边改一点</td>
+<td>冻结大模型，由轻量级模块修正动作</td>
+<td>减少对原始策略的干扰</td>
+</tr>
+</tbody>
+</table>
+<p>以上保留图片中的术语和原始表达。这里的 GR-RL、RL Token 是图片中的简称，具体论文实现需要结合出处确认，不能仅凭缩写认定为某一种固定算法。</p>
+<h2 id="二这张图片背后的技术逻辑"><strong>二、这张图片背后的技术逻辑</strong></h2>
+<p>可以将其归纳为四个研究方向：</p>
+<p><strong>方向一：经验复用</strong></p>
+<p>机器人每次执行产生的数据，不再只用于一次训练，而是进入数据池，后续反复使用。</p>
+<p><strong>方向二：人机协作</strong></p>
+<p>人类可以接管机器人、纠正错误、提供成功与失败反馈。</p>
+<p><strong>方向三：奖励与价值学习</strong></p>
+<p>不只判断最终成功或失败，还学习当前动作距离成功还有多远。</p>
+<p><strong>方向四：冻结大模型</strong></p>
+<p>尽量不更新大型 VLA 主干，通过小网络、噪声策略或动作修正模块实现强化学习。</p>
+<p>这四个方向可以组合使用，并不是互相排斥的算法。</p>
+<h2 id="三四种核心方法深入解释"><strong>三、四种核心方法深入解释</strong></h2>
+<h3 id="1-gr-rl通过经验池和潜空间噪声优化"><strong>1. GR-RL：通过经验池和潜空间噪声优化</strong></h3>
+<p>大模型冻结 + 小网络优化</p>
+<p>这里的 GR-RL 指的是字节跳动 Seed 团队的 <strong>GR-RL: Going Dexterous and Precise for Long-Horizon Robotic Manipulation</strong>。</p>
+<p>论文：<a href="https://arxiv.org/abs/2512.01801?utm_source=chatgpt.com">GR-RL</a>。</p>
+<p>它的目标是让一个通用 VLA 模型成为擅长精细操作的专业模型。</p>
+<p>它采用三个阶段：</p>
+<p><strong>第一阶段：离线经验筛选</strong></p>
+<ul>
+<li>
+<p>收集人类示范轨迹。</p>
+</li>
+<li>
+<p>使用稀疏奖励训练 Q 函数。</p>
+</li>
+<li>
+<p>判断哪些动作真正推动任务进展。</p>
+</li>
+<li>
+<p>筛选有效动作片段。</p>
+</li>
+</ul>
+<p><strong>第二阶段：数据增强</strong></p>
+<ul>
+<li>
+<p>利用机器人形态对称性进行增强。</p>
+</li>
+<li>
+<p>扩大训练数据的覆盖范围。</p>
+</li>
+<li>
+<p>提高操作泛化能力。</p>
+</li>
+</ul>
+<p><strong>第三阶段：在线 Steering RL</strong></p>
+<ul>
+<li>
+<p>冻结大型 VLA 主体。</p>
+</li>
+<li>
+<p>训练轻量级潜空间噪声预测器。</p>
+</li>
+<li>
+<p>调整 Flow Matching 的输入噪声。</p>
+</li>
+<li>
+<p>引导动作生成过程走向高价值区域。</p>
+</li>
+</ul>
+<p>这里的核心公式：</p>
+<p>[ a=f_{\theta}(s,z) ]</p>
+<p>其中：</p>
+<ul>
+<li>
+<p>(s)：当前视觉和机器人状态。</p>
+</li>
+<li>
+<p>(z)：动作生成的初始噪声。</p>
+</li>
+<li>
+<p>(f_\theta)：冻结的 Flow 模型。</p>
+</li>
+<li>
+<p>(a)：输出动作。</p>
+</li>
+</ul>
+<p>GR-RL 学习一个新的噪声预测器：</p>
+<p>[ z'=z+\Delta z_{\phi}(s,z) ]</p>
+<p>然后：</p>
+<p>[ a=f_{\theta}(s,z') ]</p>
+<p>也就是说，<strong>不直接修改大模型，而是调整它生成动作时的潜空间输入。</strong></p>
+<p>图片中提到的经验池反复抽取也很重要。GR-RL 使用双经验池：</p>
+<ul>
+<li>
+<p>Off-policy Buffer：保存历史模型产生的交互数据。</p>
+</li>
+<li>
+<p>On-policy Buffer：保存近期模型产生的数据。</p>
+</li>
+</ul>
+<p>两类数据按 1:1 比例采样，兼顾经验复用和策略分布的新鲜度。</p>
+<p>ByteDance Seed Team+1</p>
+<h3 id="2-recap从经验和人类纠正中持续学习"><strong>2. RECAP：从经验和人类纠正中持续学习</strong></h3>
+<p>非常值得研究</p>
+<p>论文：<a href="https://arxiv.org/abs/2511.14759?utm_source=chatgpt.com">π*0.6: A VLA That Learns From Experience</a>。</p>
+<p>RECAP 的全称：
+<img alt="Pasted image 20261119204717" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261119204717.png"/>
+<em>RL with Experience and Corrections via Advantage-conditioned Policies</em></p>
+<p>即：利用经验与纠正，通过优势条件化策略进行强化学习。</p>
+<p>它与传统模仿学习有一个重要区别。</p>
+<p>传统模仿学习：</p>
+<p>人类做什么，模型就学习什么。</p>
+<p>RECAP：</p>
+<ul>
+<li>
+<p>人类示范。</p>
+</li>
+<li>
+<p>机器人自主执行。</p>
+</li>
+<li>
+<p>机器人失败。</p>
+</li>
+<li>
+<p>人类接管纠正。</p>
+</li>
+<li>
+<p>价值函数评价轨迹。</p>
+</li>
+<li>
+<p>将不同类型的数据统一用于策略优化。</p>
+</li>
+</ul>
+<p><a href="https://images.openai.com/static-rsc-4/9TRGE-kamd5ChhKjt49zI7hfkdyOug8nChsTk4WwxaVNPZRwzcmC-BhKAYWyo0gcbcWtys1uZHcQXx87MWcA_fe6T3pu1vZ06i7heQKJ4n9EgHMwzIf8MDeQfIETx2PceZEWXZDuEYKZ6xmSzVYS8i3xQqVNaYh_yBBETPGQQdM?purpose=inline">真机RL！最强VLA模型π*0.6来了，机器人在办公室开起咖啡厅</a></p>
+<p><a href="https://www.aitntnews.com/newDetail.html?newId=19920&amp;utm_source=chatgpt.com">aitntnews.com</a></p>
+<p>RECAP 的训练过程可以理解为：</p>
+<p><strong>第一步：收集三种数据</strong></p>
+<table>
+<thead>
+<tr>
+<th>数据类型</th>
+<th>来源</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demonstrations</td>
+<td>人类示教</td>
+<td>学会基本任务</td>
+</tr>
+<tr>
+<td>Autonomous Rollouts</td>
+<td>机器人自主执行</td>
+<td>学习实际部署中的成功和失败</td>
+</tr>
+<tr>
+<td>Expert Corrections</td>
+<td>专家接管</td>
+<td>学会修正错误和恢复动作</td>
+</tr>
+</tbody>
+</table>
+<p><strong>第二步：训练价值函数</strong></p>
+<p>价值函数估计当前状态距离任务完成还有多少步。</p>
+<p>例如：</p>
+<ul>
+<li>
+<p>状态 A：预计还需 20 步。</p>
+</li>
+<li>
+<p>状态 B：预计还需 10 步。</p>
+</li>
+<li>
+<p>状态 C：已经完成。</p>
+</li>
+</ul>
+<p>这样模型不仅知道最后有没有成功，还能够评价中间动作是否让任务取得进展。</p>
+<p><strong>第三步：计算 Advantage</strong></p>
+<p>[ A(s_t)=V(s_t)-T_{\text{remaining}} ]</p>
+<p>这里用简化形式表示，实际实现还涉及时间剩余量的定义、价值预测和任务阈值。</p>
+<ul>
+<li>
+<p>Advantage 为正：当前进展优于预期。</p>
+</li>
+<li>
+<p>Advantage 为负：当前进展不如预期。</p>
+</li>
+</ul>
+<p><strong>第四步：优势条件化训练</strong></p>
+<p>将好坏信息转换为模型能够理解的条件输入，例如：</p>
+<ul>
+<li>
+<p>Advantage: Positive</p>
+</li>
+<li>
+<p>Advantage: Negative</p>
+</li>
+</ul>
+<p>训练时让模型学习不同质量的动作；推理时要求模型生成高优势行为。</p>
+<p>这是一种很巧妙的地方：<strong>它不必把所有优化都变成传统的在线策略梯度，而是把 RL 的评价结果转化为 VLA 可以学习的监督信号。</strong></p>
+<p>RECAP 的实际价值是将示范、失败经验和专家纠正统一起来，而不是简单丢弃失败轨迹。论文报告了机器人在家庭洗衣、装箱、制作咖啡等任务上的持续学习成果。</p>
+<p>arXiv+1</p>
+<h3 id="3-hil-serl人类在旁边实时纠正"><strong>3. HIL-SERL：人类在旁边实时纠正</strong></h3>
+<p>SO-101 最容易借鉴的路线之一</p>
+<p>论文：<a href="https://hil-serl.github.io/?utm_source=chatgpt.com">HIL-SERL 官方项目</a>。</p>
+<p>HIL-SERL 全称：</p>
+<p><em>Human-in-the-Loop Sample-Efficient Reinforcement Learning</em></p>
+<p>即人类参与的高样本效率强化学习。</p>
+<p>它的核心不是让人类一直遥控，而是：</p>
+<p><strong>机器人自己尝试，人类只在机器人做错或者遇到困难时介入。</strong></p>
+<p><a href="https://images.openai.com/static-rsc-4/H0S_h1FV-PH5sQbNXH9HotQz9-EIPJY7fv2zvKyy42jMwj8j6FsOccSrw0jNWKeC5iE1Rf04aaVW9D6-3Wk3ZC_c3ev7sO6Q8HZlLAXyLg9rmAvu6VAMenSmgAN7OQ2rK-70hLTv4LnzD_n97b-b5pJmVoCKTJmfahrlalC01jE?purpose=inline">HIL-SERL——结合“人类离线演示、在线策略数据、人工在线干预”的RL方法：直接真实环境中RL开训，可组装电脑主板和插拔USB-CSDN博客</a></p>
+<p><a href="https://blog.csdn.net/v_JULY_v/article/details/143388286?utm_source=chatgpt.com">blog.csdn.net</a></p>
+<p>它主要由三个部分构成：</p>
+<table>
+<thead>
+<tr>
+<th>组成</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demonstration Buffer</td>
+<td>存储人类示范</td>
+</tr>
+<tr>
+<td>Reward Classifier</td>
+<td>根据视觉判断任务成功或失败</td>
+</tr>
+<tr>
+<td>SAC Actor-Critic</td>
+<td>利用经验进行强化学习</td>
+</tr>
+</tbody>
+</table>
+<p>具体执行过程：</p>
+<ol>
+<li>
+<p>人类先示范几次成功抓取。</p>
+</li>
+<li>
+<p>收集成功和失败样本，训练奖励分类器。</p>
+</li>
+<li>
+<p>机器人自主执行。</p>
+</li>
+<li>
+<p>如果动作出现偏差，人类接管。</p>
+</li>
+<li>
+<p>接管轨迹进入经验池。</p>
+</li>
+<li>
+<p>SAC 根据经验更新策略。</p>
+</li>
+<li>
+<p>随着成功率提高，逐渐减少人工介入。</p>
+</li>
+</ol>
+<p>这与传统示教有本质区别：</p>
+<ul>
+<li>
+<p>示教：人类从头到尾控制机器人。</p>
+</li>
+<li>
+<p>HIL-SERL：机器人自主控制，人类只负责必要时纠正。</p>
+</li>
+</ul>
+<p>LeRobot 已经提供 HIL-SERL 的训练工作流，包括示教、奖励分类器、机器人接管和 SAC 学习。</p>
+<p>Hugging Face+1</p>
+<h3 id="4-rl-token冻结-vla训练一个小型-actor-critic"><strong>4. RL Token：冻结 VLA，训练一个小型 Actor-Critic</strong></h3>
+<p>值得重点关注</p>
+<p>论文：<a href="https://arxiv.org/abs/2604.23073?utm_source=chatgpt.com">RL Token: Bootstrapping Online RL with Vision-Language-Action Models</a>。</p>
+<p>这项工作提出一个很有意思的设计：</p>
+<p><strong>不直接对几十亿参数的 VLA 做在线 RL，而是从 VLA 中提取一个紧凑的 RL Token，交给一个小型强化学习网络进行优化。</strong></p>
+<p>它的结构：</p>
+<p><strong>冻结的 VLA</strong></p>
+<p>视觉、语言和动作特征</p>
+<p><strong>RL Token</strong></p>
+<p>紧凑的任务相关特征表示</p>
+<p><strong>Actor</strong></p>
+<p>修正动作</p>
+<p><strong>Critic</strong></p>
+<p>评价动作价值</p>
+<p><strong>最终动作</strong></p>
+<p>保留 VLA 原始建议，并进行局部优化</p>
+<p>它有两个重要设计：</p>
+<ul>
+<li>
+<p>RL Token：提取 VLA 内部任务相关信息。</p>
+</li>
+<li>
+<p>Actor-Critic Head：根据 RL Token 学习如何改善动作。</p>
+</li>
+</ul>
+<p>同时使用锚定机制，让优化后的策略不要偏离 VLA 原始动作太远。</p>
+<p>论文在螺丝安装、扎带固定、充电器插入、网线插入等真实机器人任务上进行了验证，展示了较高的在线学习效率。</p>
+<p>arXiv+1</p>
+<p>这里要纠正图片中的一个简化说法：RL Token 不只是一个在动作旁边随意加修正量的小网络，而是通过专门设计的紧凑表示，将冻结 VLA 与在线 Actor-Critic 连接起来。</p>
+<h2 id="四四种方法真正的区别"><strong>四、四种方法真正的区别</strong></h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>GR-RL</th>
+<th>RECAP</th>
+<th>HIL-SERL</th>
+<th>RL Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心思想</td>
+<td>潜空间噪声引导</td>
+<td>经验与纠正的优势学习</td>
+<td>人类实时介入</td>
+<td>紧凑 Token + Actor-Critic</td>
+</tr>
+<tr>
+<td>大模型</td>
+<td>冻结主体</td>
+<td>训练策略与价值模块</td>
+<td>主要训练机器人策略</td>
+<td>冻结 VLA 主体</td>
+</tr>
+<tr>
+<td>人类是否介入</td>
+<td>不作为核心机制</td>
+<td>可以提供专家纠正</td>
+<td>核心机制</td>
+<td>可通过任务奖励等提供反馈</td>
+</tr>
+<tr>
+<td>失败经验</td>
+<td>经验池</td>
+<td>纳入训练</td>
+<td>进入 Replay Buffer</td>
+<td>用于在线 RL</td>
+</tr>
+<tr>
+<td>价值网络</td>
+<td>有</td>
+<td>有</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>策略更新</td>
+<td>噪声预测器</td>
+<td>优势条件化训练</td>
+<td>SAC</td>
+<td>小型 Actor-Critic</td>
+</tr>
+<tr>
+<td>适合场景</td>
+<td>精细动作生成</td>
+<td>持续经验学习</td>
+<td>真机低样本训练</td>
+<td>大模型轻量在线适配</td>
+</tr>
+</tbody>
+</table>
+<p>这里最重要的区别是：</p>
+<ul>
+<li>
+<p>GR-RL 改变的是动作生成的潜空间输入。</p>
+</li>
+<li>
+<p>RECAP 改变的是模型如何利用经验和评价信号学习。</p>
+</li>
+<li>
+<p>HIL-SERL 改变的是机器人与人类的交互训练方式。</p>
+</li>
+<li>
+<p>RL Token 改变的是大模型与强化学习网络之间的连接方式。</p>
+</li>
+</ul>
+<p>它们可以形成组合方案，而不必只选其中一种。</p>
+<h2 id="五这四种方法如何解决真机训练成本问题"><strong>五、这四种方法如何解决真机训练成本问题？</strong></h2>
+<p>这是图片中最值得理解的地方。</p>
+<p>假设 SO-101 要完成一个抓取任务，传统在线 RL 可能需要机器人反复执行：</p>
+<ul>
+<li>
+<p>尝试抓取。</p>
+</li>
+<li>
+<p>抓取失败。</p>
+</li>
+<li>
+<p>重置环境。</p>
+</li>
+<li>
+<p>再次尝试。</p>
+</li>
+<li>
+<p>最后根据成功率更新策略。</p>
+</li>
+</ul>
+<p>真机的时间成本非常高。</p>
+<p>四种方法分别从不同角度解决这个问题。</p>
+<table>
+<thead>
+<tr>
+<th>成本问题</th>
+<th>对应方法</th>
+<th>解决思路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一次采集的数据只能使用一次</td>
+<td>GR-RL</td>
+<td>经验进入 Replay Buffer，反复采样</td>
+</tr>
+<tr>
+<td>每次训练都需要重新采集</td>
+<td>RECAP</td>
+<td>将示范、自主执行和人工纠正数据统一利用，分阶段迭代</td>
+</tr>
+<tr>
+<td>机器人不断犯错</td>
+<td>HIL-SERL</td>
+<td>人类及时接管，减少无效探索</td>
+</tr>
+<tr>
+<td>更新几十亿参数太慢</td>
+<td>RL Token</td>
+<td>冻结大模型，训练小型 Actor-Critic</td>
+</tr>
+</tbody>
+</table>
+<p>这里需要特别区分：</p>
+<p><strong>经验复用、离线训练、人类纠正、冻结大模型是四种不同的降本手段。</strong></p>
+<p>它们并不是同一个技术。</p>
+<h2 id="六结合你的-lingbot-vla-20-so-101应该如何应用"><strong>六、结合你的 LingBot-VLA 2.0 + SO-101，应该如何应用？</strong></h2>
+<p>我认为这张图片对你当前的研究比上一张更有实际指导价值。</p>
+<p>因为你现在已经拥有：</p>
+<ul>
+<li>
+<p>LingBot-VLA 2.0。</p>
+</li>
+<li>
+<p>两台训练计算机（4090 24GB、RTX PRO 5000 36GB）。</p>
+</li>
+<li>
+<p>SO-101 Leader + Follower。</p>
+</li>
+<li>
+<p>两路 1080p 相机。</p>
+</li>
+<li>
+<p>已下载的八组公开后训练数据。</p>
+</li>
+<li>
+<p>正在进行的 20,000 轮正式后训练。</p>
+</li>
+</ul>
+<p>我建议将未来工作分成四个阶段。</p>
+<h3 id="阶段一先建立经验数据库"><strong>阶段一：先建立经验数据库</strong></h3>
+<p>建议最先实施</p>
+<p>不要等到强化学习开始才考虑数据保存。</p>
+<p>每一次 SO-101 执行都应当保存：</p>
+<table>
+<thead>
+<tr>
+<th>数据</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observation</td>
+<td>顶部相机、腕部相机</td>
+</tr>
+<tr>
+<td>State</td>
+<td>机械臂关节位置、速度</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>模型预测动作和实际执行动作</td>
+</tr>
+<tr>
+<td>Task</td>
+<td>任务指令</td>
+</tr>
+<tr>
+<td>Reward</td>
+<td>成功、失败、部分完成</td>
+</tr>
+<tr>
+<td>Intervention</td>
+<td>人类是否接管</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>任务是否完成、失败原因</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>使用哪个 Checkpoint</td>
+</tr>
+</tbody>
+</table>
+<p>建议数据结构：</p>
+<pre><code>SO101_RL/
+│
+├── replay_buffer/
+│   ├── successful/
+│   ├── failed/
+│   ├── autonomous/
+│   └── human_corrections/
+│
+├── evaluation/
+│   ├── task_success_rate/
+│   ├── action_error/
+│   └── failure_analysis/
+│
+└── reward_model/
+    ├── reward_classifier/
+    └── value_model/
+</code></pre>
+<p>这套数据以后可以用于 RECAP、GR-RL、HIL-SERL 等多种方法。</p>
+<h3 id="阶段二实现-hil-serl-人机协作"><strong>阶段二：实现 HIL-SERL 人机协作</strong></h3>
+<p>我建议先做一个非常简单的任务：</p>
+<p><strong>SO-101 抓取红色方块并放到指定位置。</strong></p>
+<p><a href="https://images.openai.com/static-rsc-4/8ZghkvE3nynLN2hVHaSKaCvEKdXbIL4ZiYmejtQDnMrezj2xPOSycOiJKLJMNJIMzxVD7BDi9Smjpwui344sVpTSpqp7zi4agG-GQRNzYB_t1JzN7I3MnLtnlkjHvr-xD12xdhNlc3KXJuvx0oaiOc2oGxBJn-RhncsqzZajKAg?purpose=inline">SO-ARM101 に LeRobot の ACT で模倣学習させてみた | DevelopersIO</a></p>
+<p><a href="https://dev.classmethod.jp/articles/lerobot-so-arm101-act-training-eval/?utm_source=chatgpt.com">dev.classmethod.jp</a></p>
+<p>设计四种操作状态：</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>机器人行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AUTO</td>
+<td>模型自主执行</td>
+</tr>
+<tr>
+<td>PAUSE</td>
+<td>暂停执行</td>
+</tr>
+<tr>
+<td>CORRECT</td>
+<td>人工接管纠正</td>
+</tr>
+<tr>
+<td>SUCCESS</td>
+<td>人工确认或系统判断成功</td>
+</tr>
+</tbody>
+</table>
+<p>训练过程：</p>
+<ol>
+<li>
+<p>使用当前 20,000 轮模型自主抓取。</p>
+</li>
+<li>
+<p>抓取失败时人工接管。</p>
+</li>
+<li>
+<p>保存人工纠正轨迹。</p>
+</li>
+<li>
+<p>根据任务完成情况生成奖励。</p>
+</li>
+<li>
+<p>利用 SAC 或其他适配的 RL 算法更新策略。</p>
+</li>
+<li>
+<p>逐渐降低人工介入频率。</p>
+</li>
+</ol>
+<p>这比让机器人完全自主探索更适合你目前的硬件条件。</p>
+<p>LeRobot 已有 HIL-SERL 工作流，可以作为工程参考：<a href="https://huggingface.co/docs/lerobot/main/en/hilserl?utm_source=chatgpt.com">LeRobot HIL-SERL 教程</a>。</p>
+<h3 id="阶段三尝试冻结大模型的-rl"><strong>阶段三：尝试冻结大模型的 RL</strong></h3>
+<p>这里我建议重点比较 GR-RL 和 RL Token。</p>
+<p><a href="https://images.openai.com/static-rsc-4/XMxgfMuMsAsHruOd3ZuAdy33WWYXihK-pRE5xwShdmetDpKRtyg-LNQL-jPupGp1lmAsTdjyWVqf83DNFJtguCIeIpBJKGym7ggJtP8EcVAl0QbwSInWdWO6PrPWjEXMKZOX18j0rO8xWyeaFZvSqW7-X3VV_XYc3y4bnCOYu3U?purpose=inline">从 π0 到 πRL：清华团队打通“流式具身模型”的强化之路-CSDN博客</a></p>
+<p><strong>GR-RL 路线</strong></p>
+<p>冻结 Flow 动作专家，训练噪声预测器，让动作生成更容易进入高奖励区域。</p>
+<p><a href="https://images.openai.com/static-rsc-4/4zmc6UkNzZmYC2IK2iFw7xgha8dg-YzdFqpe4_ahP2xmVofyhLpOhH-An4sAqEwxMwIBXm3qRP_UXftonRJtZI10JZP4hwsaN-hQ-smS1zfM1Gtrv03evcAWiPv8yODgVH3qJV08H9zNMADEerF3dvNQQh1TkbrVqrE9Z_yThA4?purpose=inline">Seed News - ByteDance Seed Team</a></p>
+<p><strong>RL Token 路线</strong></p>
+<p>冻结 VLA 主体，提取紧凑特征，训练小型 Actor-Critic 改善动作。</p>
+<p>这两种方法的实验重点不同：</p>
+<ul>
+<li>
+<p>GR-RL：研究 Flow Matching 的噪声空间能否有效探索。</p>
+</li>
+<li>
+<p>RL Token：研究能否从 LingBot 特征中提取一个适合 RL 优化的表示。</p>
+</li>
+</ul>
+<p>不过，这两种方法都需要针对 LingBot 的模型结构做适配，不能直接认为官方代码可以即插即用。</p>
+<h3 id="阶段四进一步研究-recap"><strong>阶段四：进一步研究 RECAP</strong></h3>
+<p>等你已经积累了成功、失败、人工纠正三类数据，就可以研究 RECAP。</p>
+<p>它特别适合一个问题：</p>
+<p><strong>模型已经能完成任务，但执行速度慢、动作不稳定、成功率不够高，能否从过去的经验中继续提高？</strong></p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>平均抓取时间</th>
+<th>成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始模型</td>
+<td>待测</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>20,000 轮后训练模型</td>
+<td>待测</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>加入自主执行经验</td>
+<td>待测</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>加入人工纠正</td>
+<td>待测</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>RECAP 优化模型</td>
+<td>待测</td>
+<td>待测</td>
+</tr>
+</tbody>
+</table>
+<p>这里的数据必须通过相同测试环境实际测量，不能预先假定 RL 一定会提升。</p>
+<h2 id="八推荐保存的论文和工程资料"><strong>八、推荐保存的论文和工程资料</strong></h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>资料</th>
+<th>重点阅读内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GR-RL</td>
+<td><a href="https://arxiv.org/abs/2512.01801?utm_source=chatgpt.com">论文</a></td>
+<td>潜空间噪声、双经验池、离线与在线 RL</td>
+</tr>
+<tr>
+<td>RECAP</td>
+<td><a href="https://arxiv.org/abs/2511.14759?utm_source=chatgpt.com">π*0.6 论文</a></td>
+<td>价值函数、Advantage、人工纠正</td>
+</tr>
+<tr>
+<td>HIL-SERL</td>
+<td><a href="https://hil-serl.github.io/?utm_source=chatgpt.com">论文及项目</a></td>
+<td>人类介入、奖励分类器、SAC</td>
+</tr>
+<tr>
+<td>RL Token</td>
+<td><a href="https://arxiv.org/abs/2604.23073?utm_source=chatgpt.com">论文</a></td>
+<td>RL Token、冻结 VLA、Actor-Critic</td>
+</tr>
+<tr>
+<td>HIL-SERL</td>
+<td><a href="https://huggingface.co/docs/lerobot/main/en/hilserl?utm_source=chatgpt.com">LeRobot 工程教程</a></td>
+<td>实机训练工作流</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一个术语提醒：</strong> 这里的 RECAP 指 Physical Intelligence 的 <em>RL with Experience and Corrections via Advantage-conditioned Policies</em>，不是另一个名为 <em>Retrieval-Conditioned Action Policy</em> 的同名 ReCAP 检索方法。</p>
+<p>arXiv+1</p></main></body></html>

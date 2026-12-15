@@ -1,0 +1,141 @@
+RoboCOIN DataManager v1.1
+来源：https://github.com/FlagOpen/RoboCOIN-DataManager
+抓取：2026-12-09T15:30:33.363727+00:00
+注意：机械抽取快照，可能含导航或遗漏交互内容；访问控制/字段状态应结合核查范围。
+
+main
+Branches
+Tags
+Go to file
+Code
+Open more actions menu
+Latest commit
+History
+190 Commits
+190 Commits
+Folders and files
+Name
+Name
+Last commit message
+Last commit date
+.github/
+workflows
+.github/
+workflows
+.page_sync_stub
+.page_sync_stub
+.vscode
+.vscode
+docs
+docs
+scripts
+scripts
+.gitignore
+.gitignore
+.nojekyll
+.nojekyll
+eg.yaml
+eg.yaml
+View all files
+Repository files navigation
+English
+|
+中文
+RoboCOIN DataManager
+Version: v1.1
+Live Demo:
+https://flagopen.github.io/RoboCOIN-DataManager/
+What is RoboCOIN DataManager?
+RoboCOIN DataManager is a web app that helps you find and download robotic manipulation datasets from the RoboCOIN project. Instead of digging through complex commands, you can browse videos, filter by tags, pick what you need, and get ready-to-use download commands.
+📋 Important Notice: Download Access
+To improve user experience, understand user distribution, provide reference for future project development directions, and facilitate better compatibility for users in different regions in the future, we hope you can fill out a relevant information statistics survey before using the RoboCOIN dataset. This statistical information will be collected through official channels of Hugging Face or ModelScope, and will not be used for any other purposes except the above. Thank you for your support of the RoboCOIN project!
+To download any dataset, you must first apply for access on Hugging Face. Once your application is approved for any single dataset, you will automatically gain download permissions for all datasets in the RoboCOIN project.
+🔗
+Application Link
+:
+https://huggingface.co/RoboCOIN
+Click the link and select any dataset. You will need to fill in some necessary information on the dataset page before submitting your access request. Your application will be auto-approved immediately after submission.
+How to download in one step?
+Just click the download icon in the bottom-right corner of any video panel to directly copy the download command!
+How to batch download the data I want?
+Step 1: Open the website
+Visit:
+https://flagopen.github.io/RoboCOIN-DataManager/
+Wait for datasets to load (you'll see a progress bar).
+Step 2: Find the data you want
+Browse videos
+: Scroll through the video cards to see what robotic tasks are available
+Use filters
+: Click "Filter datasets" to narrow down by:
+What room/scene (kitchen, living room, etc.)
+What robot (Unitree, Agilex, etc.)
+What action (pick up, place, etc.)
+What objects (cups, boxes, etc.)
+Search by name
+: Use the search box to find specific datasets
+Step 3: Pick your datasets
+Click on video cards to select them, you can select multiple!
+Use "Select all" and "Deselect all" for quick full selection/deselection!
+The counter at the top shows how many datasets you've currently selected
+Step 4: Get download commands
+Look at the "Batch Downloader" panel on the right - all your selected datasets are here!
+Choose your preferred source: HuggingFace or ModelScope
+Click "Copy & Checkout" to copy the Python command
+Step 5: Download the data
+First, install RoboCOIN
+(one time setup):
+pip install robocoin
+Pull the corresponding project first:
+https://github.com/FlagOpen/RoboCOIN
+Paste and run the command
+:
+If needed, you can customize your own download target directory:
+...--target-dir YOUR_TARGET_DOWNLOAD_DIR
+Wait for download
+- RoboCOIN's download tool will handle everything automatically
+That's it! Your data will be downloaded to your computer.
+More Features
+Save your selections
+Click "Export JSON" to save your current picks as a file
+Click "Import JSON" to load saved selections later
+Useful for sharing or continuing work later
+Need Help?
+Having trouble downloading?
+Make sure you installed RoboCOIN:
+pip install robocoin
+Check your internet connection to GitHub
+Found a bug or have questions?
+Report issues
+:
+RoboCOIN GitHub
+or create an issue directly in this project
+Email
+: Feel free to contact
+[联系邮箱已移除]
+Learn more about RoboCOIN
+Main project
+:
+github.com/FlagOpen/RoboCOIN
+Documentation
+: Check the main repo for dataset details and research usage
+About
+RoboCoin visualizer for FlagOpen
+github.com/FlagOpen/robocoin-visualizer
+Resources
+Readme
+Activity
+Custom properties
+Stars
+6
+stars
+Watchers
+0
+watching
+Forks
+3
+forks
+Report repository
+Releases
+Packages
+Contributors
+Languages

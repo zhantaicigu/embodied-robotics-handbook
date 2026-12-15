@@ -1,0 +1,249 @@
+[
+  {
+    "id": "worldmodels_v4",
+    "title": "World Models arXiv v4",
+    "url": "[本地路径已移除]",
+    "organization": "David Ha/Jürgen Schmidhuber",
+    "source_type": "primary_paper",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "V/M/C、随机数据与CMA-ES",
+      "CarRacing与Doom实验不同",
+      "model exploitation与温度；第5节迭代方案为讨论"
+    ],
+    "coverage": "读取§2—5、表1/2及方法/结果定位；未运行代码、未下载视频"
+  },
+  {
+    "id": "worldmodels_project",
+    "title": "World Models互动论文",
+    "url": "[本地路径已移除]",
+    "organization": "原作者",
+    "source_type": "official_project",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "100随机轨道906±21并非训练seed",
+      "梦内与原始Doom分数的区别"
+    ],
+    "coverage": "读取方法、表格、cheating及附录叙述；不操作交互demo或视频"
+  },
+  {
+    "id": "worldmodels_version",
+    "title": "World Models版本记录",
+    "url": "[本地路径已移除]",
+    "organization": "arXiv/原作者",
+    "source_type": "official_metadata",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "最新v4为2018-05-09"
+    ],
+    "coverage": "实际读版本信息；不把元数据核对当全文阅读"
+  },
+  {
+    "id": "planet_v4",
+    "title": "Learning Latent Dynamics for Planning from Pixels v4",
+    "url": "[本地路径已移除]",
+    "organization": "PlaNet作者",
+    "source_type": "primary_paper",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "RSSM先验/后验、CEM/MPC",
+      "v4附录A声明最终不需overshooting",
+      "H12/I10/J1000/K100与action repeat条件"
+    ],
+    "coverage": "读取§2—5、附录A/B/J关键段；数值按v4；未逐seed重算"
+  },
+  {
+    "id": "planet_project",
+    "title": "PlaNet旧项目页",
+    "url": "[本地路径已移除]",
+    "organization": "PlaNet作者",
+    "source_type": "official_project",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "旧页50x与v4论文200x不同",
+      "在线latent规划而非actor"
+    ],
+    "coverage": "阅读摘要/方法/开源入口；旧项目数字不作为新版本默认值"
+  },
+  {
+    "id": "planet_repo",
+    "title": "PlaNet官方代码README",
+    "url": "[本地路径已移除]",
+    "organization": "Google Research/原作者",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "原PlaNet开源实现与MPC结构"
+    ],
+    "coverage": "读README，未安装依赖或逐行审计当前全仓库"
+  },
+  {
+    "id": "dreamer1_v3",
+    "title": "Dream to Control v3",
+    "url": "[本地路径已移除]",
+    "organization": "Dreamer作者",
+    "source_type": "primary_paper",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "想象中actor-critic与模型输入导数",
+      "λ-return价值尾项",
+      "Implementation单V100+10CPU/3h每1M步等有条件成本"
+    ],
+    "coverage": "读取§2/3、Algorithm1、Implementation与Baseline methods；不将环境步当推理延迟"
+  },
+  {
+    "id": "dreamer1_original",
+    "title": "Dreamer原始TF1 README",
+    "url": "[本地路径已移除]",
+    "organization": "Google Research/原作者",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "明确为original implementation",
+      "推荐作者更新TF2版本但两者入口不同"
+    ],
+    "coverage": "读方法与版本声明；未运行"
+  },
+  {
+    "id": "dreamer1_tf2",
+    "title": "Dreamer作者TF2实现README",
+    "url": "[本地路径已移除]",
+    "organization": "Danijar Hafner",
+    "source_type": "author_repository",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "TF2简化实现链接TF1原始实现",
+      "价值梯度经过多步想象"
+    ],
+    "coverage": "读README；未将其默认值直接当论文所有配置"
+  },
+  {
+    "id": "dreamer2_v4",
+    "title": "Mastering Atari with Discrete World Models v4",
+    "url": "[本地路径已移除]",
+    "organization": "DreamerV2作者",
+    "source_type": "primary_paper",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "categorical/straight-through、KL balancing",
+      "Atari REINFORCE与连续dynamics backprop分开",
+      "55游戏/200M帧/单V100有条件预算"
+    ],
+    "coverage": "读取§2.1/2.2/§3/消融与附录定位；未重算所有游戏seed区间"
+  },
+  {
+    "id": "dreamer2_repo",
+    "title": "DreamerV2 TF2当前README",
+    "url": "[本地路径已移除]",
+    "organization": "Danijar Hafner",
+    "source_type": "author_repository",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "stable release说明、55游戏曲线与训练循环"
+    ],
+    "coverage": "只核README/入口可访问；不认证本机运行成功"
+  },
+  {
+    "id": "dreamer3_v2",
+    "title": "Mastering Diverse Domains through World Models v2",
+    "url": "[本地路径已移除]",
+    "organization": "DreamerV3作者",
+    "source_type": "primary_paper",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "RSSM与KL/free bits/symlog/twohot/return normalization",
+      "REINFORCE适用于两类动作",
+      "150+任务不是共享权重；scaling只在指定任务预算中测试"
+    ],
+    "coverage": "读取主文Learning world models至Scaling/Conclusion、式1—11；精确新版正式表格seed未核"
+  },
+  {
+    "id": "dreamer3_version",
+    "title": "DreamerV3 arXiv版本记录",
+    "url": "[本地路径已移除]",
+    "organization": "arXiv/原作者",
+    "source_type": "official_metadata",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "最新arXiv仍v2(2024-04-17)"
+    ],
+    "coverage": "仅元数据；与Nature2025分开"
+  },
+  {
+    "id": "dreamer3_project",
+    "title": "DreamerV3当前作者项目",
+    "url": "[本地路径已移除]",
+    "organization": "Danijar Hafner",
+    "source_type": "official_project",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "Nature链接与作者代码",
+      "首次钻石约30M步的示范轨迹口径"
+    ],
+    "coverage": "读项目文字；未播放/下载视频；不将单条示范当episode成功率"
+  },
+  {
+    "id": "dreamer3_code",
+    "title": "DreamerV3作者链接JAX仓库",
+    "url": "[本地路径已移除]",
+    "organization": "Danijar Hafner及贡献者",
+    "source_type": "author_repository",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "README自称reimplementation",
+      "代码当前运行/配置/依赖说明"
+    ],
+    "coverage": "读README及版本声明；未安装、未逐配置验证Nature复现"
+  },
+  {
+    "id": "dreamer3_nature_unread",
+    "title": "Mastering diverse control tasks through world models (Nature 2025)",
+    "url": "[本地路径已移除]",
+    "organization": "Nature/原作者",
+    "source_type": "primary_paper_unavailable",
+    "verified_date": "2026-12-10",
+    "claims": [],
+    "coverage": "由作者项目实际点击，但本轮工具未能读取正文；不以其表号或未读数值作证据"
+  },
+  {
+    "id": "daydreamer_v1",
+    "title": "DayDreamer arXiv v1",
+    "url": "[本地路径已移除]",
+    "organization": "UC Berkeley DayDreamer作者",
+    "source_type": "primary_paper",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "真实多模态与异步actor/learner",
+      "A1/UR5/XArm/Sphero任务动作频率/奖励/结构",
+      "Fig4单run阴影非多seed"
+    ],
+    "coverage": "读取§2—3.4、Fig2—8、附录/limitations；未从曲线补造统计"
+  },
+  {
+    "id": "daydreamer_code",
+    "title": "DayDreamer作者TF2仓库",
+    "url": "[本地路径已移除]",
+    "organization": "DayDreamer作者",
+    "source_type": "official_repository",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "learner/actor进程与dreamerv2plus入口",
+      "不是所有机器人共享一个checkpoint"
+    ],
+    "coverage": "读README/命令示例；未执行含清理或真机连接命令"
+  },
+  {
+    "id": "daydreamer_configs",
+    "title": "DayDreamer当前plus配置",
+    "url": "[本地路径已移除]",
+    "organization": "DayDreamer作者",
+    "source_type": "official_code",
+    "verified_date": "2026-12-10",
+    "claims": [
+      "机器人块sync_every20",
+      "A1 deter/units256、discount0.995",
+      "默认reward_head symlog等与原论文表不宜混同"
+    ],
+    "coverage": "读defaults及a1/xarm/ur5/sphero块；本轮main快照未固定commit，不宣称与2022实验逐值一致"
+  }
+]

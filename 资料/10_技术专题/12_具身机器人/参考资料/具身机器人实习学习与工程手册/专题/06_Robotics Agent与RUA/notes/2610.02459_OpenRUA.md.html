@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2610.02459_OpenRUA</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="openrua">OpenRUA</h1>
+<p>OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies</p>
+<p>首发：2026-10-01；版本：v1；范围：主窗口；阅读优先级：A（不是质量评分）。</p>
+<p><a href="https://arxiv.org/abs/2610.02459v1">版本原文</a> · <a href="https://arxiv.org/pdf/2610.02459">在线PDF</a> · <a href="https://arxiv.org/abs/2610.02459v1">原文（联网）</a> · <a href="https://openrua.sh/">项目/全文</a></p>
+<h2 id="1-它具体解决什么问题">1. 它具体解决什么问题</h2>
+<p>不给现成抓放函数，通用Coding Agent能否从机器人原生接口搭建视觉动作回路？</p>
+<p>在本综述中的位置是<strong>在线写程序与调试</strong>。从VLA视角看：适合读完整Agent开发/执行回路，重点看程序如何获取状态和检查错误。</p>
+<h2 id="2-模型接口与训练条件">2. 模型、接口与训练条件</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>当前已核实的信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型/策略</td>
+<td>主配置Claude Code＋Claude Opus 5 high</td>
+</tr>
+<tr>
+<td>训练、示范与任务经验</td>
+<td>冻结模型；每episode新session，不继承任务经验</td>
+</tr>
+<tr>
+<td>动作与工具接口</td>
+<td>ROS 2终端／rclpy读取原始传感器、编程、执行检查</td>
+</tr>
+<tr>
+<td>模型介入时机</td>
+<td>任务内在线编程/调试；主评测每episode新会话。</td>
+</tr>
+<tr>
+<td>改进保存在何处</td>
+<td>当前会话中的感知与控制程序，不继承前次任务经验。</td>
+</tr>
+</tbody>
+</table>
+<p>这里只列当前来源已明确的信息；未列出的完整相机参数、动作单位、控制频率或奖励超参数，不能当作不存在，复现时应查下方原文定位。</p>
+<h2 id="3-一次运行开发回路怎样走">3. 一次运行/开发回路怎样走</h2>
+<ul>
+<li>第1步：通过终端、ROS2文档和示例了解可用传感器与控制接口。</li>
+<li>第2步：在线写代码读取观测、计算目标并执行。</li>
+<li>第3步：检查输出、图像和错误，修改程序继续完成当前episode。</li>
+</ul>
+<p>这是对机制的阅读性拆解，不是论文源码逐行转录。遇到训练或综述类工作，这里描述训练/分析流程，不能误读成真机部署控制循环。</p>
+<h2 id="4-关键结果与对应评测范围">4. 关键结果与对应评测范围</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>作者报告或原文支持的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CaP-Bench99.0%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>LIBERO-PRO87.0%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>RoboCasa组合未见28.1%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>配套条件：</strong> 主实验2000仿真episodes；工程另支持实机。</p>
+<p><strong>读数时的限制：</strong> 推理时暂停仿真；工程支持实机不等于论文高分来自实机；勿混同Open-RUA/uni-robot-agent。不能把上述多个子项拼成同一个全局成功率，也不能脱离任务、底座和经验条件与其他论文排名。</p>
+<h2 id="5-与最相关工作究竟差在哪里">5. 与最相关工作究竟差在哪里</h2>
+<p>与COAP最重要的区别是任务内开发还是测试前冻结；与CaP-X比较人工工具抽象程度。</p>
+<p>建议并排阅读：<a href="2610.12369_COAP.md.html">arXiv:2610.12369</a> · <a href="2603.22435_CaPX.md.html">arXiv:2603.22435</a>。比较时先固定模型、输入信息与任务，再比较动作粒度、控制权、记忆或程序更新，避免同时改变多个因素后只归因于harness。</p>
+<h2 id="6-证据能支持什么仍缺什么">6. 证据能支持什么，仍缺什么</h2>
+<p>本卡确认的是上述特定版本、任务范围和接口下的报告结果。<strong>不能据此额外推出：</strong> 推理时暂停仿真；工程支持实机不等于论文高分来自实机；勿混同Open-RUA/uni-robot-agent。</p>
+<p>精读时围绕这个问题组织证据：<strong>失败主要来自API使用、几何计算、执行时机，还是自我验证？</strong> 先找匹配控制变量的实验、消融及失败案例；没有对应实验时，应保留为待检验解释，而不是写成论文已经证明的因果结论。</p>
+<h2 id="7-如果要复现或用于自己的vla项目">7. 如果要复现或用于自己的VLA项目</h2>
+<p><strong>以下为本综述提出的实验建议，不是已完成的复现：</strong> 先复现原生接口与工具权限，再比较提供抓放函数和不提供抓放函数时的开发成本。</p>
+<ul>
+<li>实现前：锁定本卡版本、输入/输出单位、执行器和工具权限；记录额外感知、示例、记忆与人工参与。</li>
+<li>实现后：先分开测局部组件，再测完整任务；开发布局、选版本布局、最终测试布局分别留存。</li>
+<li>汇报时：除论文指标外，记录墙钟时间、模型等待、调用次数、恢复结果，以及开发期交互量；不拿视频倍速推断实际速度。</li>
+</ul>
+<h2 id="8-精读顺序源码入口与覆盖边界">8. 精读顺序、源码入口与覆盖边界</h2>
+<p>先读方法与接口，再读<strong>§4、Appendix C.1/C.2</strong>，随后看消融/失败和局限。若本卡定位标明概念级、摘要级或未厘清配置，它就是当前覆盖边界；下载了全文不等于所有细节均已逐页审核。</p>
+<p>代码状态：<a href="https://github.com/terminalworld/OpenRUA">作者代码入口</a>；未复现。本地PDF与下载版本/哈希可在<a href="../download_manifest.json">下载清单</a>中核对。源码可访问不代表依赖、checkpoint和硬件条件已满足；本次未运行论文实验。</p></main></body></html>

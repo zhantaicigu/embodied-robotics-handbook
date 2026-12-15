@@ -1,0 +1,733 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OXE子集与OpenVLA配方</title><link rel="stylesheet" href="../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-33-期-oxe子数据集本体与-openvla-训练配方">第 33 期 · OXE：子数据集、本体与 OpenVLA 训练配方</h1>
+<p>核查日期：2026-10-01。<strong>OXE是数据集合，RT-X是模型。</strong> 这份材料补充 slides 第 21–24 页的代表子集表。</p>
+<h2 id="三个范围分别看">三个范围分别看</h2>
+<ol>
+<li><strong>论文版本</strong>：OXE 论文 v9 正文与Figure 2记录60个数据集、22种本体、百万以上真实机器人轨迹。这是论文统计口径。</li>
+<li><strong>当前官方目录</strong>：本轮公开表有72个具名条目，其中69项给出Registered Dataset Name。它继续增补DROID、DobbE、FMB等，也包含仿真、人类动作和导航条目。具名条目不自动等于已验证可下载包。</li>
+<li><strong>具体模型配方</strong>：OpenVLA原论文选27项来源。它对本体、观测、动作作筛选，并用非均匀采样；目录全集不是某个模型的实际训练集。</li>
+</ol>
+<p>官方目录：<a href="https://docs.google.com/spreadsheets/d/1rPBD77tk60AEIGZrGSODwyyzs5FgCU9Uz3h-3_t2A9g/edit">Open X-Embodiment Dataset Overview</a>。下表是 2026-10-01 的整理。论文：<a href="https://arxiv.org/abs/2310.08864">Open X-Embodiment</a>；代码：<a href="https://github.com/google-deepmind/open_x_embodiment">官方仓库</a>。</p>
+<h2 id="目录中的重要差异">目录中的重要差异</h2>
+<ul>
+<li>RT-1常以<code>fractal20220817_data</code>出现；QT-Opt常以<code>kuka</code>出现；TACO Play对应目录中的Freiburg Franka Play。显示名、论文名和代码注册名可能不同。</li>
+<li><code>bridge</code>旧转换包与BridgeData V2全量/<code>bridge_orig</code>不是同一统计口径。目录的25,460不能拿来推翻论文60,096。</li>
+<li>目录里的RT-1是73,499，DROID是92,233；都不直接替换原论文总采集量或成功轨迹量。任务过滤、成功/失败范围和版本需要另查。</li>
+<li>QT-Opt、Cable Routing等目录条目没有原生语言；其他条目有模板或自然语言。RLDS统一组织episode，并没有自动补齐所有模态和统一动作物理意义。</li>
+<li>原始RT-X实验也只使用其中选定的操作数据，不能说所有60个来源都以同样方式进入RT-X。</li>
+<li>当前表有元数据不一致处。例如Saytap的Robot列写Unitree A1，Description写Go1；下表保留Robot列原样，并标注待核对，不自行合并。部分场景、action分类同样只是目录的粗分类。</li>
+</ul>
+<h2 id="当前目录完整索引">当前目录完整索引</h2>
+<p>以下顺序与本轮官方表一致；本体、动作和采集字段为官方目录原始标签。场景作轻量中文归纳，详细描述见官方目录。没有Registered Dataset Name的条目标记“未列”，不等于断言资源未公开。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>数据集</th>
+<th>本体（目录字段）</th>
+<th>采集形式</th>
+<th>场景</th>
+<th>RLDS注册名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>RT-1 Robot Action</td>
+<td>Google Robot</td>
+<td>Human VR</td>
+<td>桌面, 厨房/玩具厨房</td>
+<td>fractal20220817_data</td>
+</tr>
+<tr>
+<td>2</td>
+<td>QT-Opt</td>
+<td>Kuka iiwa</td>
+<td>Expert Policy</td>
+<td>桌面</td>
+<td>kuka</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Berkeley Bridge</td>
+<td>WidowX</td>
+<td>Human VR</td>
+<td>桌面, 厨房/玩具厨房, 其他家居</td>
+<td>bridge</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Freiburg Franka Play</td>
+<td>Franka</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>taco_play</td>
+</tr>
+<tr>
+<td>5</td>
+<td>USC Jaco Play</td>
+<td>Jaco 2</td>
+<td>Human VR</td>
+<td>桌面, 厨房/玩具厨房</td>
+<td>jaco_play</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Berkeley Cable Routing</td>
+<td>Franka</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>berkeley_cable_routing</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Roboturk</td>
+<td>Sawyer</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>roboturk</td>
+</tr>
+<tr>
+<td>8</td>
+<td>NYU VINN</td>
+<td>Hello Stretch</td>
+<td>Human Kinesthetic</td>
+<td>厨房/玩具厨房, 其他家居</td>
+<td>nyu_door_opening_surprising_effectiveness</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Austin VIOLA</td>
+<td>Franka</td>
+<td>Human Spacemouse</td>
+<td>桌面</td>
+<td>viola</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Berkeley Autolab UR5</td>
+<td>UR5</td>
+<td>Human Spacemouse</td>
+<td>桌面</td>
+<td>berkeley_autolab_ur5</td>
+</tr>
+<tr>
+<td>11</td>
+<td>TOTO Benchmark</td>
+<td>Franka</td>
+<td>The dataset is collected in 3 ways: Human teleoperation -- VR Teleop, trained state-based BC policies, and trajectory replay with noise</td>
+<td>桌面</td>
+<td>toto</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Language Table</td>
+<td>xArm</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>language_table</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Columbia PushT Dataset</td>
+<td>UR5</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>columbia_cairlab_pusht_real</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Stanford Kuka Multimodal</td>
+<td>Kuka iiwa</td>
+<td>Expert Policy</td>
+<td>桌面</td>
+<td>stanford_kuka_multimodal_dataset_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>15</td>
+<td>NYU ROT</td>
+<td>xArm</td>
+<td>Human Joystick</td>
+<td>桌面</td>
+<td>nyu_rot_dataset_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Stanford HYDRA</td>
+<td>Franka</td>
+<td>Human VR</td>
+<td>桌面, 厨房/玩具厨房</td>
+<td>stanford_hydra_dataset_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Austin BUDS</td>
+<td>Franka</td>
+<td>Human Spacemouse</td>
+<td>桌面</td>
+<td>austin_buds_dataset_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>18</td>
+<td>NYU Franka Play</td>
+<td>Franka</td>
+<td>Human VR</td>
+<td>厨房/玩具厨房</td>
+<td>nyu_franka_play_dataset_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Maniskill</td>
+<td>Franka</td>
+<td>Scripted</td>
+<td>桌面</td>
+<td>maniskill_dataset_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Furniture Bench</td>
+<td>Franka</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>furniture_bench_dataset_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>21</td>
+<td>CMU Franka Exploration</td>
+<td>Franka</td>
+<td>Expert Policy</td>
+<td>厨房/玩具厨房</td>
+<td>cmu_franka_exploration_dataset_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>22</td>
+<td>UCSD Kitchen</td>
+<td>xArm</td>
+<td>Human VR</td>
+<td>厨房/玩具厨房</td>
+<td>ucsd_kitchen_dataset_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>23</td>
+<td>UCSD Pick Place</td>
+<td>xArm</td>
+<td>Expert Policy</td>
+<td>桌面, 厨房/玩具厨房</td>
+<td>ucsd_pick_and_place_dataset_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Austin Sailor</td>
+<td>Franka</td>
+<td>Human Spacemouse</td>
+<td>桌面, 厨房/玩具厨房</td>
+<td>austin_sailor_dataset_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Austin Sirius</td>
+<td>Franka</td>
+<td>Human Spacemouse</td>
+<td>桌面</td>
+<td>austin_sirius_dataset_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>26</td>
+<td>BC-Z</td>
+<td>Google Robot</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>bc_z</td>
+</tr>
+<tr>
+<td>27</td>
+<td>USC Cloth Sim</td>
+<td>Franka</td>
+<td>Scripted</td>
+<td>桌面, 厨房/玩具厨房</td>
+<td>usc_cloth_sim_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Tokyo PR2 Fridge Opening</td>
+<td>PR2</td>
+<td>Human VR</td>
+<td>厨房/玩具厨房</td>
+<td>utokyo_pr2_opening_fridge_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Tokyo PR2 Tabletop Manipulation</td>
+<td>PR2</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>utokyo_pr2_tabletop_manipulation_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Saytap（本体字段待核对）</td>
+<td>Unitree A1</td>
+<td>Expert Policy</td>
+<td>Indoor, on a flat floor</td>
+<td>utokyo_saytap_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>31</td>
+<td>UTokyo xArm PickPlace</td>
+<td>xArm</td>
+<td>Human Puppeteering</td>
+<td>桌面</td>
+<td>utokyo_xarm_pick_and_place_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>32</td>
+<td>UTokyo xArm Bimanual</td>
+<td>xArm Bimanual</td>
+<td>Human Puppeteering</td>
+<td>桌面</td>
+<td>utokyo_xarm_bimanual_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Robonet</td>
+<td>Multi-Robot</td>
+<td>Scripted</td>
+<td>桌面</td>
+<td>robo_net</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Berkeley MVP Data</td>
+<td>xArm</td>
+<td>Human VR</td>
+<td>桌面, 厨房/玩具厨房</td>
+<td>berkeley_mvp_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Berkeley RPT Data</td>
+<td>Franka</td>
+<td>Scripted</td>
+<td>桌面</td>
+<td>berkeley_rpt_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>36</td>
+<td>KAIST Nonprehensile Objects</td>
+<td>Franka</td>
+<td>Expert Policy</td>
+<td>桌面</td>
+<td>kaist_nonprehensile_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>37</td>
+<td>QUT Dynamic Grasping</td>
+<td>Franka</td>
+<td>Scripted</td>
+<td>桌面</td>
+<td>未列</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Stanford MaskVIT Data</td>
+<td>Sawyer</td>
+<td>Scripted</td>
+<td>桌面</td>
+<td>stanford_mask_vit_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>39</td>
+<td>LSMO Dataset</td>
+<td>Cobotta</td>
+<td>Expert Policy</td>
+<td>桌面</td>
+<td>tokyo_u_lsmo_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>40</td>
+<td>DLR Sara Pour Dataset</td>
+<td>DLR SARA</td>
+<td>Expert Policy</td>
+<td>桌面, Household objects</td>
+<td>dlr_sara_pour_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>41</td>
+<td>DLR Sara Grid Clamp Dataset</td>
+<td>DLR SARA</td>
+<td>Expert Policy</td>
+<td>桌面, Workshop environment</td>
+<td>dlr_sara_grid_clamp_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>42</td>
+<td>DLR Wheelchair Shared Control</td>
+<td>DLR EDAN</td>
+<td>Human teleoperation using Shared Control Templates</td>
+<td>桌面, shelf</td>
+<td>dlr_edan_shared_control_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>43</td>
+<td>ASU TableTop Manipulation</td>
+<td>UR5</td>
+<td>Scripted</td>
+<td>桌面</td>
+<td>asu_table_top_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Stanford Robocook</td>
+<td>Franka</td>
+<td>Scripted</td>
+<td>桌面, 厨房/玩具厨房</td>
+<td>stanford_robocook_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>45</td>
+<td>ETH Agent Affordances</td>
+<td>Franka</td>
+<td>Expert Policy</td>
+<td>厨房/玩具厨房</td>
+<td>eth_agent_affordances</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Imperial Wrist Cam</td>
+<td>Sawyer</td>
+<td>Human Kinesthetic</td>
+<td>桌面</td>
+<td>imperialcollege_sawyer_wrist_cam</td>
+</tr>
+<tr>
+<td>47</td>
+<td>CMU Franka Pick-Insert Data</td>
+<td>Franka</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>iamlab_cmu_pickup_insert_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>48</td>
+<td>QUT Dexterous Manpulation</td>
+<td>Franka</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>qut_dexterous_manipulation</td>
+</tr>
+<tr>
+<td>49</td>
+<td>MPI Muscular Proprioception</td>
+<td>PAMY2</td>
+<td>Scripted</td>
+<td>The robot is alone in the environment, there are no other objects in the workspace.</td>
+<td>未列</td>
+</tr>
+<tr>
+<td>50</td>
+<td>UIUC D3Field</td>
+<td>Kinova Gen3</td>
+<td>Scripted</td>
+<td>桌面</td>
+<td>uiuc_d3field</td>
+</tr>
+<tr>
+<td>51</td>
+<td>Austin Mutex</td>
+<td>Franka</td>
+<td>Human Spacemouse</td>
+<td>桌面</td>
+<td>utaustin_mutex</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Berkeley Fanuc Manipulation</td>
+<td>Fanuc Mate</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>berkeley_fanuc_manipulation</td>
+</tr>
+<tr>
+<td>53</td>
+<td>CMU Food Manipulation</td>
+<td>Franka</td>
+<td>Scripted</td>
+<td>桌面</td>
+<td>cmu_playing_with_food</td>
+</tr>
+<tr>
+<td>54</td>
+<td>CMU Play Fusion</td>
+<td>Franka</td>
+<td>Human VR</td>
+<td>桌面, 厨房/玩具厨房</td>
+<td>cmu_play_fusion</td>
+</tr>
+<tr>
+<td>55</td>
+<td>CMU Stretch</td>
+<td>Hello Stretch</td>
+<td>Expert Policy</td>
+<td>厨房/玩具厨房, 其他家居</td>
+<td>cmu_stretch</td>
+</tr>
+<tr>
+<td>56</td>
+<td>RECON</td>
+<td>Jackal</td>
+<td>Scripted</td>
+<td>室外</td>
+<td>berkeley_gnm_recon</td>
+</tr>
+<tr>
+<td>57</td>
+<td>CoryHall</td>
+<td>RC Car</td>
+<td>Expert Policy</td>
+<td>走廊</td>
+<td>berkeley_gnm_cory_hall</td>
+</tr>
+<tr>
+<td>58</td>
+<td>SACSoN</td>
+<td>TurtleBot 2</td>
+<td>Expert Policy</td>
+<td>走廊</td>
+<td>berkeley_gnm_sac_son</td>
+</tr>
+<tr>
+<td>59</td>
+<td>RoboVQA</td>
+<td>Google Robot</td>
+<td>Human VR</td>
+<td>桌面, 厨房/玩具厨房, 其他家居, 走廊, anything within 3 entire office buildings</td>
+<td>robot_vqa</td>
+</tr>
+<tr>
+<td>60</td>
+<td>ALOHA</td>
+<td>ViperX Bimanual</td>
+<td>Human Puppeteering</td>
+<td>桌面</td>
+<td>未列</td>
+</tr>
+<tr>
+<td>61</td>
+<td>DROID</td>
+<td>Franka</td>
+<td>Human VR</td>
+<td>桌面, 厨房/玩具厨房, 其他家居, 走廊</td>
+<td>droid</td>
+</tr>
+<tr>
+<td>62</td>
+<td>ConqHose</td>
+<td>Spot</td>
+<td>Scripted</td>
+<td>其他家居, 走廊</td>
+<td>conq_hose_manipulation</td>
+</tr>
+<tr>
+<td>63</td>
+<td>DobbE</td>
+<td>Hello Stretch</td>
+<td>Human collection using tools</td>
+<td>厨房/玩具厨房, 其他家居, 走廊</td>
+<td>dobbe</td>
+</tr>
+<tr>
+<td>64</td>
+<td>FMB</td>
+<td>Franka</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>fmb</td>
+</tr>
+<tr>
+<td>65</td>
+<td>IO-AI Office PicknPlace</td>
+<td>Human</td>
+<td>Directly collected on human body with mocap devices and aruco markers</td>
+<td>桌面</td>
+<td>io_ai_tech</td>
+</tr>
+<tr>
+<td>66</td>
+<td>MimicPlay</td>
+<td>Franka</td>
+<td>Human VR</td>
+<td>桌面</td>
+<td>mimic_play</td>
+</tr>
+<tr>
+<td>67</td>
+<td>MobileALOHA</td>
+<td>MobileALOHA</td>
+<td>Human Puppeteering</td>
+<td>桌面, 厨房/玩具厨房, 其他家居, 走廊</td>
+<td>aloha_mobile</td>
+</tr>
+<tr>
+<td>68</td>
+<td>RoboSet</td>
+<td>Franka</td>
+<td>Human VR</td>
+<td>桌面, 厨房/玩具厨房, 其他家居</td>
+<td>robo_set</td>
+</tr>
+<tr>
+<td>69</td>
+<td>TidyBot</td>
+<td>TidyBot</td>
+<td>Human writes preferred object placements in text form</td>
+<td>厨房/玩具厨房, 其他家居, living room, bedroom, kitchen, pantry room</td>
+<td>tidybot</td>
+</tr>
+<tr>
+<td>70</td>
+<td>VIMA</td>
+<td>UR5</td>
+<td>Scripted</td>
+<td>桌面</td>
+<td>vima_converted_externally_to_rlds</td>
+</tr>
+<tr>
+<td>71</td>
+<td>SPOC</td>
+<td>Hello Stretch</td>
+<td>Scripted</td>
+<td>厨房/玩具厨房, 其他家居, 走廊, multi room environments</td>
+<td>spoc</td>
+</tr>
+<tr>
+<td>72</td>
+<td>Plex RoboSuite</td>
+<td>Franka</td>
+<td>Human Keyboard</td>
+<td>桌面, Tabletop with sections</td>
+<td>plex_robosuite</td>
+</tr>
+</tbody>
+</table>
+<h2 id="openvla原论文的27项配方">OpenVLA原论文的27项配方</h2>
+<p>以下为论文附录Data Mixture Details的<strong>训练采样权重</strong>，不是轨迹占比、存储占比或使用率排名。数值按论文保留，存在四舍五入以及小于0.1%的条目。DROID在最后三分之一训练中移除，其权重重新分配给其余数据。</p>
+<table>
+<thead>
+<tr>
+<th>数据集</th>
+<th style="text-align: right;">采样权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fractal</td>
+<td style="text-align: right;">12.7%</td>
+</tr>
+<tr>
+<td>Kuka</td>
+<td style="text-align: right;">12.7%</td>
+</tr>
+<tr>
+<td>Bridge</td>
+<td style="text-align: right;">13.3%</td>
+</tr>
+<tr>
+<td>Taco Play</td>
+<td style="text-align: right;">3.0%</td>
+</tr>
+<tr>
+<td>Jaco Play</td>
+<td style="text-align: right;">0.4%</td>
+</tr>
+<tr>
+<td>Berkeley Cable Routing</td>
+<td style="text-align: right;">0.2%</td>
+</tr>
+<tr>
+<td>Roboturk</td>
+<td style="text-align: right;">2.3%</td>
+</tr>
+<tr>
+<td>Viola</td>
+<td style="text-align: right;">0.9%</td>
+</tr>
+<tr>
+<td>Berkeley Autolab UR5</td>
+<td style="text-align: right;">1.2%</td>
+</tr>
+<tr>
+<td>Toto</td>
+<td style="text-align: right;">2.0%</td>
+</tr>
+<tr>
+<td>Language Table</td>
+<td style="text-align: right;">4.4%</td>
+</tr>
+<tr>
+<td>Stanford Hydra Dataset</td>
+<td style="text-align: right;">4.4%</td>
+</tr>
+<tr>
+<td>Austin Buds Dataset</td>
+<td style="text-align: right;">0.2%</td>
+</tr>
+<tr>
+<td>NYU Franka Play Dataset</td>
+<td style="text-align: right;">0.8%</td>
+</tr>
+<tr>
+<td>Furniture Bench Dataset</td>
+<td style="text-align: right;">2.4%</td>
+</tr>
+<tr>
+<td>UCSD Kitchen Dataset</td>
+<td style="text-align: right;">&lt;0.1%</td>
+</tr>
+<tr>
+<td>Austin Sailor Dataset</td>
+<td style="text-align: right;">2.2%</td>
+</tr>
+<tr>
+<td>Austin Sirius Dataset</td>
+<td style="text-align: right;">1.7%</td>
+</tr>
+<tr>
+<td>DLR EDAN Shared Control</td>
+<td style="text-align: right;">&lt;0.1%</td>
+</tr>
+<tr>
+<td>IAMLab CMU Pickup Insert</td>
+<td style="text-align: right;">0.9%</td>
+</tr>
+<tr>
+<td>UTAustin Mutex</td>
+<td style="text-align: right;">2.2%</td>
+</tr>
+<tr>
+<td>Berkeley Fanuc Manipulation</td>
+<td style="text-align: right;">0.7%</td>
+</tr>
+<tr>
+<td>CMU Stretch</td>
+<td style="text-align: right;">0.2%</td>
+</tr>
+<tr>
+<td>BC-Z</td>
+<td style="text-align: right;">7.5%</td>
+</tr>
+<tr>
+<td>FMB Dataset</td>
+<td style="text-align: right;">7.1%</td>
+</tr>
+<tr>
+<td>DobbE</td>
+<td style="text-align: right;">1.4%</td>
+</tr>
+<tr>
+<td>DROID</td>
+<td style="text-align: right;">10.0%</td>
+</tr>
+</tbody>
+</table>
+<p>出处：<a href="https://arxiv.org/abs/2406.09246">OpenVLA论文</a>，附录 Data Mixture Details（arXiv 源码 <code>06_appendix.tex</code> 的 <code>tab:data_mix</code>）；<a href="https://github.com/openvla/openvla/blob/main/prismatic/vla/datasets/rlds/oxe/mixtures.py">官方mixture实现</a>。论文配方与当前代码中的不同实验配置要分别理解。</p>
+<h2 id="视频和开放方式">视频和开放方式</h2>
+<p>OXE 的视频页（第 23 页）采用<a href="https://robotics-transformer-x.github.io/">官方项目页</a>的teaser，属于项目概览，含RT-X模型执行，不代表每个镜头都是人工示教。数据目录与读取代码公开，各子数据的许可、访问条件和具体版本分别核对。</p></main></body></html>

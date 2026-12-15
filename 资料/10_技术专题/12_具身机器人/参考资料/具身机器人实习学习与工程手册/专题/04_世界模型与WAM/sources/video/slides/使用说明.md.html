@@ -1,0 +1,295 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>使用说明</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="世界模型-第-3-期-cosmos-html-ppt-使用说明">世界模型 · 第 3 期 · Cosmos · HTML PPT 使用说明</h1>
+<p>打开方式：用 Chrome 直接打开 <code>deck.html</code>（双击即可，图片都是本地文件，不需要联网）。操作方式与前两期完全一样：</p>
+<ul>
+<li><code>→</code> <code>空格</code> <code>↓</code> 下一页；<code>←</code> <code>↑</code> 上一页；<code>Home</code> <code>End</code> 首尾页</li>
+<li><strong>左上角</strong>：鼠标移过去会显示 <code>‹ 页码 ›  ☰</code>——左右箭头翻页，<code>☰</code> 展开全部页面列表点选跳转；<code>G</code> 键同样展开列表</li>
+<li><code>F</code> 全屏；<code>C</code> 显示或隐藏左下角页码；直接敲数字跳页；第 22 页 <code>J</code> / <code>K</code> 控制动画步骤</li>
+<li>鼠标点击右侧 80% 区域下一页，左侧 20% 上一页</li>
+<li>地址栏 <code>deck.html#10</code> 直接打开第 10 页；<code>deck.html?nav=1</code> 打开时展开页面列表；<code>deck.html?anim=5#22</code> 直接打开动画页的第 6 步</li>
+</ul>
+<p><strong>风格</strong>：和前两期一样是苹果风，一页一张图加一个标题。<strong>底部那行注释（<code>.note</code>）整个去掉了</strong>，页面上只有小标、标题、一张图；图卡的高度因此比第 2 期多出约 70px，白卡 padding 30px；出处全在 <code>../notes/技术事实核查.md</code>。页面上没有例子，抓苹果、传话、人拿杯子这些例子都只在口播稿里。</p>
+<p><strong>自绘的页</strong>（都是 SVG，在白卡里）：
+- 第 3 页和第 41 页是同一张总图「动作在哪进出」：五行五篇，从左到右条件 → 模型 → 输出，蓝框是动作。第 41 页的内容是 JS 从第 3 页复制过来的，改第 3 页就够。
+- 第 15 页「Cosmos 1 数据」：上面一行五步清洗管线和数量，下面是 2000 万小时原始视频的内容配比（论文 3.1 节的九个百分比），蓝色那条是手部动作与物体操作。
+- 第 20 页「动作块怎么变成一个 latent 帧」：动作块 → 归一化 → 拉平 → 复制填满 → 覆盖占位帧，下面一行是读出。
+- 第 22 页 <strong>动画</strong>：Cosmos Policy 规划模式 best-of-N，不自动播放，翻到这一页停在第 1 步，按 <strong>J</strong> 走下一步、<strong>K</strong> 退一步（到第 6 步再按 J 回到第 1 步），右侧对应的步骤高亮，图里的元素按步骤点亮（<code>svg[data-anim]</code> + <code>PH</code> 表驱动，和第 2 期第 16 页同一套实现）。
+- 第 31 页「一个模板管所有任务」：Cosmos 3 的序列模板 + 四种模式（图生视频 / FD / ID / policy），token 行是 JS 按 <code>rows</code> 表生成的，实心 = 干净条件、虚线 = 加噪目标。
+- 第 33 页「训练流程」：语言塔一行、生成塔一行。
+- 第 35 页「推理」：上面五步（语言塔读指令 → 拼扩散段 → 生成塔去噪 → 读出 → 执行）加闭环虚线，下面策略模式和视频模式各一行的去噪步数、CFG、硬件时延、输出。
+- 白卡里的 svg 用 <code>.diagbox.pad svg{inset:0;margin:auto;width:calc(100% - 88px);height:calc(100% - 68px)}</code> 留边并居中；之前写成 <code>inset:34px 44px</code> 加 <code>width:100%</code>，右边距会被顶掉、图向右溢出 44px，第 15 页顶到边的框暴露了这个问题。
+- 箭头的 <code>&lt;marker&gt;</code> 定义在 <code>#stage</code> 开头的一个 0×0 的全局 svg 里——放在某一页的 svg 里会因为那页 <code>display:none</code> 而在别的页失效，这是这期踩到的坑。</p>
+<p><strong>图的来源</strong>（原图都来自各论文的 arXiv LaTeX 源码）：
+- UniPi：<code>source/figs/</code> 的 overview（图 1）、method_overview（图 2）、combinatorical_pipeline（图 4），pdftoppm 300–600 dpi 转 PNG。
+- Genie：<code>source/figures/</code> 的 hook.pdf（图 1，裁掉下方留白）、genie_architecture.png（图 3）、LAM_architecture.png（图 5）、action_grid_robotics.png（图 13）。
+- Cosmos 1：<code>source/images/1_introduction/intro_v2.pdf</code>（预训练 → 后训练）、<code>5_1_diffusion_models/cosmos_diffusion_architecture.pdf</code>；第 16 页的 Bridge 动作条件图是用 <code>images/6_post_training/action_following/diffusion_pred_* / diffusion_gt_*</code> 八张 jpg 拼的（上排预测、下排真值）；封面第三张是 <code>paper.pdf</code> 第 2 页 teaser 裁的机器人行。
+- Predict 2.5：这期没用它的图，只有一张表；<code>media/p25_arch.png</code>（架构图）和 <code>p25_actioncond.png</code>（动作条件三行）已经转好放在 media 里，想加页可以直接用。
+- Cosmos Policy：<code>source/fig/</code> 的 jpeg 原样拷贝：figure1、diffusion_sequence main（图 2）、detailed（图 8，没用上）、balanced_batches（图 12）、aloha_rollouts（图 3）、aloha_task_performance（图 4）、planning_rollouts（图 6）、planning_results（图 7）、noise_schedules（图 9，没用上，噪声分布只在口播里说）。
+- Cosmos 3：<code>source/figures/</code> 的 tikz PDF 用 pdftoppm 400 dpi 转：introduction/tikz_cosmos3_overview（图 1）、model_architecture/tikz_mot_architecture（图 5）、action/tikz_action_representation（图 3）、action/tikz_action_modes（图 4，没用上，第 31 页自绘替代）、data/tikz_data_curriculum（图 8）、data/action/tikz_action_data_distribution（图 9）、results/action/robotics_fd_figure（图 24）；<code>results/action/roboarena_leaderboard_final.jpg</code>（图 26）；两张 DROID 快照 jpg 拼成 <code>c3_snapshots.png</code>；<code>c3_platform.png</code>（Cosmos 平台图）没用上。</p>
+<p>页码对应：</p>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>段</th>
+<th>内容</th>
+<th>图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>封面</td>
+<td>Cosmos；底部五张图</td>
+<td>UniPi 计划帧 / Genie 机器人按钮 / Cosmos 1 teaser / ALOHA 密封袋 / DROID 快照</td>
+</tr>
+<tr>
+<td>2</td>
+<td>00 这条线</td>
+<td>时间线：六篇</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>00 这条线</td>
+<td>动作在哪进出（总图）</td>
+<td>自绘 SVG</td>
+</tr>
+<tr>
+<td>4</td>
+<td>01 UniPi</td>
+<td>动机：视频当状态接口、文本当任务接口</td>
+<td>图 1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>01 UniPi</td>
+<td>方法：两级视频扩散 + IDM</td>
+<td>图 2</td>
+</tr>
+<tr>
+<td>6</td>
+<td>01 UniPi</td>
+<td>生成的计划 vs 实际执行</td>
+<td>图 4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>01 UniPi</td>
+<td>UniPi 之后：谁改了哪一段</td>
+<td>表</td>
+</tr>
+<tr>
+<td>8</td>
+<td>02 Genie</td>
+<td>动机：只用视频、逐帧可控</td>
+<td>图 1 + 论文表 1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>02 Genie</td>
+<td>三个组件</td>
+<td>图 3</td>
+</tr>
+<tr>
+<td>10</td>
+<td>02 Genie</td>
+<td>隐动作模型</td>
+<td>图 5</td>
+</tr>
+<tr>
+<td>11</td>
+<td>02 Genie</td>
+<td>机器人视频上学出的三个按钮</td>
+<td>图 13</td>
+</tr>
+<tr>
+<td>12</td>
+<td>02 Genie</td>
+<td>Genie 之后：latent action 这条线</td>
+<td>表</td>
+</tr>
+<tr>
+<td>13</td>
+<td>03 Cosmos 1</td>
+<td>预训练通才、后训练专才</td>
+<td>图（intro_v2）</td>
+</tr>
+<tr>
+<td>14</td>
+<td>03 Cosmos 1</td>
+<td>扩散版架构</td>
+<td>图（diffusion architecture）</td>
+</tr>
+<tr>
+<td>15</td>
+<td>03 Cosmos 1</td>
+<td>数据：五步清洗 + 内容配比</td>
+<td>自绘 SVG</td>
+</tr>
+<tr>
+<td>16</td>
+<td>03 Cosmos 1</td>
+<td>后训练接动作：Bridge</td>
+<td>拼图</td>
+</tr>
+<tr>
+<td>17</td>
+<td>03 Cosmos 1</td>
+<td>Predict 2.5 差别表</td>
+<td>表</td>
+</tr>
+<tr>
+<td>18</td>
+<td>04 Cosmos Policy</td>
+<td>总览</td>
+<td>图 1</td>
+</tr>
+<tr>
+<td>19</td>
+<td>04 Cosmos Policy</td>
+<td>核心机制 latent frame injection</td>
+<td>图 2</td>
+</tr>
+<tr>
+<td>20</td>
+<td>04 Cosmos Policy</td>
+<td>动作块怎么变成一帧</td>
+<td>自绘 SVG</td>
+</tr>
+<tr>
+<td>21</td>
+<td>04 Cosmos Policy</td>
+<td>一条序列三种 mask</td>
+<td>图 12</td>
+</tr>
+<tr>
+<td>22</td>
+<td>04 Cosmos Policy</td>
+<td>规划模式动画（J / K）</td>
+<td>自绘 SVG 动画</td>
+</tr>
+<tr>
+<td>23</td>
+<td>04 Cosmos Policy</td>
+<td>训练规模</td>
+<td>表</td>
+</tr>
+<tr>
+<td>24</td>
+<td>04 Cosmos Policy</td>
+<td>LIBERO + RoboCasa</td>
+<td>两张表</td>
+</tr>
+<tr>
+<td>25</td>
+<td>04 Cosmos Policy</td>
+<td>真机四个任务</td>
+<td>图 3</td>
+</tr>
+<tr>
+<td>26</td>
+<td>04 Cosmos Policy</td>
+<td>真机结果柱状图</td>
+<td>图 4</td>
+</tr>
+<tr>
+<td>27</td>
+<td>04 Cosmos Policy</td>
+<td>消融</td>
+<td>两张表</td>
+</tr>
+<tr>
+<td>28</td>
+<td>04 Cosmos Policy</td>
+<td>规划：想象 + 打分</td>
+<td>图 6 + 图 7</td>
+</tr>
+<tr>
+<td>29</td>
+<td>05 Cosmos 3</td>
+<td>一个权重六种用法</td>
+<td>图 1</td>
+</tr>
+<tr>
+<td>30</td>
+<td>05 Cosmos 3</td>
+<td>两座塔 MoT</td>
+<td>图 5</td>
+</tr>
+<tr>
+<td>31</td>
+<td>05 Cosmos 3</td>
+<td>序列模板 + 四种模式</td>
+<td>自绘 SVG</td>
+</tr>
+<tr>
+<td>32</td>
+<td>05 Cosmos 3</td>
+<td>动作表示</td>
+<td>图 3</td>
+</tr>
+<tr>
+<td>33</td>
+<td>05 Cosmos 3</td>
+<td>训练流程</td>
+<td>自绘 SVG</td>
+</tr>
+<tr>
+<td>34</td>
+<td>05 Cosmos 3</td>
+<td>数据：三阶段样本数 + 动作构成</td>
+<td>图 8 + 图 9</td>
+</tr>
+<tr>
+<td>35</td>
+<td>05 Cosmos 3</td>
+<td>推理：五步 + 两种模式的开销</td>
+<td>自绘 SVG</td>
+</tr>
+<tr>
+<td>36</td>
+<td>05 Cosmos 3</td>
+<td>视频生成结果</td>
+<td>表</td>
+</tr>
+<tr>
+<td>37</td>
+<td>05 Cosmos 3</td>
+<td>前向动力学</td>
+<td>图 24</td>
+</tr>
+<tr>
+<td>38</td>
+<td>05 Cosmos 3</td>
+<td>策略：RoboLab-120 + LIBERO-10</td>
+<td>两张表</td>
+</tr>
+<tr>
+<td>39</td>
+<td>05 Cosmos 3</td>
+<td>真机：RoboArena + 快照</td>
+<td>图 26 + 快照</td>
+</tr>
+<tr>
+<td>40</td>
+<td>06 局限</td>
+<td>作者说的 / 我读出来的</td>
+<td>—</td>
+</tr>
+<tr>
+<td>41</td>
+<td>07 小结</td>
+<td>总图再看一遍</td>
+<td>自绘 SVG（同第 3 页）</td>
+</tr>
+<tr>
+<td>42</td>
+<td>07 收尾</td>
+<td>时间线 + 四条不变的东西 + 下期</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>全页预览 <code>预览-全部页面.png</code> 由 <code>render_preview.py</code> 生成：headless Chrome 逐页打开 <code>deck.html#N</code> 截 1920×1080，再拼成 4 列缩略图。重跑：</p>
+<pre><code class="language-bash">/opt/anaconda3/bin/python3 render_preview.py deck.html 42 /tmp/deck-render 1 &amp;&amp; cp /tmp/deck-render/contact.png 预览-全部页面.png
+</code></pre></main></body></html>

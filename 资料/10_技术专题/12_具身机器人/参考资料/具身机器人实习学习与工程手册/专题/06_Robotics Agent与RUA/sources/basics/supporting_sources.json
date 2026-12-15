@@ -1,0 +1,27 @@
+[
+  {
+    "file": "../../../../../../../../../%E8%AF%B4%E6%98%8E.html#missing",
+    "url": "[本地路径已移除]",
+    "bytes": 1376485,
+    "sha256": "93fd8ffa98c44636a42b84ab34dbce2572d8237860f4e18b86daaaeae0443568",
+    "retrieved_at_utc": "2026-12-09T11:39:46.261214+00:00",
+    "scope": "supporting_theory_or_official_documentation_not_36_paper_corpus",
+    "pages": 31
+  },
+  {
+    "file": "ROS2_Actions_jazzy.rst",
+    "url": "[本地路径已移除]",
+    "bytes": 2453,
+    "sha256": "a17af2b5f44c799b5615b3a9295700e56a2312ec096a7242bc0078d9e878c94c",
+    "retrieved_at_utc": "2026-12-09T11:39:41.343601+00:00",
+    "scope": "supporting_theory_or_official_documentation_not_36_paper_corpus"
+  },
+  {
+    "file": "ROS2_Tf2_jazzy.rst",
+    "url": "[本地路径已移除]",
+    "bytes": 7804,
+    "sha256": "5e4a83a2d3038cd4bd712960d1c110ddd2c7d3be3b0e8470aadeba416297f47a",
+    "retrieved_at_utc": "2026-12-09T11:39:41.336255+00:00",
+    "scope": "supporting_theory_or_official_documentation_not_36_paper_corpus"
+  }
+]

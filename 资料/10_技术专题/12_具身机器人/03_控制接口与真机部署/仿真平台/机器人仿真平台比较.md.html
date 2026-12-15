@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>机器人仿真平台比较</title><link rel="stylesheet" href="../../../../../assets/site.css"></head><body><nav><a href="../../../../../index.html">具身机器人学习资料</a><a href="../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><hr/>
+<p>aliases:
+  - MuJoCo与Isaac仿真平台比较</p>
+<hr/>
+<h1 id="机器人仿真平台比较">机器人仿真平台比较</h1>
+<p>先确定当前要验证的环节：关节和接触模型、策略训练吞吐、相机与其他传感器、导航，或 ROS 2 节点与控制器联调。</p>
+<h2 id="平台选型">平台选型</h2>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>运行层与常用资产</th>
+<th>传感器与并行</th>
+<th>适合先验证的工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MuJoCo</strong></td>
+<td>动力学引擎，常用 MJCF</td>
+<td>可渲染相机观测。物理和图像吞吐取决于所选后端与环境配置</td>
+<td>在轻量场景里调试关节控制、接触和小规模任务回放</td>
+</tr>
+<tr>
+<td><strong>ManiSkill</strong></td>
+<td>机械臂操作环境，基于 SAPIEN，机器人资产可用 URDF</td>
+<td>可选 CPU 或 GPU 仿真，适合多环境并行。开启相机后另测图像和数据写入吞吐</td>
+<td>批量运行抓放、堆叠等操作任务，以及收集示教或训练策略</td>
+</tr>
+<tr>
+<td><strong>Isaac Sim</strong></td>
+<td>场景、机器人与传感器仿真应用，以 USD 为中心</td>
+<td>可配置相机、深度与 LiDAR，渲染和传感器预算需单独测</td>
+<td>传感器摆放、复杂场景、合成数据、数字孪生、ROS 2 联调</td>
+</tr>
+<tr>
+<td><strong>Isaac Lab</strong></td>
+<td>机器人学习任务与训练框架，可通过 Isaac Sim 后端运行。资产管线随配置而定</td>
+<td>管理观测、奖励、重置和并行环境，实际性能取决于物理后端和传感器配置</td>
+<td>强化学习或模仿学习环境、批量训练和域随机化</td>
+</tr>
+<tr>
+<td><strong>Habitat-Sim / Habitat-Lab</strong></td>
+<td>现成室内场景和导航/交互任务</td>
+<td>面向室内相机和多实例渲染，场景与数据集选择影响吞吐</td>
+<td>室内导航、视觉观测、场景泛化</td>
+</tr>
+<tr>
+<td><strong>Gazebo</strong></td>
+<td>机器人系统仿真，以 SDF 描述世界，可加载 URDF</td>
+<td>传感器、控制器与 ROS 2 话题可分开联调</td>
+<td>验证 ROS 2 节点、传感器接口、导航与系统集成</td>
+</tr>
+</tbody>
+</table>
+<p>资料入口：<a href="https://mujoco.readthedocs.io/en/stable/overview.html">MuJoCo</a>、<a href="https://maniskill.readthedocs.io/en/latest/user_guide/getting_started/quickstart.html">ManiSkill</a>、<a href="https://docs.isaacsim.omniverse.nvidia.com/latest/index.html">Isaac Sim</a>、<a href="https://isaac-sim.github.io/IsaacLab/main/index.html">Isaac Lab</a>、<a href="https://aihabitat.org/docs/habitat-sim/">Habitat-Sim</a>、<a href="https://gazebosim.org/docs/latest/getstarted/">Gazebo</a>。</p>
+<h2 id="控制时序与性能实测">控制时序与性能实测</h2>
+<ul>
+<li>原 MuJoCo 学习记录使用 <strong>2 ms 物理步长</strong>。记录每个物理步、控制频率、策略推理频率和传感器频率。部署中的动作更新速度要结合实际控制回路确认。</li>
+<li>测训练吞吐时，记录 CPU/GPU、驱动、软件与物理后端版本、环境数量、场景、控制步长和相机参数。环境步/秒、渲染帧/秒和写入数据帧/秒各自报告。旧笔记中的 ManiSkill 和 Habitat 帧率来自不同测试条件。</li>
+<li>如果复现 VLA 论文，记录使用的数据和任务基准。LIBERO 是一套机器人学习任务基准，平台选型仍取决于控制和观察接口。<a href="https://libero-project.github.io/">LIBERO</a></li>
+</ul>
+<h2 id="环境配置">环境配置</h2>
+<p>用 Conda、Micromamba 或容器隔离环境。需要 GPU 的配置先检查设备与驱动，再用单环境回放核对动作和传感器。工作站可开 GUI 调试，远程运行按平台使用无界面模式，必要时单独开启 VNC 或 WebRTC。</p>
+<p><a href="Isaac%20Sim%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0.md.html">Isaac Sim 学习笔记</a></p></main></body></html>

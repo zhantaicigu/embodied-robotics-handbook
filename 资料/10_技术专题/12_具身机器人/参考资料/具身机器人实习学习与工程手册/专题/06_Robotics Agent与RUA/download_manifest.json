@@ -1,0 +1,1640 @@
+[
+  {
+    "arxiv": "2607.08448",
+    "slug": "HarnessVLA",
+    "scope": "前置_窗口内修订",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:30:39.184400+00:00",
+    "title": "Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents",
+    "authors": [
+      "Zhang, Yixian",
+      "Zhang, Huanming",
+      "Gao, Feng",
+      "Li, Xiao",
+      "Liu, Zhihao",
+      "Nie, Yi",
+      "Zhu, Chunyang",
+      "Qiu, Jiaxing",
+      "Yan, Yuchen",
+      "Liu, Jiyuan",
+      "Tang, Wenhao",
+      "Rao, Jiaji",
+      "Fang, Zhengru",
+      "Wei, Changxu",
+      "Wang, Yu",
+      "Ding, Wenbo",
+      "Yu, Chao"
+    ],
+    "first_date": "2026/07/09",
+    "submission_history": [
+      [
+        "1",
+        "9 Jul 2026"
+      ],
+      [
+        "2",
+        "14 Jul 2026"
+      ],
+      [
+        "3",
+        "15 Jul 2026"
+      ],
+      [
+        "4",
+        "2 Sep 2026"
+      ],
+      [
+        "5",
+        "24 Sep 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2607.08448v5",
+    "bytes": 15418507,
+    "sha256": "42a29e94c3db58e2a26dcd8bd50e3b0271db0e261556b11c35118882dca8e169",
+    "pages": 42,
+    "原资料包路径": "papers\\2607.08448_HarnessVLA.pdf"
+  },
+  {
+    "arxiv": "2607.00272",
+    "slug": "ASPIRE",
+    "scope": "前置_窗口内修订",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:30:39.184975+00:00",
+    "title": "ASPIRE: Agentic /Skills Discovery for Robotics",
+    "authors": [
+      "Lu, Runyu",
+      "Wu, Yubo",
+      "Kou, Ethan",
+      "Lin, Haotian",
+      "Fu, Letian",
+      "Xiao, Wenli",
+      "Mandlekar, Ajay",
+      "Xu, Yinzhen",
+      "Shi, Guanya",
+      "Goldberg, Ken",
+      "Chen, Ang",
+      "Chowdhury, Mosharaf",
+      "Kautz, Jan",
+      "Zhu, Yuke",
+      "Fan, Linxi \"Jim\"",
+      "Wang, Guanzhi"
+    ],
+    "first_date": "2026/06/30",
+    "submission_history": [
+      [
+        "1",
+        "30 Jun 2026"
+      ],
+      [
+        "2",
+        "20 Oct 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2607.00272v2",
+    "bytes": 13286891,
+    "sha256": "16571c0cca96fca633483c532d563d5297f7794d2813f1461c9dcbe0c09fe5ae",
+    "pages": 41,
+    "原资料包路径": "papers\\2607.00272_ASPIRE.pdf"
+  },
+  {
+    "arxiv": "2609.10522",
+    "slug": "ShowHarness",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:30:39.185220+00:00",
+    "title": "Show-Harness: Just a VLM Agent Can Play Robots",
+    "authors": [
+      "Chen, Yanzhe",
+      "Bai, Zechen",
+      "Cao, Zhijun",
+      "Zeng, Wenzheng",
+      "Lin, Kevin Qinghong",
+      "Lin, Yiqi",
+      "Liang, Guoqiang",
+      "Ma, Kevin Yuchen",
+      "Huang, Qiming",
+      "Shou, Mike Zheng"
+    ],
+    "first_date": "2026/09/09",
+    "submission_history": [
+      [
+        "1",
+        "9 Sep 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2609.10522v1",
+    "bytes": 9526969,
+    "sha256": "383f91ed602bbe1bbba46e49dfa146ea20fa40f7555e576a17bfd081e7d357f6",
+    "pages": 30,
+    "原资料包路径": "papers\\2609.10522_ShowHarness.pdf"
+  },
+  {
+    "arxiv": "2609.24170",
+    "slug": "UnexpectedRobotPolicy",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:31:14.274525+00:00",
+    "title": "An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond",
+    "authors": [
+      "Zhang, Wenbo",
+      "Wang, Kaixuan",
+      "Ouyang, Yutao",
+      "Huang, Xiaoyu",
+      "Li, Liyang",
+      "Su, Kailun",
+      "Jin, Weiyang",
+      "Chai, Wenhao",
+      "Liang, Haotian",
+      "Dou, Zhiyang",
+      "Chen, Yue",
+      "Chen, Tianxing"
+    ],
+    "first_date": "2026/09/21",
+    "submission_history": [
+      [
+        "1",
+        "21 Sep 2026"
+      ],
+      [
+        "2",
+        "29 Nov 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2609.24170v2",
+    "bytes": 4193279,
+    "sha256": "6e7752e61ff06a6e951b46602267778116bd2e5ff91f25095aaedcb2151a44a5",
+    "pages": 24,
+    "原资料包路径": "papers\\2609.24170_UnexpectedRobotPolicy.pdf"
+  },
+  {
+    "arxiv": "2609.27308",
+    "slug": "EmbodiedSWE",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:31:20.749706+00:00",
+    "title": "EmbodiedSWE: Coding Agents for Long Horizon Dexterous Robotics",
+    "authors": [
+      "Shen, Zeyu",
+      "You, Haoxiang",
+      "Liu, Yilang",
+      "Zheng, Zhicheng",
+      "Zha, Lihan",
+      "Yamazaki, Kashu",
+      "Zhang, Mingtong",
+      "Huang, Suning",
+      "Sun, Jiankai",
+      "Chen, Qianzhong",
+      "He, Lucy",
+      "Liu, Kaiyuan",
+      "Chang, Haoran",
+      "Fragkiadaki, Katerina",
+      "Shah, Dhruv",
+      "Schwager, Mac",
+      "Henderson, Peter",
+      "Abraham, Ian",
+      "Xu, Canwen"
+    ],
+    "first_date": "2026/09/23",
+    "submission_history": [
+      [
+        "1",
+        "23 Sep 2026"
+      ],
+      [
+        "2",
+        "25 Sep 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2609.27308v2",
+    "bytes": 27395669,
+    "sha256": "453b6d51d2a03f082448acf262c04b3b431b2dbdeb8ba36143818e0fbb6a3d8b",
+    "pages": 61,
+    "原资料包路径": "papers\\2609.27308_EmbodiedSWE.pdf"
+  },
+  {
+    "arxiv": "2609.31770",
+    "slug": "BodyKnowledgeSim2Real",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:31:28.066800+00:00",
+    "title": "Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer",
+    "authors": [
+      "He, Sida",
+      "Xie, Lingxi",
+      "Cao, Yunning",
+      "Chen, Pengfei",
+      "Duan, Kaiwen",
+      "Ge, Jiannan",
+      "Huo, Xinyue",
+      "Shao, Jiacheng",
+      "Tian, Qi"
+    ],
+    "first_date": "2026/09/24",
+    "submission_history": [
+      [
+        "1",
+        "24 Sep 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2609.31770v1",
+    "bytes": 7836796,
+    "sha256": "a1d3c4829aac88671b9c2ecbf16000c10206e673bc4b3640615b65873e99f517",
+    "pages": 23,
+    "原资料包路径": "papers\\2609.31770_BodyKnowledgeSim2Real.pdf"
+  },
+  {
+    "arxiv": "2609.38537",
+    "slug": "GalbotHybrid",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:41:16.828587+00:00",
+    "title": "Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies",
+    "authors": [
+      "Galbot Team",
+      "Chen, Xuchuan",
+      "Cheng, Xiaoqian",
+      "Deng, Yu",
+      "Ding, Lihe",
+      "Dong, Shaocong",
+      "Gao, Xiangjun",
+      "Jia, Haozhe",
+      "Li, Zekai",
+      "Li, Zhoujian",
+      "Lian, Yunrui",
+      "Liang, Sikai",
+      "Lin, Chenghuai",
+      "Liu, Dairu",
+      "Liu, Jiahang",
+      "Liu, Qingtao",
+      "Ma, Yuxuan",
+      "Qi, Zekun",
+      "Su, Jiayi",
+      "Wang, He",
+      "Xu, Ruochen",
+      "Xu, Tianyu",
+      "Xu, Xudong",
+      "Xu, Zhe",
+      "Yan, Mi",
+      "Yan, Siming",
+      "Yi, Li",
+      "Yu, Ruixi",
+      "Zhang, Jinlu",
+      "Zhang, Yintianrun",
+      "Zhang, Zhikai",
+      "Zhang, Zhizheng",
+      "Zheng, Yixin",
+      "Zhu, Weiyi"
+    ],
+    "first_date": "2026/09/29",
+    "submission_history": [
+      [
+        "1",
+        "29 Sep 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "previous_failure": "[本地路径已移除]",
+    "file": "https://arxiv.org/abs/2609.38537v1",
+    "pages": 46,
+    "bytes": 35445248,
+    "sha256": "b26bb4f42b6b207926d8d634edbdfdad741b3db1edd8a960eff3f1bd1805ea5a",
+    "原资料包路径": "papers/2609.38537_GalbotHybrid.pdf"
+  },
+  {
+    "arxiv": "2610.02459",
+    "slug": "OpenRUA",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:31:50.317389+00:00",
+    "title": "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies",
+    "authors": [
+      "Chu, Zhaoyang",
+      "Barr, Earl T.",
+      "Goues, Claire Le",
+      "O'Hearn, Peter",
+      "Harman, Mark",
+      "Sarro, Federica",
+      "Ye, He"
+    ],
+    "first_date": "2026/10/01",
+    "submission_history": [
+      [
+        "1",
+        "1 Oct 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2610.02459v1",
+    "bytes": 9104506,
+    "sha256": "c01bd82f6a3ee4f4e9d6d88c4f48abba48c7678b70d1623f6f01c889dc0044d2",
+    "pages": 57,
+    "原资料包路径": "papers\\2610.02459_OpenRUA.pdf"
+  },
+  {
+    "arxiv": "2610.12369",
+    "slug": "COAP",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:32:14.973062+00:00",
+    "title": "Embodied Turing Machines: Stateful Code for Robot Recursive Self-Improvement",
+    "authors": [
+      "Hu, Kairui",
+      "Hu, Siyuan",
+      "Hong, Fangzhou",
+      "Chen, Zhaoxi",
+      "Liu, Ziwei"
+    ],
+    "first_date": "2026/10/08",
+    "submission_history": [
+      [
+        "1",
+        "8 Oct 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2610.12369v1",
+    "bytes": 20690464,
+    "sha256": "bc96bd7de710f593b49a703d66d54515030000d7beef75a5e4d007524618f4e7",
+    "pages": 31,
+    "原资料包路径": "papers\\2610.12369_COAP.pdf"
+  },
+  {
+    "arxiv": "2610.12457",
+    "slug": "SpatialHarness",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:40:10.997687+00:00",
+    "title": "SpatialHarness: Augmenting Spatial Observability for Precise Robotic Manipulation",
+    "authors": [
+      "Wang, Jiayu",
+      "Yu, Yue",
+      "Zhu, Bin",
+      "Yang, Zhiyao",
+      "Chen, Jingjing",
+      "Jiang, Yu-Gang"
+    ],
+    "first_date": "2026/10/08",
+    "submission_history": [
+      [
+        "1",
+        "8 Oct 2026"
+      ],
+      [
+        "2",
+        "3 Dec 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "previous_failure": "[本地路径已移除]",
+    "file": "https://arxiv.org/abs/2610.12457v2",
+    "pages": 21,
+    "bytes": 38610722,
+    "sha256": "eca69f3bc81787fcca826de1bfcd8b0d7a2927638bee18a058763c728aad4ab8",
+    "原资料包路径": "papers/2610.12457_SpatialHarness.pdf"
+  },
+  {
+    "arxiv": "2610.14117",
+    "slug": "PICA",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:33:15.356150+00:00",
+    "title": "PICA: Make $\\pi_{0.5}$ Learn to Call Astra for Reliable and Efficient Robot Manipulation",
+    "authors": [
+      "Sun, Jianli",
+      "Li, Chengxiang",
+      "Tian, Yonglin"
+    ],
+    "first_date": "2026/10/09",
+    "submission_history": [
+      [
+        "1",
+        "9 Oct 2026"
+      ],
+      [
+        "2",
+        "3 Dec 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2610.14117v2",
+    "bytes": 1339850,
+    "sha256": "338f5026d92eaa0554bd57196fc560a7e3b23dcc06a08d92b9424de39f176297",
+    "pages": 15,
+    "原资料包路径": "papers\\2610.14117_PICA.pdf"
+  },
+  {
+    "arxiv": "2610.27865",
+    "slug": "Agent2Act",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:33:19.327475+00:00",
+    "title": "Frontier LLMs Enter the World of Robotics: A Cross-Model Evaluation on RoboColiseum",
+    "authors": [
+      "Huang, Da",
+      "Wang, Jichao",
+      "Wu, Junhui",
+      "Ran, Tong",
+      "Guo, Linting",
+      "Zhang, Siying",
+      "Men, Chuang",
+      "Wang, Sukai",
+      "Zhou, Yue",
+      "Yao, Maoqing",
+      "Wu, Mo"
+    ],
+    "first_date": "2026/10/20",
+    "submission_history": [
+      [
+        "1",
+        "20 Oct 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2610.27865v1",
+    "bytes": 31247342,
+    "sha256": "77611bb607aae6d4c78a072abf5a8ca3810eefac05a1daf7f48a3ae63a1830e7",
+    "pages": 12,
+    "原资料包路径": "papers\\2610.27865_Agent2Act.pdf"
+  },
+  {
+    "arxiv": "2610.35817",
+    "slug": "ZAP",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:33:21.582667+00:00",
+    "title": "Pretraining Knows What, Simulation Teaches How: Compositional Generalization for Agentic Robotics",
+    "authors": [
+      "Pikus, Benjamin",
+      "Saunders, Daniel",
+      "Mironenco, Mircea",
+      "Mohammadi, Salman",
+      "Mathew, Mathew",
+      "Zhu, Sirou",
+      "Makkar, Divya",
+      "Huang, Xuhua",
+      "Li, Qinbo",
+      "Narasimhaswamy, Supreeth",
+      "Cen, Siyuan",
+      "Xu, Dejia",
+      "Buch, Shyamal",
+      "Neff, Thomas"
+    ],
+    "first_date": "2026/10/26",
+    "submission_history": [
+      [
+        "1",
+        "26 Oct 2026"
+      ],
+      [
+        "2",
+        "27 Oct 2026"
+      ],
+      [
+        "3",
+        "3 Nov 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2610.35817v3",
+    "bytes": 7048231,
+    "sha256": "9985d660574428d426496c8140e5f753e4c0c0f9a9acd9b7b9120b3bc0ee9390",
+    "pages": 26,
+    "原资料包路径": "papers\\2610.35817_ZAP.pdf"
+  },
+  {
+    "arxiv": "2611.01112",
+    "slug": "Auriga",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:33:44.381540+00:00",
+    "title": "Auriga Technical Report: A Task-Agnostic Agent Harness for Zero-Shot Embodied Manipulation",
+    "authors": [
+      "Wang, Chengcheng",
+      "Shi, Yuheng",
+      "Xu, Siyu",
+      "Wang, Yutong",
+      "Zhao, Jinjing",
+      "Xia, Chenghao",
+      "Liao, Jinqi",
+      "Peng, Jiankun",
+      "Bi, Ligong",
+      "Ma, Yuechuan",
+      "Liu, Jiaqi",
+      "Wang, Wenbo",
+      "Wang, Zijian",
+      "Wu, Yuemin",
+      "Dong, Minjing",
+      "Su, Xiu",
+      "Huang, Tao",
+      "Guo, Jianyuan",
+      "Du, Chengbin",
+      "Wang, Yunke",
+      "Xu, Chang"
+    ],
+    "first_date": "2026/10/31",
+    "submission_history": [
+      [
+        "1",
+        "31 Oct 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.01112v1",
+    "bytes": 7618387,
+    "sha256": "c28cb24a5a67556d70c370dfe1c9746daf3b4885848b85b732baaa3c0428ef3b",
+    "pages": 51,
+    "原资料包路径": "papers\\2611.01112_Auriga.pdf"
+  },
+  {
+    "arxiv": "2611.14115",
+    "slug": "LEASH",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:34:09.887143+00:00",
+    "title": "LEASH: Stay Safe in Agentic Robotics",
+    "authors": [
+      "Zhu, Qinfeng",
+      "Zhao, Weiguang",
+      "Sun, Ke",
+      "Guo, Xihao",
+      "Jiang, Yunxi",
+      "Zhang, Rui",
+      "Fan, Lei",
+      "Huang, Kaizhu"
+    ],
+    "first_date": "2026/11/10",
+    "submission_history": [
+      [
+        "1",
+        "10 Nov 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.14115v1",
+    "bytes": 2318741,
+    "sha256": "d55c93b4b4d5bf59effb22c33e31baccd01d8c45e5633b62a4dcea6de8cb4bac",
+    "pages": 18,
+    "原资料包路径": "papers\\2611.14115_LEASH.pdf"
+  },
+  {
+    "arxiv": "2611.18359",
+    "slug": "AgenticRoboticsSurvey",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:34:14.589787+00:00",
+    "title": "Envisioning Agentic Robotics: A New Era of Robotic Systems",
+    "authors": [
+      "Robotics, Grid",
+      ":",
+      "Lan, Qingfeng",
+      "Li, Duo",
+      "Li, Siyao",
+      "Lyu, Yiheng",
+      "Lu, Shijian",
+      "Qi, Zhenghao",
+      "Wang, Shizun",
+      "Wang, Xinchao",
+      "Yang, Ming",
+      "Yang, Zhiqin",
+      "Yang, Zuhao",
+      "Yu, Tao"
+    ],
+    "first_date": "2026/11/13",
+    "submission_history": [
+      [
+        "1",
+        "13 Nov 2026"
+      ],
+      [
+        "2",
+        "25 Nov 2026"
+      ],
+      [
+        "3",
+        "6 Dec 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.18359v3",
+    "bytes": 7701255,
+    "sha256": "7e089aac60b85c8fc9ab4e3824b325cc68d5d9b133748c18fa0d6c3a422280d8",
+    "pages": 95,
+    "原资料包路径": "papers\\2611.18359_AgenticRoboticsSurvey.pdf"
+  },
+  {
+    "arxiv": "2611.18562",
+    "slug": "PEAR",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:34:19.228076+00:00",
+    "title": "Training Reasoning Models in Simulation to Natively Use Real Robots",
+    "authors": [
+      "Tang, Jiaming",
+      "Zhang, Zhuoyang",
+      "Guo, Junxian",
+      "Zhao, Fangzhou",
+      "Zhao, Yilong",
+      "Li, Zekai",
+      "Li, Xingyang",
+      "Zhao, Yuyang",
+      "Bian, Song",
+      "Liu, Zhijian",
+      "Han, Song"
+    ],
+    "first_date": "2026/11/13",
+    "submission_history": [
+      [
+        "1",
+        "13 Nov 2026"
+      ],
+      [
+        "2",
+        "20 Nov 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.18562v2",
+    "bytes": 2532245,
+    "sha256": "463e52385b88091abfd60d34fc8ad6e1b4af9b147c89053fb1a003e1149babb5",
+    "pages": 21,
+    "原资料包路径": "papers\\2611.18562_PEAR.pdf"
+  },
+  {
+    "arxiv": "2611.21099",
+    "slug": "ForceHarness",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:34:33.546253+00:00",
+    "title": "ForceHarness: Turning Force into Action and Physics for Frozen Frontier Models",
+    "authors": [
+      "Sun, Ke",
+      "Ma, Kevin Yuchen",
+      "Zhang, Yike",
+      "Chen, Yanzhe",
+      "Shou, Mike Zheng"
+    ],
+    "first_date": "2026/11/16",
+    "submission_history": [
+      [
+        "1",
+        "16 Nov 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.21099v1",
+    "bytes": 14358957,
+    "sha256": "537a3fa45e298710b51f6720e37f4bd2357d02b7bdc1182360b006b1e5403426",
+    "pages": 31,
+    "原资料包路径": "papers\\2611.21099_ForceHarness.pdf"
+  },
+  {
+    "arxiv": "2611.34750",
+    "slug": "SOLVE",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:34:42.461283+00:00",
+    "title": "SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator",
+    "authors": [
+      "Li, Xiang",
+      "Zhou, Hongyu",
+      "Li, Ya-Li",
+      "Li, Tao",
+      "Zhang, Rui",
+      "Lai, Junjie",
+      "Zhang, Weihua",
+      "Wang, Shengjin"
+    ],
+    "first_date": "2026/11/25",
+    "submission_history": [
+      [
+        "1",
+        "25 Nov 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.34750v1",
+    "bytes": 17792478,
+    "sha256": "da6e40cf3fd196b4d44e3c4e5b0d3f1f2f80d9342d1604f5ff1403c8e5a82308",
+    "pages": 23,
+    "原资料包路径": "papers\\2611.34750_SOLVE.pdf"
+  },
+  {
+    "arxiv": "2611.39809",
+    "slug": "SelfImprovingSurvey",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:34:45.757341+00:00",
+    "title": "Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds",
+    "authors": [
+      "Dong, Chang",
+      "Xia, Jiatong",
+      "Song, Wenxuan",
+      "Yang, Lishan",
+      "Liu, Jiajun",
+      "Wong, King Hang",
+      "Li, Fuhao",
+      "Qin, Yikai",
+      "Wang, Wenze",
+      "Liang, Mingjian",
+      "Hao, Junlin",
+      "Chen, Yue",
+      "Ouyang, Yutao",
+      "Zhang, Wenbo",
+      "Xu, Huazhe",
+      "Yu, Chao",
+      "Dong, Hao",
+      "Sung, Flood",
+      "Chen, Xionghui",
+      "Li, Haoang",
+      "Huang, Shiyu",
+      "Dayoub, Feras",
+      "Hoai, Minh",
+      "Liu, Lingqiao",
+      "Xu, Mengdi"
+    ],
+    "first_date": "2026/11/29",
+    "submission_history": [
+      [
+        "1",
+        "29 Nov 2026"
+      ],
+      [
+        "2",
+        "2 Dec 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.39809v2",
+    "bytes": 17363542,
+    "sha256": "5b4b0f8f17620f7bdafd7197e60182a61e9fe6691b6e26c325d2d30b2fb5db2a",
+    "pages": 74,
+    "原资料包路径": "papers\\2611.39809_SelfImprovingSurvey.pdf"
+  },
+  {
+    "arxiv": "2611.09030",
+    "slug": "ControlledStudy",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:35:13.730638+00:00",
+    "title": "A Controlled Study of Models, Skills, Feedback, and Curriculum in Agentic Robotics",
+    "authors": [
+      "Chen, Kaiyuan",
+      "Zhu, Xinyue",
+      "Xie, Shuangyu",
+      "Yoo, Uksang",
+      "Luong, Thi Thu Phuong",
+      "Gualtieri, Marcus",
+      "Juette, Christian",
+      "Ren, Liu",
+      "Huang, Spencer",
+      "Goldberg, Ken"
+    ],
+    "first_date": "2026/11/06",
+    "submission_history": [
+      [
+        "1",
+        "6 Nov 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.09030v1",
+    "bytes": 7838753,
+    "sha256": "3944878af251327f4ad64075efb635da98d5ba5a82ceed17128443846a40f22e",
+    "pages": 50,
+    "原资料包路径": "papers\\2611.09030_ControlledStudy.pdf"
+  },
+  {
+    "arxiv": "2612.10533",
+    "slug": "ToaSt",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "downloaded_at_utc": "2026-12-09T09:41:19.444253+00:00",
+    "title": "ToaSt: Touch as a State for Agentic Robot Manipulation",
+    "authors": [
+      "Youm, Jaewon",
+      "Lee, Jimin",
+      "Shin, Jinwoo"
+    ],
+    "first_date": "2026/12/07",
+    "submission_history": [
+      [
+        "1",
+        "7 Dec 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "previous_failure": "[本地路径已移除]",
+    "file": "https://arxiv.org/abs/2612.10533v1",
+    "pages": 28,
+    "bytes": 19427798,
+    "sha256": "ec2f9a20732e7f8d146ea956a4350d66fba9d2bffbebcf0a0204605854447586",
+    "原资料包路径": "papers/2612.10533_ToaSt.pdf"
+  },
+  {
+    "arxiv": "2611.16009",
+    "slug": "JustRUA",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:08:10.127202+00:00",
+    "title": "JustRUA: A Controlled Study of GPT-6 Robot-Use Agents",
+    "authors": [
+      "Wang, Zefan",
+      "Dang, Yufan",
+      "Shi, Xuanwei",
+      "Gao, Mingqi",
+      "Yin, Cheng",
+      "Tam, SikYuen",
+      "Liu, Hanyu",
+      "Wang, Yasheng",
+      "Lu, Yaxi",
+      "Zhang, Songyang",
+      "Cong, Xin",
+      "Yao, Yuan"
+    ],
+    "first_date": "2026/11/11",
+    "latest_date": "2026/11/11",
+    "submission_history": [
+      [
+        "1",
+        "11 Nov 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 30,
+    "bytes": 5175934,
+    "sha256": "0f0ac3727ea5517c00af34a3f7bcd2b2ffc98c15d36e1352a34e3809dfeb751a",
+    "file": "https://arxiv.org/abs/2611.16009v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2611.16009_JustRUA.pdf"
+  },
+  {
+    "arxiv": "2607.11119",
+    "slug": "VIA",
+    "scope": "前置_窗口内修订",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:08:10.126952+00:00",
+    "title": "VIA: Visual Interface Agent for Robot Control",
+    "authors": [
+      "Hu, Hengyuan",
+      "Gao, Jensen",
+      "Sundaresan, Priya",
+      "Sharma, Satvik",
+      "Bohg, Jeannette",
+      "Sadigh, Dorsa"
+    ],
+    "first_date": "2026/07/13",
+    "latest_date": "2026/10/07",
+    "submission_history": [
+      [
+        "1",
+        "13 Jul 2026"
+      ],
+      [
+        "2",
+        "7 Oct 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 35,
+    "bytes": 6849412,
+    "sha256": "66b482a20bb9354fc649b686890474c2120fc3472e70933d4f04761b01a7270b",
+    "file": "https://arxiv.org/abs/2607.11119v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2607.11119_VIA.pdf"
+  },
+  {
+    "arxiv": "2611.31201",
+    "slug": "EmboHarness",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:08:10.127417+00:00",
+    "title": "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness",
+    "authors": [
+      "Wu, Xiao-Ming",
+      "Liao, Kang",
+      "Ma, Yuexiao",
+      "Zhang, Taolin",
+      "Zhou, Mingqian",
+      "Chen, Nuo",
+      "Li, Ziming",
+      "Luo, Yihang",
+      "Li, Rui",
+      "Wu, Zhonghua",
+      "Xie, Tianyu",
+      "Zheng, Xiawu",
+      "Cai, Zhongang",
+      "Hou, Zhi",
+      "Loy, Chen Change"
+    ],
+    "first_date": "2026/11/23",
+    "latest_date": "2026/11/23",
+    "submission_history": [
+      [
+        "1",
+        "23 Nov 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 16,
+    "bytes": 9504746,
+    "sha256": "804df049659363737755cda62db50ae9ac4e522cff14a951b89282a9e2f654d6",
+    "file": "https://arxiv.org/abs/2611.31201v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2611.31201_EmboHarness.pdf"
+  },
+  {
+    "arxiv": "2611.09892",
+    "slug": "AMP1",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:08:28.304824+00:00",
+    "title": "On Agentic Manipulation Policies",
+    "authors": [
+      "Bagherieh, Omid",
+      "Balaji, Naveen Nikamanth Appiah",
+      "Chen, Chen",
+      "Gonzalez, Jesse T.",
+      "Heravi, Negin",
+      "Islam, Fahad",
+      "Li, Xueting",
+      "Regli, Jean-Baptiste",
+      "Ren, Kejia",
+      "Švec, Petr",
+      "Yoon, David J.",
+      "Müller, Matthias",
+      "Koltun, Vladlen"
+    ],
+    "first_date": "2026/11/06",
+    "latest_date": "2026/11/24",
+    "submission_history": [
+      [
+        "1",
+        "6 Nov 2026"
+      ],
+      [
+        "2",
+        "18 Nov 2026"
+      ],
+      [
+        "3",
+        "19 Nov 2026"
+      ],
+      [
+        "4",
+        "24 Nov 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 31,
+    "bytes": 31287462,
+    "sha256": "8789af111fc84484bbc3226d55533842d170ef6efd48b1ad77947e73c89f0611",
+    "file": "https://arxiv.org/abs/2611.09892v4",
+    "status": "downloaded",
+    "原资料包路径": "papers/2611.09892_AMP1.pdf"
+  },
+  {
+    "arxiv": "2609.39018",
+    "slug": "URAI",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:10:05.412601+00:00",
+    "title": "Make Code as Policy Great Again: Frontier Agents Write, Call, and Evolve Robot Tools",
+    "authors": [
+      "Ge, Shijia",
+      "Zhou, Alex",
+      "Zeng, Jianshu",
+      "Wan, Yexing",
+      "Wu, Di",
+      "Zheng, Zelin",
+      "Wang, Yazhe",
+      "Jia, Zhiqi",
+      "Shangguan, Xuan",
+      "Zhu, Jay",
+      "Liu, Yijun",
+      "He, Lingyu",
+      "Wu, Sihang",
+      "He, Xiao",
+      "Gao, Hongcheng"
+    ],
+    "first_date": "2026/09/30",
+    "latest_date": "2026/09/30",
+    "submission_history": [
+      [
+        "1",
+        "30 Sep 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 20,
+    "bytes": 1761864,
+    "sha256": "8a50b51e426a6ac1700bdd5ec66df71d9bfccc7b05fae4922599fdf9ed5f949b",
+    "file": "https://arxiv.org/abs/2609.39018v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2609.39018_URAI.pdf"
+  },
+  {
+    "arxiv": "2603.22435",
+    "slug": "CaPX",
+    "scope": "前置_方法起源",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:08:34.915277+00:00",
+    "title": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
+    "authors": [
+      "Fu, Letian",
+      "Yu, Justin",
+      "El-Refai, Karim",
+      "Kou, Ethan",
+      "Xue, Haoru",
+      "Huang, Huang",
+      "Xiao, Wenli",
+      "Wang, Guanzhi",
+      "Niu, Dantong",
+      "Li, Fei-Fei",
+      "Shi, Guanya",
+      "Wu, Jiajun",
+      "Sastry, Shankar",
+      "Zhu, Yuke",
+      "Goldberg, Ken",
+      "Fan, Linxi \"Jim\""
+    ],
+    "first_date": "2026/03/23",
+    "latest_date": "2026/07/02",
+    "submission_history": [
+      [
+        "1",
+        "23 Mar 2026"
+      ],
+      [
+        "2",
+        "2 Jul 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 58,
+    "bytes": 34458893,
+    "sha256": "fe177f46cdbfd7fdd605aacfaea8399269cd7a9075b6425e9d0257620ee2baa6",
+    "file": "https://arxiv.org/abs/2603.22435v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2603.22435_CaPX.pdf"
+  },
+  {
+    "arxiv": "2611.31894",
+    "slug": "RESET",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:08:56.408181+00:00",
+    "title": "RESET: One Demonstration, One Verified World, Self-Improved Skills Across Embodiments",
+    "authors": [
+      "Sun, Zheng",
+      "Li, Zhuo",
+      "Li, Zhihao",
+      "Sim, Hengyi",
+      "Wang, Ge",
+      "Zhu, Ziyue",
+      "Jia, Mingkai",
+      "Chen, Fei"
+    ],
+    "first_date": "2026/11/24",
+    "latest_date": "2026/12/07",
+    "submission_history": [
+      [
+        "1",
+        "24 Nov 2026"
+      ],
+      [
+        "2",
+        "25 Nov 2026"
+      ],
+      [
+        "3",
+        "7 Dec 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 16,
+    "bytes": 24686268,
+    "sha256": "0fe5262e23b4fbf646e7730de6385ecb29da1c24abdb496b4a0bfcac2c0c002b",
+    "file": "https://arxiv.org/abs/2611.31894v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2611.31894_RESET.pdf"
+  },
+  {
+    "arxiv": "2611.08318",
+    "slug": "CriteriaExposure",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:10:36.026680+00:00",
+    "title": "Learning the Task or Learning the Verifier? Rethinking Criteria Exposure in Embodied Self-Improvement",
+    "authors": [
+      "Huang, Wenbo",
+      "Bi, Jianxin",
+      "Yang, Shunyu",
+      "Si, Ruiyang",
+      "Ni, Rui",
+      "Wang, Qiang",
+      "Jiang, Shulong",
+      "Zhang, Yintianrun",
+      "Ruan, Feixiang",
+      "Zhang, Kewei",
+      "Huang, Ye",
+      "Gong, Shukai",
+      "Zhou, Daquan"
+    ],
+    "first_date": "2026/11/05",
+    "latest_date": "2026/11/05",
+    "submission_history": [
+      [
+        "1",
+        "5 Nov 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 22,
+    "bytes": 3182400,
+    "sha256": "4860b1de3b219ecdd0320e40644c35521196581fd6172b405c8024d2a6905141",
+    "file": "https://arxiv.org/abs/2611.08318v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2611.08318_CriteriaExposure.pdf"
+  },
+  {
+    "arxiv": "2611.34778",
+    "slug": "XHarness",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:10:34.570625+00:00",
+    "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+    "authors": [
+      "Lai, Yuxiang",
+      "Zhong, Jike",
+      "Li, Yu-Jhe",
+      "Wang, Lan",
+      "Liu, Chengzhi",
+      "Tang, Youbao",
+      "Li, Ming",
+      "Xiao, Xi",
+      "Chao, Wei-Lun",
+      "Psounis, Konstantinos",
+      "Yang, Xiaofeng",
+      "Zhao, Liang",
+      "Mai, Zheda",
+      "Fan, Ruixi"
+    ],
+    "first_date": "2026/11/25",
+    "latest_date": "2026/12/07",
+    "submission_history": [
+      [
+        "1",
+        "25 Nov 2026"
+      ],
+      [
+        "2",
+        "7 Dec 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 37,
+    "bytes": 15390718,
+    "sha256": "c9c0e33e90b4a0fa5bcb06c004c9cb337e9299a4c21fa7be3ca38a326ac180f5",
+    "file": "https://arxiv.org/abs/2611.34778v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2611.34778_XHarness.pdf"
+  },
+  {
+    "arxiv": "2610.18792",
+    "slug": "SEAR",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:10:14.148299+00:00",
+    "title": "SEAR: Self-Evolving Agentic Robotics",
+    "authors": [
+      "Wang, Xinyi",
+      "Li, Bangzheng",
+      "Wang, Hanyu",
+      "Zhang, Lin",
+      "Cui, Andrea Yaoyun",
+      "Tang, Zhenggang",
+      "Buch, Shyamal",
+      "Xu, Dejia"
+    ],
+    "first_date": "2026/10/13",
+    "latest_date": "2026/12/07",
+    "submission_history": [
+      [
+        "1",
+        "13 Oct 2026"
+      ],
+      [
+        "2",
+        "7 Dec 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 59,
+    "bytes": 20994540,
+    "sha256": "0231736fc34dbea403a3cc0f5dc3d2a4a20f5249a05371c8ce384dea25d7a3d0",
+    "file": "https://arxiv.org/abs/2610.18792v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2610.18792_SEAR.pdf"
+  },
+  {
+    "arxiv": "2204.01691",
+    "slug": "SayCan",
+    "scope": "前置_方法起源",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:10:48.666453+00:00",
+    "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+    "authors": [
+      "Ahn, Michael",
+      "Brohan, Anthony",
+      "Brown, Noah",
+      "Chebotar, Yevgen",
+      "Cortes, Omar",
+      "David, Byron",
+      "Finn, Chelsea",
+      "Fu, Chuyuan",
+      "Gopalakrishnan, Keerthana",
+      "Hausman, Karol",
+      "Herzog, Alex",
+      "Ho, Daniel",
+      "Hsu, Jasmine",
+      "Ibarz, Julian",
+      "Ichter, Brian",
+      "Irpan, Alex",
+      "Jang, Eric",
+      "Ruano, Rosario Jauregui",
+      "Jeffrey, Kyle",
+      "Jesmonth, Sally",
+      "Joshi, Nikhil J",
+      "Julian, Ryan",
+      "Kalashnikov, Dmitry",
+      "Kuang, Yuheng",
+      "Lee, Kuang-Huei",
+      "Levine, Sergey",
+      "Lu, Yao",
+      "Luu, Linda",
+      "Parada, Carolina",
+      "Pastor, Peter",
+      "Quiambao, Jornell",
+      "Rao, Kanishka",
+      "Rettinghouse, Jarek",
+      "Reyes, Diego",
+      "Sermanet, Pierre",
+      "Sievers, Nicolas",
+      "Tan, Clayton",
+      "Toshev, Alexander",
+      "Vanhoucke, Vincent",
+      "Xia, Fei",
+      "Xiao, Ted",
+      "Xu, Peng",
+      "Xu, Sichun",
+      "Yan, Mengyuan",
+      "Zeng, Andy"
+    ],
+    "first_date": "2022/04/04",
+    "latest_date": "2022/08/16",
+    "submission_history": [
+      [
+        "1",
+        "4 Apr 2022"
+      ],
+      [
+        "2",
+        "16 Aug 2022"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 34,
+    "bytes": 12827088,
+    "sha256": "48c22d36a044bbbd34e640beb1db4fb4ba57e74d97fefa0fb121d55c31282312",
+    "file": "https://arxiv.org/abs/2204.01691v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2204.01691_SayCan.pdf"
+  },
+  {
+    "arxiv": "2209.07753",
+    "slug": "CodeAsPolicies",
+    "scope": "前置_方法起源",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:11:14.447546+00:00",
+    "title": "Code as Policies: Language Model Programs for Embodied Control",
+    "authors": [
+      "Liang, Jacky",
+      "Huang, Wenlong",
+      "Xia, Fei",
+      "Xu, Peng",
+      "Hausman, Karol",
+      "Ichter, Brian",
+      "Florence, Pete",
+      "Zeng, Andy"
+    ],
+    "first_date": "2022/09/16",
+    "latest_date": "2023/05/25",
+    "submission_history": [
+      [
+        "1",
+        "16 Sep 2022"
+      ],
+      [
+        "2",
+        "19 Sep 2022"
+      ],
+      [
+        "3",
+        "1 Mar 2023"
+      ],
+      [
+        "4",
+        "25 May 2023"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 16,
+    "bytes": 3200561,
+    "sha256": "e36857fa13746da031444ec59549e61204ca92d599b1d048ac1c55aaf1f6d0a3",
+    "file": "https://arxiv.org/abs/2209.07753v4",
+    "status": "downloaded",
+    "原资料包路径": "papers/2209.07753_CodeAsPolicies.pdf"
+  },
+  {
+    "arxiv": "2611.06768",
+    "slug": "PyRUAReal",
+    "scope": "主窗口",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:11:22.897706+00:00",
+    "title": "PyRUA-REAL: Robot Exploration and Adaptive Learning through RSI in the Real World",
+    "authors": [
+      "Wang, Qiang",
+      "Bi, Jianxin",
+      "Jiang, Shulong",
+      "Si, Ruiyang",
+      "Huang, Wenbo",
+      "Chen, Kaiqi",
+      "Li, Jiaxin",
+      "Li, Liyun",
+      "Li, Xuanyi",
+      "Zhou, Daquan"
+    ],
+    "first_date": "2026/11/04",
+    "latest_date": "2026/11/04",
+    "submission_history": [
+      [
+        "1",
+        "4 Nov 2026"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 25,
+    "bytes": 19132785,
+    "sha256": "174bff6dbaee4ce86a017ca30dbb4a36cd0107882d763516e24ac26be52b663f",
+    "file": "https://arxiv.org/abs/2611.06768v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2611.06768_PyRUAReal.pdf"
+  },
+  {
+    "arxiv": "2510.03342",
+    "slug": "GeminiRobotics15",
+    "scope": "前置_方法起源",
+    "landing_url": "[本地路径已移除]",
+    "added_from": "course53",
+    "downloaded_at_utc": "2026-12-09T10:11:21.329089+00:00",
+    "title": "Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer",
+    "authors": [
+      "Gemini Robotics Team",
+      "Abdolmaleki, Abbas",
+      "Abeyruwan, Saminda",
+      "Ainslie, Joshua",
+      "Alayrac, Jean-Baptiste",
+      "Arenas, Montserrat Gonzalez",
+      "Balakrishna, Ashwin",
+      "Batchelor, Nathan",
+      "Bewley, Alex",
+      "Bingham, Jeff",
+      "Bloesch, Michael",
+      "Bousmalis, Konstantinos",
+      "Brakel, Philemon",
+      "Brohan, Anthony",
+      "Buschmann, Thomas",
+      "Byravan, Arunkumar",
+      "Cabi, Serkan",
+      "Caluwaerts, Ken",
+      "Casarini, Federico",
+      "Chan, Christine",
+      "Chang, Oscar",
+      "Chappellet-Volpini, London",
+      "Chen, Jose Enrique",
+      "Chen, Xi",
+      "Chiang, Hao-Tien Lewis",
+      "Choromanski, Krzysztof",
+      "Collister, Adrian",
+      "D'Ambrosio, David B.",
+      "Dasari, Sudeep",
+      "Davchev, Todor",
+      "Dave, Meet Kirankumar",
+      "Devin, Coline",
+      "Di Palo, Norman",
+      "Ding, Tianli",
+      "Doersch, Carl",
+      "Dostmohamed, Adil",
+      "Du, Yilun",
+      "Dwibedi, Debidatta",
+      "Egambaram, Sathish Thoppay",
+      "Elabd, Michael",
+      "Erez, Tom",
+      "Fang, Xiaolin",
+      "Fantacci, Claudio",
+      "Fong, Cody",
+      "Frey, Erik",
+      "Fu, Chuyuan",
+      "Gao, Ruiqi",
+      "Giustina, Marissa",
+      "Gopalakrishnan, Keerthana",
+      "Graesser, Laura",
+      "Groth, Oliver",
+      "Gupta, Agrim",
+      "Hafner, Roland",
+      "Hansen, Steven",
+      "Hasenclever, Leonard",
+      "Haves, Sam",
+      "Heess, Nicolas",
+      "Hernaez, Brandon",
+      "Hofer, Alex",
+      "Hsu, Jasmine",
+      "Huang, Lu",
+      "Huang, Sandy H.",
+      "Iscen, Atil",
+      "Jacob, Mithun George",
+      "Jain, Deepali",
+      "Jesmonth, Sally",
+      "Jindal, Abhishek",
+      "Julian, Ryan",
+      "Kalashnikov, Dmitry",
+      "Karagozler, M. Emre",
+      "Karp, Stefani",
+      "Kecman, Matija",
+      "Kew, J. Chase",
+      "Kim, Donnie",
+      "Kim, Frank",
+      "Kim, Junkyung",
+      "Kipf, Thomas",
+      "Kirmani, Sean",
+      "Konyushkova, Ksenia",
+      "Ku, Li Yang",
+      "Kuang, Yuheng",
+      "Lampe, Thomas",
+      "Laurens, Antoine",
+      "Le, Tuan Anh",
+      "Leal, Isabel",
+      "Lee, Alex X.",
+      "Lee, Tsang-Wei Edward",
+      "Lever, Guy",
+      "Liang, Jacky",
+      "Lin, Li-Heng",
+      "Liu, Fangchen",
+      "Long, Shangbang",
+      "Lu, Caden",
+      "Maddineni, Sharath",
+      "Majumdar, Anirudha",
+      "Maninis, Kevis-Kokitsi",
+      "Marmon, Andrew",
+      "Martinez, Sergio",
+      "Michaely, Assaf Hurwitz",
+      "Milonopoulos, Niko",
+      "Moore, Joss",
+      "Moreno, Robert",
+      "Neunert, Michael",
+      "Nori, Francesco",
+      "Ortiz, Joy",
+      "Oslund, Kenneth",
+      "Parada, Carolina",
+      "Parisotto, Emilio",
+      "Paryag, Amaris",
+      "Pooley, Acorn",
+      "Power, Thomas",
+      "Quaglino, Alessio",
+      "Qureshi, Haroon",
+      "Raju, Rajkumar Vasudeva",
+      "Ran, Helen",
+      "Rao, Dushyant",
+      "Rao, Kanishka",
+      "Reid, Isaac",
+      "Rendleman, David",
+      "Reymann, Krista",
+      "Rivas, Miguel",
+      "Romano, Francesco",
+      "Rubanova, Yulia",
+      "Sampedro, Peter Pastor",
+      "Sanketi, Pannag R",
+      "Shah, Dhruv",
+      "Sharma, Mohit",
+      "Shea, Kathryn",
+      "Shridhar, Mohit",
+      "Shu, Charles",
+      "Sindhwani, Vikas",
+      "Singh, Sumeet",
+      "Soricut, Radu",
+      "Sterneck, Rachel",
+      "Storz, Ian",
+      "Surdulescu, Razvan",
+      "Tan, Jie",
+      "Tompson, Jonathan",
+      "Tunyasuvunakool, Saran",
+      "Varley, Jake",
+      "Vesom, Grace",
+      "Vezzani, Giulia",
+      "Villalonga, Maria Bauza",
+      "Vinyals, Oriol",
+      "Wagner, René",
+      "Wahid, Ayzaan",
+      "Welker, Stefan",
+      "Wohlhart, Paul",
+      "Wu, Chengda",
+      "Wulfmeier, Markus",
+      "Xia, Fei",
+      "Xiao, Ted",
+      "Xie, Annie",
+      "Xie, Jinyu",
+      "Xu, Peng",
+      "Xu, Sichun",
+      "Xu, Ying",
+      "Xu, Zhuo",
+      "Yan, Jimmy",
+      "Yang, Sherry",
+      "Yang, Skye",
+      "Yang, Yuxiang",
+      "Yu, Hiu Hong",
+      "Yu, Wenhao",
+      "Yuan, Wentao",
+      "Yuan, Yuan",
+      "Zhang, Jingwei",
+      "Zhang, Tingnan",
+      "Zhang, Zhiyuan",
+      "Zhou, Allan",
+      "Zhou, Guangyao",
+      "Zhou, Yuxiang"
+    ],
+    "first_date": "2025/10/02",
+    "latest_date": "2025/11/28",
+    "submission_history": [
+      [
+        "1",
+        "2 Oct 2025"
+      ],
+      [
+        "2",
+        "13 Oct 2025"
+      ],
+      [
+        "3",
+        "28 Nov 2025"
+      ]
+    ],
+    "pdf_url": "[本地路径已移除]",
+    "pages": 62,
+    "bytes": 18561206,
+    "sha256": "771398d4d6dd458b137ae362de1d3434a7ff259cd8d7249b54f2fd7ebefcff45",
+    "file": "https://arxiv.org/abs/2510.03342v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2510.03342_GeminiRobotics15.pdf"
+  }
+]

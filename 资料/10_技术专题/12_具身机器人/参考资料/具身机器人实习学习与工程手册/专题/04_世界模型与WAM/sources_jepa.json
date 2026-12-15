@@ -1,0 +1,172 @@
+[
+  {
+    "id": "lecun2022_primary",
+    "title": "A Path Towards Autonomous Machine Intelligence — Version 0.9.2",
+    "url": "[本地路径已移除]",
+    "organization": "Yann LeCun / OpenReview",
+    "source_type": "原始立场文与官方索引",
+    "verified_date": "2026-12-10",
+    "claims": "六模块架构、Mode 2/MPC、Mode 1 摊销推理、JEPA 的信息与预测约束、潜变量容量、层次目标。",
+    "coverage": "官方直接页面/PDF 曾受机器人挑战；经精确标题检索打开相同官方 PDF URL 的可读缓存，核到 Version0.9.2/2022-06-27 及 §3.1–3.3、§4.4–4.7。离线全文由父代理从公开镜像取得，源记在下载清单，未核字节等同；不把立场文描述为实机统一评测。"
+  },
+  {
+    "id": "lecun2022_mirror",
+    "title": "A Path Towards Autonomous Machine Intelligence — public PDF mirror",
+    "url": "[本地路径已移除]",
+    "organization": "第三方公开镜像；作者 Yann LeCun",
+    "source_type": "原文公开镜像，非官方托管",
+    "verified_date": "2026-12-10",
+    "claims": "为离线阅读提供 62 页全文；首页显示与官方可读缓存同一版本标记。",
+    "coverage": "镜像下载来源由父级清单记录。引用归属仍指向原作者与 OpenReview；未验证镜像与官方 PDF 字节一致，不将镜像站自身文章作为学术证据。"
+  },
+  {
+    "id": "ijepa_paper",
+    "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+    "url": "[本地路径已移除]",
+    "organization": "作者 / arXiv；FAIR at Meta",
+    "source_type": "原始论文，版本化 HTML",
+    "verified_date": "2026-12-10",
+    "claims": "静态上下文/目标块表征、EMA 和 stop-gradient、L2 目标、图像语义评估与具体训练效率。",
+    "coverage": "独立核 §3 方法、下游评估及训练效率配置；未实际训练，也没有把单图像结果外推为动作动力学。数值版本 v3/2023-04-13。"
+  },
+  {
+    "id": "ijepa_code",
+    "title": "facebookresearch/ijepa",
+    "url": "[本地路径已移除]",
+    "organization": "Meta / facebookresearch",
+    "source_type": "官方代码仓库",
+    "verified_date": "2026-12-10",
+    "claims": "训练与评估入口、模型链接及 2024-08-01 归档只读状态。",
+    "coverage": "检查仓库页面及 README 发布状态；未安装、运行或验证全部权重链接。仓库现态不是论文固定 commit，本次不主张代码复现通过。"
+  },
+  {
+    "id": "vjepa_paper",
+    "title": "Revisiting Feature Prediction for Learning Visual Representations from Video",
+    "url": "[本地路径已移除]",
+    "organization": "作者 / arXiv；FAIR at Meta",
+    "source_type": "原始论文，版本化 HTML",
+    "verified_date": "2026-12-10",
+    "claims": "时空遮挡表征预测、L1、EMA target、VideoMix2M、冻结骨干识别评估；不含机器人动作。",
+    "coverage": "核 §3.1–3.2 和评估协议，区分 masked video completion 与严格因果 action rollout；未做训练/下游复现，原文识别分数不作为实机证据。"
+  },
+  {
+    "id": "vjepa_code_entry",
+    "title": "facebookresearch/jepa — official V-JEPA repository",
+    "url": "[本地路径已移除]",
+    "organization": "Meta / facebookresearch",
+    "source_type": "官方代码入口",
+    "verified_date": "2026-12-10",
+    "claims": "原始 V-JEPA 的代码发布入口。",
+    "coverage": "通过原始论文链接定位；未逐文件审计实现、固定 commit 或运行环境，不把入口存在视作可复现通过。"
+  },
+  {
+    "id": "dinowm_paper",
+    "title": "DINO-WM: World Models on Pre-trained Visual Features Enable Zero-shot Planning",
+    "url": "[本地路径已移除]",
+    "organization": "作者 / arXiv",
+    "source_type": "原始论文，版本化 HTML",
+    "verified_date": "2026-12-10",
+    "claims": "冻结 DINOv2 patch 特征、动作条件预测、CEM/MPC、可选 decoder、六仿真环境；14ms 前向与53s完整规划口径。",
+    "coverage": "核 §3.1–3.2、六环境说明及 Appendix A.8/Table10、A.9；未运行模型，原文未见等价实机部署，zero-shot 限于目标规划而非无交互学习动力学。"
+  },
+  {
+    "id": "dinowm_code",
+    "title": "gaoyuezhou/dino_wm",
+    "url": "[本地路径已移除]",
+    "organization": "DINO-WM 作者",
+    "source_type": "官方代码仓库",
+    "verified_date": "2026-12-10",
+    "claims": "训练、规划与离线数据接口发布结构。",
+    "coverage": "检查 README 和 train.py/plan.py 等入口存在；未下载数据、训练、运行 planner 或复测时延，不声称代码与每张表对应提交已经验证。"
+  },
+  {
+    "id": "vjepa2_paper",
+    "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+    "url": "[本地路径已移除]",
+    "organization": "作者 / arXiv；FAIR at Meta",
+    "source_type": "原始论文，版本化 HTML与离线全文",
+    "verified_date": "2026-12-10",
+    "claims": "无动作大规模预训练与2-AC后训练边界、DROID筛选子集、冻结encoder、teacher forcing/rollout、目标CEM、实机与时延条件。",
+    "coverage": "核 §2–3、§4.1/4.3、Table2/3 与子目标图示；Table3 的4090 16s对应800候选×10轮 H1，不与后续A100表跨硬件比较。未逐版审计后续修订。"
+  },
+  {
+    "id": "vjepa2_code",
+    "title": "facebookresearch/vjepa2 — V-JEPA 2 / 2-AC / 2.1",
+    "url": "[本地路径已移除]",
+    "organization": "Meta / facebookresearch",
+    "source_type": "官方代码、配置与模型发布入口",
+    "verified_date": "2026-12-10",
+    "claims": "官方仓库覆盖2、2-AC与2.1及模型/配置入口；用于核对公开系列范围。",
+    "coverage": "阅读 README 发布结构及入口；未下载大权重、安装机器人系统或证明所有外链可用。限定官方仓库及原始论文检索未核到 V-JEPA3；这不是不存在的全网证明。当前main不等于论文固定提交。"
+  },
+  {
+    "id": "vlajepa_paper",
+    "title": "VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model",
+    "url": "[本地路径已移除]",
+    "organization": "作者 / arXiv",
+    "source_type": "原始论文，版本化 HTML与离线全文",
+    "verified_date": "2026-12-10",
+    "claims": "潜在动作、冻结V-JEPA2监督、VLM无未来输入、teacher-forcing世界模型与flow动作头、推理不运行CEM；human视频存在负迁移。",
+    "coverage": "核 §3/Fig2、§4、表1/3/SimplerEnv与AppendixA.1。Qwen3-VL结构未核到SigLIP2命名，故不沿用笔记推测。arXiv v2=2026-02-14，PDF首页February17；两日期分别保留。"
+  },
+  {
+    "id": "vlajepa_code",
+    "title": "ginwind/VLA-JEPA",
+    "url": "[本地路径已移除]",
+    "organization": "VLA-JEPA 作者",
+    "source_type": "官方代码与checkpoint入口",
+    "verified_date": "2026-12-10",
+    "claims": "LIBERO、LIBERO-Plus、SimplerEnv评测脚本以及HuggingFace模型入口。",
+    "coverage": "[本地路径已移除]"
+  },
+  {
+    "id": "lewm_paper",
+    "title": "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels",
+    "url": "[本地路径已移除]",
+    "organization": "作者 / arXiv",
+    "source_type": "原始论文，版本化 HTML与离线全文",
+    "verified_date": "2026-12-10",
+    "claims": "15M端到端、MSE+SIGReg、无EMA/stop-gradient、紧凑表征规划、特定设置48倍与不足1秒、PushT种子结果和环境局限。",
+    "coverage": "核 §3/4、Fig3/6、AppendixD、Table5/10。训练总成本未独立审计，规划速度为原文设置；没有实机复现或跨本体统一验证。"
+  },
+  {
+    "id": "lewm_code",
+    "title": "lucas-maes/le-wm",
+    "url": "[本地路径已移除]",
+    "organization": "LeWorldModel 作者",
+    "source_type": "官方代码、数据与模型入口",
+    "verified_date": "2026-12-10",
+    "claims": "训练/规划配置、模型数据链接和依赖结构。",
+    "coverage": "检查 README/目录与发布入口，未安装依赖或运行；不将15M的小模型规模等同于任意任务零适配。"
+  },
+  {
+    "id": "vjepa21_paper",
+    "title": "V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning",
+    "url": "[本地路径已移除]",
+    "organization": "作者 / arXiv；FAIR at Meta",
+    "source_type": "原始论文，版本化 HTML与离线全文",
+    "verified_date": "2026-12-10",
+    "claims": "dense loss、deep supervision、image/video tokenizer、规模与数据扩展；机器人同H1为+10pp，H8最佳+20pp改变搜索时间；并非固定1B全指标提升。",
+    "coverage": "核 §2、§3.2/Table5、§3.3/Table6及版本史；特别核PDF表格与HTML，保留A100/H/候选数/轮数。原摘要+20的缩写不能取代条件表；未逐版审计v1/v2。"
+  },
+  {
+    "id": "sigmalewm_paper",
+    "title": "Σ-LeWM: Learning World Models via S-Information for Robot Control",
+    "url": "[本地路径已移除]",
+    "organization": "作者 / arXiv；Vrije Universiteit Amsterdam",
+    "source_type": "原始预印本，版本化 HTML与离线全文",
+    "verified_date": "2026-12-10",
+    "claims": "forward/multi/backward/inverse损失、DCL负样本、测试丢弃aux头、仿真控制收益、减少CEM轮数的效率、两新任务λsig=0、实测时延。",
+    "coverage": "核 §3–5、Table1、§5.5/Fig6与AppendixB/Table4；明确所有实验仿真、实际延时比与名义迭代比不同。未运行独立复现，真实机器人应用为后续方向。"
+  },
+  {
+    "id": "sigmalewm_code",
+    "title": "zuxinrui/sigma-lewm",
+    "url": "[本地路径已移除]",
+    "organization": "Σ-LeWM 作者",
+    "source_type": "官方代码与模型发布入口",
+    "verified_date": "2026-12-10",
+    "claims": "训练与规划配置、辅助头测试时丢弃说明、模型/数据入口。",
+    "coverage": "核 README、配置/脚本结构，未实际跑训练、planner、单元测试或权重；不将现有仓库状态写作论文精确提交复现。"
+  }
+]

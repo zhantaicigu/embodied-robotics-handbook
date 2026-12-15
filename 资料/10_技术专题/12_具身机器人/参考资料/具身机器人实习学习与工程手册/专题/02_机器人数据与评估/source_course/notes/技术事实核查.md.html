@@ -1,0 +1,557 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>技术事实核查</title><link rel="stylesheet" href="../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-33-期-具身智能的数据集-技术事实核查">第 33 期 · 具身智能的数据集 · 技术事实核查</h1>
+<blockquote>
+<p>原始事实核查：2026-09-30；2026-10-01 补审。规模、图片和实验数值依据核查时的论文版本（见文末「论文入口与核查版本」）。<strong>下面两张表里的页码是 62 页版的</strong>：后来基础概念部分重做成 77 页（第 2–10 页是新页，原第 6 页起顺延 5 页），现行页码见 <a href="../slides/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md.html"><code>../slides/使用说明.md</code></a>；RH20T 现为第 36 页，2026 新真机五项为第 38–47 页。页眉分别标注首发与正式发表；机构和发表去向见<a href="%E5%8F%91%E8%A1%A8%E4%BF%A1%E6%81%AF%E4%B8%8E%E9%80%89%E6%9D%90%E4%BE%9D%E6%8D%AE.md.html">发表信息与选材依据</a>。这里的“重要”是本期教学选材，不是按引用量排序。</p>
+</blockquote>
+<h2 id="核心事实与实验条件">核心事实与实验条件</h2>
+<table>
+<thead>
+<tr>
+<th>幻灯片</th>
+<th>采用的事实</th>
+<th>原文定位 / 限定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4–9</td>
+<td>BridgeData V2：60,096 = 50,365 人工 + 9,731 自动，24 环境。技能多样性对照 0.30 → 0.65。</td>
+<td>引言；PDF p.8 Figure 5；source/text/5-experiments.tex。多样性对照数据规模近似相同，3 / 13 技能，各20次评测。图中两条曲线与下方重排数值属于不同对照，不把改善全归于条数。</td>
+</tr>
+<tr>
+<td>10–14</td>
+<td>DROID：76k / 350h / 564 scenes / 86 tasks。OOD 相对次优配方提高17个百分点。</td>
+<td>PDF Figure 1、8（p.1、9）；source/sections/04_experiments.tex。Diffusion Policy；6任务4地点；任务数据和额外数据50/50混合。0.53 vs 0.36。图中的多个OOD条件不等于多个独立任务。</td>
+</tr>
+<tr>
+<td>15–20</td>
+<td>OXE：1M+ trajectories，22 embodiments；RT-1-X约50%相对提升。</td>
+<td>PDF p.1、3、5，Figure 1、2、4；source/root.tex。采用 arXiv v9；图1机构数量与正文修订数字口径不同，本期不报机构总数。50%是小规模数据场景平均相对提升，不是百分点，也不外推大规模场景。</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ALOHA 是采集硬件，ACT是算法；UMI是采集与学习框架。FastUMI 10k+ / 22 tasks。</td>
+<td>ALOHA Figure1；UMI Figure2（p.2），相对轨迹与时延匹配见正文；FastUMI摘要。没有给UMI捏造固定数据量。</td>
+</tr>
+<tr>
+<td>24–27</td>
+<td>AgiBot World 1M+ / 217 tasks；OXE → Beta，OOD完成分数0.38 → 0.67。</td>
+<td>PDF p.7 Figure6；source/main.tex Scoring rubrics与Does dataset boost…段。相同RDT策略；3任务；每任务/场景/方法10次rollout；部分成功给分。原图纵轴/图注有performance或success的宽泛表达，以正式评分定义为准。</td>
+</tr>
+<tr>
+<td>28–31</td>
+<td>RoboMIND修订版107k成功示教（约77k真机+30k仿真），并另记录5k失败案例；RH20T 110k+ sequences / episodes。</td>
+<td>RoboMIND source/section/2-intro.tex明确not only publish successful… but also…；摘要includes容易引起包含关系误读，最终采用正文更明确的口径。旧版55k不要混用。RH20T计数不与别的数据擅自换算；触觉仅部分配置。</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Galaxea 500+h为官方数据卡；RoboCOIN 180k+ / 15平台为论文摘要。</td>
+<td>Galaxea数据卡与论文数据版本需区分；不把G0额外训练语料等同该公开包。近期资源未声称已广泛采用。</td>
+</tr>
+<tr>
+<td>36</td>
+<td>LIBERO原始130任务×50示教=6500。</td>
+<td>PDF p.2 Figure1及正文。Spatial/Object/Goal各10，LIBERO-100共100；常见LIBERO-10是后者子集，当前VLA四套10-task协议不是原始全量。</td>
+</tr>
+<tr>
+<td>40</td>
+<td>CALVIN 24h play data，4环境，连续5条指令。</td>
+<td>PDF p.1 Figure1，任务与长时评测定义见p.5。只对部分连续片段加语言，不说每帧都有指令。</td>
+</tr>
+<tr>
+<td>43</td>
+<td>MimicGen约200人工seed → 50k+，18任务。</td>
+<td>摘要与PDF p.3 Figure2；按物体子任务变换、连接、执行、成功筛选。生成系统与特定公开数据包分开。</td>
+</tr>
+<tr>
+<td>45–48</td>
+<td>RoboCasa365：365任务、2500场景、600+h人工、1600+h合成。35.9%（预训练+50条） vs 34.3%（target-only150条）。</td>
+<td>PDF p.1 Figure1、p.8 Table2/Figure5、p.9 Table4。GR00T N1.5；50目标任务；目标厨房。Table4低数据设置Human300=40.0%，Human300+MG60=35.9%；并非数据越多越好。预训练人工时长正文存在404/411差异，幻灯片只用摘要总量概称，不采用争议分项。</td>
+</tr>
+<tr>
+<td>49</td>
+<td>RoboTwin2：50任务，5本体；域随机化维度。</td>
+<td>PDF Figure1、4、5；实际条数依论文实验协议，不虚构一个统一训练总数。</td>
+</tr>
+<tr>
+<td>53</td>
+<td>InternData-A1：630k+、7433h、70任务、4本体；49任务平均Easy55→60，Hard20→26.5。</td>
+<td>PDF p.8 Table2与Figure4。按表格精确数值，正文附近5/6.5个百分点存在笔误，未照搬。表是仿真49任务；图是另一组9真机任务（每任务30次）。相同π₀架构与后训练；预训练语料和算力并非全面控制变量。</td>
+</tr>
+<tr>
+<td>54</td>
+<td>SynGrasp-1B十亿帧；MolmoBot-Data约170万条、8任务。</td>
+<td>相应论文摘要/数据部分。1B不是episode；未声称论文全量与公开发布包完全相同。</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Ego4D 3670h / 931人，图8例子为植物拔出和木材打磨。</td>
+<td>PDF摘要，p.7 Figure8。原文标题“3000 Hours”是概称；无统一机器人action。</td>
+</tr>
+<tr>
+<td>56–58</td>
+<td>EgoDex 829h / 194任务；RGB+3D手轨迹；图4两秒预测。</td>
+<td>PDF摘要及正文，p.5 Figure3、p.7 Figure4，source/sections/benchmark.tex、experiments.tex。首图800h/200任务为约数，采用正文精确数。12个关键点，3D距离误差；主实验按每任务随机留1%作测试，不能包装为未见任务迁移；另有附录OOD。best-of-K只在相同K下比较；本期未将人手预测称为真机成功率。</td>
+</tr>
+<tr>
+<td>59</td>
+<td>EgoScale20,854h训练语料；预训练→人机对齐→后训练。</td>
+<td>PDF p.2 Figure1。全量公开下载未确认；仅作为人类动作迁移研究，不列作已全部开放的数据包。</td>
+</tr>
+<tr>
+<td>60–62</td>
+<td>R2R是语言导航路径；HM3D是1000个重建场景；学习路线为编辑建议。</td>
+<td>对应论文定义。没有把场景数当轨迹数，也没有制作跨论文成功率排行榜。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="扩展页新增事实核查">扩展页新增事实核查</h2>
+<table>
+<thead>
+<tr>
+<th>页码</th>
+<th>新增内容</th>
+<th>原始证据 / 限定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2–3</td>
+<td>基础名词解释与分类</td>
+<td>沿用后文的机器人数据结构、采集与评测定义；通俗解释不替代各数据集具体字段与协议。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Bridge VR遥操作、640×480、5Hz、每50条变动场景</td>
+<td>source/text/3-dataset.tex；Figure2。采集平台相机配置不代表所有转换包都保留全模态。</td>
+</tr>
+<tr>
+<td>12–13</td>
+<td>DROID Panda、Zed2/ZedMini、Quest2；最多3条语言；成功标记</td>
+<td>source/sections/03_approach.tex。76k为成功轨迹统计；抽屉为机制讲解例子。</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Octo 800k混合及动作适配</td>
+<td>Octo官方README与OXE配置；不是声称Octo使用所有OXE数据。</td>
+</tr>
+<tr>
+<td>23</td>
+<td>UMI杯子摆放1400条、30地点、3采集者、12人时、15种杯子</td>
+<td>source/text/evaluation.tex，In-the-wild generalization段。仅该实验规模。</td>
+</tr>
+<tr>
+<td>26</td>
+<td>AgiBot任务拆解、人工质检、约1%失败恢复</td>
+<td>source/main.tex / Failure recovery；Figure2。失败恢复与任意失败示教分开。</td>
+</tr>
+<tr>
+<td>28–30</td>
+<td>RoboMIND 479任务、96物体；10k长任务细粒度标注；苹果抽屉六阶段</td>
+<td>source/section/4-3-annotation.tex；Figure1、5。Gemini分段/描述后人工修订。10k是子集。</td>
+</tr>
+<tr>
+<td>33–35</td>
+<td>robomimic五仿真三真机；PH200、MH6×50；MG在Lift/Can每checkpoint300rollouts</td>
+<td>source/3-setup.tex；Figure1；官方CoRL2021历史数据文档。PH/MH量为相应数据设置，不推广为所有真实任务。</td>
+</tr>
+<tr>
+<td>38–39</td>
+<td>LIBERO任务程序化生成，但示教由SpaceMouse人工遥操作；130与40的关系</td>
+<td>source/content/method.tex；原论文套件定义；OpenVLA官方LIBERO配置。</td>
+</tr>
+<tr>
+<td>42</td>
+<td>CALVIN play和连续五指令评测</td>
+<td>原论文数据/评测段；讲解里的具体链为解释用假设例子，不声称来自固定评测样本。</td>
+</tr>
+<tr>
+<td>44</td>
+<td>MimicGen按物体分段、变换、执行、成功筛选</td>
+<td>原论文方法与Figure3。需要任务/环境状态信息，不等于任意视频生成轨迹。</td>
+</tr>
+<tr>
+<td>47</td>
+<td>RoboCasa365 65原子+300组合；人工300×100=30k；合成60×10k=600k；50布局×50风格</td>
+<td>source/text/method.tex §3.2–3.4，Figure3。数字为预训练部分；目标数据另算。</td>
+</tr>
+<tr>
+<td>51–52</td>
+<td>RoboTwin任务程序生成反馈、随机化及教程50demo例子</td>
+<td>source/sections/method.tex；Figure2、8；<a href="https://robotwin-platform.github.io/doc/usage/ACT.html">官方ACT教程</a>。50demo不当成全库大小。</td>
+</tr>
+<tr>
+<td>56</td>
+<td>EgoDex使用Apple Vision Pro采集</td>
+<td>原论文数据构建段。人体3D追踪不等同机器人action。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="论文入口与核查版本">论文入口与核查版本</h2>
+<p>论文原文见 arXiv 链接（仓库里不放 PDF）；「核查版本」是核对数字时用的版本。</p>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>论文</th>
+<th>核查版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BridgeData V2</td>
+<td><a href="https://arxiv.org/abs/2308.12952">arXiv:2308.12952</a></td>
+<td>arXiv:2308.12952v3 [cs.RO] 17 Jan 2024</td>
+</tr>
+<tr>
+<td>Open X-Embodiment</td>
+<td><a href="https://arxiv.org/abs/2310.08864">arXiv:2310.08864</a></td>
+<td>arXiv:2310.08864v9 [cs.RO] 14 May 2025</td>
+</tr>
+<tr>
+<td>DROID</td>
+<td><a href="https://arxiv.org/abs/2403.12945">arXiv:2403.12945</a></td>
+<td>arXiv:2403.12945v2 [cs.RO] 22 Apr 2025</td>
+</tr>
+<tr>
+<td>RH20T</td>
+<td><a href="https://arxiv.org/abs/2307.00595">arXiv:2307.00595</a></td>
+<td>见 PDF 首页</td>
+</tr>
+<tr>
+<td>RoboMIND</td>
+<td><a href="https://arxiv.org/abs/2412.13877">arXiv:2412.13877</a></td>
+<td>arXiv:2412.13877v3 [cs.RO] 27 May 2025</td>
+</tr>
+<tr>
+<td>AgiBot World（Colosseo）</td>
+<td><a href="https://arxiv.org/abs/2503.06669">arXiv:2503.06669</a></td>
+<td>arXiv:2503.06669v4 [cs.RO] 4 Aug 2025</td>
+</tr>
+<tr>
+<td>UMI</td>
+<td><a href="https://arxiv.org/abs/2402.10329">arXiv:2402.10329</a></td>
+<td>arXiv:2402.10329v3 [cs.RO] 6 Mar 2024</td>
+</tr>
+<tr>
+<td>EgoDex</td>
+<td><a href="https://arxiv.org/abs/2505.11709">arXiv:2505.11709</a></td>
+<td>arXiv:2505.11709v3 [cs.CV] 9 Mar 2026</td>
+</tr>
+<tr>
+<td>Ego4D</td>
+<td><a href="https://arxiv.org/abs/2110.07058">arXiv:2110.07058</a></td>
+<td>arXiv:2110.07058v3 [cs.CV] 11 Mar 2022</td>
+</tr>
+<tr>
+<td>CALVIN</td>
+<td><a href="https://arxiv.org/abs/2112.03227">arXiv:2112.03227</a></td>
+<td>arXiv:2112.03227v4 [cs.RO] 13 Jul 2022</td>
+</tr>
+<tr>
+<td>MimicGen</td>
+<td><a href="https://arxiv.org/abs/2310.17596">arXiv:2310.17596</a></td>
+<td>arXiv:2310.17596v1 [cs.RO] 26 Oct 2023</td>
+</tr>
+<tr>
+<td>RoboTwin 2.0</td>
+<td><a href="https://arxiv.org/abs/2506.18088">arXiv:2506.18088</a></td>
+<td>arXiv:2506.18088v2 [cs.RO] 27 Aug 2025</td>
+</tr>
+<tr>
+<td>RoboCasa365</td>
+<td><a href="https://arxiv.org/abs/2603.04356">arXiv:2603.04356</a></td>
+<td>arXiv:2603.04356v1 [cs.RO] 4 Mar 2026</td>
+</tr>
+<tr>
+<td>InternData-A1</td>
+<td><a href="https://arxiv.org/abs/2511.16651">arXiv:2511.16651</a></td>
+<td>arXiv:2511.16651v1 [cs.RO] 20 Nov 2025</td>
+</tr>
+<tr>
+<td>GraspVLA / SynGrasp-1B</td>
+<td><a href="https://arxiv.org/abs/2505.03233">arXiv:2505.03233</a></td>
+<td>arXiv:2505.03233v3 [cs.RO] 27 Aug 2025</td>
+</tr>
+<tr>
+<td>MolmoBot-Data</td>
+<td><a href="https://arxiv.org/abs/2603.16861">arXiv:2603.16861</a></td>
+<td>arXiv:2603.16861v2 [cs.RO] 26 Mar 2026</td>
+</tr>
+<tr>
+<td>ALOHA / ACT</td>
+<td><a href="https://arxiv.org/abs/2304.13705">arXiv:2304.13705</a></td>
+<td>arXiv:2304.13705v1 [cs.RO] 23 Apr 2023</td>
+</tr>
+<tr>
+<td>FastUMI</td>
+<td><a href="https://arxiv.org/abs/2409.19499">arXiv:2409.19499</a></td>
+<td>arXiv:2409.19499v2 [cs.RO] 1 Feb 2025</td>
+</tr>
+<tr>
+<td>R2R</td>
+<td><a href="https://arxiv.org/abs/1711.07280">arXiv:1711.07280</a></td>
+<td>arXiv:1711.07280v3 [cs.CV] 5 Apr 2018</td>
+</tr>
+<tr>
+<td>HM3D</td>
+<td><a href="https://arxiv.org/abs/2109.08238">arXiv:2109.08238</a></td>
+<td>arXiv:2109.08238v1 [cs.CV] 16 Sep 2021</td>
+</tr>
+<tr>
+<td>Galaxea Open-World</td>
+<td><a href="https://arxiv.org/abs/2509.00576">arXiv:2509.00576</a></td>
+<td>arXiv:2509.00576v1 [cs.RO] 30 Aug 2025</td>
+</tr>
+<tr>
+<td>RoboCOIN</td>
+<td><a href="https://arxiv.org/abs/2511.17441">arXiv:2511.17441</a></td>
+<td>arXiv:2511.17441v3 [cs.RO] 13 Apr 2026</td>
+</tr>
+<tr>
+<td>EgoScale</td>
+<td><a href="https://arxiv.org/abs/2602.16710">arXiv:2602.16710</a></td>
+<td>arXiv:2602.16710v1 [cs.RO] 18 Feb 2026</td>
+</tr>
+<tr>
+<td>LIBERO</td>
+<td><a href="https://arxiv.org/abs/2306.03310">arXiv:2306.03310</a></td>
+<td>原始 LIBERO 论文</td>
+</tr>
+<tr>
+<td>robomimic</td>
+<td><a href="https://arxiv.org/abs/2108.03298">arXiv:2108.03298</a></td>
+<td>arXiv v2 · 2021-09-25 · CoRL 2021</td>
+</tr>
+</tbody>
+</table>
+<p>额外官方来源：<a href="https://huggingface.co/datasets/OpenGalaxea/Galaxea-Open-World-Dataset">Galaxea数据卡</a>、<a href="https://github.com/google-deepmind/open_x_embodiment">OXE官方仓库</a>、<a href="https://droid-dataset.github.io/">DROID官方项目</a>、<a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3">LeRobot格式文档</a>。这些是官方项目/数据卡，不当作论文实验。</p>
+<h2 id="图片来源">图片来源</h2>
+<p>图片均与论文 PDF 对照过；优先使用对应 LaTeX 附带的原始图文件，其余从 PDF 截取。只做裁切、白底合成和高分辨率栅格化，不改图内数值。图表中文结论为本期转述。</p>
+<table>
+<thead>
+<tr>
+<th>图片</th>
+<th>论文</th>
+<th>PDF 页（从 1 开始）</th>
+<th>图号 / 范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../slides/media/bridge.png">bridge.png</a></td>
+<td>BridgeData V2</td>
+<td>1</td>
+<td>Figure 1</td>
+</tr>
+<tr>
+<td><a href="../slides/media/bridge-scaling.png">bridge-scaling.png</a></td>
+<td>BridgeData V2</td>
+<td>9</td>
+<td>Figure 5</td>
+</tr>
+<tr>
+<td><a href="../slides/media/droid.png">droid.png</a></td>
+<td>DROID</td>
+<td>1</td>
+<td>Figure 1</td>
+</tr>
+<tr>
+<td><a href="../slides/media/droid-result.png">droid-result.png</a></td>
+<td>DROID</td>
+<td>11</td>
+<td>Figure 8</td>
+</tr>
+<tr>
+<td><a href="../slides/media/oxe.png">oxe.png</a></td>
+<td>Open X-Embodiment</td>
+<td>1</td>
+<td>Figure 1</td>
+</tr>
+<tr>
+<td><a href="../slides/media/oxe-result.png">oxe-result.png</a></td>
+<td>Open X-Embodiment</td>
+<td>5</td>
+<td>Figure 4</td>
+</tr>
+<tr>
+<td><a href="../slides/media/umi.png">umi.png</a></td>
+<td>UMI</td>
+<td>2</td>
+<td>Figure 2</td>
+</tr>
+<tr>
+<td><a href="../slides/media/aloha.png">aloha.png</a></td>
+<td>ALOHA / ACT</td>
+<td>1</td>
+<td>Figure 1 task examples</td>
+</tr>
+<tr>
+<td><a href="../slides/media/agibot.png">agibot.png</a></td>
+<td>AgiBot World（Colosseo）</td>
+<td>1</td>
+<td>Figure 1</td>
+</tr>
+<tr>
+<td><a href="../slides/media/agibot-result.png">agibot-result.png</a></td>
+<td>AgiBot World（Colosseo）</td>
+<td>8</td>
+<td>Figure 6</td>
+</tr>
+<tr>
+<td><a href="../slides/media/libero.png">libero.png</a></td>
+<td>LIBERO</td>
+<td>2</td>
+<td>Figure 1</td>
+</tr>
+<tr>
+<td><a href="../slides/media/calvin.png">calvin.png</a></td>
+<td>CALVIN</td>
+<td>1</td>
+<td>Figure 1</td>
+</tr>
+<tr>
+<td><a href="../slides/media/mimicgen.png">mimicgen.png</a></td>
+<td>MimicGen</td>
+<td>3</td>
+<td>Figure 2</td>
+</tr>
+<tr>
+<td><a href="../slides/media/robocasa.png">robocasa.png</a></td>
+<td>RoboCasa365</td>
+<td>1</td>
+<td>Figure 1</td>
+</tr>
+<tr>
+<td><a href="../slides/media/robocasa-result.png">robocasa-result.png</a></td>
+<td>RoboCasa365</td>
+<td>9</td>
+<td>Figure 5</td>
+</tr>
+<tr>
+<td><a href="../slides/media/robotwin.png">robotwin.png</a></td>
+<td>RoboTwin 2.0</td>
+<td>1</td>
+<td>Figure 1</td>
+</tr>
+<tr>
+<td><a href="../slides/media/interndata.png">interndata.png</a></td>
+<td>InternData-A1</td>
+<td>1</td>
+<td>Figure 1</td>
+</tr>
+<tr>
+<td><code>interndata-tasks.png</code>（源课件引用的图片未随附件提供）</td>
+<td>InternData-A1</td>
+<td>9</td>
+<td>Figure 4</td>
+</tr>
+<tr>
+<td><a href="../slides/media/ego4d.png">ego4d.png</a></td>
+<td>Ego4D</td>
+<td>8</td>
+<td>Figure 8</td>
+</tr>
+<tr>
+<td><a href="../slides/media/egodex.png">egodex.png</a></td>
+<td>EgoDex</td>
+<td>5</td>
+<td>Figure 3</td>
+</tr>
+<tr>
+<td><a href="../slides/media/egodex-result.png">egodex-result.png</a></td>
+<td>EgoDex</td>
+<td>8</td>
+<td>Figure 4</td>
+</tr>
+<tr>
+<td><a href="../slides/media/egoscale.png">egoscale.png</a></td>
+<td>EgoScale</td>
+<td>2</td>
+<td>Figure 1</td>
+</tr>
+<tr>
+<td><a href="../slides/media/bridge-hardware.png">bridge-hardware.png</a></td>
+<td>BridgeData V2</td>
+<td>4</td>
+<td>Figure 2</td>
+</tr>
+<tr>
+<td><a href="../slides/media/droid-hardware.png">droid-hardware.png</a></td>
+<td>DROID</td>
+<td>4</td>
+<td>Figure 2</td>
+</tr>
+<tr>
+<td><a href="../slides/media/agibot-pipeline.png">agibot-pipeline.png</a></td>
+<td>AgiBot World（Colosseo）</td>
+<td>4</td>
+<td>Figure 2</td>
+</tr>
+<tr>
+<td><a href="../slides/media/robomind.png">robomind.png</a></td>
+<td>RoboMIND</td>
+<td>1</td>
+<td>Figure 1</td>
+</tr>
+<tr>
+<td><a href="../slides/media/robomind-language.png">robomind-language.png</a></td>
+<td>RoboMIND</td>
+<td>7</td>
+<td>Figure 5</td>
+</tr>
+<tr>
+<td><a href="../slides/media/robomimic-tasks.png">robomimic-tasks.png</a></td>
+<td>robomimic</td>
+<td>2</td>
+<td>Figure 1</td>
+</tr>
+<tr>
+<td><a href="../slides/media/libero-pipeline.png">libero-pipeline.png</a></td>
+<td>LIBERO</td>
+<td>4</td>
+<td>Figure 2</td>
+</tr>
+<tr>
+<td><a href="../slides/media/mimicgen-tasks.png">mimicgen-tasks.png</a></td>
+<td>MimicGen</td>
+<td>5</td>
+<td>Figure 3</td>
+</tr>
+<tr>
+<td><a href="../slides/media/robocasa-tasks.png">robocasa-tasks.png</a></td>
+<td>RoboCasa365</td>
+<td>5</td>
+<td>Figure 3</td>
+</tr>
+<tr>
+<td><a href="../slides/media/robotwin-pipeline.png">robotwin-pipeline.png</a></td>
+<td>RoboTwin 2.0</td>
+<td>3</td>
+<td>Figure 2</td>
+</tr>
+<tr>
+<td><a href="../slides/media/robotwin-tasks.png">robotwin-tasks.png</a></td>
+<td>RoboTwin 2.0</td>
+<td>8</td>
+<td>Figure 8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2026-10-01补审">2026-10-01补审</h2>
+<ul>
+<li>使用现状、榜单协议与开放状态见<a href="%E4%BD%BF%E7%94%A8%E7%8E%B0%E7%8A%B6%E4%B8%8E%E5%BC%80%E6%94%BE%E7%8A%B6%E6%80%81.md.html">使用现状与开放状态</a>。</li>
+<li>GraspVLA已确认CoRL 2025（现为第 69 页）。</li>
+<li>DROID第10页标明规模取论文修订版；86任务不冒充2024原始网页的84任务。</li>
+<li>EgoDex第58页补充语言条件及手腕朝向；原文两秒、K=10、EncDecFM平均位置误差0.038m（3.8cm），来自原论文基线，不是当前SOTA。</li>
+<li>当前榜单和原论文数字分开：RoboCasa58.1%与本页后训练35.9%不是同协议；AgiBot仍称完成分数；CALVIN采用Avg. Len，不当百分比。</li>
+</ul>
+<h2 id="基础信息与视频版补充">基础信息与视频版补充</h2>
+<p>新增页的本体、模态、场景和开放说明见<a href="%E6%95%B0%E6%8D%AE%E9%9B%86%E5%9F%BA%E6%9C%AC%E6%83%85%E5%86%B5%E9%80%9F%E6%9F%A5.md.html">数据集基本情况速查</a>，OXE子集见<a href="OXE%E5%AD%90%E9%9B%86%E4%B8%8EOpenVLA%E9%85%8D%E6%96%B9.md.html">OXE子集与OpenVLA配方</a>。</p>
+<p>RoboMIND修订版分项为77,482真机+30,035仿真=107,517成功示教，另约5k真实失败案例。原文位置：<code>source/section/2-intro.tex</code>、<code>4-1-teleop.tex</code>。现第 33–34 页和讲解里显式区分，避免把107k全量理解为真机采集。</p>
+<h2 id="2026新真机数据补充">2026新真机数据补充</h2>
+<p>新增 MolmoAct2-BimanualYAM、AgiBot World 2026、Unitree UnifoLM-WBT、HABIT、ABC-130K，见<a href="2026%E6%96%B0%E7%9C%9F%E6%9C%BA%E6%95%B0%E6%8D%AE%E6%A0%B8%E5%AF%B9.md.html">五项来源、规模、许可、下载与使用口径</a>。对应当前第38—47页，每项两页，并含官方视频。</p>
+<h2 id="rh20t详解2026-10-02现为第-36-页">RH20T详解（2026-10-02，现为第 36 页）</h2>
+<p>根据论文PDF第3页Table II、III与§III-A，以及第5页Figure5 / §III-B重写。4种机械臂、7配置；147任务、42技能；11万以上机器人序列与对应人类序列。图像10Hz、六维力/力矩100Hz；仅Cfg7有uSkin指尖触觉200Hz。插入例子用于解释信号含义，不是声称传感器直接输出卡住标签；论文ACT迁移实验不作为力模态独立增益证据。<a href="https://rh20t.github.io/">官方数据与许可</a> / <a href="https://github.com/rh20t/rh20t_api">数据API</a>。这一页换成论文采集平台图与具体数据字段，讲解按基本情况→采集→接触→六维力/力矩→指尖触觉→用途与下载组织。</p>
+<blockquote>
+<p>页码说明（2026-10-02）：基础概念已重做为第2—10页，当前共77页；历史核查条目的页码保留当时版本，现行页码见<a href="../slides/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md.html">使用说明</a>。RH20T现为第36页。</p>
+</blockquote></main></body></html>

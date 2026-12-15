@@ -1,0 +1,3300 @@
+[
+  {
+    "id": "1707.06347",
+    "parts": [
+      "locomotion",
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:51:57.270543+00:00",
+    "title": "Proximal Policy Optimization Algorithms",
+    "authors": [
+      "Schulman, John",
+      "Wolski, Filip",
+      "Dhariwal, Prafulla",
+      "Radford, Alec",
+      "Klimov, Oleg"
+    ],
+    "first_date": "2017/07/20",
+    "history": [
+      [
+        "1",
+        "20 Jul 2017"
+      ],
+      [
+        "2",
+        "28 Aug 2017"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 12,
+    "bytes": 2923532,
+    "sha256": "e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+    "file": "https://arxiv.org/abs/1707.06347v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/1707.06347.pdf"
+  },
+  {
+    "id": "1502.05477",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:51:57.270983+00:00",
+    "title": "Trust Region Policy Optimization",
+    "authors": [
+      "Schulman, John",
+      "Levine, Sergey",
+      "Moritz, Philipp",
+      "Jordan, Michael I.",
+      "Abbeel, Pieter"
+    ],
+    "first_date": "2015/02/19",
+    "history": [
+      [
+        "1",
+        "19 Feb 2015"
+      ],
+      [
+        "2",
+        "18 May 2015"
+      ],
+      [
+        "3",
+        "8 Jun 2015"
+      ],
+      [
+        "4",
+        "6 Jun 2016"
+      ],
+      [
+        "5",
+        "20 Apr 2017"
+      ]
+    ],
+    "version": "v5",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 16,
+    "bytes": 1026237,
+    "sha256": "c228ad36d9d46972b898c96d58b5929c51b54cc43fd42f01d751b36f434bfa4a",
+    "file": "https://arxiv.org/abs/1502.05477v5",
+    "status": "downloaded",
+    "原资料包路径": "papers/1502.05477.pdf"
+  },
+  {
+    "id": "1506.02438",
+    "parts": [
+      "locomotion",
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:00.357777+00:00",
+    "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+    "authors": [
+      "Schulman, John",
+      "Moritz, Philipp",
+      "Levine, Sergey",
+      "Jordan, Michael",
+      "Abbeel, Pieter"
+    ],
+    "first_date": "2015/06/08",
+    "history": [
+      [
+        "1",
+        "8 Jun 2015"
+      ],
+      [
+        "2",
+        "26 Nov 2015"
+      ],
+      [
+        "3",
+        "8 Dec 2015"
+      ],
+      [
+        "4",
+        "21 Jan 2016"
+      ],
+      [
+        "5",
+        "9 Sep 2016"
+      ],
+      [
+        "6",
+        "20 Oct 2018"
+      ]
+    ],
+    "version": "v6",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 14,
+    "bytes": 1798117,
+    "sha256": "5aa736ccf3517a1f36d0ca8146982e69beaf9a2bdccac2ae324f780743bc045e",
+    "file": "https://arxiv.org/abs/1506.02438v6",
+    "status": "downloaded",
+    "原资料包路径": "papers/1506.02438.pdf"
+  },
+  {
+    "id": "2505.22642",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:00.358649+00:00",
+    "title": "FastTD3: Simple, Fast, and Capable Reinforcement Learning for Humanoid Control",
+    "authors": [
+      "Seo, Younggyo",
+      "Sferrazza, Carmelo",
+      "Geng, Haoran",
+      "Nauman, Michal",
+      "Yin, Zhao-Heng",
+      "Abbeel, Pieter"
+    ],
+    "first_date": "2025/05/28",
+    "history": [
+      [
+        "1",
+        "28 May 2025"
+      ],
+      [
+        "2",
+        "29 May 2025"
+      ],
+      [
+        "3",
+        "1 Jun 2025"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 15,
+    "bytes": 4292309,
+    "sha256": "19a40811f254bdc930d34407ca5151ce5c07bf3f62d253cb098ce4003a7c36fe",
+    "file": "https://arxiv.org/abs/2505.22642v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2505.22642.pdf"
+  },
+  {
+    "id": "2512.01996",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:03.065581+00:00",
+    "title": "Learning Sim-to-Real Humanoid Locomotion in 15 Minutes",
+    "authors": [
+      "Seo, Younggyo",
+      "Sferrazza, Carmelo",
+      "Chen, Juyue",
+      "Shi, Guanya",
+      "Duan, Rocky",
+      "Abbeel, Pieter"
+    ],
+    "first_date": "2025/12/01",
+    "history": [
+      [
+        "1",
+        "1 Dec 2025"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 12,
+    "bytes": 5517553,
+    "sha256": "9c8bcf509b6973af2a42c7f8ab4dd3adb53ca876bf76ffec7441316b7f467114",
+    "file": "https://arxiv.org/abs/2512.01996v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2512.01996.pdf"
+  },
+  {
+    "id": "2503.15558",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:04.273267+00:00",
+    "title": "Cosmos-Reason1: From Physical Common Sense To Embodied Reasoning",
+    "authors": [
+      "NVIDIA",
+      ":",
+      "Azzolini, Alisson",
+      "Bai, Junjie",
+      "Brandon, Hannah",
+      "Cao, Jiaxin",
+      "Chattopadhyay, Prithvijit",
+      "Chen, Huayu",
+      "Chu, Jinju",
+      "Cui, Yin",
+      "Diamond, Jenna",
+      "Ding, Yifan",
+      "Feng, Liang",
+      "Ferroni, Francesco",
+      "Govindaraju, Rama",
+      "Gu, Jinwei",
+      "Gururani, Siddharth",
+      "Hanafi, Imad El",
+      "Hao, Zekun",
+      "Huffman, Jacob",
+      "Jin, Jingyi",
+      "Johnson, Brendan",
+      "Khan, Rizwan",
+      "Kurian, George",
+      "Lantz, Elena",
+      "Lee, Nayeon",
+      "Li, Zhaoshuo",
+      "Li, Xuan",
+      "Liao, Maosheng",
+      "Lin, Tsung-Yi",
+      "Lin, Yen-Chen",
+      "Liu, Ming-Yu",
+      "Lu, Xiangyu",
+      "Luo, Alice",
+      "Mathau, Andrew",
+      "Ni, Yun",
+      "Pavao, Lindsey",
+      "Ping, Wei",
+      "Romero, David W.",
+      "Smelyanskiy, Misha",
+      "Song, Shuran",
+      "Tchapmi, Lyne",
+      "Wang, Andrew Z.",
+      "Wang, Boxin",
+      "Wang, Haoxiang",
+      "Wei, Fangyin",
+      "Xu, Jiashu",
+      "Xu, Yao",
+      "Yang, Dinghao",
+      "Yang, Xiaodong",
+      "Yang, Zhuolin",
+      "Zhang, Jingxu",
+      "Zeng, Xiaohui",
+      "Zhang, Zhe"
+    ],
+    "first_date": "2025/03/18",
+    "history": [
+      [
+        "1",
+        "18 Mar 2025"
+      ],
+      [
+        "2",
+        "2 Apr 2025"
+      ],
+      [
+        "3",
+        "19 May 2025"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 36,
+    "bytes": 12856982,
+    "sha256": "cd88d0a653bd4979ffa9dbd2e290c55a0ad3260d8647f6cfd3c96e2ff8cf7972",
+    "file": "https://arxiv.org/abs/2503.15558v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2503.15558.pdf"
+  },
+  {
+    "id": "2508.13998",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:07.635222+00:00",
+    "title": "Embodied-R1: Reinforced Embodied Reasoning for General Robotic Manipulation",
+    "authors": [
+      "Yuan, Yifu",
+      "Cui, Haiqin",
+      "Huang, Yaoting",
+      "Chen, Yibin",
+      "Ni, Fei",
+      "Dong, Zibin",
+      "Li, Pengyi",
+      "Zheng, Yan",
+      "Tang, Hongyao",
+      "Hao, Jianye"
+    ],
+    "first_date": "2025/08/19",
+    "history": [
+      [
+        "1",
+        "19 Aug 2025"
+      ],
+      [
+        "2",
+        "6 Apr 2026"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 31,
+    "bytes": 19658082,
+    "sha256": "a9f7abaad8fbc6ddd772c49d13ba7ad7937ef29bafc661f3d58ca34772191470",
+    "file": "https://arxiv.org/abs/2508.13998v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2508.13998.pdf"
+  },
+  {
+    "id": "2511.14759",
+    "parts": [
+      "locomotion",
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T12:39:37.200835+00:00",
+    "title": "$\\pi^{*}_{0.6}$: a VLA That Learns From Experience",
+    "authors": [
+      "Intelligence, Physical",
+      "Amin, Ali",
+      "Aniceto, Raichelle",
+      "Balakrishna, Ashwin",
+      "Black, Kevin",
+      "Conley, Ken",
+      "Connors, Grace",
+      "Darpinian, James",
+      "Dhabalia, Karan",
+      "DiCarlo, Jared",
+      "Driess, Danny",
+      "Equi, Michael",
+      "Esmail, Adnan",
+      "Fang, Yunhao",
+      "Finn, Chelsea",
+      "Glossop, Catherine",
+      "Godden, Thomas",
+      "Goryachev, Ivan",
+      "Groom, Lachy",
+      "Hancock, Hunter",
+      "Hausman, Karol",
+      "Hussein, Gashon",
+      "Ichter, Brian",
+      "Jakubczak, Szymon",
+      "Jen, Rowan",
+      "Jones, Tim",
+      "Katz, Ben",
+      "Ke, Liyiming",
+      "Kuchi, Chandra",
+      "Lamb, Marinda",
+      "LeBlanc, Devin",
+      "Levine, Sergey",
+      "Li-Bell, Adrian",
+      "Lu, Yao",
+      "Mano, Vishnu",
+      "Mothukuri, Mohith",
+      "Nair, Suraj",
+      "Pertsch, Karl",
+      "Ren, Allen Z.",
+      "Sharma, Charvi",
+      "Shi, Lucy Xiaoyang",
+      "Smith, Laura",
+      "Springenberg, Jost Tobias",
+      "Stachowicz, Kyle",
+      "Stoeckle, Will",
+      "Swerdlow, Alex",
+      "Tanner, James",
+      "Torne, Marcel",
+      "Vuong, Quan",
+      "Walling, Anna",
+      "Wang, Haohuan",
+      "Williams, Blake",
+      "Yoo, Sukwon",
+      "Yu, Lili",
+      "Zhilinsky, Ury",
+      "Zhou, Zhiyuan"
+    ],
+    "first_date": "2025/11/18",
+    "history": [
+      [
+        "1",
+        "18 Nov 2025"
+      ],
+      [
+        "2",
+        "19 Nov 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 18,
+    "bytes": 25075375,
+    "sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+    "file": "https://arxiv.org/abs/2511.14759v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2511.14759.pdf"
+  },
+  {
+    "id": "2512.01801",
+    "parts": [
+      "locomotion",
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:09.362704+00:00",
+    "title": "GR-RL: Going Dexterous and Precise for Long-Horizon Robotic Manipulation",
+    "authors": [
+      "Li, Yunfei",
+      "Ma, Xiao",
+      "Xu, Jiafeng",
+      "Cui, Yu",
+      "Cui, Zhongren",
+      "Han, Zhigang",
+      "Huang, Liqun",
+      "Kong, Tao",
+      "Liu, Yuxiao",
+      "Niu, Hao",
+      "Peng, Wanli",
+      "Qiao, Jingchao",
+      "Ren, Zeyu",
+      "Shi, Haixin",
+      "Su, Zhi",
+      "Tian, Jiawen",
+      "Xiao, Yuyang",
+      "Zhang, Shenyu",
+      "Zheng, Liwei",
+      "Li, Hang",
+      "Wu, Yonghui"
+    ],
+    "first_date": "2025/12/01",
+    "history": [
+      [
+        "1",
+        "1 Dec 2025"
+      ],
+      [
+        "2",
+        "2 Dec 2025"
+      ],
+      [
+        "3",
+        "23 Dec 2025"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 16,
+    "bytes": 8305263,
+    "sha256": "8b94f6cc63f6f7d2a36448015583b27573dd90a8313e6ba8aaacbfd0e7b79f07",
+    "file": "https://arxiv.org/abs/2512.01801v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2512.01801.pdf"
+  },
+  {
+    "id": "2509.09674",
+    "parts": [
+      "locomotion",
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:13.752982+00:00",
+    "title": "SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning",
+    "authors": [
+      "Li, Haozhan",
+      "Zuo, Yuxin",
+      "Yu, Jiale",
+      "Zhang, Yuhao",
+      "Yang, Zhaohui",
+      "Zhang, Kaiyan",
+      "Zhu, Xuekai",
+      "Zhang, Yuchen",
+      "Chen, Tianxing",
+      "Cui, Ganqu",
+      "Wang, Dehui",
+      "Luo, Dingxiang",
+      "Fan, Yuchen",
+      "Sun, Youbang",
+      "Zeng, Jia",
+      "Pang, Jiangmiao",
+      "Zhang, Shanghang",
+      "Wang, Yu",
+      "Mu, Yao",
+      "Zhou, Bowen",
+      "Ding, Ning"
+    ],
+    "first_date": "2025/09/11",
+    "history": [
+      [
+        "1",
+        "11 Sep 2025"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 24,
+    "bytes": 1423807,
+    "sha256": "c3f9c608ba58bb274dc6d093e78836603edfe3475278be19ff96b91b0654a3e5",
+    "file": "https://arxiv.org/abs/2509.09674v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2509.09674.pdf"
+  },
+  {
+    "id": "2510.25889",
+    "parts": [
+      "locomotion",
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:13.990942+00:00",
+    "title": "$\\pi_\\texttt{RL}$: Online RL Fine-tuning for Flow-based Vision-Language-Action Models",
+    "authors": [
+      "Chen, Kang",
+      "Liu, Zhihao",
+      "Zhang, Tonghe",
+      "Guo, Zhen",
+      "Xu, Si",
+      "Lin, Hao",
+      "Zang, Hongzhi",
+      "Li, Xiang",
+      "Zhang, Quanlu",
+      "Yu, Zhaofei",
+      "Fan, Guoliang",
+      "Huang, Tiejun",
+      "Wang, Yu",
+      "Yu, Chao"
+    ],
+    "first_date": "2025/10/29",
+    "history": [
+      [
+        "1",
+        "29 Oct 2025"
+      ],
+      [
+        "2",
+        "27 Nov 2025"
+      ],
+      [
+        "3",
+        "29 Jan 2026"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 24,
+    "bytes": 4156275,
+    "sha256": "484e9f8be118be4f7adfd18470abc330e29b1b4cf457d316dc85a63e65299d36",
+    "file": "https://arxiv.org/abs/2510.25889v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2510.25889.pdf"
+  },
+  {
+    "id": "2602.11075",
+    "parts": [
+      "locomotion",
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:15.848828+00:00",
+    "title": "RISE: Self-Improving Robot Policy with Compositional World Model",
+    "authors": [
+      "Yang, Jiazhi",
+      "Lin, Kunyang",
+      "Li, Jinwei",
+      "Zhang, Wencong",
+      "Lin, Tianwei",
+      "Wu, Longyan",
+      "Su, Zhizhong",
+      "Zhao, Hao",
+      "Zhang, Ya-Qin",
+      "Chen, Li",
+      "Luo, Ping",
+      "Yue, Xiangyu",
+      "Li, Hongyang"
+    ],
+    "first_date": "2026/02/11",
+    "history": [
+      [
+        "1",
+        "11 Feb 2026"
+      ],
+      [
+        "2",
+        "28 Apr 2026"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 21,
+    "bytes": 13398492,
+    "sha256": "727d8112b18f0ff1ec796716c99b7b93597b3d4e79a157209b28550f71a97435",
+    "file": "https://arxiv.org/abs/2602.11075v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2602.11075.pdf"
+  },
+  {
+    "id": "1806.10293",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:16.573627+00:00",
+    "title": "QT-Opt: Scalable Deep Reinforcement Learning for Vision-Based Robotic Manipulation",
+    "authors": [
+      "Kalashnikov, Dmitry",
+      "Irpan, Alex",
+      "Pastor, Peter",
+      "Ibarz, Julian",
+      "Herzog, Alexander",
+      "Jang, Eric",
+      "Quillen, Deirdre",
+      "Holly, Ethan",
+      "Kalakrishnan, Mrinal",
+      "Vanhoucke, Vincent",
+      "Levine, Sergey"
+    ],
+    "first_date": "2018/06/27",
+    "history": [
+      [
+        "1",
+        "27 Jun 2018"
+      ],
+      [
+        "2",
+        "2 Jul 2018"
+      ],
+      [
+        "3",
+        "28 Nov 2018"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 23,
+    "bytes": 5491270,
+    "sha256": "1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+    "file": "https://arxiv.org/abs/1806.10293v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/1806.10293.pdf"
+  },
+  {
+    "id": "2410.21845",
+    "parts": [
+      "locomotion",
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T12:39:04.654165+00:00",
+    "title": "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning",
+    "authors": [
+      "Luo, Jianlan",
+      "Xu, Charles",
+      "Wu, Jeffrey",
+      "Levine, Sergey"
+    ],
+    "first_date": "2024/10/29",
+    "history": [
+      [
+        "1",
+        "29 Oct 2024"
+      ],
+      [
+        "2",
+        "6 Nov 2024"
+      ],
+      [
+        "3",
+        "20 Mar 2025"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 54,
+    "bytes": 23020066,
+    "sha256": "547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526",
+    "file": "https://arxiv.org/abs/2410.21845v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2410.21845.pdf"
+  },
+  {
+    "id": "1808.00177",
+    "parts": [
+      "locomotion",
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:20.069804+00:00",
+    "title": "Learning Dexterous In-Hand Manipulation",
+    "authors": [
+      "OpenAI",
+      "Andrychowicz, Marcin",
+      "Baker, Bowen",
+      "Chociej, Maciek",
+      "Jozefowicz, Rafal",
+      "McGrew, Bob",
+      "Pachocki, Jakub",
+      "Petron, Arthur",
+      "Plappert, Matthias",
+      "Powell, Glenn",
+      "Ray, Alex",
+      "Schneider, Jonas",
+      "Sidor, Szymon",
+      "Tobin, Josh",
+      "Welinder, Peter",
+      "Weng, Lilian",
+      "Zaremba, Wojciech"
+    ],
+    "first_date": "2018/08/01",
+    "history": [
+      [
+        "1",
+        "1 Aug 2018"
+      ],
+      [
+        "2",
+        "28 Aug 2018"
+      ],
+      [
+        "3",
+        "15 Jan 2019"
+      ],
+      [
+        "4",
+        "16 Jan 2019"
+      ],
+      [
+        "5",
+        "18 Jan 2019"
+      ]
+    ],
+    "version": "v5",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 27,
+    "bytes": 4590851,
+    "sha256": "da6ec44dd0941d674ec58334ff630f83d7bd19e6062ab2837ccfa0b3b94f6f73",
+    "file": "https://arxiv.org/abs/1808.00177v5",
+    "status": "downloaded",
+    "原资料包路径": "papers/1808.00177.pdf"
+  },
+  {
+    "id": "1804.10332",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:22.717876+00:00",
+    "title": "Sim-to-Real: Learning Agile Locomotion For Quadruped Robots",
+    "authors": [
+      "Tan, Jie",
+      "Zhang, Tingnan",
+      "Coumans, Erwin",
+      "Iscen, Atil",
+      "Bai, Yunfei",
+      "Hafner, Danijar",
+      "Bohez, Steven",
+      "Vanhoucke, Vincent"
+    ],
+    "first_date": "2018/04/27",
+    "history": [
+      [
+        "1",
+        "27 Apr 2018"
+      ],
+      [
+        "2",
+        "16 May 2018"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 11,
+    "bytes": 1062958,
+    "sha256": "455ea9154d6c5e905601f91e71ec9f8fd0a348e7be639e1019ffe1d941b7ff76",
+    "file": "https://arxiv.org/abs/1804.10332v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/1804.10332.pdf"
+  },
+  {
+    "id": "2205.02824",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:24.224703+00:00",
+    "title": "Rapid Locomotion via Reinforcement Learning",
+    "authors": [
+      "Margolis, Gabriel B",
+      "Yang, Ge",
+      "Paigwar, Kartik",
+      "Chen, Tao",
+      "Agrawal, Pulkit"
+    ],
+    "first_date": "2022/05/05",
+    "history": [
+      [
+        "1",
+        "5 May 2022"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 12,
+    "bytes": 13460034,
+    "sha256": "c45358dd69d4eb117487bb17fa5463ab93e0d5ce9203ccceb46ba233d3deb830",
+    "file": "https://arxiv.org/abs/2205.02824v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2205.02824.pdf"
+  },
+  {
+    "id": "1901.08652",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:24.997947+00:00",
+    "title": "Learning agile and dynamic motor skills for legged robots",
+    "authors": [
+      "Hwangbo, Jemin",
+      "Lee, Joonho",
+      "Dosovitskiy, Alexey",
+      "Bellicoso, Dario",
+      "Tsounis, Vassilios",
+      "Koltun, Vladlen",
+      "Hutter, Marco"
+    ],
+    "first_date": "2019/01/24",
+    "history": [
+      [
+        "1",
+        "24 Jan 2019"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 20,
+    "bytes": 7975310,
+    "sha256": "c69eda2f422866925c3567ead246be231928af51dcdfa97f849222118d75ae45",
+    "file": "https://arxiv.org/abs/1901.08652v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/1901.08652.pdf"
+  },
+  {
+    "id": "2010.11251",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:28.851653+00:00",
+    "title": "Learning Quadrupedal Locomotion over Challenging Terrain",
+    "authors": [
+      "Lee, Joonho",
+      "Hwangbo, Jemin",
+      "Wellhausen, Lorenz",
+      "Koltun, Vladlen",
+      "Hutter, Marco"
+    ],
+    "first_date": "2020/10/21",
+    "history": [
+      [
+        "1",
+        "21 Oct 2020"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 22,
+    "bytes": 2112594,
+    "sha256": "07c5607c708ffe0b33e9c02792c699b7084895bac0e296c6895e31b18da83af3",
+    "file": "https://arxiv.org/abs/2010.11251v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2010.11251.pdf"
+  },
+  {
+    "id": "2109.11978",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:30.221564+00:00",
+    "title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
+    "authors": [
+      "Rudin, Nikita",
+      "Hoeller, David",
+      "Reist, Philipp",
+      "Hutter, Marco"
+    ],
+    "first_date": "2021/09/24",
+    "history": [
+      [
+        "1",
+        "24 Sep 2021"
+      ],
+      [
+        "2",
+        "30 Oct 2021"
+      ],
+      [
+        "3",
+        "19 Aug 2022"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 14,
+    "bytes": 38462407,
+    "sha256": "48014ee8af3e5a7fc26de2a5aac0de9ad593725075627c1a210d9d0f1e4ee62a",
+    "file": "https://arxiv.org/abs/2109.11978v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2109.11978.pdf"
+  },
+  {
+    "id": "2201.08117",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:32.372557+00:00",
+    "title": "Learning robust perceptive locomotion for quadrupedal robots in the wild",
+    "authors": [
+      "Miki, Takahiro",
+      "Lee, Joonho",
+      "Hwangbo, Jemin",
+      "Wellhausen, Lorenz",
+      "Koltun, Vladlen",
+      "Hutter, Marco"
+    ],
+    "first_date": "2022/01/20",
+    "history": [
+      [
+        "1",
+        "20 Jan 2022"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 22,
+    "bytes": 38674018,
+    "sha256": "f54ecada187bd0599dad0452d63f462399d1df64a7713f5d1ad744eada3710c9",
+    "file": "https://arxiv.org/abs/2201.08117v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2201.08117.pdf"
+  },
+  {
+    "id": "2306.14874",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:42.490817+00:00",
+    "title": "ANYmal Parkour: Learning Agile Navigation for Quadrupedal Robots",
+    "authors": [
+      "Hoeller, David",
+      "Rudin, Nikita",
+      "Sako, Dhionis",
+      "Hutter, Marco"
+    ],
+    "first_date": "2023/06/26",
+    "history": [
+      [
+        "1",
+        "26 Jun 2023"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 19,
+    "bytes": 37506867,
+    "sha256": "10196a89a951eb8fb700264c5c26725ba7fd3c10ed72cca8c1d608ae8a1e4b48",
+    "file": "https://arxiv.org/abs/2306.14874v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2306.14874.pdf"
+  },
+  {
+    "id": "2505.11164",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:50.963292+00:00",
+    "title": "Parkour in the Wild: Learning a General and Extensible Agile Locomotion Policy Using Multi-expert Distillation and RL Fine-tuning",
+    "authors": [
+      "Rudin, Nikita",
+      "He, Junzhe",
+      "Aurand, Joshua",
+      "Hutter, Marco"
+    ],
+    "first_date": "2025/05/16",
+    "history": [
+      [
+        "1",
+        "16 May 2025"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 14,
+    "bytes": 58984128,
+    "sha256": "50abf308bee47228468551960d8d0fa57cd18d9ca818d4ec34a0b9e79c8efefb",
+    "file": "https://arxiv.org/abs/2505.11164v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2505.11164.pdf"
+  },
+  {
+    "id": "2409.17731",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:52:59.173928+00:00",
+    "title": "Robust Ladder Climbing with a Quadrupedal Robot",
+    "authors": [
+      "Vogel, Dylan",
+      "Baines, Robert",
+      "Church, Joseph",
+      "Lotzer, Julian",
+      "Werner, Karl",
+      "Hutter, Marco"
+    ],
+    "first_date": "2024/09/26",
+    "history": [
+      [
+        "1",
+        "26 Sep 2024"
+      ],
+      [
+        "2",
+        "22 Jul 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 6,
+    "bytes": 6420802,
+    "sha256": "72ca46d5a6cf274c25fc791cce7170ed81da0e4a5f2c21106eb32f9ff94549c3",
+    "file": "https://arxiv.org/abs/2409.17731v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2409.17731.pdf"
+  },
+  {
+    "id": "2608.29769",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:04.961137+00:00",
+    "title": "Learning Agile Perceptive Traversal of Sparse 3D Structures for Humanoids",
+    "authors": [
+      "Ongan, Efe",
+      "Zhang, Chong",
+      "Sun, Boyang",
+      "Cramariuc, Andrei",
+      "Cadena, Cesar",
+      "Hutter, Marco"
+    ],
+    "first_date": "2026/08/30",
+    "history": [
+      [
+        "1",
+        "30 Aug 2026"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 8,
+    "bytes": 16072997,
+    "sha256": "0247870b644e539f52443851b49a44db68fc64295cfe914a0ad3a0642569cdda",
+    "file": "https://arxiv.org/abs/2608.29769v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2608.29769.pdf"
+  },
+  {
+    "id": "2408.03539",
+    "parts": [
+      "locomotion",
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:15.691836+00:00",
+    "title": "Deep Reinforcement Learning for Robotics: A Survey of Real-World Successes",
+    "authors": [
+      "Tang, Chen",
+      "Abbatematteo, Ben",
+      "Hu, Jiaheng",
+      "Chandra, Rohan",
+      "MartÃ­n-MartÃ­n, Roberto",
+      "Stone, Peter"
+    ],
+    "first_date": "2024/08/07",
+    "history": [
+      [
+        "1",
+        "7 Aug 2024"
+      ],
+      [
+        "2",
+        "15 Aug 2024"
+      ],
+      [
+        "3",
+        "16 Sep 2024"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 48,
+    "bytes": 4550170,
+    "sha256": "61e9e3dba24c9c90d3908cb627a4efab15bffe89fc486667ad85679fa2d1517b",
+    "file": "https://arxiv.org/abs/2408.03539v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2408.03539.pdf"
+  },
+  {
+    "id": "2508.08241",
+    "parts": [
+      "locomotion",
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:19.115789+00:00",
+    "title": "BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
+    "authors": [
+      "Liao, Qiayuan",
+      "Truong, Takara E.",
+      "Huang, Xiaoyu",
+      "Gao, Yuman",
+      "Tevet, Guy",
+      "Sreenath, Koushil",
+      "Liu, C. Karen"
+    ],
+    "first_date": "2025/08/11",
+    "history": [
+      [
+        "1",
+        "11 Aug 2025"
+      ],
+      [
+        "2",
+        "12 Aug 2025"
+      ],
+      [
+        "3",
+        "13 Aug 2025"
+      ],
+      [
+        "4",
+        "13 Nov 2025"
+      ]
+    ],
+    "version": "v4",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 59,
+    "bytes": 12502471,
+    "sha256": "6219a2b66ccdab4233a1043439bceaaea3252dadbb037b470671584fc1487db1",
+    "file": "https://arxiv.org/abs/2508.08241v4",
+    "status": "downloaded",
+    "原资料包路径": "papers/2508.08241.pdf"
+  },
+  {
+    "id": "2610.28480",
+    "parts": [
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:22.861086+00:00",
+    "title": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",
+    "authors": [
+      "Liao, Qiayuan",
+      "Shao, Yiyang",
+      "Long, Junfeng",
+      "Zakka, Kevin",
+      "Horowitz, Roberto",
+      "Abbeel, Pieter",
+      "Sreenath, Koushil"
+    ],
+    "first_date": "2026/10/20",
+    "history": [
+      [
+        "1",
+        "20 Oct 2026"
+      ],
+      [
+        "2",
+        "9 Nov 2026"
+      ],
+      [
+        "3",
+        "19 Nov 2026"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 19,
+    "bytes": 3528762,
+    "sha256": "a9786a045ba2d0b102f68b7d8095666ce96e2daaf84aa81206fbf92afa82f0d0",
+    "file": "https://arxiv.org/abs/2610.28480v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2610.28480.pdf"
+  },
+  {
+    "id": "1804.02717",
+    "parts": [
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:24.634881+00:00",
+    "title": "DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills",
+    "authors": [
+      "Peng, Xue Bin",
+      "Abbeel, Pieter",
+      "Levine, Sergey",
+      "van de Panne, Michiel"
+    ],
+    "first_date": "2018/04/08",
+    "history": [
+      [
+        "1",
+        "8 Apr 2018"
+      ],
+      [
+        "2",
+        "16 Jun 2018"
+      ],
+      [
+        "3",
+        "27 Jul 2018"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 18,
+    "bytes": 7770304,
+    "sha256": "4bd4cc353bd2dc19da99bb21a254cbfdb9840e49940ce69d484eb6d45bfa348f",
+    "file": "https://arxiv.org/abs/1804.02717v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/1804.02717.pdf"
+  },
+  {
+    "id": "2502.01143",
+    "parts": [
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:27.336519+00:00",
+    "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
+    "authors": [
+      "He, Tairan",
+      "Gao, Jiawei",
+      "Xiao, Wenli",
+      "Zhang, Yuanhang",
+      "Wang, Zi",
+      "Wang, Jiashun",
+      "Luo, Zhengyi",
+      "He, Guanqi",
+      "Sobanbab, Nikhil",
+      "Pan, Chaoyi",
+      "Yi, Zeji",
+      "Qu, Guannan",
+      "Kitani, Kris",
+      "Hodgins, Jessica",
+      "Fan, Linxi \"Jim\"",
+      "Zhu, Yuke",
+      "Liu, Changliu",
+      "Shi, Guanya"
+    ],
+    "first_date": "2025/02/03",
+    "history": [
+      [
+        "1",
+        "3 Feb 2025"
+      ],
+      [
+        "2",
+        "8 Feb 2025"
+      ],
+      [
+        "3",
+        "26 Apr 2025"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 18,
+    "bytes": 36214501,
+    "sha256": "8ca60229d7e560769ceece6cb5571d8e6f528c6c485f631b7fd5162d503b7db0",
+    "file": "https://arxiv.org/abs/2502.01143v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2502.01143.pdf"
+  },
+  {
+    "id": "2506.12851",
+    "parts": [
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:29.857022+00:00",
+    "title": "KungfuBot: Physics-Based Humanoid Whole-Body Control for Learning Highly-Dynamic Skills",
+    "authors": [
+      "Xie, Weiji",
+      "Han, Jinrui",
+      "Zheng, Jiakun",
+      "Li, Huanyu",
+      "Liu, Xinzhe",
+      "Shi, Jiyuan",
+      "Zhang, Weinan",
+      "Bai, Chenjia",
+      "Li, Xuelong"
+    ],
+    "first_date": "2025/06/15",
+    "history": [
+      [
+        "1",
+        "15 Jun 2025"
+      ],
+      [
+        "2",
+        "27 Oct 2025"
+      ],
+      [
+        "3",
+        "1 Jul 2026"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 28,
+    "bytes": 15374840,
+    "sha256": "7923130fa60005719fb75aabcce763686c6010515e1a6abbe93fd2dd8c06490c",
+    "file": "https://arxiv.org/abs/2506.12851v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2506.12851.pdf"
+  },
+  {
+    "id": "2506.14770",
+    "parts": [
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:39.618637+00:00",
+    "title": "GMT: General Motion Tracking for Humanoid Whole-Body Control",
+    "authors": [
+      "Chen, Zixuan",
+      "Ji, Mazeyu",
+      "Cheng, Xuxin",
+      "Peng, Xuanbin",
+      "Peng, Xue Bin",
+      "Wang, Xiaolong"
+    ],
+    "first_date": "2025/06/17",
+    "history": [
+      [
+        "1",
+        "17 Jun 2025"
+      ],
+      [
+        "2",
+        "4 Sep 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 14,
+    "bytes": 14832255,
+    "sha256": "25713a055147abfa7b885af3ad775cfe42f4f42df95210d2413bc0da56ffddee",
+    "file": "https://arxiv.org/abs/2506.14770v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2506.14770.pdf"
+  },
+  {
+    "id": "2505.02833",
+    "parts": [
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:42.962280+00:00",
+    "title": "TWIST: Teleoperated Whole-Body Imitation System",
+    "authors": [
+      "Ze, Yanjie",
+      "Chen, Zixuan",
+      "AraÃºjo, JoÃ£o Pedro",
+      "Cao, Zi-ang",
+      "Peng, Xue Bin",
+      "Wu, Jiajun",
+      "Liu, C. Karen"
+    ],
+    "first_date": "2025/05/05",
+    "history": [
+      [
+        "1",
+        "5 May 2025"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 12,
+    "bytes": 14040203,
+    "sha256": "cfcaed7ebf12a119f48b1b79ecb13ff23c1838d7dd058ca536bfed21ed273264",
+    "file": "https://arxiv.org/abs/2505.02833v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2505.02833.pdf"
+  },
+  {
+    "id": "2511.07820",
+    "parts": [
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:46.797532+00:00",
+    "title": "SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control",
+    "authors": [
+      "Luo, Zhengyi",
+      "Yuan, Ye",
+      "Wang, Tingwu",
+      "Li, Chenran",
+      "CastaÃ±eda, Fernando",
+      "Chen, Sirui",
+      "Cao, Zi-Ang",
+      "Li, Jiefeng",
+      "Minor, David",
+      "Ben, Qingwei",
+      "Park, Jinhyung",
+      "Sami, David",
+      "Wang, Zi",
+      "Da, Xingye",
+      "Ding, Runyu",
+      "Hogg, Cyrus",
+      "Song, Lina",
+      "Lim, Edy",
+      "Jeong, Eugene",
+      "He, Tairan",
+      "Xue, Haoru",
+      "Xiao, Wenli",
+      "Yuen, Simon",
+      "Kautz, Jan",
+      "Chang, Yan",
+      "Iqbal, Umar",
+      "Fan, Linxi \"Jim\"",
+      "Zhu, Yuke"
+    ],
+    "first_date": "2025/11/11",
+    "history": [
+      [
+        "1",
+        "11 Nov 2025"
+      ],
+      [
+        "2",
+        "4 Dec 2025"
+      ],
+      [
+        "3",
+        "21 May 2026"
+      ],
+      [
+        "4",
+        "13 Aug 2026"
+      ]
+    ],
+    "version": "v4",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 39,
+    "bytes": 22106987,
+    "sha256": "6580f9223b504c6420eb409bca849bdd968cec17af5c2e7e3c395bb9e1df4267",
+    "file": "https://arxiv.org/abs/2511.07820v4",
+    "status": "downloaded",
+    "原资料包路径": "papers/2511.07820.pdf"
+  },
+  {
+    "id": "2503.14734",
+    "parts": [
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T12:38:41.897936+00:00",
+    "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+    "authors": [
+      "NVIDIA",
+      ":",
+      "Bjorck, Johan",
+      "CastaÃ±eda, Fernando",
+      "Cherniadev, Nikita",
+      "Da, Xingye",
+      "Ding, Runyu",
+      "Fan, Linxi \"Jim\"",
+      "Fang, Yu",
+      "Fox, Dieter",
+      "Hu, Fengyuan",
+      "Huang, Spencer",
+      "Jang, Joel",
+      "Jiang, Zhenyu",
+      "Kautz, Jan",
+      "Kundalia, Kaushil",
+      "Lao, Lawrence",
+      "Li, Zhiqi",
+      "Lin, Zongyu",
+      "Lin, Kevin",
+      "Liu, Guilin",
+      "Llontop, Edith",
+      "Magne, Loic",
+      "Mandlekar, Ajay",
+      "Narayan, Avnish",
+      "Nasiriany, Soroush",
+      "Reed, Scott",
+      "Tan, You Liang",
+      "Wang, Guanzhi",
+      "Wang, Zu",
+      "Wang, Jing",
+      "Wang, Qi",
+      "Xiang, Jiannan",
+      "Xie, Yuqi",
+      "Xu, Yinzhen",
+      "Xu, Zhenjia",
+      "Ye, Seonghyeon",
+      "Yu, Zhiding",
+      "Zhang, Ao",
+      "Zhang, Hao",
+      "Zhao, Yizhou",
+      "Zheng, Ruijie",
+      "Zhu, Yuke"
+    ],
+    "first_date": "2025/03/18",
+    "history": [
+      [
+        "1",
+        "18 Mar 2025"
+      ],
+      [
+        "2",
+        "27 Mar 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 36,
+    "bytes": 21021950,
+    "sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+    "file": "https://arxiv.org/abs/2503.14734v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2503.14734.pdf"
+  },
+  {
+    "id": "2310.12931",
+    "parts": [
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:49.176345+00:00",
+    "title": "Eureka: Human-Level Reward Design via Coding Large Language Models",
+    "authors": [
+      "Ma, Yecheng Jason",
+      "Liang, William",
+      "Wang, Guanzhi",
+      "Huang, De-An",
+      "Bastani, Osbert",
+      "Jayaraman, Dinesh",
+      "Zhu, Yuke",
+      "Fan, Linxi",
+      "Anandkumar, Anima"
+    ],
+    "first_date": "2023/10/19",
+    "history": [
+      [
+        "1",
+        "19 Oct 2023"
+      ],
+      [
+        "2",
+        "30 Apr 2024"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 45,
+    "bytes": 3896844,
+    "sha256": "aa3b6350a92e4e8b1d894d0879d0af72df2fe76b3fe5d9341151924cb5884f74",
+    "file": "https://arxiv.org/abs/2310.12931v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2310.12931.pdf"
+  },
+  {
+    "id": "2303.03381",
+    "parts": [
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:53.883077+00:00",
+    "title": "Real-World Humanoid Locomotion with Reinforcement Learning",
+    "authors": [
+      "Radosavovic, Ilija",
+      "Xiao, Tete",
+      "Zhang, Bike",
+      "Darrell, Trevor",
+      "Malik, Jitendra",
+      "Sreenath, Koushil"
+    ],
+    "first_date": "2023/03/06",
+    "history": [
+      [
+        "1",
+        "6 Mar 2023"
+      ],
+      [
+        "2",
+        "14 Dec 2023"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 32,
+    "bytes": 9586709,
+    "sha256": "9b310e368242b5d3856bcbe55990261fdd2072fba966c5f9887cc896c5e5ee5a",
+    "file": "https://arxiv.org/abs/2303.03381v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2303.03381.pdf"
+  },
+  {
+    "id": "2210.06063",
+    "parts": [
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:57.396401+00:00",
+    "title": "ControlVAE: Model-Based Learning of Generative Controllers for Physics-Based Characters",
+    "authors": [
+      "Yao, Heyuan",
+      "Song, Zhenhua",
+      "Chen, Baoquan",
+      "Liu, Libin"
+    ],
+    "first_date": "2022/10/12",
+    "history": [
+      [
+        "1",
+        "12 Oct 2022"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 16,
+    "bytes": 12086938,
+    "sha256": "e25f4cbf4d4106c981ae37443ea5bfada403dcd06bf5dd9ac909409700587b96",
+    "file": "https://arxiv.org/abs/2210.06063v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2210.06063.pdf"
+  },
+  {
+    "id": "2310.10198",
+    "parts": [
+      "mimic"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:53:57.922304+00:00",
+    "title": "MoConVQ: Unified Physics-Based Motion Control via Scalable Discrete Representations",
+    "authors": [
+      "Yao, Heyuan",
+      "Song, Zhenhua",
+      "Zhou, Yuyang",
+      "Ao, Tenglong",
+      "Chen, Baoquan",
+      "Liu, Libin"
+    ],
+    "first_date": "2023/10/16",
+    "history": [
+      [
+        "1",
+        "16 Oct 2023"
+      ],
+      [
+        "2",
+        "17 Oct 2023"
+      ],
+      [
+        "3",
+        "19 Dec 2023"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 19,
+    "bytes": 14931181,
+    "sha256": "579f794563c8c905a7d643856cd133187d561881eb631de4fe96a35f52931663",
+    "file": "https://arxiv.org/abs/2310.10198v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2310.10198.pdf"
+  },
+  {
+    "id": "2501.12948",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:01.517384+00:00",
+    "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "authors": [
+      "DeepSeek-AI",
+      "Guo, Daya",
+      "Yang, Dejian",
+      "Zhang, Haowei",
+      "Song, Junxiao",
+      "Wang, Peiyi",
+      "Zhu, Qihao",
+      "Xu, Runxin",
+      "Zhang, Ruoyu",
+      "Ma, Shirong",
+      "Bi, Xiao",
+      "Zhang, Xiaokang",
+      "Yu, Xingkai",
+      "Wu, Yu",
+      "Wu, Z. F.",
+      "Gou, Zhibin",
+      "Shao, Zhihong",
+      "Li, Zhuoshu",
+      "Gao, Ziyi",
+      "Liu, Aixin",
+      "Xue, Bing",
+      "Wang, Bingxuan",
+      "Wu, Bochao",
+      "Feng, Bei",
+      "Lu, Chengda",
+      "Zhao, Chenggang",
+      "Deng, Chengqi",
+      "Zhang, Chenyu",
+      "Ruan, Chong",
+      "Dai, Damai",
+      "Chen, Deli",
+      "Ji, Dongjie",
+      "Li, Erhang",
+      "Lin, Fangyun",
+      "Dai, Fucong",
+      "Luo, Fuli",
+      "Hao, Guangbo",
+      "Chen, Guanting",
+      "Li, Guowei",
+      "Zhang, H.",
+      "Bao, Han",
+      "Xu, Hanwei",
+      "Wang, Haocheng",
+      "Ding, Honghui",
+      "Xin, Huajian",
+      "Gao, Huazuo",
+      "Qu, Hui",
+      "Li, Hui",
+      "Guo, Jianzhong",
+      "Li, Jiashi",
+      "Wang, Jiawei",
+      "Chen, Jingchang",
+      "Yuan, Jingyang",
+      "Qiu, Junjie",
+      "Li, Junlong",
+      "Cai, J. L.",
+      "Ni, Jiaqi",
+      "Liang, Jian",
+      "Chen, Jin",
+      "Dong, Kai",
+      "Hu, Kai",
+      "Gao, Kaige",
+      "Guan, Kang",
+      "Huang, Kexin",
+      "Yu, Kuai",
+      "Wang, Lean",
+      "Zhang, Lecong",
+      "Zhao, Liang",
+      "Wang, Litong",
+      "Zhang, Liyue",
+      "Xu, Lei",
+      "Xia, Leyi",
+      "Zhang, Mingchuan",
+      "Zhang, Minghua",
+      "Tang, Minghui",
+      "Li, Meng",
+      "Wang, Miaojun",
+      "Li, Mingming",
+      "Tian, Ning",
+      "Huang, Panpan",
+      "Zhang, Peng",
+      "Wang, Qiancheng",
+      "Chen, Qinyu",
+      "Du, Qiushi",
+      "Ge, Ruiqi",
+      "Zhang, Ruisong",
+      "Pan, Ruizhe",
+      "Wang, Runji",
+      "Chen, R. J.",
+      "Jin, R. L.",
+      "Chen, Ruyi",
+      "Lu, Shanghao",
+      "Zhou, Shangyan",
+      "Chen, Shanhuang",
+      "Ye, Shengfeng",
+      "Wang, Shiyu",
+      "Yu, Shuiping",
+      "Zhou, Shunfeng",
+      "Pan, Shuting",
+      "Li, S. S.",
+      "Zhou, Shuang",
+      "Wu, Shaoqing",
+      "Ye, Shengfeng",
+      "Yun, Tao",
+      "Pei, Tian",
+      "Sun, Tianyu",
+      "Wang, T.",
+      "Zeng, Wangding",
+      "Zhao, Wanjia",
+      "Liu, Wen",
+      "Liang, Wenfeng",
+      "Gao, Wenjun",
+      "Yu, Wenqin",
+      "Zhang, Wentao",
+      "Xiao, W. L.",
+      "An, Wei",
+      "Liu, Xiaodong",
+      "Wang, Xiaohan",
+      "Chen, Xiaokang",
+      "Nie, Xiaotao",
+      "Cheng, Xin",
+      "Liu, Xin",
+      "Xie, Xin",
+      "Liu, Xingchao",
+      "Yang, Xinyu",
+      "Li, Xinyuan",
+      "Su, Xuecheng",
+      "Lin, Xuheng",
+      "Li, X. Q.",
+      "Jin, Xiangyue",
+      "Shen, Xiaojin",
+      "Chen, Xiaosha",
+      "Sun, Xiaowen",
+      "Wang, Xiaoxiang",
+      "Song, Xinnan",
+      "Zhou, Xinyi",
+      "Wang, Xianzu",
+      "Shan, Xinxia",
+      "Li, Y. K.",
+      "Wang, Y. Q.",
+      "Wei, Y. X.",
+      "Zhang, Yang",
+      "Xu, Yanhong",
+      "Li, Yao",
+      "Zhao, Yao",
+      "Sun, Yaofeng",
+      "Wang, Yaohui",
+      "Yu, Yi",
+      "Zhang, Yichao",
+      "Shi, Yifan",
+      "Xiong, Yiliang",
+      "He, Ying",
+      "Piao, Yishi",
+      "Wang, Yisong",
+      "Tan, Yixuan",
+      "Ma, Yiyang",
+      "Liu, Yiyuan",
+      "Guo, Yongqiang",
+      "Ou, Yuan",
+      "Wang, Yuduan",
+      "Gong, Yue",
+      "Zou, Yuheng",
+      "He, Yujia",
+      "Xiong, Yunfan",
+      "Luo, Yuxiang",
+      "You, Yuxiang",
+      "Liu, Yuxuan",
+      "Zhou, Yuyang",
+      "Zhu, Y. X.",
+      "Xu, Yanhong",
+      "Huang, Yanping",
+      "Li, Yaohui",
+      "Zheng, Yi",
+      "Zhu, Yuchen",
+      "Ma, Yunxian",
+      "Tang, Ying",
+      "Zha, Yukun",
+      "Yan, Yuting",
+      "Ren, Z. Z.",
+      "Ren, Zehui",
+      "Sha, Zhangli",
+      "Fu, Zhe",
+      "Xu, Zhean",
+      "Xie, Zhenda",
+      "Zhang, Zhengyan",
+      "Hao, Zhewen",
+      "Ma, Zhicheng",
+      "Yan, Zhigang",
+      "Wu, Zhiyu",
+      "Gu, Zihui",
+      "Zhu, Zijia",
+      "Liu, Zijun",
+      "Li, Zilin",
+      "Xie, Ziwei",
+      "Song, Ziyang",
+      "Pan, Zizheng",
+      "Huang, Zhen",
+      "Xu, Zhipeng",
+      "Zhang, Zhongyu",
+      "Zhang, Zhen"
+    ],
+    "first_date": "2025/01/22",
+    "history": [
+      [
+        "1",
+        "22 Jan 2025"
+      ],
+      [
+        "2",
+        "4 Jan 2026"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 86,
+    "bytes": 5034998,
+    "sha256": "b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+    "file": "https://arxiv.org/abs/2501.12948v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2501.12948.pdf"
+  },
+  {
+    "id": "2604.23073",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:05.229111+00:00",
+    "title": "RL Token: Bootstrapping Online RL with Vision-Language-Action Models",
+    "authors": [
+      "Xu, Charles",
+      "Springenberg, Jost Tobias",
+      "Equi, Michael",
+      "Amin, Ali",
+      "Esmail, Adnan",
+      "Levine, Sergey",
+      "Ke, Liyiming"
+    ],
+    "first_date": "2026/04/24",
+    "history": [
+      [
+        "1",
+        "24 Apr 2026"
+      ],
+      [
+        "2",
+        "30 Apr 2026"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 13,
+    "bytes": 13810193,
+    "sha256": "a64c94a365332756ee45c5762a630bae9bfa13fdba80bd626744883032ac4c8b",
+    "file": "https://arxiv.org/abs/2604.23073v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2604.23073.pdf"
+  },
+  {
+    "id": "2402.03300",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:10.828597+00:00",
+    "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+    "authors": [
+      "Shao, Zhihong",
+      "Wang, Peiyi",
+      "Zhu, Qihao",
+      "Xu, Runxin",
+      "Song, Junxiao",
+      "Bi, Xiao",
+      "Zhang, Haowei",
+      "Zhang, Mingchuan",
+      "Li, Y. K.",
+      "Wu, Y.",
+      "Guo, Daya"
+    ],
+    "first_date": "2024/02/05",
+    "history": [
+      [
+        "1",
+        "5 Feb 2024"
+      ],
+      [
+        "2",
+        "6 Feb 2024"
+      ],
+      [
+        "3",
+        "27 Apr 2024"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 30,
+    "bytes": 1844642,
+    "sha256": "6cc20b3c5b8d25b8b53868fc4ec1792c144f07d67bdf7395138efd4422197e7b",
+    "file": "https://arxiv.org/abs/2402.03300v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2402.03300.pdf"
+  },
+  {
+    "id": "2503.14476",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:13.117833+00:00",
+    "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+    "authors": [
+      "Yu, Qiying",
+      "Zhang, Zheng",
+      "Zhu, Ruofei",
+      "Yuan, Yufeng",
+      "Zuo, Xiaochen",
+      "Yue, Yu",
+      "Dai, Weinan",
+      "Fan, Tiantian",
+      "Liu, Gaohong",
+      "Liu, Lingjun",
+      "Liu, Xin",
+      "Lin, Haibin",
+      "Lin, Zhiqi",
+      "Ma, Bole",
+      "Sheng, Guangming",
+      "Tong, Yuxuan",
+      "Zhang, Chi",
+      "Zhang, Mofan",
+      "Zhang, Wang",
+      "Zhu, Hang",
+      "Zhu, Jinhua",
+      "Chen, Jiaze",
+      "Chen, Jiangjie",
+      "Wang, Chengyi",
+      "Yu, Hongli",
+      "Song, Yuxuan",
+      "Wei, Xiangpeng",
+      "Zhou, Hao",
+      "Liu, Jingjing",
+      "Ma, Wei-Ying",
+      "Zhang, Ya-Qin",
+      "Yan, Lin",
+      "Qiao, Mu",
+      "Wu, Yonghui",
+      "Wang, Mingxuan"
+    ],
+    "first_date": "2025/03/18",
+    "history": [
+      [
+        "1",
+        "18 Mar 2025"
+      ],
+      [
+        "2",
+        "20 May 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 16,
+    "bytes": 826801,
+    "sha256": "f01e4fd347530cadd68e5c36b1998532a6d1adb272c817e73b927453c26e9d79",
+    "file": "https://arxiv.org/abs/2503.14476v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2503.14476.pdf"
+  },
+  {
+    "id": "2406.09246",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T12:38:39.472158+00:00",
+    "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+    "authors": [
+      "Kim, Moo Jin",
+      "Pertsch, Karl",
+      "Karamcheti, Siddharth",
+      "Xiao, Ted",
+      "Balakrishna, Ashwin",
+      "Nair, Suraj",
+      "Rafailov, Rafael",
+      "Foster, Ethan",
+      "Lam, Grace",
+      "Sanketi, Pannag",
+      "Vuong, Quan",
+      "Kollar, Thomas",
+      "Burchfiel, Benjamin",
+      "Tedrake, Russ",
+      "Sadigh, Dorsa",
+      "Levine, Sergey",
+      "Liang, Percy",
+      "Finn, Chelsea"
+    ],
+    "first_date": "2024/06/13",
+    "history": [
+      [
+        "1",
+        "13 Jun 2024"
+      ],
+      [
+        "2",
+        "4 Sep 2024"
+      ],
+      [
+        "3",
+        "5 Sep 2024"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 37,
+    "bytes": 13240309,
+    "sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+    "file": "https://arxiv.org/abs/2406.09246v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2406.09246.pdf"
+  },
+  {
+    "id": "2502.19645",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T12:38:39.878975+00:00",
+    "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+    "authors": [
+      "Kim, Moo Jin",
+      "Finn, Chelsea",
+      "Liang, Percy"
+    ],
+    "first_date": "2025/02/27",
+    "history": [
+      [
+        "1",
+        "27 Feb 2025"
+      ],
+      [
+        "2",
+        "28 Apr 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 24,
+    "bytes": 26994977,
+    "sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+    "file": "https://arxiv.org/abs/2502.19645v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2502.19645.pdf"
+  },
+  {
+    "id": "2410.07864",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:14.444241+00:00",
+    "title": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation",
+    "authors": [
+      "Liu, Songming",
+      "Wu, Lingxuan",
+      "Li, Bangguo",
+      "Tan, Hengkai",
+      "Chen, Huayu",
+      "Wang, Zhengyi",
+      "Xu, Ke",
+      "Su, Hang",
+      "Zhu, Jun"
+    ],
+    "first_date": "2024/10/10",
+    "history": [
+      [
+        "1",
+        "10 Oct 2024"
+      ],
+      [
+        "2",
+        "1 Mar 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 28,
+    "bytes": 9699239,
+    "sha256": "fabfa885b63f2d68b8e7868549563c346d4323a596d24ee3e43d0a62b4ef9667",
+    "file": "https://arxiv.org/abs/2410.07864v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2410.07864.pdf"
+  },
+  {
+    "id": "2411.19309",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:15.241888+00:00",
+    "title": "GRAPE: Generalizing Robot Policy via Preference Alignment",
+    "authors": [
+      "Zhang, Zijian",
+      "Zheng, Kaiyuan",
+      "Chen, Zhaorun",
+      "Jang, Joel",
+      "Li, Yi",
+      "Han, Siwei",
+      "Wang, Chaoqi",
+      "Ding, Mingyu",
+      "Fox, Dieter",
+      "Yao, Huaxiu"
+    ],
+    "first_date": "2024/11/28",
+    "history": [
+      [
+        "1",
+        "28 Nov 2024"
+      ],
+      [
+        "2",
+        "4 Feb 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 27,
+    "bytes": 8988109,
+    "sha256": "f0e18325495322fed41f66313aef5d7865210631e45a39cfe7a3c0f3ba40ade2",
+    "file": "https://arxiv.org/abs/2411.19309v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2411.19309.pdf"
+  },
+  {
+    "id": "2501.16664",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:19.180709+00:00",
+    "title": "Improving Vision-Language-Action Model with Online Reinforcement Learning",
+    "authors": [
+      "Guo, Yanjiang",
+      "Zhang, Jianke",
+      "Chen, Xiaoyu",
+      "Ji, Xiang",
+      "Wang, Yen-Jen",
+      "Hu, Yucheng",
+      "Chen, Jianyu"
+    ],
+    "first_date": "2025/01/28",
+    "history": [
+      [
+        "1",
+        "28 Jan 2025"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 8,
+    "bytes": 1321910,
+    "sha256": "8e370aeae996a21c68e6587eb4fc64cbe4effb09d1dfddba2a1bc396b4c54ba8",
+    "file": "https://arxiv.org/abs/2501.16664v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2501.16664.pdf"
+  },
+  {
+    "id": "2505.17016",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:19.347364+00:00",
+    "title": "Interactive Post-Training for Vision-Language-Action Models",
+    "authors": [
+      "Tan, Shuhan",
+      "Dou, Kairan",
+      "Zhao, Yue",
+      "KrÃ¤henbÃ¼hl, Philipp"
+    ],
+    "first_date": "2025/05/22",
+    "history": [
+      [
+        "1",
+        "22 May 2025"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 14,
+    "bytes": 4973942,
+    "sha256": "721ec5b84b87575b08781db401c4f43b7e64f01e2771a1c195b85495a4ab8ef9",
+    "file": "https://arxiv.org/abs/2505.17016v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2505.17016.pdf"
+  },
+  {
+    "id": "2505.18719",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:21.449932+00:00",
+    "title": "VLA-RL: Towards Masterful and General Robotic Manipulation with Scalable Reinforcement Learning",
+    "authors": [
+      "Lu, Guanxing",
+      "Guo, Wenkai",
+      "Zhang, Chubin",
+      "Zhou, Yuheng",
+      "Jiang, Haonan",
+      "Gao, Zifeng",
+      "Tang, Yansong",
+      "Wang, Ziwei"
+    ],
+    "first_date": "2025/05/24",
+    "history": [
+      [
+        "1",
+        "24 May 2025"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 15,
+    "bytes": 2007068,
+    "sha256": "8016399c5af6084fde140d8744df0a49248f69e4af207b15f5b90049f06c056a",
+    "file": "https://arxiv.org/abs/2505.18719v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2505.18719.pdf"
+  },
+  {
+    "id": "2506.08440",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:23.143679+00:00",
+    "title": "TGRPO :Fine-tuning Vision-Language-Action Model via Trajectory-wise Group Relative Policy Optimization",
+    "authors": [
+      "Chen, Zengjue",
+      "Niu, Runliang",
+      "Kong, He",
+      "Wang, Qi",
+      "Xing, Qianli",
+      "Fan, Zipei"
+    ],
+    "first_date": "2025/06/10",
+    "history": [
+      [
+        "1",
+        "10 Jun 2025"
+      ],
+      [
+        "2",
+        "11 Jun 2025"
+      ],
+      [
+        "3",
+        "27 Sep 2025"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 8,
+    "bytes": 2969235,
+    "sha256": "5a2bd5bb6f830612acb24b80eed69696022c1a7d7cc7b7d4dd2c151704afe00d",
+    "file": "https://arxiv.org/abs/2506.08440v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2506.08440.pdf"
+  },
+  {
+    "id": "2505.19789",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:24.814608+00:00",
+    "title": "What Can RL Bring to VLA Generalization? An Empirical Study",
+    "authors": [
+      "Liu, Jijia",
+      "Gao, Feng",
+      "Wei, Bingwen",
+      "Chen, Xinlei",
+      "Liao, Qingmin",
+      "Wu, Yi",
+      "Yu, Chao",
+      "Wang, Yu"
+    ],
+    "first_date": "2025/05/26",
+    "history": [
+      [
+        "1",
+        "26 May 2025"
+      ],
+      [
+        "2",
+        "11 Jun 2025"
+      ],
+      [
+        "3",
+        "30 Sep 2025"
+      ],
+      [
+        "4",
+        "14 Jan 2026"
+      ]
+    ],
+    "version": "v4",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 24,
+    "bytes": 12642573,
+    "sha256": "2dc2c73ab51cf2a97f6e3223cf5dd229632afd599a38a9b515f39d46c2e411a9",
+    "file": "https://arxiv.org/abs/2505.19789v4",
+    "status": "downloaded",
+    "原资料包路径": "papers/2505.19789.pdf"
+  },
+  {
+    "id": "2510.06710",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:25.904574+00:00",
+    "title": "RLinf-VLA: A Unified and Efficient Framework for Reinforcement Learning of Vision-Language-Action Models",
+    "authors": [
+      "Zang, Hongzhi",
+      "Wei, Mingjie",
+      "Xu, Si",
+      "Wu, Yongji",
+      "Guo, Zhen",
+      "Wang, Yuanqing",
+      "Lin, Hao",
+      "Wang, Peihong",
+      "Shi, Liangzhi",
+      "Xie, Yuqing",
+      "Xu, Zhexuan",
+      "Liu, Zhihao",
+      "Chen, Kang",
+      "Tang, Wenhao",
+      "Zhang, Quanlu",
+      "Zhang, Weinan",
+      "Yu, Chao",
+      "Wang, Yu"
+    ],
+    "first_date": "2025/10/08",
+    "history": [
+      [
+        "1",
+        "8 Oct 2025"
+      ],
+      [
+        "2",
+        "7 Feb 2026"
+      ],
+      [
+        "3",
+        "12 Aug 2026"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 19,
+    "bytes": 6705961,
+    "sha256": "94cfba7349722afb9aeb34571593e8179381b8ba5e3a37859a850474e19f7818",
+    "file": "https://arxiv.org/abs/2510.06710v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2510.06710.pdf"
+  },
+  {
+    "id": "2410.24164",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T12:38:35.422056+00:00",
+    "title": "$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control",
+    "authors": [
+      "Black, Kevin",
+      "Brown, Noah",
+      "Driess, Danny",
+      "Esmail, Adnan",
+      "Equi, Michael",
+      "Finn, Chelsea",
+      "Fusai, Niccolo",
+      "Groom, Lachy",
+      "Hausman, Karol",
+      "Ichter, Brian",
+      "Jakubczak, Szymon",
+      "Jones, Tim",
+      "Ke, Liyiming",
+      "Levine, Sergey",
+      "Li-Bell, Adrian",
+      "Mothukuri, Mohith",
+      "Nair, Suraj",
+      "Pertsch, Karl",
+      "Shi, Lucy Xiaoyang",
+      "Tanner, James",
+      "Vuong, Quan",
+      "Walling, Anna",
+      "Wang, Haohuan",
+      "Zhilinsky, Ury"
+    ],
+    "first_date": "2024/10/31",
+    "history": [
+      [
+        "1",
+        "31 Oct 2024"
+      ],
+      [
+        "2",
+        "2 Nov 2024"
+      ],
+      [
+        "3",
+        "13 Nov 2024"
+      ],
+      [
+        "4",
+        "8 Jan 2026"
+      ]
+    ],
+    "version": "v4",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 17,
+    "bytes": 7893845,
+    "sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+    "file": "https://arxiv.org/abs/2410.24164v4",
+    "status": "downloaded",
+    "原资料包路径": "papers/2410.24164.pdf"
+  },
+  {
+    "id": "2504.16054",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T12:38:44.002186+00:00",
+    "title": "$\\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+    "authors": [
+      "Intelligence, Physical",
+      "Black, Kevin",
+      "Brown, Noah",
+      "Darpinian, James",
+      "Dhabalia, Karan",
+      "Driess, Danny",
+      "Esmail, Adnan",
+      "Equi, Michael",
+      "Finn, Chelsea",
+      "Fusai, Niccolo",
+      "Galliker, Manuel Y.",
+      "Ghosh, Dibya",
+      "Groom, Lachy",
+      "Hausman, Karol",
+      "Ichter, Brian",
+      "Jakubczak, Szymon",
+      "Jones, Tim",
+      "Ke, Liyiming",
+      "LeBlanc, Devin",
+      "Levine, Sergey",
+      "Li-Bell, Adrian",
+      "Mothukuri, Mohith",
+      "Nair, Suraj",
+      "Pertsch, Karl",
+      "Ren, Allen Z.",
+      "Shi, Lucy Xiaoyang",
+      "Smith, Laura",
+      "Springenberg, Jost Tobias",
+      "Stachowicz, Kyle",
+      "Tanner, James",
+      "Vuong, Quan",
+      "Walke, Homer",
+      "Walling, Anna",
+      "Wang, Haohuan",
+      "Yu, Lili",
+      "Zhilinsky, Ury"
+    ],
+    "first_date": "2025/04/22",
+    "history": [
+      [
+        "1",
+        "22 Apr 2025"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 19,
+    "bytes": 16213397,
+    "sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+    "file": "https://arxiv.org/abs/2504.16054v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2504.16054.pdf"
+  },
+  {
+    "id": "2505.22094",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:29.387683+00:00",
+    "title": "ReinFlow: Fine-tuning Flow Matching Policy with Online Reinforcement Learning",
+    "authors": [
+      "Zhang, Tonghe",
+      "Yu, Chao",
+      "Su, Sichang",
+      "Wang, Yu"
+    ],
+    "first_date": "2025/05/28",
+    "history": [
+      [
+        "1",
+        "28 May 2025"
+      ],
+      [
+        "2",
+        "29 May 2025"
+      ],
+      [
+        "3",
+        "11 Jun 2025"
+      ],
+      [
+        "4",
+        "13 Jun 2025"
+      ],
+      [
+        "5",
+        "19 Jun 2025"
+      ],
+      [
+        "6",
+        "31 Oct 2025"
+      ],
+      [
+        "7",
+        "8 Jan 2026"
+      ]
+    ],
+    "version": "v7",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 38,
+    "bytes": 1294906,
+    "sha256": "dff2f6406cb7b07fb18efdbffda74b46d8ca5cfea0548a09176d38ecd8141994",
+    "file": "https://arxiv.org/abs/2505.22094v7",
+    "status": "downloaded",
+    "原资料包路径": "papers/2505.22094.pdf"
+  },
+  {
+    "id": "2505.05470",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:31.750796+00:00",
+    "title": "Flow-GRPO: Training Flow Matching Models via Online RL",
+    "authors": [
+      "Liu, Jie",
+      "Liu, Gongye",
+      "Liang, Jiajun",
+      "Li, Yangguang",
+      "Liu, Jiaheng",
+      "Wang, Xintao",
+      "Wan, Pengfei",
+      "Zhang, Di",
+      "Ouyang, Wanli"
+    ],
+    "first_date": "2025/05/08",
+    "history": [
+      [
+        "1",
+        "8 May 2025"
+      ],
+      [
+        "2",
+        "11 May 2025"
+      ],
+      [
+        "3",
+        "4 Jun 2025"
+      ],
+      [
+        "4",
+        "16 Jul 2025"
+      ],
+      [
+        "5",
+        "27 Oct 2025"
+      ]
+    ],
+    "version": "v5",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 29,
+    "bytes": 9396130,
+    "sha256": "30cf4c2638cf6ab85ccae4737c5c9fd5c1fc2b42e082b70e26635c8c39a71139",
+    "file": "https://arxiv.org/abs/2505.05470v5",
+    "status": "downloaded",
+    "原资料包路径": "papers/2505.05470.pdf"
+  },
+  {
+    "id": "2506.15799",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:32.869580+00:00",
+    "title": "Steering Your Diffusion Policy with Latent Space Reinforcement Learning",
+    "authors": [
+      "Wagenmaker, Andrew",
+      "Nakamoto, Mitsuhiko",
+      "Zhang, Yunchu",
+      "Park, Seohong",
+      "Yagoub, Waleed",
+      "Nagabandi, Anusha",
+      "Gupta, Abhishek",
+      "Levine, Sergey"
+    ],
+    "first_date": "2025/06/18",
+    "history": [
+      [
+        "1",
+        "18 Jun 2025"
+      ],
+      [
+        "2",
+        "25 Jun 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 26,
+    "bytes": 32216293,
+    "sha256": "f28ff79694d21fd4a90b292632203f579411486e8cfc42ced00556b7eb6f6866",
+    "file": "https://arxiv.org/abs/2506.15799v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2506.15799.pdf"
+  },
+  {
+    "id": "1801.01290",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:35.882040+00:00",
+    "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+    "authors": [
+      "Haarnoja, Tuomas",
+      "Zhou, Aurick",
+      "Abbeel, Pieter",
+      "Levine, Sergey"
+    ],
+    "first_date": "2018/01/04",
+    "history": [
+      [
+        "1",
+        "4 Jan 2018"
+      ],
+      [
+        "2",
+        "8 Aug 2018"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 14,
+    "bytes": 4388102,
+    "sha256": "5c33fae017d02f7025730f05198d4a6b103402822c8bbf48cbc5d8a0474c336a",
+    "file": "https://arxiv.org/abs/1801.01290v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/1801.01290.pdf"
+  },
+  {
+    "id": "2409.00588",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:42.562635+00:00",
+    "title": "Diffusion Policy Policy Optimization",
+    "authors": [
+      "Ren, Allen Z.",
+      "Lidard, Justin",
+      "Ankile, Lars L.",
+      "Simeonov, Anthony",
+      "Agrawal, Pulkit",
+      "Majumdar, Anirudha",
+      "Burchfiel, Benjamin",
+      "Dai, Hongkai",
+      "Simchowitz, Max"
+    ],
+    "first_date": "2024/09/01",
+    "history": [
+      [
+        "1",
+        "1 Sep 2024"
+      ],
+      [
+        "2",
+        "7 Nov 2024"
+      ],
+      [
+        "3",
+        "9 Dec 2024"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 46,
+    "bytes": 19770513,
+    "sha256": "4b81907b0a8ea7118e4922720f2e7d269d5cf00d3725e44fc6d25f49d02413f3",
+    "file": "https://arxiv.org/abs/2409.00588v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2409.00588.pdf"
+  },
+  {
+    "id": "2306.03310",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:43.960593+00:00",
+    "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+    "authors": [
+      "Liu, Bo",
+      "Zhu, Yifeng",
+      "Gao, Chongkai",
+      "Feng, Yihao",
+      "Liu, Qiang",
+      "Zhu, Yuke",
+      "Stone, Peter"
+    ],
+    "first_date": "2023/06/05",
+    "history": [
+      [
+        "1",
+        "5 Jun 2023"
+      ],
+      [
+        "2",
+        "14 Oct 2023"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 44,
+    "bytes": 37420885,
+    "sha256": "ff7d943e2eb37760df684f3ae2931a5a35ef8ea465bd387e62afe49507b8e414",
+    "file": "https://arxiv.org/abs/2306.03310v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2306.03310.pdf"
+  },
+  {
+    "id": "2506.18088",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:50.842327+00:00",
+    "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+    "authors": [
+      "Chen, Tianxing",
+      "Chen, Zanxin",
+      "Chen, Baijun",
+      "Cai, Zijian",
+      "Liu, Yibin",
+      "Li, Zixuan",
+      "Liang, Qiwei",
+      "Lin, Xianliang",
+      "Ge, Yiheng",
+      "Gu, Zhenyu",
+      "Deng, Weiliang",
+      "Guo, Yubin",
+      "Nian, Tian",
+      "Xie, Xuanbing",
+      "Chen, Qiangyu",
+      "Su, Kailun",
+      "Xu, Tianling",
+      "Liu, Guodong",
+      "Hu, Mengkang",
+      "Gao, Huan-ang",
+      "Wang, Kaixuan",
+      "Liang, Zhixuan",
+      "Qin, Yusen",
+      "Yang, Xiaokang",
+      "Luo, Ping",
+      "Mu, Yao"
+    ],
+    "first_date": "2025/06/22",
+    "history": [
+      [
+        "1",
+        "22 Jun 2025"
+      ],
+      [
+        "2",
+        "27 Aug 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 24,
+    "bytes": 7993708,
+    "sha256": "316ae82a97968e1a2d88540665401645a190d2699d7d8652e8fc0053ba609bda",
+    "file": "https://arxiv.org/abs/2506.18088v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2506.18088.pdf"
+  },
+  {
+    "id": "2410.00425",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:54:56.408146+00:00",
+    "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI",
+    "authors": [
+      "Tao, Stone",
+      "Xiang, Fanbo",
+      "Shukla, Arth",
+      "Qin, Yuzhe",
+      "Hinrichsen, Xander",
+      "Yuan, Xiaodi",
+      "Bao, Chen",
+      "Lin, Xinsong",
+      "Liu, Yulin",
+      "Chan, Tse-kai",
+      "Gao, Yuan",
+      "Li, Xuanlin",
+      "Mu, Tongzhou",
+      "Xiao, Nan",
+      "Gurha, Arnav",
+      "Rajesh, Viswesh Nagaswamy",
+      "Choi, Yong Woo",
+      "Chen, Yen-Ru",
+      "Huang, Zhiao",
+      "Calandra, Roberto",
+      "Chen, Rui",
+      "Luo, Shan",
+      "Su, Hao"
+    ],
+    "first_date": "2024/10/01",
+    "history": [
+      [
+        "1",
+        "1 Oct 2024"
+      ],
+      [
+        "2",
+        "30 May 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 30,
+    "bytes": 24411426,
+    "sha256": "0482cef460af5ca0dd09d2b1d0f499b996287d9dadec31b13ca60377a49ee80c",
+    "file": "https://arxiv.org/abs/2410.00425v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2410.00425.pdf"
+  },
+  {
+    "id": "2511.09515",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:55:11.126866+00:00",
+    "title": "WMPO: World Model-based Policy Optimization for Vision-Language-Action Models",
+    "authors": [
+      "Zhu, Fangqi",
+      "Yan, Zhengyang",
+      "Hong, Zicong",
+      "Shou, Quanxin",
+      "Ma, Xiao",
+      "Guo, Song"
+    ],
+    "first_date": "2025/11/12",
+    "history": [
+      [
+        "1",
+        "12 Nov 2025"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 16,
+    "bytes": 1426795,
+    "sha256": "1f3e88874bcb716ad0417347f9c6a73f1dd70c873e7872d3ceed6c57af2b7598",
+    "file": "https://arxiv.org/abs/2511.09515v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2511.09515.pdf"
+  },
+  {
+    "id": "2602.13977",
+    "parts": [
+      "vla"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:55:14.043540+00:00",
+    "title": "WoVR: World Models as Reliable Simulators for Post-Training VLA Policies with RL",
+    "authors": [
+      "Jiang, Zhennan",
+      "Zhou, Shangqing",
+      "Jiang, Yutong",
+      "Huang, Zefang",
+      "Wei, Mingjie",
+      "Chen, Yuhui",
+      "Zhou, Tianxing",
+      "Guo, Zhen",
+      "Lin, Hao",
+      "Zhang, Quanlu",
+      "Wang, Yu",
+      "Li, Haoran",
+      "Zhao, Dongbin",
+      "Yu, Chao"
+    ],
+    "first_date": "2026/02/15",
+    "history": [
+      [
+        "1",
+        "15 Feb 2026"
+      ],
+      [
+        "2",
+        "27 Jun 2026"
+      ],
+      [
+        "3",
+        "5 Nov 2026"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 26,
+    "bytes": 8469122,
+    "sha256": "266d747f3a27ddb00ae4ca3172dc353774f4fd1b798046b2442771dc9eb6800b",
+    "file": "https://arxiv.org/abs/2602.13977v3",
+    "status": "downloaded",
+    "原资料包路径": "papers/2602.13977.pdf"
+  },
+  {
+    "id": "2505.22974",
+    "parts": [
+      "locomotion"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "added_by": "DOI-to-arXiv resolution",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T14:56:57.989509+00:00",
+    "title": "Learning coordinated badminton skills for legged manipulators",
+    "authors": [
+      "Ma, Yuntao",
+      "Cramariuc, Andrei",
+      "Farshidian, Farbod",
+      "Hutter, Marco"
+    ],
+    "first_date": "2025/05/29",
+    "history": [
+      [
+        "1",
+        "29 May 2025"
+      ],
+      [
+        "2",
+        "23 Sep 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 20,
+    "bytes": 34534655,
+    "sha256": "66d331022fa8f13736cb6d0248d40585c1e4bfbffaffdb0cf3c804d82d9ede21",
+    "file": "https://arxiv.org/abs/2505.22974v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2505.22974.pdf"
+  }
+]

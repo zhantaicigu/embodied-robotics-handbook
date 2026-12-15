@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>真机部署方法 · 上下集讲解研究</title><style>
+:root{--ink:#193448;--muted:#617687;--accent:#08758c;--line:#dce6ed;--paper:#fff;--bg:#f1f5f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.9 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #00a7bd;outline-offset:3px}header{position:sticky;top:0;z-index:10;background:#123d52;color:#fff;padding:14px max(24px,calc((100vw - 1480px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 2px 10px #123d5220}header b{font-size:18px}nav{display:flex;gap:23px;flex-wrap:wrap}nav a{color:#dff8fc;font-size:14px}.layout{max-width:1480px;margin:30px auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:26px;padding:0 22px}aside{position:sticky;top:90px;align-self:start;max-height:84vh;overflow:auto;padding:16px 10px;font-size:13px}aside summary{cursor:pointer;color:#123d52;font-weight:bold;margin-bottom:12px}aside a{display:block;border-left:2px solid #dce6ed;color:#526e80;padding:7px 10px;line-height:1.5}aside a.sub{padding-left:20px;font-size:12px}aside a:hover{border-color:#08758c;background:#e5eff4;text-decoration:none}main{background:#fff;border:1px solid #e1eaf0;border-radius:15px;padding:42px 46px;min-width:0}h1{font-size:31px;line-height:1.5;letter-spacing:-.4px;margin:0 0 22px}h2{font-size:24px;line-height:1.6;margin-top:2.6em;padding-bottom:10px;border-bottom:2px solid #deebf2;scroll-margin-top:90px}h3{font-size:19px;line-height:1.7;margin-top:2em;scroll-margin-top:90px}p{margin:1em 0}strong{color:#15364b}.eyebrow{font-size:12px;letter-spacing:2px;color:#548093;text-transform:uppercase}.lead{font-size:18px;line-height:1.85}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}.fact{background:#edf4f8;border-radius:8px;padding:15px;text-align:center}.fact b{display:block;font-size:25px;color:#08677e}.fact span{font-size:12px;color:#617687}.update{background:#edf7f6;border-left:4px solid #178a85;padding:16px 20px;border-radius:0 8px 8px 0;font-size:14px}.chapter-kicker{color:#08758c;font-size:12px;font-weight:700;letter-spacing:2px;margin-top:55px}.scroll{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.8}th,td{padding:13px 14px;border-bottom:1px solid var(--line);border-right:1px solid #e5edf2;vertical-align:top;min-width:110px}th{background:#eaf2f6;text-align:left;color:#153f55}tr:nth-child(even){background:#f9fbfc}.scroll table tr:last-child td{border-bottom:0}pre{overflow:auto;background:#122b3a;color:#d7ebf5;padding:21px;border-radius:9px;font:13px/1.8 Consolas,monospace}code{font: .88em/1.8 Consolas,monospace;background:#edf3f6;padding:2px 5px;border-radius:4px}pre code{background:none;padding:0}figure{margin:24px 0;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:12px}figure img{display:block;width:100%;height:auto;background:#fff}figcaption{color:#657c8c;font-size:12px;margin-top:10px;line-height:1.7}.bullet{padding-left:10px}.architecture{background:#edf5fa;border-left:4px solid #08758c;padding:25px;display:flex;gap:10px;flex-direction:column;text-align:center}.library-tools{display:flex;gap:12px;flex-wrap:wrap;position:sticky;top:65px;background:#fff;padding:15px 0;z-index:5}.library-tools input{flex:1;min-width:210px}.library-tools input,.library-tools select,.library-tools button{border:1px solid #c9dae4;border-radius:6px;background:#fff;font:14px "Microsoft YaHei",sans-serif;padding:10px 12px;color:#244c62}.library-tools button{cursor:pointer;background:#edf5f8}.count{color:#607b8b;font-size:13px}.paper-card{margin:15px 0;border:1px solid #dce6ed;border-radius:9px;overflow:hidden}.paper-card summary{cursor:pointer;list-style:none;background:#f8fbfd;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}.paper-card summary::-webkit-details-marker{display:none}.paper-card summary:before{content:'＋';color:#08849b;font-size:20px;line-height:1.6}.paper-card[open] summary:before{content:'−'}.paper-card summary b{font-size:17px}.paper-card summary small{display:block;font-size:12px;color:#698294;margin-top:3px}.paper-body{padding:8px 24px 22px}.paper-body h3{font-size:19px;margin-top:20px}.paper-card[hidden]{display:none}.foot{font-size:13px;color:#6d8190;border-top:1px solid #dce6ed;margin-top:50px;padding-top:20px}.backtop{position:fixed;right:20px;bottom:20px;padding:8px 14px;border-radius:30px;background:#17495e;color:#fff;box-shadow:0 3px 10px #123d5222;font-size:13px}
+@media(max-width:1000px){.layout{grid-template-columns:190px minmax(0,1fr);gap:10px;padding:0 12px}main{padding:28px}header{padding:12px 20px}nav{gap:14px}h1{font-size:27px}.facts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:740px){header{position:static;display:block}header nav{margin-top:10px;font-size:12px}.layout{display:block;margin:10px auto;padding:0 8px}aside{position:static;max-height:230px;padding:8px 12px;margin-bottom:10px}main{padding:22px 18px;border-radius:8px}h1{font-size:25px}h2{font-size:21px}.library-tools{position:static}.facts{gap:8px}.fact{padding:10px}.scroll{margin-right:-4px}figure{padding:5px}.paper-body{padding:5px 16px 18px}.backtop{right:12px;bottom:12px}}
+@media print{header,aside,.backtop,.library-tools{display:none}.layout{display:block;margin:0;padding:0}body{background:white;font-size:11px}main{padding:0;border:0}figure,tr{break-inside:avoid}h2,h3{break-after:avoid}.scroll{overflow:visible}table{font-size:9px}a{color:#193448}details:not([open]) .paper-body{display:block}summary{list-style:none}.paper-card{break-inside:auto}}
+
+.study-card summary{overflow-wrap:anywhere}section{scroll-margin-top:80px}.paper-body h1{font-size:24px}details[hidden]{display:none}</style></head><body id="top"><div style="padding:10px 18px;background:#e7f3f4;font:14px/1.5 system-ui"><a href="../../../../../../../index.html">公开学习资料首页</a> · 公开整理版：论文原文需联网；个人记录未收录。</div><header><b>VLA / 真机部署研究</b><nav><a href="#upper">上集讲解</a><a href="#lower">下集讲解</a><a href="#system">系统与实验</a><a href="#matrix">条件对照</a><a href="#library">论文库</a><a href="#slides">逐页索引</a><a class="handbook-return" href="../../%E5%85%B7%E8%BA%AB%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%9E%E4%B9%A0%E5%AD%A6%E4%B9%A0%E4%B8%8E%E5%B7%A5%E7%A8%8B%E6%89%8B%E5%86%8C.html">返回实习工程手册</a></nav></header><div class="layout"><aside><details open=""><summary>阅读目录</summary><a href="#upper-0">阅读起点：你学过的VLA，还缺哪一层</a><a href="#upper-1">一、边做边想：先解决时间轴，再谈模型聪明</a><a href="#upper-2">1. 异步执行先把“等GPU”藏在动作后面</a><a href="#upper-3">2. 推理时RTC：让新块承认旧计划已做出的承诺</a><a href="#upper-4">3. 训练时RTC：把补前缀这件事教进模型</a><a href="#upper-5">4. VLASH：旧图像搭配“开始执行时”的机器人状态</a><a href="#upper-6">5. A2C2与FASTER分别补“段内看不到”和“首动作出来晚”</a><a href="#upper-7">6. 横评告诉你的，是设置依赖性</a><a href="#upper-8">二、算得快：先测延迟构成，再决定优化谁</a><a href="#upper-9">7. 模型时间、整链路时间与反应时间分账</a><a href="#upper-10">8. Realtime-VLA：减少GPU等待，不等于重训更小模型</a><a href="#upper-11">9. 少几步去噪的上限由耗时占比决定</a><a href="#upper-12">三、送到电机：动作目标不是实际运动</a><a href="#upper-13">10. 位置、速度、力矩与柔顺要分清楚</a><a href="#upper-14">11. 插值改变目标播放，不创造新感知</a><a href="#upper-15">12. 速度前馈与执行加速必须保留控制语义</a><a href="#upper-16">13. 课件中最有启发性的参数实验，也有统计边界</a><a href="#upper-17">四、给VLA读者的复现练习</a><a href="#upper-18">核查状态与资料索引</a><a href="#lower-0">1. 先把一条训练样本讲清楚</a><a href="#lower-1">2. 动作表示：相对谁、在哪个坐标系、覆盖多长时间</a><a href="#lower-2">2.1 一整块相对当前状态，与逐步增量不同</a><a href="#lower-3">2.2 归一化要跟随动作语义</a><a href="#lower-4">2.3 夹爪具有事件语义，不能机械套用手臂平滑</a><a href="#lower-5">3. 观测设计：少一个输入，有时反而更接近正确因果关系</a><a href="#lower-6">3.1 State-free的含义是“策略不读本体输入”</a><a href="#lower-7">3.2 腕部相机改变了什么不变量</a><a href="#lower-8">3.3 BYOVLA：修输入，而不是重新训练策略</a><a href="#lower-9">4. 数据整理：不要让“成功做完”掩盖时间、信息与策略偏差</a><a href="#lower-10">4.1 延迟对齐先于提速</a><a href="#lower-11">4.2 去静止帧应理解为选择采样起点</a><a href="#lower-12">4.3 高质量不是“轨迹最短、最平滑、最完美”的同义词</a><a href="#lower-13">4.4 CUPID筛的是对当前闭环表现的贡献</a><a href="#lower-14">5. 走偏以后怎么补：从离线BC到交互模仿</a><a href="#lower-15">5.1 DAgger为何解决一个不同的问题</a><a href="#lower-16">5.2 HG-DAgger把标签采集权交给正在控制的人</a><a href="#lower-17">5.3 RaC：明确教会“退回可重试状态”</a><a href="#lower-18">5.4 CR-DAgger：人提供增量，基础策略继续运行</a><a href="#lower-19">6. 面向SO101的可执行学习实验</a><a href="#lower-20">7. 阅读顺序与资料状态</a><a href="#system-0">1. 上下集是一条链路的不同位置</a><a href="#system-1">2. 六个量必须分别记录</a><a href="#system-2">教学算例：队列为什么会断粮</a><a href="#system-3">3. 相对动作与RTC接段必须使用同一时间锚</a><a href="#system-4">4. 把“平滑”和“反应”作为两种指标</a><a href="#system-5">5. 数据整理要保留任务结构</a><a href="#system-6">6. 与少量RL知识怎样衔接</a><a href="#system-7">7. 建议的分阶段最小实验</a><a href="#system-8">试验记录模板</a><a href="#system-9">8. 阅读顺序</a></details></aside><main><div class="eyebrow">2026-12-09 · 以两期讲解为主</div><h1>从训练样本，到真机连续执行</h1><p class="lead">部署时序、推理工程、控制器、动作表示、观察、数据与人工纠偏：把上下集连成一条可检查的链路。</p><div class="facts"><div class="fact"><b>73</b><span>原始讲解页</span></div><div class="fact"><b>24</b><span>核心论文详读卡</span></div><div class="fact"><b>64</b><span>课件关联论文</span></div><div class="fact"><b>64</b><span>已下载PDF</span></div></div><div class="update">先读上、下集方法讲解，再按问题查对照表和核心卡。扩展索引仅确认出处和下载，不冒充逐篇精读。图为课件静帧，不能据此推断视频速度；数值保留论文任务与协议。全部关联论文已下载。</div><section id="upper"><div class="chapter-kicker">01 / 部署时能改什么</div><h1>真机部署方法总结（上）：从动作块到真实电机的研究笔记</h1>
+<p>材料基准：可lip第50期上集的 README、46页讲解 deck 与 <code>notes/技术事实核查.md</code>。本篇沿用讲解的“边做边想—算得快—送到电机”主线，并对 RTC、训练时 RTC、VLASH、A2C2、FASTER、异步横评、Realtime-VLA 两代、LiPo、Adaptive Compliance Policy、速度前馈的原始论文做重点核对。核对日期为2026年12月9日。扩展文献只列检索入口，没有把课件中的所有新方法都当成本次全文核查对象。本文是学习与实验设计材料，未运行这些论文的机器人复现实验。</p>
+<h2 id="upper-0">阅读起点：你学过的VLA，还缺哪一层</h2>
+<p>VLA训练时常写成“图像、语言、本体状态→一段动作”，上机后却至少包含相机曝光与读出、预处理、通信、模型推理、动作队列、时间对齐、轨迹生成、底层控制和电机响应。离线动作误差只覆盖其中一部分。同一权重换一个队列策略，机器人就可能从停顿变连续；换一种控制器，相同位置目标又可能从轻触变成硬顶。部署方法研究的对象，是整个闭环，而不只是神经网络。</p>
+<p>先区分四个量：模型调用频率、动作点的采样频率、底层控制器更新频率、环境变化到正确动作的反应延迟。一次推理输出50个点，不代表模型每秒推理50次；把30Hz动作插到90Hz，也没有让相机或大模型看得更勤。课件的“50Hz策略、1kHz底层控制”是帮助理解分层的典型例子，不是所有机器人统一规格。</p>
+<p>设动作块预测长度为H，控制周期为Δt，单次从取观测到收到预测的延迟为L，推理期间消耗d≈ceil(L/Δt)个动作。每次只执行s个点就重新规划，属于滚动时域执行。预测范围HΔt与闭环更新间隔sΔt不同：长预测可提供结构，短执行可提高反应性，但短执行也会增加推理、通信和队列压力。后面的各论文都在改变这些量之间的关系。</p>
+<h2 id="upper-1">一、边做边想：先解决时间轴，再谈模型聪明</h2>
+<h3 id="upper-2">1. 异步执行先把“等GPU”藏在动作后面</h3>
+<p>同步管线是执行一段、停下、取图、推理、再动。异步管线让机器人消费旧队列时，服务器同时计算新动作块。SmolVLA的贡献之一就是把动作执行和推理分开，使低成本平台也能使用这种部署方式。<a href="https://arxiv.org/abs/2506.01844">SmolVLA论文，§3.3</a></p>
+<p>最容易出错的是时间对齐。新块以拍照时刻为起点，而收到时已经过去d步；直接从新块第一个点开始，会重复过时的运动。正确的队列操作应记录观测锚点，丢弃已过期点，只替换未来区间。异步并不自动保证新旧块连续：两次采样可能选择不同绕行或抓取方式，导致换段跳变。</p>
+<p>下面是自编教学算例，不是SmolVLA或RTC实验：H=50、Δt=20ms、L=140ms，因此d≈7。收到新块时，有效未来范围只剩43步、860ms。若同一配置下L增至600ms，HΔt仍只有1秒，裁去过期部分后只剩400ms，无法覆盖下一次600ms推理。在单请求串行、每块以取图时刻为起点、且执行时丢弃过期点的假设下，仅把补队列阈值调早不能消除持续供给不足；必须减少延迟、改变预测范围或控制节拍，并重新验证任务。</p>
+<p>课件“9→19个”是限时任务吞吐的示例，不能读成通用成功率翻倍。开环执行的时间越长，越容易错过外部扰动；异步只是移除了停顿，没有预测出新的世界。</p>
+<h3 id="upper-3">2. 推理时RTC：让新块承认旧计划已做出的承诺</h3>
+<p>RTC把接段写成动作补全问题：推理期间旧块还会执行，因此新块的前缀应与旧块一致，重叠的后半区逐渐放松，远期区间自由生成。它不是把两条已经生成完的轨迹简单平均，而是在每个flow采样步骤里，用旧动作引导新的生成方向。模型参数没有更新。<a href="https://arxiv.org/html/2506.07339v2">RTC，§3与Algorithm 1</a></p>
+<p>可用下面的简式理解其计算，行向量或列向量约定不影响含义：</p>
+<pre>终稿估计 Ahat = A_tau + (1-tau) * v_theta(A_tau, observation, tau)
+加权误差 e = W * (A_previous - Ahat)
+修正 g = J(Ahat, A_tau)^T * e
+采样更新 A_next = A_tau + (v_theta + c(tau) * g) / n</pre>
+<p>W是动作位置上的权重，不是网络权重；J表示终稿估计对带噪动作的导数。求导对象是输入动作，不是模型参数。引导通过模型传回，允许当前前缀的改变影响后续动作。推理时所谓“冻结前d步”是强引导的直观说法，不能与训练时RTC每步直接写回硬前缀混同。</p>
+<p>课件第9—10页的单关节曲线、d=6、5步采样、箭头长度来自玩具模型，演示了机制，并不构成π0.5实测。反向传播有代价：原文4090模型拆分中，π0.5普通推理76ms、RTC约97ms；这与另一张表的整链路108.76ms也不能混成同一个指标。六类真机任务中，RTC在额外注入100/200ms延迟时维持较好吞吐，但“+200ms不掉”只适用于该设置与任务集合，不是任意网络延迟保证。<a href="https://arxiv.org/html/2506.07339v2">RTC真机结果与附录耗时表</a></p>
+<p>对于已有VLA的读者，RTC最有价值的改变是：权重不动，生成时增加“接着已承诺动作继续”的约束。它优先治接缝，不承诺解决目标突然移动或状态预测错误。</p>
+<h3 id="upper-4">3. 训练时RTC：把补前缀这件事教进模型</h3>
+<p>训练时RTC随机抽取延迟d，将同一条示范的前d个动作作为无噪声条件，后续动作继续正常加噪，损失只计算后缀。推理时提供旧块中即将执行的前缀，每步写回已知动作，模型直接补全未来，不再需要RTC式的额外输入梯度。形式是p(A后缀|当前观测,动作前缀)，不是让网络学一个新的机器人动力学模型。<a href="https://arxiv.org/html/2512.05964v2">Training-Time RTC，§IV、Algorithm 1</a></p>
+<figure><a href="assets/upper/ra_tt_coffee.jpg" rel="noopener" target="_blank"><img alt="训练时RTC的咖啡操作案例静帧" loading="lazy" src="assets/upper/ra_tt_coffee.jpg"/></a><figcaption>训练时RTC的咖啡操作案例静帧 · 点击查看原图</figcaption></figure>
+<p>图为课件收录的π0.6咖啡操作案例，来自该论文Fig.4；只能说明任务与接触操作形态，静帧不证明速度和成功率。原文真机比较是π0.6做纸箱与咖啡，不能把结果直接改写为π0.5实验。课件“训练时RTC≈14ms去噪”是依据省去反向传播作的近似推算，不能写成直接测出的π0.5数据；“零额外开销”指没有原来那项推理时引导开销，不是总推理耗时为零。</p>
+<p>它需要修改训练和微调。虽然课件统称部署时技巧，训练时RTC、VLASH、A2C2、FASTER都不属于“任意冻结检查点开一个开关即可”。没有额外参数，也不等于没有训练成本。训练延迟分布还应覆盖部署条件，越界延迟需要实测。</p>
+<h3 id="upper-5">4. VLASH：旧图像搭配“开始执行时”的机器人状态</h3>
+<p>VLASH指出，异步的另一个问题是新块开始执行时机器人已经走开，而模型仍按旧状态规划。方法先用旧队列预测未来状态，再将旧图像与该未来状态一起输入。相对位置动作可累加；绝对目标可用最后目标作为近似状态。它只外推机器人本体，不自动预测桌上物体或球的未来运动。<a href="https://arxiv.org/html/2512.01031v2">VLASH v2，§IV</a></p>
+<pre>相对动作：s_future ≈ s_now + sum(推理期间旧块将执行的动作增量)
+训练样本：(image_t, state_(t+delta)) -&gt; actions_(t+delta : t+delta+H)</pre>
+<p>这里的加法要求动作与状态语义、单位及坐标系相容；末端旋转不能把任意欧拉角直接当普通向量求和。目标不等于真实到达状态，接触、滑移、限速和跟踪滞后都会破坏近似。训练的时间偏移增强保留同一图像，却改变本体状态和对应动作，迫使模型利用状态。课件“四行角度12/14/16度”是教学构造；对生成模型不能严格解释成永远只会输出四行均值。</p>
+<figure><a href="assets/upper/rb_pingpong.jpg" rel="noopener" target="_blank"><img alt="VLASH乒乓球案例静帧" loading="lazy" src="assets/upper/rb_pingpong.jpg"/></a><figcaption>VLASH乒乓球案例静帧 · 点击查看原图</figcaption></figure>
+<p>v2论文真机乒乓球11/20是单次接发球命中率，不是整场胜率；同步、朴素异步、RTC均为0/20，所有方法均使用q=2动作量化。11.8倍指特定硬件和执行节拍下的最大反应延迟下降；另1.5—2倍来自动作量化，不能乘成一个未经验证的总倍数。原始v1的17.4倍不应混入v2。截图来自官方案例视频，不能替代上述统计。<a href="https://arxiv.org/html/2512.01031v2">VLASH Table II—III与代码</a> · <a href="https://github.com/mit-han-lab/vlash">代码仓库</a></p>
+<h3 id="upper-6">5. A2C2与FASTER分别补“段内看不到”和“首动作出来晚”</h3>
+<p>A2C2冻结底座，单独训练残差头。它每个控制步读取最新观测、当前基础动作、块内时间位置与底座特征，输出Δa，再执行a_base+Δa。因此闭环不是每次都重新生成完整动作块，而是用小模型局部修正。论文Table1的LIBERO Spatial，执行40步、延迟10步，成功率64.4%→84.2%，每任务50次；不是实机结果。修正头4.7ms、底座101ms是在笔记本5080的特定模型配置测得。<a href="https://arxiv.org/html/2509.23224v1">A2C2，§3、Table1与附录</a></p>
+<p>FASTER改变flow时间表，让近端动作更早去噪完成，经流式接口先发出去；远端动作仍可继续细化。它要微调，不是随便把已有模型的采样循环提前break。首动作去噪10步→1步，不代表整模型推理快10倍：π0.5在4090上TTFA约80.0→62.1ms，视觉语言预填充仍在；X-VLA的收益比例又不同。<a href="https://arxiv.org/html/2603.19199v3">FASTER v3，§3.3、Table2与附录</a></p>
+<p>自己比较这两项时，应把横轴改成事件发生到动作改变的毫秒，而不只看每块耗时。A2C2用最新图像修正，FASTER让第一次可用输出更早产生；两者作用点不同，可能组合，但组合训练与资源竞争不能假设没有成本。</p>
+<h3 id="upper-7">6. 横评告诉你的，是设置依赖性</h3>
+<p>2605.08168是四方法的受控比较，覆盖Kinetix和SmolVLA/LIBERO，延迟扫到20控制步。它将问题拆成接缝、观测过期、长开环退化，有助于决定先改哪层。论文LIBERO中的VLASH使用真值未来状态，作者明确称其为可部署版本的性能上界；因此不能据此直接决定真机排名，也不能把它当成无信息优势的统一比较。<a href="https://arxiv.org/html/2605.08168v1">异步方法横评，§3、§5与limitations</a></p>
+<p>课件第22页的BID、Legato、FreeBar、DiscreteRTC、ACG、ABPolicy及滚动去噪方法用于补充地图。本次没有逐篇全文核实这些扩展条目，不将“第三方说最好”当作本报告独立结论。</p>
+<h2 id="upper-8">二、算得快：先测延迟构成，再决定优化谁</h2>
+<h3 id="upper-9">7. 模型时间、整链路时间与反应时间分账</h3>
+<p>课件用RTC的真机拆分做入口：固定双臂中模型约97.43ms、网络6.89ms、缩图1.44ms、其他3ms，总108.76ms；移动平台约138.98ms。两端是同一有线局域网，模型在另一台4090工作站，测量50次真实rollout调用。它支持“远程GPU可以可行”，不支持“任何远程部署只增加6.9ms”。无线、拥塞、大图传输、编码与排队可能改变结论。<a href="https://arxiv.org/html/2506.07339v2">RTC附录Table2</a></p>
+<p>教学练习：若模型加速一半，但模型外开销不变，总延迟并不减半。自己的日志至少应保留曝光时间、图像收到时间、请求发出与返回时间、动作计划时间和实际执行时间。使用平均值会漏掉队列断粮，建议同时记录p50/p95/p99与最大值。把所有传感器与执行滞后随手相加也不可靠；它们可能共享时间基准或以不同方向定义。</p>
+<h3 id="upper-10">8. Realtime-VLA：减少GPU等待，不等于重训更小模型</h3>
+<p>原论文把CUDA Graph重放、计算图简化、算子融合与内核优化用于π0。在单张4090、两视图、空文字提示、chunk长度63的测量中，naive PyTorch106.5ms、openpi/JAX53.7ms、优化实现27.3ms。比较基线要写出来：相对naive约3.9倍，相对JAX约2倍。<a href="https://arxiv.org/html/2510.26742v1">Running VLAs at Real-time Speed，Table1</a></p>
+<figure><a href="assets/upper/sp_pen7.jpg" rel="noopener" target="_blank"><img alt="Realtime-VLA接落笔案例的末帧" loading="lazy" src="assets/upper/sp_pen7.jpg"/></a><figcaption>Realtime-VLA接落笔案例的末帧 · 点击查看原图</figcaption></figure>
+<p>该图是课件截取的官方接落笔序列末帧。十次成功是受限装置的概念验证，不能等同于十种开放环境抓取任务；30Hz完整推理和最高480Hz轨迹频率也不是同一个量。学习时应先profile CPU发射间隙、kernel数量和GPU占用，确认瓶颈后再决定编译或手写内核，而不是看到“GPU未满”就增加批量。机器人在线请求通常batch很小，吞吐优化可能增加单请求等待。</p>
+<p>bf16、torch.compile、TensorRT和低比特是另一组工程选择。课件的Jetson/GR00T与VLA-HWBench数字来自各自平台、检查点和工作量，不能与4090的27.3ms拼成统一排名。本次没有重新跑这些引擎测试。量化输出余弦相似度高，也不能代替接触任务成功率；少数夹爪翻转或关键时刻偏差可能决定整局失败。应该用固定离线观测对照输出，再以同种子、交错试验检查闭环行为。</p>
+<h3 id="upper-11">9. 少几步去噪的上限由耗时占比决定</h3>
+<p>课件依据π0的视觉14ms、预填充32ms、10步动作去噪27ms解释：把去噪减半，理想只省13.5ms，碰不到前46ms。π0.5的76ms拆分与其他模型可能不同。因此“减步数几乎免费”与“必然加速一倍”都不成立。生成步数变更还改变动作分布和RTC引导的数值稳定性，不能只验延迟。</p>
+<p>课件用OpenVLA-OFT扩散版本的仿真结果说明极端少步可崩溃，但它不是π0.5的实机消融。快慢双系统更进一步改变模型结构及训练，不属于部署时打开的通用选项。对已有VLA项目，优先测清楚哪里耗时，再选择权重不变的工程优化；需要换动作表征或蒸馏时另立训练实验。</p>
+<h2 id="upper-12">三、送到电机：动作目标不是实际运动</h2>
+<h3 id="upper-13">10. 位置、速度、力矩与柔顺要分清楚</h3>
+<p>模型输出的关节角或末端目标交给底层控制器，后者才计算力矩或电流。关节PD与笛卡尔阻抗都可理解成弹簧加阻尼，区别在空间、实现及参数，不应简化为“PD一定硬、阻抗一定软”。下面是解释概念的简化式，实际系统还可能包含重力补偿、姿态误差、零空间项与饱和约束。</p>
+<pre>关节PD：tau = Kp*(q_des-q) + Kd*(qdot_des-qdot)
+末端阻抗：F = K*(x_des-x) + D*(xdot_des-xdot)
+关节力矩映射：tau ≈ J(q)^T * F + 补偿项</pre>
+<p>相同位置误差下更高刚度可能产生更大接触力；目标在物体内部一点，是位置策略间接表达施力的一种方式，却不是精确测力。SO101舵机调低P可以改变位置环跟随，不能因此声称获得真实末端力控制。没有直接力矩接口的臂，还可能用导纳等外环方案，具体取决于硬件和反馈。</p>
+<p>ACP把柔顺随空间和时间变化学进策略。UR5e翻物体实验中，五类场景各20次、每方法100次，stiff14%、固定柔顺23%、ACP96%。这是Diffusion Policy级框架及相应力信息、示范与学习的结果，不是“任意VLA打开阻抗，成功率14→96%”。它说明统一软或统一硬都可能失败，接触任务需要任务相关的柔顺。<a href="https://arxiv.org/html/2410.09309v2">Adaptive Compliance Policy v2，§IV与TableI</a></p>
+<h3 id="upper-14">11. 插值改变目标播放，不创造新感知</h3>
+<p>线性插值把两个位置之间分成更密的点，不能自动保证速度与加速度在节点连续；五次样条可在适当边界与节点约束下提供更高阶连续性。任何平滑都会引入路径或时序变化，动态抛掷尤其依赖动量和释放时间。LiPo还包括提前调度、重叠混合、受限扰动内的jerk优化，不能只叫“插值技巧”。<a href="https://arxiv.org/html/2506.05165v1">LiPo，§III—IV</a></p>
+<p>课件60%→90%对应同样先经过LiPo优化后，Linear与Quintic的比较，各10次；原始动作的Linear与Quintic另为70%和80%。小样本只支持该条件下的改善迹象，不支持通用30百分点增益。LeRobot的×3教学例子中，若每周期从上一个目标插到当前目标，当前点到周期末才发出，约晚2/3周期；30Hz时约22ms是按该播放规则算出的值，不是所有插值器的固有延迟。已有未来路点的带时间戳插值可采用不同对齐方式。</p>
+<h3 id="upper-15">12. 速度前馈与执行加速必须保留控制语义</h3>
+<p>速度前馈让柔顺控制器除了“去哪”还知道“以什么速度经过”。离散近似是v_des≈(x_next-x_now)/Δt；旋转部分需要SO(3)上的相对旋转而不是任意欧拉角差。差分会放大噪声，接缝跳变也会放大速度指令，因此平滑、时间戳和限幅必须一致设计。</p>
+<p>2603.16218中π0.5的插孔任务，有限差分组成功试次平均用时6.05秒，基线7.35秒，B样条7.45秒；数据采集有前馈但部署去掉时为10.01秒。表中的N是用于时间统计的有效成功试次数，不能把更短平均时间直接等同于更高成功率。论文微调了π0.5，既比较表征也比较控制器，不能称为在任意冻结模型上完全不改数据的纯部署证明。<a href="https://arxiv.org/html/2603.16218v1">速度前馈论文，TableII与§III</a></p>
+<p>Realtime-VLA V2将系统优化推进到延迟标定、速度预测、轨迹时间重分配和带执行器滞后模型的控制。位置路径不动、重排每步时间，是帮助理解其时间优化的简化描述；整个系统还包括学习的速度模块和MPC，不能称为“只改播放频率、不需标定”。课件18.9秒叠衣服等来自Fig.1案例计时，README约3倍也是作者报告，不是完整随机试验的成功率对照。<a href="https://arxiv.org/html/2603.26360v1">Realtime-VLA V2</a> · <a href="https://github.com/Dexmal/realtime-vla-v2">官方实现</a></p>
+<h3 id="upper-16">13. 课件中最有启发性的参数实验，也有统计边界</h3>
+<p>Dream Machines在同一21小时微调检查点上调整reinfer与blend，表中同步21/40、R50-B20为74/80，约53%→93%；默认RTC的91/120约76%。这支持把部署参数作为实验变量。B20不是跨机器人默认最优值，reinfer和blend也不可仅按同名参数照搬到别的实现。编译85%→73%的两组有有限样本，不能推导编译会伤害策略或确定一种因果机制。<a href="https://dream-machines.eu/blog/pi05-fine-tuning">Dream Machines原博客§2.10</a></p>
+<p>安全限幅、工作空间盒、控制器保护停机和队列断粮策略是独立执行约束。它们可以截断离谱动作，却可能改变路径或终止任务。课件没有提供统一的“加保护后成功率”表，本报告也不补一个假数字。保持最后目标、停机或回初始位应根据接触状态设计；回初始位本身是一段运动，不能作为所有失联场景的无条件安全动作。</p>
+<h2 id="upper-17">四、给VLA读者的复现练习</h2>
+<p>先做日志实验：固定权重和相机条件，记录同步推理的模型时间、整链路时间、执行时间、停顿比例、最大位置跳变与任务成功率。给每个动作同时保存观测时间戳、计划执行时间与实际执行时间。这样才知道“更快”减少的是哪一段。</p>
+<p>再做一个不用真机的队列练习：用H=50、50Hz、延迟7步生成两条有两种绕行模式的玩具轨迹，画同步、对齐异步、末端混合、RTC式条件生成的接缝。显式标“教学仿真”，不要用曲线光滑程度代替机器人能力。逐步增加延迟抖动，检查过期裁切、队列下溢和延迟估计偏差。</p>
+<p>第三个练习只比较两三个已经有依据的开关。例如相同检查点同步/异步/RTC，保持控制频率、图像处理、去噪步数和任务布局一致；随机交错每种配置，报告成功次数与总次数、Wilson区间及完成时间分布。失败也要记录，不只统计成功局速度。随后才讨论训练时RTC或VLASH，避免训练变化与执行变化混在一个结论中。</p>
+<p>最后单独验证控制层：离线检查单位、关节顺序、夹爪归一化、相对与绝对语义；低速自由空间测目标与实测轨迹，再决定是否增加插值或速度前馈。研究问题可以写成“在同一π0.5检查点和同一平台上，接缝约束是否降低换段误差并改善接触任务成功率”，比“所有trick都开后能不能快”更容易得到可解释结果。这也是从VLA学习走向完整机器人系统研究的自然入口。</p>
+<h2 id="upper-18">核查状态与资料索引</h2>
+<p>本篇核心方法的题名、版本和主要结果已回查上文原始URL；框架默认参数、合入日期、Thor与量化扩展数字按课件核查说明作背景，本次未逐项复验当前主分支。所有图都是本地课件已有素材，已目视查看；静帧不用于推断视频速度或统计结果。没有声称已经下载全部论文、跑通代码或独立复现作者成功率。</p>
+<p>配套 <code>upper_cards.json</code> 提供12篇核心论文卡，字段区分问题、方法、训练代价、证据、限制、定位和建议实验。阅读顺序建议为SmolVLA异步→RTC→训练时RTC→VLASH→横评，再选A2C2或FASTER，最后连接推理工程与控制器；这是按理解依赖关系排序，不是性能排名。</p></section><section id="lower"><div class="chapter-kicker">02 / 训练前与数据侧</div><h1>真机部署方法总结（下）：先修训练样本，再谈策略能力</h1>
+<p>这份讲解围绕四个问题展开：动作到底表达什么、模型凭什么判断动作、数据怎样形成可靠监督、机器人走偏以后怎样补回训练分布。读者已经学过 VLA，因此重点放在这些选择如何改变模型所学的问题，而不重复介绍 Transformer、扩散或流匹配。</p>
+<p>资料范围是用户提供的第50期下集 README、27页 HTML deck 和《技术事实核查》，并在2026年12月9日重新查阅主要论文的摘要、方法与实验段落。下文把“本轮读到原文”“沿用本地特定版本代码笔记”“教学示意”分开。没有重新复现实验，也没有把素材里的“主流／标配”等级当作行业统计。论文中的相对提升、百分点、分数和任务成功率也不互换。</p>
+<h2 id="lower-0">1. 先把一条训练样本讲清楚</h2>
+<p>可以把样本写成：当前图像、语言和可选本体信息，映射到未来一段动作。相邻时刻取到的两个样本高度重叠，它们不是两个独立任务；同一个动作块还可能跨过“接近—闭合—抬升”的阶段边界。因此，动作表示、时间戳、夹爪标签和接管标志不能各自处理完再随意拼起来，它们共同决定标签的含义。</p>
+<p>例如，模型看到的是夹爪尚未接触方块的图，标签却因时间错位已经进入闭合阶段，训练损失仍可能下降，但模型会学出过早闭合。再如，人只接管了动作块的后半段，若整块都当作专家标签，模型前半段会继续模仿自己原先的错误。这里的失败首先是监督定义出了问题。</p>
+<p>下集四部分可以对应四种分布差异：动作坐标的差异、可观察信息的差异、示范组成的差异，以及专家轨迹与策略实际访问状态的差异。一次部署失败可以同时具有几种原因，实验时应逐项隔离。</p>
+<h2 id="lower-1">2. 动作表示：相对谁、在哪个坐标系、覆盖多长时间</h2>
+<h3 id="lower-2">2.1 一整块相对当前状态，与逐步增量不同</h3>
+<p>UMI 的相对轨迹以本次推理的末端位姿为共同参考，动作块里的各目标都相对此刻表达。教学上可用关节角说明：当前30°，未来目标31、33、36°，整块相对量是1、3、6°。下一次推理重新读取当前角度，再以新参考解释下一块。这个例子中的角度是示意，并非UMI数据。三维末端旋转不能照搬逐分量相减，应按选定的 SE(3) 约定计算相对变换，例如共同参考下 <code>T_rel[k] = inverse(T_now) @ T_target[k]</code>，还原时再乘回 <code>T_now</code>。</p>
+<p>逐步增量则把每一步相对紧邻前一步表达，上例是1、2、3°，还原需要累加。两者误差传播方式不同。更容易混淆的是代码命名：本轮查看的 openpi <code>DeltaActions</code> 实际对整块减同一个 <code>state</code>，在这个维度上对应前一种。<strong>读实现和坐标定义，不能凭 delta 一词判断。</strong> <a href="https://arxiv.org/html/2402.10329v3">UMI §III-B、图6</a>、<a href="https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/transforms.py">openpi transforms.py</a>。</p>
+<p>UMI摆杯消融中，共同参考相对轨迹20/20，逐步delta16/20，绝对轨迹5/20。作者指出绝对方案的偏移很可能来自SLAM到机器人底座标定误差，也承认更好标定可能缩小差距。因此这组实验支持“这种手持采集和部署接口下，相对轨迹有效”，不能推出绝对关节动作普遍无效。UMI还依靠手眼视角、位姿追踪和控制接口的配合，换底座鲁棒性不是单个减法自动带来的。</p>
+<h3 id="lower-3">2.2 归一化要跟随动作语义</h3>
+<p>如果把绝对角度转为相对量，统计量也必须在转换后计算。否则网络输出的一个“小移动”，会被错误的反归一化解释成远离当前姿态的目标。部署时顺序应与训练严格互逆：模型输出→反归一化→按本次参考还原→送到控制器。缓存参考状态的时刻也属于接口契约，不能把每一步最新状态再次加到同一块上。</p>
+<p>分位数缩放可写成 <code>z = 2*(x-q01)/(q99-q01)-1</code>。它减少极少量离群值对尺度的支配，但不意味着异常值被删除，也不必然意味着输出被截断。OpenVLA用每维1%至99%区间划分动作token；π0.5在各数据集内部用这些分位点归一化动作，两者用途相关，不能把离散化和连续归一化写成完全相同的算法。<a href="https://arxiv.org/html/2406.09246v3">OpenVLA §3.2</a>、<a href="https://arxiv.org/html/2504.16054v1">π0.5 §IV-C</a>。</p>
+<p>本地展示“30°–70°绝对统计量把+1°变成−2.45”，是用于说明错配的算例；一帧180°坏标签也是人工注入的示意。真正部署应检查每维量纲、有效范围、几乎不动维度的分母，以及checkpoint所携带的统计量来源。没有独立消融支持“分位数归一化固定提高多少成功率”。</p>
+<h3 id="lower-4">2.3 夹爪具有事件语义，不能机械套用手臂平滑</h3>
+<p>手臂轨迹通常希望连续，夹爪开闭却可能是任务事件。把0和1平滑为0.4、0.6，可能改变闭合或释放时机。不同代码库的开闭方向还会相反：Octo原文采用1开、0闭，不能默认所有模型都是0开、1闭。Octo附录E说明，相对夹爪编码虽然减少开闭次数，却减少抓空后的重试，整体更差，最终采用绝对夹爪编码。<a href="https://arxiv.org/html/2405.12213">Octo 附录E</a>。</p>
+<p>本地0.25/0.75滞回阈值与0.6秒间隔来自特定HIL-SERL实现的换算和配置；本轮没有独立逐行重核，不能标成论文通用参数。窗口5步、预测50步执行25步的滑窗平均来自比赛分享和示意，不是标准VLA配方。平滑只能减少高频波动，不能修复目标选错；过大窗口会钝化避障、接触和动态释放动作。连续开度、力控与二值夹爪任务也应分别讨论。</p>
+<h2 id="lower-5">3. 观测设计：少一个输入，有时反而更接近正确因果关系</h2>
+<h3 id="lower-6">3.1 State-free的含义是“策略不读本体输入”</h3>
+<p>固定桌高示范里，关节位置与任务阶段高度相关：某个高度之后总闭合，随后总抬升。策略可以沿这条捷径拟合动作，视觉却没充分参与。桌高改变时，相同关节读数不再表示相同物体关系，捷径失效。State-free不是要求机器人停止读取编码器，也不是没有历史、没有环境状态或没有控制器反馈；它移除的是策略条件输入中的本体通道，执行相对目标、做运动学和伺服仍可使用真实状态。</p>
+<p>论文把这一选择与<strong>相对末端动作、完整任务视觉观测</strong>一起研究。其表III在指定实验中给出：去状态后，相对EEF高度泛化0.984，而绝对EEF和两种关节动作的空间泛化均为0；表IV只看俯视高度泛化0.217，双广角腕部加俯视0.983，只用双广角1.0。这是特定任务的消融，不能当作三任务平均。摘要的高度0%→85%、水平6%→64%是另外的聚合口径。<a href="https://arxiv.org/html/2509.18644v2">State-free §III-C、表III–V</a>。</p>
+<figure><a href="assets/lower/ob_height.jpg" rel="noopener" target="_blank"><img alt="State-free项目视频截帧：不同桌高下的抓笔；此图展示案例，不提供统计证据" loading="lazy" src="assets/lower/ob_height.jpg"/></a><figcaption>State-free项目视频截帧：不同桌高下的抓笔；此图展示案例，不提供统计证据 · 点击查看原图</figcaption></figure>
+<p>对于SO101，可比较“图像＋关节”“图像＋末端状态”“只图像”三组，但先确认视觉是否看见整个接近过程、夹爪及目标。只在部署时把一个已训练模型的状态清零，会同时造成输入分布改变，不能算复现State-free。dropout、加噪和彻底移除状态也不是同一个实验。</p>
+<h3 id="lower-7">3.2 腕部相机改变了什么不变量</h3>
+<p>手眼相机随末端运动，使图像更直接表达“手相对物体在哪里”；俯视相机提供全局关系，却也引入视角与工作空间变化。早期手中心视角论文系统研究了视角与泛化，不能仅以“相机数量更多”解释结论。<a href="https://arxiv.org/html/2203.12677v1">Vision-Based Manipulators §3–4</a>。相机布局应根据可观察性决定：近处抓取可能需要腕部细节，长距离搬运仍可能需要外部视角；遮挡导致任务信息消失时，强模型也只能猜。</p>
+<p>本地“腕部只抖颜色、不随机裁剪”的建议应作为该材料的具体训练配方，不能扩写为所有腕部数据禁止裁剪。合理裁剪保留关键结构，过强裁剪可能抹掉手指或目标；两者需要检查增强后的实际训练图。相对EEF解决动作参考，腕部相机解决视觉参考，它们互补但不互相替代。</p>
+<h3 id="lower-8">3.3 BYOVLA：修输入，而不是重新训练策略</h3>
+<p>BYOVLA先识别与任务无关的区域，再逐块扰动观察VLA动作变化，只对敏感区域做最小编辑。它不更新策略权重，代价转为额外感知、探测与修图。Octo物体干扰实验每组30次，名义67%，加干扰27%，BYOVLA67%，全删无关物体对照50%。OpenVLA的相应对照为60%→80%，每组15次，全删对照反而约87%；所以“少删总比全删好”也不是普遍事实。<a href="https://arxiv.org/html/2410.01971v1">BYOVLA §III-B、§IV</a>。</p>
+<figure><a href="assets/lower/by_orig.jpg" rel="noopener" target="_blank"><img alt="BYOVLA论文图3所用原始观察" loading="lazy" src="assets/lower/by_orig.jpg"/></a><figcaption>BYOVLA论文图3所用原始观察 · 点击查看原图</figcaption></figure>
+<figure><a href="assets/lower/by_fixed.jpg" rel="noopener" target="_blank"><img alt="选择性编辑后的观察：毛巾、橙子与甜甜圈被移除；暖色滤镜另有实验设定" loading="lazy" src="assets/lower/by_fixed.jpg"/></a><figcaption>选择性编辑后的观察：毛巾、橙子与甜甜圈被移除；暖色滤镜另有实验设定 · 点击查看原图</figcaption></figure>
+<p>素材里4.1、3.2、2.6毫米的各物体敏感度是教学示意，2毫米物体阈值才是论文该设定的参数。该阈值也经过场景调节。图像编辑无法移除真实障碍物；保留物理世界与编辑图像的对应关系，是部署时必须面对的问题。此路线适合研究对无关视觉细节的敏感性，不能替代完整场景理解。</p>
+<h2 id="lower-9">4. 数据整理：不要让“成功做完”掩盖时间、信息与策略偏差</h2>
+<h3 id="lower-10">4.1 延迟对齐先于提速</h3>
+<p>同一个接收时间戳，不代表图像和关节读数描述同一个真实时刻。UMI测量各路观测和执行延迟，把状态插值到共同观测时刻，再按目标时间安排未来动作，跳过已来不及执行的部分。其抛掷实验同一训练策略、同一任务，将各延迟设0，成功69/120=57.5%；延迟匹配105/120=87.5%，计数单位是投进对应箱子的物体。它证明时间语义可影响动态控制，不能把这组30个百分点当成所有静态抓放的收益。<a href="https://arxiv.org/html/2402.10329v3">UMI §V-B、附录A</a>。</p>
+<p>素材中的相机100毫秒、手臂80毫秒以及10.22秒发送，是解释流程的编造算例。真实系统应测分布和抖动，而非只照抄一个常量。相机解码、队列积压、网络和控制器跟踪都可能变化。这里还要区分采集对齐与推理补偿：前者保证图像对应正确标签，后者保证执行目标在正确时间发生；只修一侧仍可能失败。</p>
+<h3 id="lower-11">4.2 去静止帧应理解为选择采样起点</h3>
+<p>静止段占比高，可能让模型学会“看到起点就等待”；但删除原始帧还会改变时序和动作块。素材记录的openpi DROID配方先按完整轨迹切动作块，再用有效区间筛训练起点，原视频和时间轴保留。本地阈值1e−3、连续至少7帧、运动段至少16帧、末尾去10帧属于特定代码快照和DROID版本，本轮未重新审计该脚本，<strong>不作为跨机器人默认值</strong>。</p>
+<p>尤其不能只用手臂速度判静止：原地闭合、等待接触稳定、松手后确认，都可能有任务意义。OpenVLA的no-op判据另考虑夹爪变化，不能说openpi所有过滤器都如此。需要先查看被丢弃片段，再决定是不取起点、降权还是删整条。没有单独原文真机数支持“去静止帧固定涨多少”，素材的少卡住是代码文档的定性结论。</p>
+<h3 id="lower-12">4.3 高质量不是“轨迹最短、最平滑、最完美”的同义词</h3>
+<p>一条成功轨迹仍可能包含操作设备导致的绕路，或者依赖采集者肉眼看到、机器人相机却没录到的信息。智元数据质量报告提供两个易误传的数字：主动搜索使选手准确率约50%→100%，但后续抓放只有60%，不是整任务100%；推理机器人的关节零位失配导致30次全败，但在测试配置中，混合标定训练数据只要保留推理对齐子集仍可能有用。因此“所有历史数据必须标定完全一样，否则全废”也过度推断。<a href="https://arxiv.org/html/2611.22388v1">Hidden Variables §4.1–4.3、表6–7</a>。</p>
+<p>这提示采集规程应记录操作依据、标定版本和恢复段，而不只保存最终成功标志。增加物体与环境覆盖，和混入相互冲突的处理策略也不是同一种“多样性”。本地第20页的八条准则来自多篇实验与经验汇合，其中RINSE、GO-1-Pro、robomimic和ALOHA Unleashed的具体数，本轮未全部独立复核，不能在本报告改写成统一量化规律。</p>
+<h3 id="lower-13">4.4 CUPID筛的是对当前闭环表现的贡献</h3>
+<p>CUPID先训练策略、收集少量带结果的闭环rollout，再用影响函数近似评估提高某条训练示范权重会怎样改变期望回报，据此筛选后重新训练。它不是给每条视频打主观美观分，也不是精确执行一次“删掉这条、重训”的因果实验。Franka抽书任务原策略44%，筛50%后84%；该协议真实rollout预算25次，最终成功率也以25次评测。数据里的白背景与横向抽书错误相关，策略把背景当成行为依据；筛选在这里帮助重新平衡这种相关性。<a href="https://arxiv.org/html/2506.19121v2">CUPID §5、§6.3、图4–5</a>。</p>
+<p>不能把“删一半”当作固定处方。论文也报告某些任务几乎删任何示范都会伤害结果。筛选过程需要独立评测分布，否则可能只优化那25次附近的失败；有用数据还依赖当前策略、任务和模型。CUPID使用REINFORCE式估计器，不等于它在用RL训练机器人策略。</p>
+<h2 id="lower-14">5. 走偏以后怎么补：从离线BC到交互模仿</h2>
+<h3 id="lower-15">5.1 DAgger为何解决一个不同的问题</h3>
+<p>离线BC学习专家分布下的动作。部署时一次小偏差，把机器人带到专家从未访问的状态，后续预测继续放大偏差。DAgger让当前策略访问状态、请专家在这些状态提供动作标签，再把数据并入训练集。它的online指数据按当前策略交互收集，不意味着奖励优化，也不意味着必须在线秒级更新权重。理论保证依赖假设，不能简化为真机上永不失败。<a href="https://arxiv.org/html/1011.0686v3">DAgger §3–4</a>。</p>
+<p>专家动作是监督信号，奖励或价值不是DAgger必要要素，所以<strong>DAgger是交互模仿学习，不是RL</strong>。与RL结合当然可行，但必须另讲奖励、探索和优化目标。失败轨迹也不等于坏数据：错误动作不应冒充专家标签，但失败访问到的图像和状态，恰好可用于请求专家纠正。</p>
+<h3 id="lower-16">5.2 HG-DAgger把标签采集权交给正在控制的人</h3>
+<p>原DAgger若让人旁观机器人运动并实时打标签，人的控制意图会与未掌控的执行结果错开。HG-DAgger允许专家决定何时介入，在自己实际控制时收集动作，再聚合训练；原论文验证是仿真与真实自动驾驶，不能把后来VLA机械臂案例当作原论文实验。<a href="https://arxiv.org/html/1810.02890v2">HG-DAgger §II–IV</a>。</p>
+<p>接入动作块模型时，必须记录谁在控制，清理未执行的旧动作块，并明确人工段起止。素材演示“人工帧60–89，块长10，可用起点60–80，共21个”，是正确的区间算例，但帧号和块长都是示意。0.5秒交回延时、接管前约2秒降权、只用成功episode、每轮从同一初始权重重训，来自不同后续系统，不能合成HG-DAgger原始算法的强制条款。</p>
+<p>XR-2给出现代双臂实例：以覆盖10子任务、18,695条专家轨迹的checkpoint为起点，叠衣58%→74%→82%→93%，每轮后训练2.5 epochs。它按弱子任务分配纠正预算。另一组专家数据规模曲线从30小时34%到120小时84%，和DAgger起点不同，不能连成“84%继续到93%”的同一条曲线。论文没有充分给出各轮纠正条数，不能凭柱形图补造采集成本。<a href="https://arxiv.org/html/2609.03591v1">XR-2 §III-C、§IV-C</a>。</p>
+<h3 id="lower-17">5.3 RaC：明确教会“退回可重试状态”</h3>
+<p>人常能从糟糕局面直接救成功，但这种高难纠正可能对初始策略难以模仿。RaC规定先恢复到熟悉的分布内状态，再完成当前子任务；一次纠正交回后结束该条采集，将预算留给下一次策略访问。这使数据显式包含恢复、重试与推进，而不是只有单次完美轨迹。其挂衬衫表1报告368M策略、5小时总数据、78.3%；与ALOHA Unleashed约89小时75%是不同系统的跨论文比较，不构成同硬件受控“快十倍”。<a href="https://arxiv.org/html/2509.07953v1">RaC §4、表1</a>。</p>
+<p>本地旧笔记称代码Coming Soon，现已过时：旧官网跳转<a href="https://rac.huzheyuan.io/">新官网</a>，当前有<a href="https://github.com/Leo428/RAC">官方代码</a>及T-RO 2026链接。本报告数值仍以arXiv v1为准，没有把新期刊页面可能修订的结果混进来。</p>
+<h3 id="lower-18">5.4 CR-DAgger：人提供增量，基础策略继续运行</h3>
+<figure><a href="assets/lower/dg_cr.jpg" rel="noopener" target="_blank"><img alt="CR-DAgger项目视频截帧：人在柔顺接口上施力纠正翻书；非独立实验记录" loading="lazy" src="assets/lower/dg_cr.jpg"/></a><figcaption>CR-DAgger项目视频截帧：人在柔顺接口上施力纠正翻书；非独立实验记录 · 点击查看原图</figcaption></figure>
+<p>接触过程中直接切控制权可能造成力突变。CR-DAgger通过柔顺接口让人叠加微小修正，基础策略持续运行；训练时冻结基础策略，学习读取视觉和力反馈的小残差，输出位姿修正及期望力。它改变了学习对象：不再让少量纠正重新塑造整套基础策略，而是学习局部修正。v5说明约2MB可训练权重、每任务50–100条纠正，基础策略由150–400条示范训练；翻书40%→100%，但大变异鲁棒性仍有限，作者建议基础策略先有至少10%–20%成功率。<a href="https://arxiv.org/html/2506.16685v5">CR-DAgger v5 §3–5</a>。</p>
+<p>本地皮带20%→70%明确来自v1，不能与v5的15.6%→96.8%放在同一条曲线上。残差也不是数学上任意直接相加：位姿变换、坐标系和力控接口必须一致。没有力传感器、柔顺控制和可靠基策略时，不能只在SO101模型后面加一个MLP就称复现CR-DAgger。</p>
+<h2 id="lower-19">6. 面向SO101的可执行学习实验</h2>
+<p>建议先建立一个固定抓放任务与一个扰动任务，保留相同训练数据、相同测试初始状态和相同评测预算。每次同时记录完整任务成功、抓取成功、耗时、动作抖动、人工接管次数和恢复成功，而非只看一个总分。以下为本报告提出的实验，不是原论文已证明的结果。</p>
+<div class="scroll"><table>
+<tr><th>要回答的问题</th><th>最小对照</th><th>必须固定或记录</th></tr>
+<tr><td>表示是否导致坐标偏差</td><td>绝对关节、整块相对关节；具备可靠IK再比较相对EEF</td><td>单位、关节顺序、参考时刻、相同归一化流程</td></tr>
+<tr><td>状态是否形成捷径</td><td>同数据重训含状态与去状态版本</td><td>相同相机和相对EEF；桌高、位置ID/OOD分开</td></tr>
+<tr><td>模型是否缺观察</td><td>固定外部相机与外部＋腕部</td><td>任务全过程视野、曝光、裁剪后图像</td></tr>
+<tr><td>时间语义是否错位</td><td>实测延迟前后，不随意改频率</td><td>图像曝光/接收时刻、实际执行时刻、队列长度</td></tr>
+<tr><td>过滤是否删掉关键动作</td><td>全数据与只屏蔽冗余起点</td><td>保留夹爪事件、接触等待与恢复片段</td></tr>
+<tr><td>纠正是否对症</td><td>等时间新增完整示范与人工纠正</td><td>旧数据保留、访问状态、人工权限与动作块边界</td></tr>
+</table></div>
+<p>如果结果只在一个布置上改善，下一步应增加未见初始状态；如果只在一个随机种子改善，应重复训练；如果动作更平滑但任务成功下降，应检查接触和夹爪事件。研究价值在于解释哪种分布差异被修复，而不是把13个技巧全部同时打开后给出一个无法归因的总提升。</p>
+<h2 id="lower-20">7. 阅读顺序与资料状态</h2>
+<p>先读UMI理解动作与时间接口，再读State-free理解观测和归纳偏置，随后用数据质量报告与CUPID区分采集系统问题和数据选择问题。最后按DAgger→HG-DAgger→RaC→CR-DAgger阅读，分别追踪“访问哪些状态、谁提供标签、训练什么参数”。OpenVLA、π0.5、Octo用于回查归一化和夹爪编码的具体实现背景。</p>
+<p>本轮独立核查覆盖以上核心论文的相关方法及实验段落；openpi只重看了动作转换实现，DROID过滤器、HIL-SERL阈值和比赛直播经验仍按本地笔记标注。所用四张图片均在本轮目视检查，来自用户提供素材；案例截图说明发生了什么，统计结论仍以对应论文的表、图和协议为依据。完整结构化阅读卡见同目录 <code>lower_cards.json</code>。</p></section><section id="system"><div class="chapter-kicker">03 / 系统地图与实验路线</div><h1>真机部署研究：先对齐整条链路，再比较单项改进</h1>
+<p>本资料以用户提供的两期讲解为主要内容，论文用于追溯、核实和扩展。日期截止2026-12-09；按课件涉及的工作组织，不限制为近三个月。讲解中的示意、作者博客、论文实验和本报告建议分别标注。运行时参数、训练、数据和控制器改变都需要记录，不把它们统称为“换个部署开关”。</p>
+<h2 id="system-0">1. 上下集是一条链路的不同位置</h2>
+<pre>示范采集 → 时间对齐 → 过滤与采样 → 动作表示/归一化 → 训练
+                                                     ↓
+相机/状态 → 预处理 → 模型推理 → 动作反变换 → 队列接段 → 插值/控制器 → 电机
+   ↑                                                            ↓
+   └────────────────── 新观察、偏离、人工纠正 ──────────────────┘</pre>
+<p>下集主要决定数据和模型学什么，上集主要决定已学会的动作怎样及时、连续地执行。BYOVLA是下集中一个运行时观测干预；训练时RTC和VLASH又涉及训练适配，所以分类是按讲解组织，不是互斥的技术边界。</p>
+<div class="scroll"><table>
+<tr><th>出现的问题</th><th>先定位哪一层</th><th>对应阅读</th></tr>
+<tr><td>每执行一段就停住</td><td>队列与推理调度、等待期间执行行为</td><td>上集异步与RTC</td></tr>
+<tr><td>新旧动作段切换抖动</td><td>目标模式不一致、接段条件、执行器限制</td><td>RTC、时间集成、LiPo</td></tr>
+<tr><td>GPU很快但追不上移动目标</td><td>观察年龄、执行长度、排队、通信</td><td>VLASH、A2C2、反应性研究</td></tr>
+<tr><td>运动总向同一方向偏</td><td>坐标/标定、动作反变换、控制偏差</td><td>UMI与动作表示</td></tr>
+<tr><td>换桌高明显下降</td><td>状态/观察捷径、视角和训练分布</td><td>State-free与腕部相机</td></tr>
+<tr><td>静态可做，快速动作失配</td><td>相机/动作时延、数据与执行时序</td><td>UMI延迟匹配、Realtime-VLA V2</td></tr>
+<tr><td>平均成功但扰动后救不回来</td><td>恢复样本和策略访问状态分布</td><td>DAgger、RaC、CR-DAgger</td></tr>
+<tr><td>接触抖动、压不进去</td><td>任务、力反馈、刚度/阻尼和控制接口</td><td>阻抗、ACP、残差纠偏</td></tr>
+</table></div>
+<h2 id="system-1">2. 六个量必须分别记录</h2>
+<div class="scroll"><table>
+<tr><th>量</th><th>定义</th><th>不能替代什么</th></tr>
+<tr><td>模型推理延迟</td><td>一次模型请求开始到动作预测返回</td><td>不等于完整端到端延迟</td></tr>
+<tr><td>端到端周转</td><td>从所用图像采集到动作可被执行</td><td>不能只报GPU kernel时间</td></tr>
+<tr><td>观察年龄</td><td>真正执行时刻减去所依赖观测的时刻</td><td>高输出频率不代表看得新</td></tr>
+<tr><td>预测时域</td><td>输出覆盖多远未来</td><td>不等于实际开放执行时域</td></tr>
+<tr><td>开放执行时域</td><td>不使用新观察执行了多久</td><td>插值升频不会自动缩短它</td></tr>
+<tr><td>控制器更新频率</td><td>本地控制回路更新目标/反馈的频率</td><td>不等于模型推理或相机帧率</td></tr>
+</table></div>
+<p>时间需处于可比较钟域。异步流水线有重叠，墙钟不能把所有阶段简单相加；同时记录冷启动、稳态、延迟分布和队列断粮事件。平均延迟相同，长尾不同也可能产生不同执行行为。</p>
+<h3 id="system-2">教学算例：队列为什么会断粮</h3>
+<p>假设一个预测覆盖1.6秒，推理与通信花0.9秒，返回时与过去对齐的前段已不可用，实际剩余约0.7秒。在单个请求串行、下一次周转仍需0.9秒的假设下，仅改变补队列阈值不能消除持续供给不足。这个算例不是某论文成绩；多请求并发、不同时间锚或调频会改变分析，需要按真实实现重算。</p>
+<h2 id="system-3">3. 相对动作与RTC接段必须使用同一时间锚</h2>
+<p>同一动作块相对于观测时刻状态的表示，与每步相对于前一步的增量不同。前者反变换时整块共用一个锚；后者需要顺序组合。若推理期间机器人继续运动，不能随手把同一相对动作块改为相对于返回时刻的当前状态，否则它代表的绝对目标也改变了。</p>
+<p>检查训练变换、归一化统计量、推理反变换、队列丢弃过期步和控制器目标五个环节。相对表示需匹配相对统计量；夹爪的语义要单独定义。模型不读本体状态，不意味着动作反变换、运动学和控制器不再使用状态。<a href="https://arxiv.org/abs/2402.10329">UMI</a>、<a href="https://arxiv.org/abs/2509.18644">State-free</a></p>
+<h2 id="system-4">4. 把“平滑”和“反应”作为两种指标</h2>
+<p>低跳变不一定反应快，及时反应也不保证接段连续。对动作做平均可能引入滞后；对两条不同绕行策略平均，结果也不一定是有效路径。应同时看新目标响应时间、位置/速度变化、接触结果、约束违反和任务完成。</p>
+<p>插值把稀疏目标变为稠密目标，不会凭空增加新的视觉信息。阻抗中的刚度和阻尼也不是通用常量，关节/笛卡尔空间、负载和位置误差约定都需要明确。论文在某机器人上的收益不构成另一平台默认参数。</p>
+<h2 id="system-5">5. 数据整理要保留任务结构</h2>
+<p>去静止帧应区分无效等待、接触保持、稳定抓持和任务必须等待。按速度过滤可能删掉慢速精细接触；只保留成功示范可能删除有用恢复。数据影响函数或质量分数还依赖其参考任务/验证分布，不能把某个“好数据”指标当全部机器人任务的统一标签。</p>
+<p>归一化统计、相机布局、动作单位、夹爪处理与checkpoint一起版本化。训练/验证/测试按episode、场景或物体合理隔离，不能把同一段示范的相邻滑窗分到不同集合，误以为获得独立泛化结果。</p>
+<h2 id="system-6">6. 与少量RL知识怎样衔接</h2>
+<p>DAgger侧重在学习策略访问的状态上查询专家并聚合监督数据；HG-DAgger增加人工接管机制。它们不因为在线收集数据就自动变成RL。CR-DAgger的“残差”需要说明叠加到什么控制量上、专家如何介入、示范与部署控制器如何对应。<a href="https://arxiv.org/abs/1011.0686">DAgger</a>、<a href="https://arxiv.org/abs/1810.02890">HG-DAgger</a>、<a href="https://arxiv.org/abs/2506.16685">CR-DAgger</a></p>
+<p>你的研究可以先固定VLA，比较运行调度和数据纠偏，再决定是否学习触发器或残差。引入RL前写清：观察、动作空间、奖励、终止、人工参与与额外交互预算。不要同时换权重、数据、控制器和调度，再将增益归因到单一算法。</p>
+<h2 id="system-7">7. 建议的分阶段最小实验</h2>
+<div class="scroll"><table>
+<tr><th>阶段</th><th>固定条件</th><th>单一变量</th><th>输出</th></tr>
+<tr><td>A 接口验证</td><td>模型、动作、统计量、相机</td><td>不比较算法，先检查链路</td><td>同步日志、坐标与单位、动作回放</td></tr>
+<tr><td>B 调度</td><td>同checkpoint/任务/控制器</td><td>同步、对齐异步、RTC或适用方案</td><td>SR、墙钟、观察年龄、断粮、跳变</td></tr>
+<tr><td>C 推理工程</td><td>同预测行为与数值基线</td><td>精度、编译、图捕获、去噪步数分别改</td><td>冷启动/稳态、数值差异、SR</td></tr>
+<tr><td>D 表示/观察</td><td>训练预算与原始数据</td><td>动作表示或state输入二选一</td><td>分布内与变化布局、控制误差</td></tr>
+<tr><td>E 数据/纠偏</td><td>任务、预算、执行栈</td><td>数据过滤或纠偏策略</td><td>人工时间、成功率、恢复与未见布局</td></tr>
+</table></div>
+<p>模型精度或去噪步数变化时，不只测延迟，还验证动作质量；“训练前”对照应重新训练且控制预算，不能直接把不同输入喂给同一个未适配checkpoint。</p>
+<h3 id="system-8">试验记录模板</h3>
+<pre>{
+  "template_only": true,
+  "condition": null,
+  "checkpoint_and_norm_stats": null,
+  "training_data_version": null,
+  "observation_timestamp": null,
+  "prediction_anchor_state": null,
+  "inference_start_end": null,
+  "queue_acceptance_and_trim": null,
+  "actual_execution_times": null,
+  "controller_and_limits": null,
+  "independent_task_result": null,
+  "human_intervention_time": null
+}</pre>
+<p>以上是本报告的实验建议，不是已经完成的结果。正式样本量根据试运行变异与目标差异确定；开发轨迹不并入独立测试，报告原始成功次数/总数与任务分项，保留超时和失败。</p>
+<h2 id="system-9">8. 阅读顺序</h2>
+<p>先完整阅读上集的时序、接段和执行器，再读下集的表示、观察、延迟与纠偏；随后成组比较RTC/训练RTC/VLASH/A2C2、UMI/State-free、DAgger/HG/RaC/CR。最后再按问题选择推理工程和数据质量扩展论文，不必把参考文献索引里的每篇都同等精读。</p>
+<p>原始讲解的逐页文字和完整HTML已保留；本报告的论文库区分“核心核验卡”和“下载索引”，下载全文不等于完成正文核验。</p></section><section id="matrix"><div class="chapter-kicker">04 / 条件对照</div><h1>条件对照：按讲解问题读论文</h1>
+<div class="scroll"><table>
+<tr><th>工作</th><th>讲解中解决的问题</th><th>训练/部署代价</th><th>核验条件与结果</th><th>边界</th></tr>
+<tr><td><a href="#paper-2506.01844">SmolVLA异步</a></td><td>去掉推理等待造成的执行停顿</td><td>部署调度；需核对动作对齐</td><td>方块9→19为几轮合计，不是单局翻倍</td><td>同步与异步的SR不必同步提高</td></tr>
+<tr><td><a href="#paper-2506.07339">RTC</a></td><td>换段时不同动作模式不连续</td><td>推理期动作补全引导，不更新权重</td><td>H50、50Hz等为论文具体设置；延迟注入实验有任务边界</td><td>不要将引导梯度当权重训练或逐点平均</td></tr>
+<tr><td><a href="#paper-2512.05964">训练时RTC</a></td><td>减少推理期补全引导额外代价</td><td>训练动作前缀条件，需要训练适配</td><td>原文主要π0.6任务，不能直接称π0.5实测</td><td>无额外引导开销不代表模型推理为零</td></tr>
+<tr><td><a href="#paper-2512.01031">VLASH</a></td><td>新段开始时机器人已经运动</td><td>未来状态条件与偏移增强，需要适配</td><td>v2乒乓11/20单次接回，所有方法q=2</td><td>v1/v2倍率不同；不是预测外界完整未来</td></tr>
+<tr><td><a href="#paper-2509.23224">A2C2</a></td><td>动作块执行期间不能使用新观察</td><td>训练轻量残差纠正头</td><td>特定LIBERO Spatial配置64.4→84.2%</td><td>残差头延迟不等于完整模型推理</td></tr>
+<tr><td><a href="#paper-2603.19199">FASTER</a></td><td>第一动作等待整段生成</td><td>训练不同时间位置的去噪日程</td><td>π0.5/4090 TTFA约80.0→62.1ms</td><td>首动作和整个块返回时间不同</td></tr>
+<tr><td><a href="#paper-2605.08168">异步推理受控研究</a></td><td>区分接缝、状态过期和干预条件</td><td>受控比较，不是新部署权重</td><td>部分VLASH比较用真值未来状态上界</td><td>不能把特权上界当可部署成绩</td></tr>
+<tr><td><a href="#paper-2510.26742">Running VLAs at Real-time Speed</a></td><td>压缩框架与GPU执行开销</td><td>CUDA Graph/算子等工程优化</td><td>4090双视图、空提示、chunk63，106.5→27.3ms</td><td>基线JAX53.7ms；倍率依基线与硬件</td></tr>
+<tr><td><a href="#paper-2603.26360">Realtime-VLA V2</a></td><td>快速、平滑且跟踪准确地执行</td><td>系统改动含学习/标定/本地控制</td><td>学习速度、轨迹重定时、执行滞后建模</td><td>18.9倍等不是全任务通用成功率收益</td></tr>
+<tr><td><a href="#paper-2506.05165">LiPo</a></td><td>动作块接段与高阶运动连续性</td><td>轨迹后优化与插值</td><td>60→90%两组均有LiPo，各10次</td><td>不是未平滑到平滑的30点因果对照</td></tr>
+<tr><td><a href="#paper-2410.09309">Adaptive Compliance Policy</a></td><td>接触任务中固定刚度不适应</td><td>学习时变柔顺与相关示范</td><td>UR5e五任务每法100次，14/23/96%</td><td>Diffusion Policy级方案，非任意VLA开关</td></tr>
+<tr><td><a href="#paper-2603.16218">速度前馈</a></td><td>动态跟踪滞后及训练部署控制不匹配</td><td>π0.5适配与控制器对照</td><td>成功试验时间和总体成功率需分开</td><td>不能把成功局均时当所有试验性能</td></tr>
+<tr><td><a href="#paper-2402.10329">UMI</a></td><td>统一动作参考与采集部署时间语义</td><td>共同锚相对轨迹、腕部视角、延迟匹配</td><td>杯20/20、delta16/20、absolute5/20；抛掷69/120→105/120</td><td>相对优势不证明绝对表示普遍无效</td></tr>
+<tr><td><a href="#paper-2509.18644">State-free</a></td><td>策略可能依赖本体状态捷径</td><td>需要按观察设计重新训练</td><td>摘要高度0→85%、水平6→64%，与单任务消融区分</td><td>只在部署把状态清零不是复现</td></tr>
+<tr><td><a href="#paper-2406.09246">OpenVLA动作归一化</a></td><td>动作尺度与训练部署语义一致</td><td>动作分位数区间与token表达</td><td>查每维统计量和数据集条件</td><td>离散化不等于所有连续归一化实现</td></tr>
+<tr><td><a href="#paper-2405.12213">Octo夹爪编码</a></td><td>夹爪开闭具有事件语义</td><td>按模型配方定义夹爪标签</td><td>附录E相对编码减少抓空重试</td><td>不能默认开闭极性或套用平滑阈值</td></tr>
+<tr><td><a href="#paper-2410.01971">BYOVLA</a></td><td>对无关视觉扰动敏感</td><td>运行时选择性观察编辑，不更新策略</td><td>Octo67→27→67，每组30；OpenVLA另一协议</td><td>修图不能移除真实障碍；有额外探测成本</td></tr>
+<tr><td><a href="#paper-2611.22388">Hidden Variables数据质量</a></td><td>示范表面成功掩盖观察/标定问题</td><td>采集规程与数据条件研究</td><td>主动搜索选手准确率与最终抓放成功分开</td><td>不是所有混标定历史数据都必须丢弃</td></tr>
+<tr><td><a href="#paper-2506.19121">CUPID</a></td><td>数据是否对当前闭环任务有帮助</td><td>影响函数筛选后重新训练</td><td>抽书44→84%，保留50%，25次评测协议</td><td>影响估计非精确删样本重训；非固定删半处方</td></tr>
+<tr><td><a href="#paper-1011.0686">DAgger</a></td><td>BC专家分布与策略访问状态偏移</td><td>专家查询与监督数据聚合</td><td>原理论与任务设定需单独阅读</td><td>在线采数据不自动等于RL</td></tr>
+<tr><td><a href="#paper-1810.02890">HG-DAgger</a></td><td>人旁观打标签与真实控制意图错位</td><td>人接管期间收集监督动作</td><td>原文自动驾驶，不是后续VLA机械臂统计</td><td>动作块边界规则是各具体实现选择</td></tr>
+<tr><td><a href="#paper-2609.03591">XR-2</a></td><td>向弱子任务分配纠正预算</td><td>专家轨迹预训练后on-policy corrections</td><td>叠衣58→74→82→93，与数据规模曲线起点不同</td><td>不从柱图补造每轮采集条数</td></tr>
+<tr><td><a href="#paper-2509.07953">RaC</a></td><td>糟糕状态直接救成功难以模仿</td><td>恢复到熟悉状态后重试子任务</td><td>挂衣78.3%、5小时属于特定系统</td><td>跨论文数据时长比较非同硬件因果结论</td></tr>
+<tr><td><a href="#paper-2506.16685">CR-DAgger</a></td><td>接触任务切控制权可能带来突变</td><td>冻结基础策略，学习柔顺接口的小残差</td><td>v5翻书40→100%；v1皮带结果另列</td><td>需力反馈与柔顺接口，不是任意臂后接MLP</td></tr>
+</table></div></section><section id="library"><div class="chapter-kicker">05 / 论文库</div><h2>核验卡与扩展索引</h2><div class="library-tools"><input aria-label="检索论文" id="query" placeholder="RTC、UMI、State-free、DAgger、arXiv编号…" type="search"/><select aria-label="核验覆盖" id="level"><option value="">全部</option><option value="core">核心核验卡</option><option value="index">扩展索引</option></select><button id="openall">展开匹配项</button><button id="closeall">收起</button></div><p id="count"></p><details class="study-card paper-card" data-level="core" data-search="a reduction of imitation learning and structured prediction to no-regret online learning 1011.0686 核心方法/结果核验 bc专家分布与策略访问状态偏移 lower" id="paper-1011.0686"><summary><div><b>DAgger</b><small>1011.0686 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>DAgger</h1>
+<p>A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning</p>
+<p>首发：2010/11/02；版本：v3。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/1011.0686">arXiv</a> · <a href="https://arxiv.org/pdf/1011.0686">在线PDF</a> · <a href="https://arxiv.org/abs/1011.0686v3">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>BC专家分布与策略访问状态偏移</p>
+<h2>2. 方法与运行机制</h2>
+<p>离线BC学习专家分布下的动作。部署时一次小偏差，把机器人带到专家从未访问的状态，后续预测继续放大偏差。DAgger让当前策略访问状态、请专家在这些状态提供动作标签，再把数据并入训练集。它的online指数据按当前策略交互收集，不意味着奖励优化，也不意味着必须在线秒级更新权重。理论保证依赖假设，不能简化为真机上永不失败。<a href="https://arxiv.org/html/1011.0686v3">DAgger §3–4</a>。</p>
+<p>专家动作是监督信号，奖励或价值不是DAgger必要要素，所以<strong>DAgger是交互模仿学习，不是RL</strong>。与RL结合当然可行，但必须另讲奖励、探索和优化目标。失败轨迹也不等于坏数据：错误动作不应冒充专家标签，但失败访问到的图像和状态，恰好可用于请求专家纠正。</p>
+<h2>3. 训练和工程代价</h2>
+<p>专家查询与监督数据聚合</p>
+<h2>4. 结果与条件</h2>
+<p>原理论与任务设定需单独阅读</p>
+<h2>5. 不能外推什么</h2>
+<p>在线采数据不自动等于RL</p>
+<h2>6. 你的最小实验</h2>
+<p>先在仿真复现BC与数据聚合，明确专家在策略访问状态上给出什么动作、何时查询以及标签费用。每轮用同一独立测试集评估，报告新增专家时间、恢复能力与累计交互；无需先引入奖励学习或RL优化器。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应下集讲解章节：5.1 DAgger；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="core" data-search="hg-dagger: interactive imitation learning with human experts 1810.02890 核心方法/结果核验 人旁观打标签与真实控制意图错位 lower" id="paper-1810.02890"><summary><div><b>HG-DAgger</b><small>1810.02890 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>HG-DAgger</h1>
+<p>HG-DAgger: Interactive Imitation Learning with Human Experts</p>
+<p>首发：2018/10/05；版本：v2。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/1810.02890">arXiv</a> · <a href="https://arxiv.org/pdf/1810.02890">在线PDF</a> · <a href="https://arxiv.org/abs/1810.02890v2">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>人旁观打标签与真实控制意图错位</p>
+<h2>2. 方法与运行机制</h2>
+<p>原DAgger若让人旁观机器人运动并实时打标签，人的控制意图会与未掌控的执行结果错开。HG-DAgger允许专家决定何时介入，在自己实际控制时收集动作，再聚合训练；原论文验证是仿真与真实自动驾驶，不能把后来VLA机械臂案例当作原论文实验。<a href="https://arxiv.org/html/1810.02890v2">HG-DAgger §II–IV</a>。</p>
+<p>接入动作块模型时，必须记录谁在控制，清理未执行的旧动作块，并明确人工段起止。素材演示“人工帧60–89，块长10，可用起点60–80，共21个”，是正确的区间算例，但帧号和块长都是示意。0.5秒交回延时、接管前约2秒降权、只用成功episode、每轮从同一初始权重重训，来自不同后续系统，不能合成HG-DAgger原始算法的强制条款。</p>
+<p>XR-2给出现代双臂实例：以覆盖10子任务、18,695条专家轨迹的checkpoint为起点，叠衣58%→74%→82%→93%，每轮后训练2.5 epochs。它按弱子任务分配纠正预算。另一组专家数据规模曲线从30小时34%到120小时84%，和DAgger起点不同，不能连成“84%继续到93%”的同一条曲线。论文没有充分给出各轮纠正条数，不能凭柱形图补造采集成本。<a href="https://arxiv.org/html/2609.03591v1">XR-2 §III-C、§IV-C</a>。</p>
+<h2>3. 训练和工程代价</h2>
+<p>人接管期间收集监督动作</p>
+<h2>4. 结果与条件</h2>
+<p>原文自动驾驶，不是后续VLA机械臂统计</p>
+<h2>5. 不能外推什么</h2>
+<p>动作块边界规则是各具体实现选择</p>
+<h2>6. 你的最小实验</h2>
+<p>为自己的平台明确接管、放手、标签有效区间和未执行动作块的处理；先用日志回放验证状态/人工动作对齐。再比较同人工预算的纯示范与接管数据，记录接管次数、时长和独立成功率；原论文驾驶协议不能照搬成机械臂结果。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应下集讲解章节：5.2 HG；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="fighting copycat agents in behavioral cloning from observation histories 2010.14876 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2010.14876"><summary><div><b>Fighting Copycat Agents in Behavioral Cloning from Observation Histories</b><small>2010.14876 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Fighting Copycat Agents in Behavioral Cloning from Observation Histories</h1>
+<p>Fighting Copycat Agents in Behavioral Cloning from Observation Histories</p>
+<p>首发：2020/10/28；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2010.14876">arXiv</a> · <a href="https://arxiv.org/pdf/2010.14876">在线PDF</a> · <a href="https://arxiv.org/abs/2010.14876v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>少喂状态 · 第 10 页</th><th>Fighting Copycat Agents in Behavioral Cloning from Observation Histories</th><th><a href="https://arxiv.org/abs/2010.14876">arXiv:2010.14876</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>少喂状态 · 第 10 页</th><th>Fighting Copycat Agents in Behavioral Cloning from Observation Histories</th><th><a href="https://arxiv.org/abs/2010.14876">arXiv:2010.14876</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="jerk-limited real-time trajectory generation with arbitrary target states 2105.04830 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2105.04830"><summary><div><b>Jerk-limited Real-time Trajectory Generation with Arbitrary Target States</b><small>2105.04830 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Jerk-limited Real-time Trajectory Generation with Arbitrary Target States</h1>
+<p>Jerk-limited Real-time Trajectory Generation with Arbitrary Target States</p>
+<p>首发：2021/05/11；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2105.04830">arXiv</a> · <a href="https://arxiv.org/pdf/2105.04830">在线PDF</a> · <a href="https://arxiv.org/abs/2105.04830v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>插值升频 · 第 38 页</th><th>Ruckig: Jerk-limited Real-time Trajectory Generation with Arbitrary Target States</th><th><a href="https://arxiv.org/abs/2105.04830">arXiv:2105.04830</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>插值升频 · 第 38 页</th><th>Ruckig: Jerk-limited Real-time Trajectory Generation with Arbitrary Target States</th><th><a href="https://arxiv.org/abs/2105.04830">arXiv:2105.04830</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="what matters in learning from offline human demonstrations for robot manipulation 2108.03298 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2108.03298"><summary><div><b>What Matters in Learning from Offline Human Demonstrations for Robot Manipulation</b><small>2108.03298 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>What Matters in Learning from Offline Human Demonstrations for Robot Manipulation</h1>
+<p>What Matters in Learning from Offline Human Demonstrations for Robot Manipulation</p>
+<p>首发：2021/08/06；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2108.03298">arXiv</a> · <a href="https://arxiv.org/pdf/2108.03298">在线PDF</a> · <a href="https://arxiv.org/abs/2108.03298v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>好示范 · 第 20 页</th><th>What Matters in Learning from Offline Human Demonstrations for Robot Manipulation（robomimic）</th><th><a href="https://arxiv.org/abs/2108.03298">arXiv:2108.03298</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>好示范 · 第 20 页</th><th>What Matters in Learning from Offline Human Demonstrations for Robot Manipulation（robomimic）</th><th><a href="https://arxiv.org/abs/2108.03298">arXiv:2108.03298</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="vision-based manipulators need to also see from their hands 2203.12677 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2203.12677"><summary><div><b>Vision-Based Manipulators Need to Also See from Their Hands</b><small>2203.12677 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Vision-Based Manipulators Need to Also See from Their Hands</h1>
+<p>Vision-Based Manipulators Need to Also See from Their Hands</p>
+<p>首发：2022/03/15；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2203.12677">arXiv</a> · <a href="https://arxiv.org/pdf/2203.12677">在线PDF</a> · <a href="https://arxiv.org/abs/2203.12677v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>腕部相机 · 第 12 页</th><th>Vision-Based Manipulators Need to Also See from Their Hands（斯坦福，ICLR 2022）</th><th><a href="https://arxiv.org/abs/2203.12677">arXiv:2203.12677</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>腕部相机 · 第 12 页</th><th>Vision-Based Manipulators Need to Also See from Their Hands（斯坦福，ICLR 2022）</th><th><a href="https://arxiv.org/abs/2203.12677">arXiv:2203.12677</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="diffusion policy: visuomotor policy learning via action diffusion 2303.04137 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2303.04137"><summary><div><b>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</b><small>2303.04137 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</h1>
+<p>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</p>
+<p>首发：2023/03/07；版本：v5。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2303.04137">arXiv</a> · <a href="https://arxiv.org/pdf/2303.04137">在线PDF</a> · <a href="https://arxiv.org/abs/2303.04137v5">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>背景 · 第 4 页</th><th>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</th><th><a href="https://arxiv.org/abs/2303.04137">arXiv:2303.04137</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>背景 · 第 4 页</th><th>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</th><th><a href="https://arxiv.org/abs/2303.04137">arXiv:2303.04137</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="learning fine-grained bimanual manipulation with low-cost hardware 2304.13705 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2304.13705"><summary><div><b>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</b><small>2304.13705 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</h1>
+<p>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</p>
+<p>首发：2023/04/23；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2304.13705">arXiv</a> · <a href="https://arxiv.org/pdf/2304.13705">在线PDF</a> · <a href="https://arxiv.org/abs/2304.13705v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>背景 · 第 4 页</th><th>ACT: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</th><th><a href="https://arxiv.org/abs/2304.13705">arXiv:2304.13705</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>背景 · 第 4 页</th><th>ACT: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</th><th><a href="https://arxiv.org/abs/2304.13705">arXiv:2304.13705</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="universal manipulation interface: in-the-wild robot teaching without in-the-wild robots 2402.10329 核心方法/结果核验 统一动作参考与采集部署时间语义 lower" id="paper-2402.10329"><summary><div><b>UMI</b><small>2402.10329 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>UMI</h1>
+<p>Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots</p>
+<p>首发：2024/02/15；版本：v3。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2402.10329">arXiv</a> · <a href="https://arxiv.org/pdf/2402.10329">在线PDF</a> · <a href="https://arxiv.org/abs/2402.10329v3">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>统一动作参考与采集部署时间语义</p>
+<h2>2. 方法与运行机制</h2>
+<p>UMI 的相对轨迹以本次推理的末端位姿为共同参考，动作块里的各目标都相对此刻表达。教学上可用关节角说明：当前30°，未来目标31、33、36°，整块相对量是1、3、6°。下一次推理重新读取当前角度，再以新参考解释下一块。这个例子中的角度是示意，并非UMI数据。三维末端旋转不能照搬逐分量相减，应按选定的 SE(3) 约定计算相对变换，例如共同参考下 <code>T_rel[k] = inverse(T_now) @ T_target[k]</code>，还原时再乘回 <code>T_now</code>。</p>
+<p>逐步增量则把每一步相对紧邻前一步表达，上例是1、2、3°，还原需要累加。两者误差传播方式不同。更容易混淆的是代码命名：本轮查看的 openpi <code>DeltaActions</code> 实际对整块减同一个 <code>state</code>，在这个维度上对应前一种。<strong>读实现和坐标定义，不能凭 delta 一词判断。</strong> <a href="https://arxiv.org/html/2402.10329v3">UMI §III-B、图6</a>、<a href="https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/transforms.py">openpi transforms.py</a>。</p>
+<p>UMI摆杯消融中，共同参考相对轨迹20/20，逐步delta16/20，绝对轨迹5/20。作者指出绝对方案的偏移很可能来自SLAM到机器人底座标定误差，也承认更好标定可能缩小差距。因此这组实验支持“这种手持采集和部署接口下，相对轨迹有效”，不能推出绝对关节动作普遍无效。UMI还依靠手眼视角、位姿追踪和控制接口的配合，换底座鲁棒性不是单个减法自动带来的。</p>
+<h2>3. 训练和工程代价</h2>
+<p>共同锚相对轨迹、腕部视角、延迟匹配</p>
+<h2>4. 结果与条件</h2>
+<p>杯20/20、delta16/20、absolute5/20；抛掷69/120→105/120</p>
+<h2>5. 不能外推什么</h2>
+<p>相对优势不证明绝对表示普遍无效</p>
+<h2>6. 你的最小实验</h2>
+<p>用同一原始轨迹构造绝对目标、共同锚相对轨迹和逐步delta，先做反变换往返检查再控制预算训练。另设一个独立延迟匹配对照，测试未见布局/桌高和快速运动；不同时改表示、相机和时延来归因。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应下集讲解章节：2.1 一整；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="droid: a large-scale in-the-wild robot manipulation dataset 2403.12945 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2403.12945"><summary><div><b>DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</b><small>2403.12945 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</h1>
+<p>DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</p>
+<p>首发：2024/03/19；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2403.12945">arXiv</a> · <a href="https://arxiv.org/pdf/2403.12945">在线PDF</a> · <a href="https://arxiv.org/abs/2403.12945v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>去静止帧 · 第 18–19 页</th><th>DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</th><th><a href="https://arxiv.org/abs/2403.12945">arXiv:2403.12945</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>去静止帧 · 第 18–19 页</th><th>DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</th><th><a href="https://arxiv.org/abs/2403.12945">arXiv:2403.12945</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="octo: an open-source generalist robot policy 2405.12213 核心方法/结果核验 夹爪开闭具有事件语义 lower" id="paper-2405.12213"><summary><div><b>Octo夹爪编码</b><small>2405.12213 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>Octo夹爪编码</h1>
+<p>Octo: An Open-Source Generalist Robot Policy</p>
+<p>首发：2024/05/20；版本：v2。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2405.12213">arXiv</a> · <a href="https://arxiv.org/pdf/2405.12213">在线PDF</a> · <a href="https://arxiv.org/abs/2405.12213v2">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>夹爪开闭具有事件语义</p>
+<h2>2. 方法与运行机制</h2>
+<p>手臂轨迹通常希望连续，夹爪开闭却可能是任务事件。把0和1平滑为0.4、0.6，可能改变闭合或释放时机。不同代码库的开闭方向还会相反：Octo原文采用1开、0闭，不能默认所有模型都是0开、1闭。Octo附录E说明，相对夹爪编码虽然减少开闭次数，却减少抓空后的重试，整体更差，最终采用绝对夹爪编码。<a href="https://arxiv.org/html/2405.12213">Octo 附录E</a>。</p>
+<p>本地0.25/0.75滞回阈值与0.6秒间隔来自特定HIL-SERL实现的换算和配置；本轮没有独立逐行重核，不能标成论文通用参数。窗口5步、预测50步执行25步的滑窗平均来自比赛分享和示意，不是标准VLA配方。平滑只能减少高频波动，不能修复目标选错；过大窗口会钝化避障、接触和动态释放动作。连续开度、力控与二值夹爪任务也应分别讨论。</p>
+<h2>3. 训练和工程代价</h2>
+<p>按模型配方定义夹爪标签</p>
+<h2>4. 结果与条件</h2>
+<p>附录E相对编码减少抓空重试</p>
+<h2>5. 不能外推什么</h2>
+<p>不能默认开闭极性或套用平滑阈值</p>
+<h2>6. 你的最小实验</h2>
+<p>逐帧检查抓取、释放和抓空重试片段，验证开闭极性、范围及相对夹爪标签。先在记录回放中对齐事件，再控制训练预算比较编码；评测抓取保持、重试与释放，单列动作平滑对夹爪事件的影响。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应下集讲解章节：2.3 夹爪；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="core" data-search="openvla: an open-source vision-language-action model 2406.09246 核心方法/结果核验 动作尺度与训练部署语义一致 upper lower" id="paper-2406.09246"><summary><div><b>OpenVLA动作归一化</b><small>2406.09246 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>OpenVLA动作归一化</h1>
+<p>OpenVLA: An Open-Source Vision-Language-Action Model</p>
+<p>首发：2024/06/13；版本：v3。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2406.09246">arXiv</a> · <a href="https://arxiv.org/pdf/2406.09246">在线PDF</a> · <a href="https://arxiv.org/abs/2406.09246v3">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>动作尺度与训练部署语义一致</p>
+<h2>2. 方法与运行机制</h2>
+<p>如果把绝对角度转为相对量，统计量也必须在转换后计算。否则网络输出的一个“小移动”，会被错误的反归一化解释成远离当前姿态的目标。部署时顺序应与训练严格互逆：模型输出→反归一化→按本次参考还原→送到控制器。缓存参考状态的时刻也属于接口契约，不能把每一步最新状态再次加到同一块上。</p>
+<p>分位数缩放可写成 <code>z = 2*(x-q01)/(q99-q01)-1</code>。它减少极少量离群值对尺度的支配，但不意味着异常值被删除，也不必然意味着输出被截断。OpenVLA用每维1%至99%区间划分动作token；π0.5在各数据集内部用这些分位点归一化动作，两者用途相关，不能把离散化和连续归一化写成完全相同的算法。<a href="https://arxiv.org/html/2406.09246v3">OpenVLA §3.2</a>、<a href="https://arxiv.org/html/2504.16054v1">π0.5 §IV-C</a>。</p>
+<p>本地展示“30°–70°绝对统计量把+1°变成−2.45”，是用于说明错配的算例；一帧180°坏标签也是人工注入的示意。真正部署应检查每维量纲、有效范围、几乎不动维度的分母，以及checkpoint所携带的统计量来源。没有独立消融支持“分位数归一化固定提高多少成功率”。</p>
+<h2>3. 训练和工程代价</h2>
+<p>动作分位数区间与token表达</p>
+<h2>4. 结果与条件</h2>
+<p>查每维统计量和数据集条件</p>
+<h2>5. 不能外推什么</h2>
+<p>离散化不等于所有连续归一化实现</p>
+<h2>6. 你的最小实验</h2>
+<p>选几段真实示范做归一化—反归一化往返检查，按维度绘制分位数、饱和比例和物理单位。确认checkpoint选用的数据集统计量后再部署，夹爪单列；若比较不同统计方案需控制训练，避免只改推理反变换。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应下集讲解章节：2.2 归一；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="bidirectional decoding: improving action chunking via guided test-time sampling 2408.17355 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2408.17355"><summary><div><b>Bidirectional Decoding: Improving Action Chunking via Guided Test-Time Sampling</b><small>2408.17355 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Bidirectional Decoding: Improving Action Chunking via Guided Test-Time Sampling</h1>
+<p>Bidirectional Decoding: Improving Action Chunking via Guided Test-Time Sampling</p>
+<p>首发：2024/08/30；版本：v4。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2408.17355">arXiv</a> · <a href="https://arxiv.org/pdf/2408.17355">在线PDF</a> · <a href="https://arxiv.org/abs/2408.17355v4">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>Bidirectional Decoding（BID）</th><th><a href="https://arxiv.org/abs/2408.17355">arXiv:2408.17355</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>Bidirectional Decoding（BID）</th><th><a href="https://arxiv.org/abs/2408.17355">arXiv:2408.17355</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="run-time observation interventions make vision-language-action models more visually robust 2410.01971 核心方法/结果核验 对无关视觉扰动敏感 lower" id="paper-2410.01971"><summary><div><b>BYOVLA</b><small>2410.01971 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>BYOVLA</h1>
+<p>Run-time Observation Interventions Make Vision-Language-Action Models More Visually Robust</p>
+<p>首发：2024/10/02；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2410.01971">arXiv</a> · <a href="https://arxiv.org/pdf/2410.01971">在线PDF</a> · <a href="https://arxiv.org/abs/2410.01971v1">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>对无关视觉扰动敏感</p>
+<h2>2. 方法与运行机制</h2>
+<p>BYOVLA先识别与任务无关的区域，再逐块扰动观察VLA动作变化，只对敏感区域做最小编辑。它不更新策略权重，代价转为额外感知、探测与修图。Octo物体干扰实验每组30次，名义67%，加干扰27%，BYOVLA67%，全删无关物体对照50%。OpenVLA的相应对照为60%→80%，每组15次，全删对照反而约87%；所以“少删总比全删好”也不是普遍事实。<a href="https://arxiv.org/html/2410.01971v1">BYOVLA §III-B、§IV</a>。</p>
+<figure><a href="assets/lower/by_orig.jpg" rel="noopener" target="_blank"><img alt="BYOVLA论文图3所用原始观察" loading="lazy" src="assets/lower/by_orig.jpg"/></a><figcaption>BYOVLA论文图3所用原始观察 · 点击查看原图</figcaption></figure>
+<figure><a href="assets/lower/by_fixed.jpg" rel="noopener" target="_blank"><img alt="选择性编辑后的观察：毛巾、橙子与甜甜圈被移除；暖色滤镜另有实验设定" loading="lazy" src="assets/lower/by_fixed.jpg"/></a><figcaption>选择性编辑后的观察：毛巾、橙子与甜甜圈被移除；暖色滤镜另有实验设定 · 点击查看原图</figcaption></figure>
+<p>素材里4.1、3.2、2.6毫米的各物体敏感度是教学示意，2毫米物体阈值才是论文该设定的参数。该阈值也经过场景调节。图像编辑无法移除真实障碍物；保留物理世界与编辑图像的对应关系，是部署时必须面对的问题。此路线适合研究对无关视觉细节的敏感性，不能替代完整场景理解。</p>
+<h2>3. 训练和工程代价</h2>
+<p>运行时选择性观察编辑，不更新策略</p>
+<h2>4. 结果与条件</h2>
+<p>Octo67→27→67，每组30；OpenVLA另一协议</p>
+<h2>5. 不能外推什么</h2>
+<p>修图不能移除真实障碍；有额外探测成本</p>
+<h2>6. 你的最小实验</h2>
+<p>固定冻结策略，对同一组无关视觉扰动比较原图和选择性编辑，保留编辑前后图及额外调用耗时。使用真实物理障碍作为单独失败条件，检查编辑是否擦除了必要物体；成功收益需和试探/编辑成本一起报告。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应下集讲解章节：3.3 BYOVLA；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="core" data-search="adaptive compliance policy: learning approximate compliance for diffusion guided control 2410.09309 核心方法/结果核验 接触任务中固定刚度不适应 upper" id="paper-2410.09309"><summary><div><b>Adaptive Compliance Policy</b><small>2410.09309 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>Adaptive Compliance Policy</h1>
+<p>Adaptive Compliance Policy: Learning Approximate Compliance for Diffusion Guided Control</p>
+<p>首发：2024/10/12；版本：v2。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2410.09309">arXiv</a> · <a href="https://arxiv.org/pdf/2410.09309">在线PDF</a> · <a href="https://arxiv.org/abs/2410.09309v2">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>接触任务中固定刚度不适应</p>
+<h2>2. 方法与运行机制</h2>
+<p>模型输出的关节角或末端目标交给底层控制器，后者才计算力矩或电流。关节PD与笛卡尔阻抗都可理解成弹簧加阻尼，区别在空间、实现及参数，不应简化为“PD一定硬、阻抗一定软”。下面是解释概念的简化式，实际系统还可能包含重力补偿、姿态误差、零空间项与饱和约束。</p>
+<pre>关节PD：tau = Kp*(q_des-q) + Kd*(qdot_des-qdot)
+末端阻抗：F = K*(x_des-x) + D*(xdot_des-xdot)
+关节力矩映射：tau ≈ J(q)^T * F + 补偿项</pre>
+<p>相同位置误差下更高刚度可能产生更大接触力；目标在物体内部一点，是位置策略间接表达施力的一种方式，却不是精确测力。SO101舵机调低P可以改变位置环跟随，不能因此声称获得真实末端力控制。没有直接力矩接口的臂，还可能用导纳等外环方案，具体取决于硬件和反馈。</p>
+<p>ACP把柔顺随空间和时间变化学进策略。UR5e翻物体实验中，五类场景各20次、每方法100次，stiff14%、固定柔顺23%、ACP96%。这是Diffusion Policy级框架及相应力信息、示范与学习的结果，不是“任意VLA打开阻抗，成功率14→96%”。它说明统一软或统一硬都可能失败，接触任务需要任务相关的柔顺。<a href="https://arxiv.org/html/2410.09309v2">Adaptive Compliance Policy v2，§IV与TableI</a></p>
+<h2>3. 训练和工程代价</h2>
+<p>学习时变柔顺与相关示范</p>
+<h2>4. 结果与条件</h2>
+<p>UR5e五任务每法100次，14/23/96%</p>
+<h2>5. 不能外推什么</h2>
+<p>Diffusion Policy级方案，非任意VLA开关</p>
+<h2>6. 你的最小实验</h2>
+<p>先明确可用控制接口、力反馈和示范形式；在任务允许的参数范围内固定策略比较固定柔顺与学习柔顺。记录接触力峰值、插入/操作成功、用时与跟踪误差，不能把另一机器人上的刚度数值直接移植为默认参数。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应上集讲解章节：10. 位置；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="aloha unleashed: a simple recipe for robot dexterity 2410.13126 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2410.13126"><summary><div><b>ALOHA Unleashed: A Simple Recipe for Robot Dexterity</b><small>2410.13126 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>ALOHA Unleashed: A Simple Recipe for Robot Dexterity</h1>
+<p>ALOHA Unleashed: A Simple Recipe for Robot Dexterity</p>
+<p>首发：2024/10/17；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2410.13126">arXiv</a> · <a href="https://arxiv.org/pdf/2410.13126">在线PDF</a> · <a href="https://arxiv.org/abs/2410.13126v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>好示范 · 第 20 页</th><th>ALOHA Unleashed: A Simple Recipe for Robot Dexterity</th><th><a href="https://arxiv.org/abs/2410.13126">arXiv:2410.13126</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>好示范 · 第 20 页</th><th>ALOHA Unleashed: A Simple Recipe for Robot Dexterity</th><th><a href="https://arxiv.org/abs/2410.13126">arXiv:2410.13126</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="data scaling laws in imitation learning for robotic manipulation 2410.18647 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2410.18647"><summary><div><b>Data Scaling Laws in Imitation Learning for Robotic Manipulation</b><small>2410.18647 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Data Scaling Laws in Imitation Learning for Robotic Manipulation</h1>
+<p>Data Scaling Laws in Imitation Learning for Robotic Manipulation</p>
+<p>首发：2024/10/24；版本：v4。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2410.18647">arXiv</a> · <a href="https://arxiv.org/pdf/2410.18647">在线PDF</a> · <a href="https://arxiv.org/abs/2410.18647v4">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>好示范 · 第 20 页</th><th>Data Scaling Laws in Imitation Learning for Robotic Manipulation</th><th><a href="https://arxiv.org/abs/2410.18647">arXiv:2410.18647</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>好示范 · 第 20 页</th><th>Data Scaling Laws in Imitation Learning for Robotic Manipulation</th><th><a href="https://arxiv.org/abs/2410.18647">arXiv:2410.18647</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="precise and dexterous robotic manipulation via human-in-the-loop reinforcement learning 2410.21845 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2410.21845"><summary><div><b>Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning</b><small>2410.21845 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning</h1>
+<p>Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning</p>
+<p>首发：2024/10/29；版本：v3。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2410.21845">arXiv</a> · <a href="https://arxiv.org/pdf/2410.21845">在线PDF</a> · <a href="https://arxiv.org/abs/2410.21845v3">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>夹爪单独处理 · 第 7 页</th><th>HIL-SERL: Precise and Dexterous Robotic Manipulation via Human-in-the-Loop RL（伯克利）</th><th><a href="https://arxiv.org/abs/2410.21845">arXiv:2410.21845</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>夹爪单独处理 · 第 7 页</th><th>HIL-SERL: Precise and Dexterous Robotic Manipulation via Human-in-the-Loop RL（伯克利）</th><th><a href="https://arxiv.org/abs/2410.21845">arXiv:2410.21845</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="$\pi_0$: a vision-language-action flow model for general robot control 2410.24164 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2410.24164"><summary><div><b>$\pi_0$: A Vision-Language-Action Flow Model for General Robot Control</b><small>2410.24164 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>$\pi_0$: A Vision-Language-Action Flow Model for General Robot Control</h1>
+<p>$\pi_0$: A Vision-Language-Action Flow Model for General Robot Control</p>
+<p>首发：2024/10/31；版本：v4。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2410.24164">arXiv</a> · <a href="https://arxiv.org/pdf/2410.24164">在线PDF</a> · <a href="https://arxiv.org/abs/2410.24164v4">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>有线局域网 GPU · 第 26–27 页</th><th>π0: A Vision-Language-Action Flow Model for General Robot Control</th><th><a href="https://arxiv.org/abs/2410.24164">arXiv:2410.24164</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>有线局域网 GPU · 第 26–27 页</th><th>π0: A Vision-Language-Action Flow Model for General Robot Control</th><th><a href="https://arxiv.org/abs/2410.24164">arXiv:2410.24164</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="fine-tuning vision-language-action models: optimizing speed and success 2502.19645 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2502.19645"><summary><div><b>Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</b><small>2502.19645 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</h1>
+<p>Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</p>
+<p>首发：2025/02/27；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2502.19645">arXiv</a> · <a href="https://arxiv.org/pdf/2502.19645">在线PDF</a> · <a href="https://arxiv.org/abs/2502.19645v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>少走几步去噪 · 第 32 页</th><th>OpenVLA-OFT: Fine-Tuning Vision-Language-Action Models</th><th><a href="https://arxiv.org/abs/2502.19645">arXiv:2502.19645</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>少走几步去噪 · 第 32 页</th><th>OpenVLA-OFT: Fine-Tuning Vision-Language-Action Models</th><th><a href="https://arxiv.org/abs/2502.19645">arXiv:2502.19645</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="agibot world colosseo: a large-scale manipulation platform for scalable and intelligent embodied systems 2503.06669 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2503.06669"><summary><div><b>AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems</b><small>2503.06669 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems</h1>
+<p>AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems</p>
+<p>首发：2025/03/09；版本：v5。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2503.06669">arXiv</a> · <a href="https://arxiv.org/pdf/2503.06669">在线PDF</a> · <a href="https://arxiv.org/abs/2503.06669v5">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>去静止帧 · 第 19 页</th><th>AgiBot World Colosseo（智元）</th><th><a href="https://arxiv.org/abs/2503.06669">arXiv:2503.06669</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>去静止帧 · 第 19 页</th><th>AgiBot World Colosseo（智元）</th><th><a href="https://arxiv.org/abs/2503.06669">arXiv:2503.06669</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="gr00t n1: an open foundation model for generalist humanoid robots 2503.14734 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2503.14734"><summary><div><b>GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</b><small>2503.14734 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</h1>
+<p>GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</p>
+<p>首发：2025/03/18；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2503.14734">arXiv</a> · <a href="https://arxiv.org/pdf/2503.14734">在线PDF</a> · <a href="https://arxiv.org/abs/2503.14734v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>快慢双系统 · 第 33 页</th><th>GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</th><th><a href="https://arxiv.org/abs/2503.14734">arXiv:2503.14734</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>快慢双系统 · 第 33 页</th><th>GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</th><th><a href="https://arxiv.org/abs/2503.14734">arXiv:2503.14734</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="gemini robotics: bringing ai into the physical world 2503.20020 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2503.20020"><summary><div><b>Gemini Robotics: Bringing AI into the Physical World</b><small>2503.20020 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Gemini Robotics: Bringing AI into the Physical World</h1>
+<p>Gemini Robotics: Bringing AI into the Physical World</p>
+<p>首发：2025/03/25；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2503.20020">arXiv</a> · <a href="https://arxiv.org/pdf/2503.20020">在线PDF</a> · <a href="https://arxiv.org/abs/2503.20020v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>快慢双系统 · 第 33 页</th><th>Gemini Robotics: Bringing AI into the Physical World</th><th><a href="https://arxiv.org/abs/2503.20020">arXiv:2503.20020</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>快慢双系统 · 第 33 页</th><th>Gemini Robotics: Bringing AI into the Physical World</th><th><a href="https://arxiv.org/abs/2503.20020">arXiv:2503.20020</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="$\pi_{0.5}$: a vision-language-action model with open-world generalization 2504.16054 扩展索引：元数据核对，未逐篇精读  upper lower" id="paper-2504.16054"><summary><div><b>$\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization</b><small>2504.16054 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>$\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization</h1>
+<p>$\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization</p>
+<p>首发：2025/04/22；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2504.16054">arXiv</a> · <a href="https://arxiv.org/pdf/2504.16054">在线PDF</a> · <a href="https://arxiv.org/abs/2504.16054v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>阻抗 · 第 35–36 页</th><th>π0.5: a Vision-Language-Action Model with Open-World Generalization</th><th><a href="https://arxiv.org/abs/2504.16054">arXiv:2504.16054</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>阻抗 · 第 35–36 页</th><th>π0.5: a Vision-Language-Action Model with Open-World Generalization</th><th><a href="https://arxiv.org/abs/2504.16054">arXiv:2504.16054</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>背景 · 第 2 页</th><th>π0.5: a Vision-Language-Action Model with Open-World Generalization</th><th><a href="https://arxiv.org/abs/2504.16054">arXiv:2504.16054</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>背景 · 第 2 页</th><th>π0.5: a Vision-Language-Action Model with Open-World Generalization</th><th><a href="https://arxiv.org/abs/2504.16054">arXiv:2504.16054</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="genie centurion: accelerating scalable real-world robot training with human rewind-and-refine guidance 2505.18793 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2505.18793"><summary><div><b>Genie Centurion: Accelerating Scalable Real-World Robot Training with Human Rewind-and-Refine Guidance</b><small>2505.18793 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Genie Centurion: Accelerating Scalable Real-World Robot Training with Human Rewind-and-Refine Guidance</h1>
+<p>Genie Centurion: Accelerating Scalable Real-World Robot Training with Human Rewind-and-Refine Guidance</p>
+<p>首发：2025/05/24；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2505.18793">arXiv</a> · <a href="https://arxiv.org/pdf/2505.18793">在线PDF</a> · <a href="https://arxiv.org/abs/2505.18793v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>RaC · 谁在用</th><th>Genie Centurion（智元，先倒带再纠正）</th><th><a href="https://arxiv.org/abs/2505.18793">arXiv:2505.18793</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>RaC · 谁在用</th><th>Genie Centurion（智元，先倒带再纠正）</th><th><a href="https://arxiv.org/abs/2505.18793">arXiv:2505.18793</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="smolvla: a vision-language-action model for affordable and efficient robotics 2506.01844 核心方法/结果核验 去掉推理等待造成的执行停顿 upper" id="paper-2506.01844"><summary><div><b>SmolVLA异步</b><small>2506.01844 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>SmolVLA异步</h1>
+<p>SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics</p>
+<p>首发：2025/06/02；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2506.01844">arXiv</a> · <a href="https://arxiv.org/pdf/2506.01844">在线PDF</a> · <a href="https://arxiv.org/abs/2506.01844v1">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>去掉推理等待造成的执行停顿</p>
+<h2>2. 方法与运行机制</h2>
+<p>同步管线是执行一段、停下、取图、推理、再动。异步管线让机器人消费旧队列时，服务器同时计算新动作块。SmolVLA的贡献之一就是把动作执行和推理分开，使低成本平台也能使用这种部署方式。<a href="https://arxiv.org/abs/2506.01844">SmolVLA论文，§3.3</a></p>
+<p>最容易出错的是时间对齐。新块以拍照时刻为起点，而收到时已经过去d步；直接从新块第一个点开始，会重复过时的运动。正确的队列操作应记录观测锚点，丢弃已过期点，只替换未来区间。异步并不自动保证新旧块连续：两次采样可能选择不同绕行或抓取方式，导致换段跳变。</p>
+<p>下面是自编教学算例，不是SmolVLA或RTC实验：H=50、Δt=20ms、L=140ms，因此d≈7。收到新块时，有效未来范围只剩43步、860ms。若同一配置下L增至600ms，HΔt仍只有1秒，裁去过期部分后只剩400ms，无法覆盖下一次600ms推理。在单请求串行、每块以取图时刻为起点、且执行时丢弃过期点的假设下，仅把补队列阈值调早不能消除持续供给不足；必须减少延迟、改变预测范围或控制节拍，并重新验证任务。</p>
+<p>课件“9→19个”是限时任务吞吐的示例，不能读成通用成功率翻倍。开环执行的时间越长，越容易错过外部扰动；异步只是移除了停顿，没有预测出新的世界。</p>
+<h2>3. 训练和工程代价</h2>
+<p>部署调度；需核对动作对齐</p>
+<h2>4. 结果与条件</h2>
+<p>方块9→19为几轮合计，不是单局翻倍</p>
+<h2>5. 不能外推什么</h2>
+<p>同步与异步的SR不必同步提高</p>
+<h2>6. 你的最小实验</h2>
+<p>固定同一checkpoint、动作频率与任务，先比较同步和带时间戳/过期点裁剪的异步；人工注入不同推理延迟。记录停顿占比、队列断粮、观察年龄、墙钟完成时间和成功次数，避免只以吞吐判断成功率。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应上集讲解章节：1. 异步；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="core" data-search="lipo: a lightweight post-optimization framework for smoothing action chunks generated by learned policies 2506.05165 核心方法/结果核验 动作块接段与高阶运动连续性 upper" id="paper-2506.05165"><summary><div><b>LiPo</b><small>2506.05165 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>LiPo</h1>
+<p>LiPo: A Lightweight Post-optimization Framework for Smoothing Action Chunks Generated by Learned Policies</p>
+<p>首发：2025/06/05；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2506.05165">arXiv</a> · <a href="https://arxiv.org/pdf/2506.05165">在线PDF</a> · <a href="https://arxiv.org/abs/2506.05165v1">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>动作块接段与高阶运动连续性</p>
+<h2>2. 方法与运行机制</h2>
+<p>线性插值把两个位置之间分成更密的点，不能自动保证速度与加速度在节点连续；五次样条可在适当边界与节点约束下提供更高阶连续性。任何平滑都会引入路径或时序变化，动态抛掷尤其依赖动量和释放时间。LiPo还包括提前调度、重叠混合、受限扰动内的jerk优化，不能只叫“插值技巧”。<a href="https://arxiv.org/html/2506.05165v1">LiPo，§III—IV</a></p>
+<p>课件60%→90%对应同样先经过LiPo优化后，Linear与Quintic的比较，各10次；原始动作的Linear与Quintic另为70%和80%。小样本只支持该条件下的改善迹象，不支持通用30百分点增益。LeRobot的×3教学例子中，若每周期从上一个目标插到当前目标，当前点到周期末才发出，约晚2/3周期；30Hz时约22ms是按该播放规则算出的值，不是所有插值器的固有延迟。已有未来路点的带时间戳插值可采用不同对齐方式。</p>
+<h2>3. 训练和工程代价</h2>
+<p>轨迹后优化与插值</p>
+<h2>4. 结果与条件</h2>
+<p>60→90%两组均有LiPo，各10次</p>
+<h2>5. 不能外推什么</h2>
+<p>不是未平滑到平滑的30点因果对照</p>
+<h2>6. 你的最小实验</h2>
+<p>先在离线动作回放中比较原始接段、线性插值和高阶插值，再在相同任务做重复执行。记录位置/速度/加速度连续性、约束违反、完成时间和扰动响应，检查平滑是否以额外延迟或目标偏差为代价。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应上集讲解章节：11. 插值；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="demospeedup: accelerating visuomotor policies via entropy-guided demonstration acceleration 2506.05064 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2506.05064"><summary><div><b>DemoSpeedup: Accelerating Visuomotor Policies via Entropy-Guided Demonstration Acceleration</b><small>2506.05064 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>DemoSpeedup: Accelerating Visuomotor Policies via Entropy-Guided Demonstration Acceleration</h1>
+<p>DemoSpeedup: Accelerating Visuomotor Policies via Entropy-Guided Demonstration Acceleration</p>
+<p>首发：2025/06/05；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2506.05064">arXiv</a> · <a href="https://arxiv.org/pdf/2506.05064">在线PDF</a> · <a href="https://arxiv.org/abs/2506.05064v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>比示范跑得快 · 第 42 页</th><th>DemoSpeedup: Accelerating Visuomotor Policies via Entropy-Guided Demonstration Acceleration</th><th><a href="https://arxiv.org/abs/2506.05064">arXiv:2506.05064</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>比示范跑得快 · 第 42 页</th><th>DemoSpeedup: Accelerating Visuomotor Policies via Entropy-Guided Demonstration Acceleration</th><th><a href="https://arxiv.org/abs/2506.05064">arXiv:2506.05064</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="real-time execution of action chunking flow policies 2506.07339 核心方法/结果核验 换段时不同动作模式不连续 upper" id="paper-2506.07339"><summary><div><b>RTC</b><small>2506.07339 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>RTC</h1>
+<p>Real-Time Execution of Action Chunking Flow Policies</p>
+<p>首发：2025/06/09；版本：v2。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2506.07339">arXiv</a> · <a href="https://arxiv.org/pdf/2506.07339">在线PDF</a> · <a href="https://arxiv.org/abs/2506.07339v2">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>换段时不同动作模式不连续</p>
+<h2>2. 方法与运行机制</h2>
+<p>RTC把接段写成动作补全问题：推理期间旧块还会执行，因此新块的前缀应与旧块一致，重叠的后半区逐渐放松，远期区间自由生成。它不是把两条已经生成完的轨迹简单平均，而是在每个flow采样步骤里，用旧动作引导新的生成方向。模型参数没有更新。<a href="https://arxiv.org/html/2506.07339v2">RTC，§3与Algorithm 1</a></p>
+<p>可用下面的简式理解其计算，行向量或列向量约定不影响含义：</p>
+<pre>终稿估计 Ahat = A_tau + (1-tau) * v_theta(A_tau, observation, tau)
+加权误差 e = W * (A_previous - Ahat)
+修正 g = J(Ahat, A_tau)^T * e
+采样更新 A_next = A_tau + (v_theta + c(tau) * g) / n</pre>
+<p>W是动作位置上的权重，不是网络权重；J表示终稿估计对带噪动作的导数。求导对象是输入动作，不是模型参数。引导通过模型传回，允许当前前缀的改变影响后续动作。推理时所谓“冻结前d步”是强引导的直观说法，不能与训练时RTC每步直接写回硬前缀混同。</p>
+<p>课件第9—10页的单关节曲线、d=6、5步采样、箭头长度来自玩具模型，演示了机制，并不构成π0.5实测。反向传播有代价：原文4090模型拆分中，π0.5普通推理76ms、RTC约97ms；这与另一张表的整链路108.76ms也不能混成同一个指标。六类真机任务中，RTC在额外注入100/200ms延迟时维持较好吞吐，但“+200ms不掉”只适用于该设置与任务集合，不是任意网络延迟保证。<a href="https://arxiv.org/html/2506.07339v2">RTC真机结果与附录耗时表</a></p>
+<p>对于已有VLA的读者，RTC最有价值的改变是：权重不动，生成时增加“接着已承诺动作继续”的约束。它优先治接缝，不承诺解决目标突然移动或状态预测错误。</p>
+<h2>3. 训练和工程代价</h2>
+<p>推理期动作补全引导，不更新权重</p>
+<h2>4. 结果与条件</h2>
+<p>H50、50Hz等为论文具体设置；延迟注入实验有任务边界</p>
+<h2>5. 不能外推什么</h2>
+<p>不要将引导梯度当权重训练或逐点平均</p>
+<h2>6. 你的最小实验</h2>
+<p>在支持动作补全引导的flow/diffusion实现上固定采样种子、延迟和底座，比较对齐异步与RTC，再单独扫重叠权重。记录接段位置/速度跳变、额外推理时间、响应延迟和任务成功；另测移动目标，区分接缝收益与反应收益。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应上集讲解章节：2. 推理；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="sail: faster-than-demonstration execution of imitation learning policies 2506.11948 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2506.11948"><summary><div><b>SAIL: Faster-than-Demonstration Execution of Imitation Learning Policies</b><small>2506.11948 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>SAIL: Faster-than-Demonstration Execution of Imitation Learning Policies</h1>
+<p>SAIL: Faster-than-Demonstration Execution of Imitation Learning Policies</p>
+<p>首发：2025/06/13；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2506.11948">arXiv</a> · <a href="https://arxiv.org/pdf/2506.11948">在线PDF</a> · <a href="https://arxiv.org/abs/2506.11948v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>比示范跑得快 · 第 42 页</th><th>SAIL: Faster-than-Demonstration Execution of Imitation Learning Policies</th><th><a href="https://arxiv.org/abs/2506.11948">arXiv:2506.11948</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>比示范跑得快 · 第 42 页</th><th>SAIL: Faster-than-Demonstration Execution of Imitation Learning Policies</th><th><a href="https://arxiv.org/abs/2506.11948">arXiv:2506.11948</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="compliant residual dagger: improving real-world contact-rich manipulation with human corrections 2506.16685 核心方法/结果核验 接触任务切控制权可能带来突变 lower" id="paper-2506.16685"><summary><div><b>CR-DAgger</b><small>2506.16685 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>CR-DAgger</h1>
+<p>Compliant Residual DAgger: Improving Real-World Contact-Rich Manipulation with Human Corrections</p>
+<p>首发：2025/06/20；版本：v5。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2506.16685">arXiv</a> · <a href="https://arxiv.org/pdf/2506.16685">在线PDF</a> · <a href="https://arxiv.org/abs/2506.16685v5">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>接触任务切控制权可能带来突变</p>
+<h2>2. 方法与运行机制</h2>
+<figure><a href="assets/lower/dg_cr.jpg" rel="noopener" target="_blank"><img alt="CR-DAgger项目视频截帧：人在柔顺接口上施力纠正翻书；非独立实验记录" loading="lazy" src="assets/lower/dg_cr.jpg"/></a><figcaption>CR-DAgger项目视频截帧：人在柔顺接口上施力纠正翻书；非独立实验记录 · 点击查看原图</figcaption></figure>
+<p>接触过程中直接切控制权可能造成力突变。CR-DAgger通过柔顺接口让人叠加微小修正，基础策略持续运行；训练时冻结基础策略，学习读取视觉和力反馈的小残差，输出位姿修正及期望力。它改变了学习对象：不再让少量纠正重新塑造整套基础策略，而是学习局部修正。v5说明约2MB可训练权重、每任务50–100条纠正，基础策略由150–400条示范训练；翻书40%→100%，但大变异鲁棒性仍有限，作者建议基础策略先有至少10%–20%成功率。<a href="https://arxiv.org/html/2506.16685v5">CR-DAgger v5 §3–5</a>。</p>
+<p>本地皮带20%→70%明确来自v1，不能与v5的15.6%→96.8%放在同一条曲线上。残差也不是数学上任意直接相加：位姿变换、坐标系和力控接口必须一致。没有力传感器、柔顺控制和可靠基策略时，不能只在SO101模型后面加一个MLP就称复现CR-DAgger。</p>
+<h2>3. 训练和工程代价</h2>
+<p>冻结基础策略，学习柔顺接口的小残差</p>
+<h2>4. 结果与条件</h2>
+<p>v5翻书40→100%；v1皮带结果另列</p>
+<h2>5. 不能外推什么</h2>
+<p>需力反馈与柔顺接口，不是任意臂后接MLP</p>
+<h2>6. 你的最小实验</h2>
+<p>在具备对应柔顺/力反馈接口的环境中，冻结底座并单独训练纠正残差，先回放检查残差施加的位置与单位。以相同人工纠偏预算比较是否用残差，记录接触力、接管切换、恢复和整体成功；不能省略硬件条件套用论文倍率。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应下集讲解章节：5.4 CR；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="roboarena: distributed real-world evaluation of generalist robot policies 2506.18123 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2506.18123"><summary><div><b>RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies</b><small>2506.18123 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies</h1>
+<p>RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies</p>
+<p>首发：2025/06/22；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2506.18123">arXiv</a> · <a href="https://arxiv.org/pdf/2506.18123">在线PDF</a> · <a href="https://arxiv.org/abs/2506.18123v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>有线局域网 GPU · 第 26 页</th><th>RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies</th><th><a href="https://arxiv.org/abs/2506.18123">arXiv:2506.18123</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>有线局域网 GPU · 第 26 页</th><th>RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies</th><th><a href="https://arxiv.org/abs/2506.18123">arXiv:2506.18123</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="cupid: curating data your robot loves with influence functions 2506.19121 核心方法/结果核验 数据是否对当前闭环任务有帮助 lower" id="paper-2506.19121"><summary><div><b>CUPID</b><small>2506.19121 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>CUPID</h1>
+<p>CUPID: Curating Data your Robot Loves with Influence Functions</p>
+<p>首发：2025/06/23；版本：v2。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2506.19121">arXiv</a> · <a href="https://arxiv.org/pdf/2506.19121">在线PDF</a> · <a href="https://arxiv.org/abs/2506.19121v2">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>数据是否对当前闭环任务有帮助</p>
+<h2>2. 方法与运行机制</h2>
+<p>CUPID先训练策略、收集少量带结果的闭环rollout，再用影响函数近似评估提高某条训练示范权重会怎样改变期望回报，据此筛选后重新训练。它不是给每条视频打主观美观分，也不是精确执行一次“删掉这条、重训”的因果实验。Franka抽书任务原策略44%，筛50%后84%；该协议真实rollout预算25次，最终成功率也以25次评测。数据里的白背景与横向抽书错误相关，策略把背景当成行为依据；筛选在这里帮助重新平衡这种相关性。<a href="https://arxiv.org/html/2506.19121v2">CUPID §5、§6.3、图4–5</a>。</p>
+<p>不能把“删一半”当作固定处方。论文也报告某些任务几乎删任何示范都会伤害结果。筛选过程需要独立评测分布，否则可能只优化那25次附近的失败；有用数据还依赖当前策略、任务和模型。CUPID使用REINFORCE式估计器，不等于它在用RL训练机器人策略。</p>
+<h2>3. 训练和工程代价</h2>
+<p>影响函数筛选后重新训练</p>
+<h2>4. 结果与条件</h2>
+<p>抽书44→84%，保留50%，25次评测协议</p>
+<h2>5. 不能外推什么</h2>
+<p>影响估计非精确删样本重训；非固定删半处方</p>
+<h2>6. 你的最小实验</h2>
+<p>在固定原始训练池与测试集上，比较全量、等量随机子集和影响分数筛选子集，控制重训预算。报告保留比例、估计分数成本、筛选稳定性与闭环成功，防止把数据减量本身或测试泄漏误认为筛选收益。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应下集讲解章节：4.4 CUPID；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="is diversity all you need for scalable robotic manipulation? 2507.06219 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2507.06219"><summary><div><b>Is Diversity All You Need for Scalable Robotic Manipulation?</b><small>2507.06219 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Is Diversity All You Need for Scalable Robotic Manipulation?</h1>
+<p>Is Diversity All You Need for Scalable Robotic Manipulation?</p>
+<p>首发：2025/07/08；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2507.06219">arXiv</a> · <a href="https://arxiv.org/pdf/2507.06219">在线PDF</a> · <a href="https://arxiv.org/abs/2507.06219v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>好示范 · 第 20 页</th><th>Is Diversity All You Need for Scalable Robotic Manipulation?（GO-1-Pro）</th><th><a href="https://arxiv.org/abs/2507.06219">arXiv:2507.06219</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>好示范 · 第 20 页</th><th>Is Diversity All You Need for Scalable Robotic Manipulation?（GO-1-Pro）</th><th><a href="https://arxiv.org/abs/2507.06219">arXiv:2507.06219</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="rac: robot learning for long-horizon tasks by scaling recovery and correction 2509.07953 核心方法/结果核验 糟糕状态直接救成功难以模仿 lower" id="paper-2509.07953"><summary><div><b>RaC</b><small>2509.07953 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>RaC</h1>
+<p>RaC: Robot Learning for Long-Horizon Tasks by Scaling Recovery and Correction</p>
+<p>首发：2025/09/09；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2509.07953">arXiv</a> · <a href="https://arxiv.org/pdf/2509.07953">在线PDF</a> · <a href="https://arxiv.org/abs/2509.07953v1">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>糟糕状态直接救成功难以模仿</p>
+<h2>2. 方法与运行机制</h2>
+<p>人常能从糟糕局面直接救成功，但这种高难纠正可能对初始策略难以模仿。RaC规定先恢复到熟悉的分布内状态，再完成当前子任务；一次纠正交回后结束该条采集，将预算留给下一次策略访问。这使数据显式包含恢复、重试与推进，而不是只有单次完美轨迹。其挂衬衫表1报告368M策略、5小时总数据、78.3%；与ALOHA Unleashed约89小时75%是不同系统的跨论文比较，不构成同硬件受控“快十倍”。<a href="https://arxiv.org/html/2509.07953v1">RaC §4、表1</a>。</p>
+<p>本地旧笔记称代码Coming Soon，现已过时：旧官网跳转<a href="https://rac.huzheyuan.io/">新官网</a>，当前有<a href="https://github.com/Leo428/RAC">官方代码</a>及T-RO 2026链接。本报告数值仍以arXiv v1为准，没有把新期刊页面可能修订的结果混进来。</p>
+<h2>3. 训练和工程代价</h2>
+<p>恢复到熟悉状态后重试子任务</p>
+<h2>4. 结果与条件</h2>
+<p>挂衣78.3%、5小时属于特定系统</p>
+<h2>5. 不能外推什么</h2>
+<p>跨论文数据时长比较非同硬件因果结论</p>
+<h2>6. 你的最小实验</h2>
+<p>把同一类失败分别用直接救回和恢复到熟悉状态后重试来收集，记录恢复/重试边界及演示时长。控制追加数据和训练预算，分别评测恢复成功、重试成功和整个任务成功，避免只统计被人救回的片段。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应下集讲解章节：5.3 RaC；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="core" data-search="do you need proprioceptive states in visuomotor policies? 2509.18644 核心方法/结果核验 策略可能依赖本体状态捷径 lower" id="paper-2509.18644"><summary><div><b>State-free</b><small>2509.18644 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>State-free</h1>
+<p>Do You Need Proprioceptive States in Visuomotor Policies?</p>
+<p>首发：2025/09/23；版本：v2。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2509.18644">arXiv</a> · <a href="https://arxiv.org/pdf/2509.18644">在线PDF</a> · <a href="https://arxiv.org/abs/2509.18644v2">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>策略可能依赖本体状态捷径</p>
+<h2>2. 方法与运行机制</h2>
+<p>固定桌高示范里，关节位置与任务阶段高度相关：某个高度之后总闭合，随后总抬升。策略可以沿这条捷径拟合动作，视觉却没充分参与。桌高改变时，相同关节读数不再表示相同物体关系，捷径失效。State-free不是要求机器人停止读取编码器，也不是没有历史、没有环境状态或没有控制器反馈；它移除的是策略条件输入中的本体通道，执行相对目标、做运动学和伺服仍可使用真实状态。</p>
+<p>论文把这一选择与<strong>相对末端动作、完整任务视觉观测</strong>一起研究。其表III在指定实验中给出：去状态后，相对EEF高度泛化0.984，而绝对EEF和两种关节动作的空间泛化均为0；表IV只看俯视高度泛化0.217，双广角腕部加俯视0.983，只用双广角1.0。这是特定任务的消融，不能当作三任务平均。摘要的高度0%→85%、水平6%→64%是另外的聚合口径。<a href="https://arxiv.org/html/2509.18644v2">State-free §III-C、表III–V</a>。</p>
+<figure><a href="assets/lower/ob_height.jpg" rel="noopener" target="_blank"><img alt="State-free项目视频截帧：不同桌高下的抓笔；此图展示案例，不提供统计证据" loading="lazy" src="assets/lower/ob_height.jpg"/></a><figcaption>State-free项目视频截帧：不同桌高下的抓笔；此图展示案例，不提供统计证据 · 点击查看原图</figcaption></figure>
+<p>对于SO101，可比较“图像＋关节”“图像＋末端状态”“只图像”三组，但先确认视觉是否看见整个接近过程、夹爪及目标。只在部署时把一个已训练模型的状态清零，会同时造成输入分布改变，不能算复现State-free。dropout、加噪和彻底移除状态也不是同一个实验。</p>
+<h2>3. 训练和工程代价</h2>
+<p>需要按观察设计重新训练</p>
+<h2>4. 结果与条件</h2>
+<p>摘要高度0→85%、水平6→64%，与单任务消融区分</p>
+<h2>5. 不能外推什么</h2>
+<p>只在部署把状态清零不是复现</p>
+<h2>6. 你的最小实验</h2>
+<p>固定示范与训练预算，训练含state与不含state的策略；先核对动作解码是否仍依赖当前状态。分别评测原场景、桌高/水平移动和视角变化，记录分布内代价与分布外收益；部署时把state清零不能代替重训对照。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应下集讲解章节：3.1 State；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="core" data-search="leave no observation behind: real-time correction for vla action chunks 2509.23224 核心方法/结果核验 动作块执行期间不能使用新观察 upper" id="paper-2509.23224"><summary><div><b>A2C2</b><small>2509.23224 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>A2C2</h1>
+<p>Leave No Observation Behind: Real-time Correction for VLA Action Chunks</p>
+<p>首发：2025/09/27；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2509.23224">arXiv</a> · <a href="https://arxiv.org/pdf/2509.23224">在线PDF</a> · <a href="https://arxiv.org/abs/2509.23224v1">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>动作块执行期间不能使用新观察</p>
+<h2>2. 方法与运行机制</h2>
+<p>A2C2冻结底座，单独训练残差头。它每个控制步读取最新观测、当前基础动作、块内时间位置与底座特征，输出Δa，再执行a_base+Δa。因此闭环不是每次都重新生成完整动作块，而是用小模型局部修正。论文Table1的LIBERO Spatial，执行40步、延迟10步，成功率64.4%→84.2%，每任务50次；不是实机结果。修正头4.7ms、底座101ms是在笔记本5080的特定模型配置测得。<a href="https://arxiv.org/html/2509.23224v1">A2C2，§3、Table1与附录</a></p>
+<p>FASTER改变flow时间表，让近端动作更早去噪完成，经流式接口先发出去；远端动作仍可继续细化。它要微调，不是随便把已有模型的采样循环提前break。首动作去噪10步→1步，不代表整模型推理快10倍：π0.5在4090上TTFA约80.0→62.1ms，视觉语言预填充仍在；X-VLA的收益比例又不同。<a href="https://arxiv.org/html/2603.19199v3">FASTER v3，§3.3、Table2与附录</a></p>
+<p>自己比较这两项时，应把横轴改成事件发生到动作改变的毫秒，而不只看每块耗时。A2C2用最新图像修正，FASTER让第一次可用输出更早产生；两者作用点不同，可能组合，但组合训练与资源竞争不能假设没有成本。</p>
+<h2>3. 训练和工程代价</h2>
+<p>训练轻量残差纠正头</p>
+<h2>4. 结果与条件</h2>
+<p>特定LIBERO Spatial配置64.4→84.2%</p>
+<h2>5. 不能外推什么</h2>
+<p>残差头延迟不等于完整模型推理</p>
+<h2>6. 你的最小实验</h2>
+<p>固定底座，比较无纠正头与训练后的残差头，使用同一组外界扰动时刻。把最新图像到达与残差输出打时间戳，记录扰动恢复时间、残差幅值、成功率和共享GPU时的延迟，分别列训练与推理成本。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应上集讲解章节：5. A2C2；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="acg: action coherence guidance for flow-based vision-language-action models 2510.22201 扩展索引：元数据核对，未逐篇精读  upper lower" id="paper-2510.22201"><summary><div><b>ACG: Action Coherence Guidance for Flow-based Vision-Language-Action models</b><small>2510.22201 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>ACG: Action Coherence Guidance for Flow-based Vision-Language-Action models</h1>
+<p>ACG: Action Coherence Guidance for Flow-based Vision-Language-Action models</p>
+<p>首发：2025/10/25；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2510.22201">arXiv</a> · <a href="https://arxiv.org/pdf/2510.22201">在线PDF</a> · <a href="https://arxiv.org/abs/2510.22201v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>ACG: Action Coherence Guidance for Flow-based VLA Models</th><th><a href="https://arxiv.org/abs/2510.22201">arXiv:2510.22201</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>ACG: Action Coherence Guidance for Flow-based VLA Models</th><th><a href="https://arxiv.org/abs/2510.22201">arXiv:2510.22201</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>滑窗平均 · 第 8 页</th><th>ACG: Action Coherence Guidance for Flow-based VLA Models（KAIST）</th><th><a href="https://arxiv.org/abs/2510.22201">arXiv:2510.22201</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>滑窗平均 · 第 8 页</th><th>ACG: Action Coherence Guidance for Flow-based VLA Models（KAIST）</th><th><a href="https://arxiv.org/abs/2510.22201">arXiv:2510.22201</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="running vlas at real-time speed 2510.26742 核心方法/结果核验 压缩框架与gpu执行开销 upper" id="paper-2510.26742"><summary><div><b>Running VLAs at Real-time Speed</b><small>2510.26742 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>Running VLAs at Real-time Speed</h1>
+<p>Running VLAs at Real-time Speed</p>
+<p>首发：2025/10/30；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2510.26742">arXiv</a> · <a href="https://arxiv.org/pdf/2510.26742">在线PDF</a> · <a href="https://arxiv.org/abs/2510.26742v1">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>压缩框架与GPU执行开销</p>
+<h2>2. 方法与运行机制</h2>
+<p>原论文把CUDA Graph重放、计算图简化、算子融合与内核优化用于π0。在单张4090、两视图、空文字提示、chunk长度63的测量中，naive PyTorch106.5ms、openpi/JAX53.7ms、优化实现27.3ms。比较基线要写出来：相对naive约3.9倍，相对JAX约2倍。<a href="https://arxiv.org/html/2510.26742v1">Running VLAs at Real-time Speed，Table1</a></p>
+<figure><a href="assets/upper/sp_pen7.jpg" rel="noopener" target="_blank"><img alt="Realtime-VLA接落笔案例的末帧" loading="lazy" src="assets/upper/sp_pen7.jpg"/></a><figcaption>Realtime-VLA接落笔案例的末帧 · 点击查看原图</figcaption></figure>
+<p>该图是课件截取的官方接落笔序列末帧。十次成功是受限装置的概念验证，不能等同于十种开放环境抓取任务；30Hz完整推理和最高480Hz轨迹频率也不是同一个量。学习时应先profile CPU发射间隙、kernel数量和GPU占用，确认瓶颈后再决定编译或手写内核，而不是看到“GPU未满”就增加批量。机器人在线请求通常batch很小，吞吐优化可能增加单请求等待。</p>
+<p>bf16、torch.compile、TensorRT和低比特是另一组工程选择。课件的Jetson/GR00T与VLA-HWBench数字来自各自平台、检查点和工作量，不能与4090的27.3ms拼成统一排名。本次没有重新跑这些引擎测试。量化输出余弦相似度高，也不能代替接触任务成功率；少数夹爪翻转或关键时刻偏差可能决定整局失败。应该用固定离线观测对照输出，再以同种子、交错试验检查闭环行为。</p>
+<h2>3. 训练和工程代价</h2>
+<p>CUDA Graph/算子等工程优化</p>
+<h2>4. 结果与条件</h2>
+<p>4090双视图、空提示、chunk63，106.5→27.3ms</p>
+<h2>5. 不能外推什么</h2>
+<p>基线JAX53.7ms；倍率依基线与硬件</p>
+<h2>6. 你的最小实验</h2>
+<p>使用相同输入形状、精度、去噪步数与batch，先保存未优化动作，再逐一加入编译、图捕获或算子优化。分别测冷启动和稳态p50/p95，检查数值差异及闭环成功，先定位瓶颈再选择工程改动。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应上集讲解章节：8. Realtime；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="$\pi^{*}_{0.6}$: a vla that learns from experience 2511.14759 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2511.14759"><summary><div><b>$\pi^{*}_{0.6}$: a VLA That Learns From Experience</b><small>2511.14759 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>$\pi^{*}_{0.6}$: a VLA That Learns From Experience</h1>
+<p>$\pi^{*}_{0.6}$: a VLA That Learns From Experience</p>
+<p>首发：2025/11/18；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2511.14759">arXiv</a> · <a href="https://arxiv.org/pdf/2511.14759">在线PDF</a> · <a href="https://arxiv.org/abs/2511.14759v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>HG-DAgger · 谁在用</th><th>π*0.6: a VLA That Learns From Experience</th><th><a href="https://arxiv.org/abs/2511.14759">arXiv:2511.14759</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>HG-DAgger · 谁在用</th><th>π*0.6: a VLA That Learns From Experience</th><th><a href="https://arxiv.org/abs/2511.14759">arXiv:2511.14759</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="vlash: real-time vlas via future-state-aware asynchronous inference 2512.01031 核心方法/结果核验 新段开始时机器人已经运动 upper" id="paper-2512.01031"><summary><div><b>VLASH</b><small>2512.01031 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>VLASH</h1>
+<p>VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference</p>
+<p>首发：2025/11/30；版本：v2。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2512.01031">arXiv</a> · <a href="https://arxiv.org/pdf/2512.01031">在线PDF</a> · <a href="https://arxiv.org/abs/2512.01031v2">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>新段开始时机器人已经运动</p>
+<h2>2. 方法与运行机制</h2>
+<p>VLASH指出，异步的另一个问题是新块开始执行时机器人已经走开，而模型仍按旧状态规划。方法先用旧队列预测未来状态，再将旧图像与该未来状态一起输入。相对位置动作可累加；绝对目标可用最后目标作为近似状态。它只外推机器人本体，不自动预测桌上物体或球的未来运动。<a href="https://arxiv.org/html/2512.01031v2">VLASH v2，§IV</a></p>
+<pre>相对动作：s_future ≈ s_now + sum(推理期间旧块将执行的动作增量)
+训练样本：(image_t, state_(t+delta)) -&gt; actions_(t+delta : t+delta+H)</pre>
+<p>这里的加法要求动作与状态语义、单位及坐标系相容；末端旋转不能把任意欧拉角直接当普通向量求和。目标不等于真实到达状态，接触、滑移、限速和跟踪滞后都会破坏近似。训练的时间偏移增强保留同一图像，却改变本体状态和对应动作，迫使模型利用状态。课件“四行角度12/14/16度”是教学构造；对生成模型不能严格解释成永远只会输出四行均值。</p>
+<figure><a href="assets/upper/rb_pingpong.jpg" rel="noopener" target="_blank"><img alt="VLASH乒乓球案例静帧" loading="lazy" src="assets/upper/rb_pingpong.jpg"/></a><figcaption>VLASH乒乓球案例静帧 · 点击查看原图</figcaption></figure>
+<p>v2论文真机乒乓球11/20是单次接发球命中率，不是整场胜率；同步、朴素异步、RTC均为0/20，所有方法均使用q=2动作量化。11.8倍指特定硬件和执行节拍下的最大反应延迟下降；另1.5—2倍来自动作量化，不能乘成一个未经验证的总倍数。原始v1的17.4倍不应混入v2。截图来自官方案例视频，不能替代上述统计。<a href="https://arxiv.org/html/2512.01031v2">VLASH Table II—III与代码</a> · <a href="https://github.com/mit-han-lab/vlash">代码仓库</a></p>
+<h2>3. 训练和工程代价</h2>
+<p>未来状态条件与偏移增强，需要适配</p>
+<h2>4. 结果与条件</h2>
+<p>v2乒乓11/20单次接回，所有方法q=2</p>
+<h2>5. 不能外推什么</h2>
+<p>v1/v2倍率不同；不是预测外界完整未来</p>
+<h2>6. 你的最小实验</h2>
+<p>先记录旧队列目标与执行起点真实状态之间的误差，再在同数据/预算下比较普通训练与时间偏移增强。将估计未来状态方案作为实际部署项，真值未来状态只作上界；加入接触或滑移，观察状态外推何时失效。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应上集讲解章节：4. VLASH；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="core" data-search="training-time action conditioning for efficient real-time chunking 2512.05964 核心方法/结果核验 减少推理期补全引导额外代价 upper" id="paper-2512.05964"><summary><div><b>训练时RTC</b><small>2512.05964 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>训练时RTC</h1>
+<p>Training-Time Action Conditioning for Efficient Real-Time Chunking</p>
+<p>首发：2025/12/05；版本：v2。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2512.05964">arXiv</a> · <a href="https://arxiv.org/pdf/2512.05964">在线PDF</a> · <a href="https://arxiv.org/abs/2512.05964v2">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>减少推理期补全引导额外代价</p>
+<h2>2. 方法与运行机制</h2>
+<p>训练时RTC随机抽取延迟d，将同一条示范的前d个动作作为无噪声条件，后续动作继续正常加噪，损失只计算后缀。推理时提供旧块中即将执行的前缀，每步写回已知动作，模型直接补全未来，不再需要RTC式的额外输入梯度。形式是p(A后缀|当前观测,动作前缀)，不是让网络学一个新的机器人动力学模型。<a href="https://arxiv.org/html/2512.05964v2">Training-Time RTC，§IV、Algorithm 1</a></p>
+<figure><a href="assets/upper/ra_tt_coffee.jpg" rel="noopener" target="_blank"><img alt="训练时RTC的咖啡操作案例静帧" loading="lazy" src="assets/upper/ra_tt_coffee.jpg"/></a><figcaption>训练时RTC的咖啡操作案例静帧 · 点击查看原图</figcaption></figure>
+<p>图为课件收录的π0.6咖啡操作案例，来自该论文Fig.4；只能说明任务与接触操作形态，静帧不证明速度和成功率。原文真机比较是π0.6做纸箱与咖啡，不能把结果直接改写为π0.5实验。课件“训练时RTC≈14ms去噪”是依据省去反向传播作的近似推算，不能写成直接测出的π0.5数据；“零额外开销”指没有原来那项推理时引导开销，不是总推理耗时为零。</p>
+<p>它需要修改训练和微调。虽然课件统称部署时技巧，训练时RTC、VLASH、A2C2、FASTER都不属于“任意冻结检查点开一个开关即可”。没有额外参数，也不等于没有训练成本。训练延迟分布还应覆盖部署条件，越界延迟需要实测。</p>
+<h2>3. 训练和工程代价</h2>
+<p>训练动作前缀条件，需要训练适配</p>
+<h2>4. 结果与条件</h2>
+<p>原文主要π0.6任务，不能直接称π0.5实测</p>
+<h2>5. 不能外推什么</h2>
+<p>无额外引导开销不代表模型推理为零</p>
+<h2>6. 你的最小实验</h2>
+<p>从同一初始化、同一示范与预算训练普通模型和前缀条件模型，明确延迟采样分布；分别测试分布内延迟与更长延迟。比较成功率、完整周转时间和前缀一致性，不能只用两个不同预训练checkpoint宣称训练技巧有效。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应上集讲解章节：3. 训练；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="sop: a scalable online post-training system for vision-language-action models 2601.03044 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2601.03044"><summary><div><b>SOP: A Scalable Online Post-Training System for Vision-Language-Action Models</b><small>2601.03044 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>SOP: A Scalable Online Post-Training System for Vision-Language-Action Models</h1>
+<p>SOP: A Scalable Online Post-Training System for Vision-Language-Action Models</p>
+<p>首发：2026/01/06；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2601.03044">arXiv</a> · <a href="https://arxiv.org/pdf/2601.03044">在线PDF</a> · <a href="https://arxiv.org/abs/2601.03044v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>HG-DAgger · 谁在用</th><th>SOP: A Scalable Online Post-Training System for VLA Models（智元）</th><th><a href="https://arxiv.org/abs/2601.03044">arXiv:2601.03044</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>HG-DAgger · 谁在用</th><th>SOP: A Scalable Online Post-Training System for VLA Models（智元）</th><th><a href="https://arxiv.org/abs/2601.03044">arXiv:2601.03044</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="learning native continuation for action chunking flow policies 2602.12978 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2602.12978"><summary><div><b>Learning Native Continuation for Action Chunking Flow Policies</b><small>2602.12978 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Learning Native Continuation for Action Chunking Flow Policies</h1>
+<p>Learning Native Continuation for Action Chunking Flow Policies</p>
+<p>首发：2026/02/13；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2602.12978">arXiv</a> · <a href="https://arxiv.org/pdf/2602.12978">在线PDF</a> · <a href="https://arxiv.org/abs/2602.12978v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>Learning Native Continuation for Action Chunking Flow Policies</th><th><a href="https://arxiv.org/abs/2602.12978">arXiv:2602.12978</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>Learning Native Continuation for Action Chunking Flow Policies</th><th><a href="https://arxiv.org/abs/2602.12978">arXiv:2602.12978</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="world action models are zero-shot policies 2602.15922 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2602.15922"><summary><div><b>World Action Models are Zero-shot Policies</b><small>2602.15922 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>World Action Models are Zero-shot Policies</h1>
+<p>World Action Models are Zero-shot Policies</p>
+<p>首发：2026/02/17；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2602.15922">arXiv</a> · <a href="https://arxiv.org/pdf/2602.15922">在线PDF</a> · <a href="https://arxiv.org/abs/2602.15922v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>时间花在哪 · 第 25 页</th><th>World Action Models are Zero-shot Policies（DreamZero）</th><th><a href="https://arxiv.org/abs/2602.15922">arXiv:2602.15922</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>时间花在哪 · 第 25 页</th><th>World Action Models are Zero-shot Policies（DreamZero）</th><th><a href="https://arxiv.org/abs/2602.15922">arXiv:2602.15922</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="abpolicy: asynchronous b-spline flow policy for real-time and smooth robotic manipulation 2602.23901 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2602.23901"><summary><div><b>ABPolicy: Asynchronous B-Spline Flow Policy for Real-Time and Smooth Robotic Manipulation</b><small>2602.23901 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>ABPolicy: Asynchronous B-Spline Flow Policy for Real-Time and Smooth Robotic Manipulation</h1>
+<p>ABPolicy: Asynchronous B-Spline Flow Policy for Real-Time and Smooth Robotic Manipulation</p>
+<p>首发：2026/02/27；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2602.23901">arXiv</a> · <a href="https://arxiv.org/pdf/2602.23901">在线PDF</a> · <a href="https://arxiv.org/abs/2602.23901v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>ABPolicy: Asynchronous B-Spline Flow Policy</th><th><a href="https://arxiv.org/abs/2602.23901">arXiv:2602.23901</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>ABPolicy: Asynchronous B-Spline Flow Policy</th><th><a href="https://arxiv.org/abs/2602.23901">arXiv:2602.23901</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="fast-wam: do world action models need test-time future imagination? 2603.16666 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2603.16666"><summary><div><b>Fast-WAM: Do World Action Models Need Test-time Future Imagination?</b><small>2603.16666 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Fast-WAM: Do World Action Models Need Test-time Future Imagination?</h1>
+<p>Fast-WAM: Do World Action Models Need Test-time Future Imagination?</p>
+<p>首发：2026/03/17；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2603.16666">arXiv</a> · <a href="https://arxiv.org/pdf/2603.16666">在线PDF</a> · <a href="https://arxiv.org/abs/2603.16666v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>时间花在哪 · 第 25 页</th><th>Fast-WAM: Do World Action Models Need Test-time Future Imagination?</th><th><a href="https://arxiv.org/abs/2603.16666">arXiv:2603.16666</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>时间花在哪 · 第 25 页</th><th>Fast-WAM: Do World Action Models Need Test-time Future Imagination?</th><th><a href="https://arxiv.org/abs/2603.16666">arXiv:2603.16666</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="enabling dynamic tracking in vision-language-action models via time-discrete and time-continuous velocity feedforward 2603.16218 核心方法/结果核验 动态跟踪滞后及训练部署控制不匹配 upper" id="paper-2603.16218"><summary><div><b>速度前馈</b><small>2603.16218 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>速度前馈</h1>
+<p>Enabling Dynamic Tracking in Vision-Language-Action Models via Time-Discrete and Time-Continuous Velocity Feedforward</p>
+<p>首发：2026/03/17；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2603.16218">arXiv</a> · <a href="https://arxiv.org/pdf/2603.16218">在线PDF</a> · <a href="https://arxiv.org/abs/2603.16218v1">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>动态跟踪滞后及训练部署控制不匹配</p>
+<h2>2. 方法与运行机制</h2>
+<p>速度前馈让柔顺控制器除了“去哪”还知道“以什么速度经过”。离散近似是v_des≈(x_next-x_now)/Δt；旋转部分需要SO(3)上的相对旋转而不是任意欧拉角差。差分会放大噪声，接缝跳变也会放大速度指令，因此平滑、时间戳和限幅必须一致设计。</p>
+<p>2603.16218中π0.5的插孔任务，有限差分组成功试次平均用时6.05秒，基线7.35秒，B样条7.45秒；数据采集有前馈但部署去掉时为10.01秒。表中的N是用于时间统计的有效成功试次数，不能把更短平均时间直接等同于更高成功率。论文微调了π0.5，既比较表征也比较控制器，不能称为在任意冻结模型上完全不改数据的纯部署证明。<a href="https://arxiv.org/html/2603.16218v1">速度前馈论文，TableII与§III</a></p>
+<p>Realtime-VLA V2将系统优化推进到延迟标定、速度预测、轨迹时间重分配和带执行器滞后模型的控制。位置路径不动、重排每步时间，是帮助理解其时间优化的简化描述；整个系统还包括学习的速度模块和MPC，不能称为“只改播放频率、不需标定”。课件18.9秒叠衣服等来自Fig.1案例计时，README约3倍也是作者报告，不是完整随机试验的成功率对照。<a href="https://arxiv.org/html/2603.26360v1">Realtime-VLA V2</a> · <a href="https://github.com/Dexmal/realtime-vla-v2">官方实现</a></p>
+<h2>3. 训练和工程代价</h2>
+<p>π0.5适配与控制器对照</p>
+<h2>4. 结果与条件</h2>
+<p>成功试验时间和总体成功率需分开</p>
+<h2>5. 不能外推什么</h2>
+<p>不能把成功局均时当所有试验性能</p>
+<h2>6. 你的最小实验</h2>
+<p>固定轨迹与执行频率，对照位置跟踪和带速度前馈的跟踪，再单独加入VLA适配。同步记录目标/实测位置与速度、延迟估计、成功次数和全部试验墙钟，成功局用时另列以免幸存者偏差。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应上集讲解章节：12. 速度；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="core" data-search="faster: rethinking real-time flow vlas 2603.19199 核心方法/结果核验 第一动作等待整段生成 upper" id="paper-2603.19199"><summary><div><b>FASTER</b><small>2603.19199 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>FASTER</h1>
+<p>FASTER: Rethinking Real-Time Flow VLAs</p>
+<p>首发：2026/03/19；版本：v3。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2603.19199">arXiv</a> · <a href="https://arxiv.org/pdf/2603.19199">在线PDF</a> · <a href="https://arxiv.org/abs/2603.19199v3">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>第一动作等待整段生成</p>
+<h2>2. 方法与运行机制</h2>
+<p>A2C2冻结底座，单独训练残差头。它每个控制步读取最新观测、当前基础动作、块内时间位置与底座特征，输出Δa，再执行a_base+Δa。因此闭环不是每次都重新生成完整动作块，而是用小模型局部修正。论文Table1的LIBERO Spatial，执行40步、延迟10步，成功率64.4%→84.2%，每任务50次；不是实机结果。修正头4.7ms、底座101ms是在笔记本5080的特定模型配置测得。<a href="https://arxiv.org/html/2509.23224v1">A2C2，§3、Table1与附录</a></p>
+<p>FASTER改变flow时间表，让近端动作更早去噪完成，经流式接口先发出去；远端动作仍可继续细化。它要微调，不是随便把已有模型的采样循环提前break。首动作去噪10步→1步，不代表整模型推理快10倍：π0.5在4090上TTFA约80.0→62.1ms，视觉语言预填充仍在；X-VLA的收益比例又不同。<a href="https://arxiv.org/html/2603.19199v3">FASTER v3，§3.3、Table2与附录</a></p>
+<p>自己比较这两项时，应把横轴改成事件发生到动作改变的毫秒，而不只看每块耗时。A2C2用最新图像修正，FASTER让第一次可用输出更早产生；两者作用点不同，可能组合，但组合训练与资源竞争不能假设没有成本。</p>
+<h2>3. 训练和工程代价</h2>
+<p>训练不同时间位置的去噪日程</p>
+<h2>4. 结果与条件</h2>
+<p>π0.5/4090 TTFA约80.0→62.1ms</p>
+<h2>5. 不能外推什么</h2>
+<p>首动作和整个块返回时间不同</p>
+<h2>6. 你的最小实验</h2>
+<p>在可适配的同一底座上，对照原日程与流式日程并控制微调预算。记录首动作可用时间、整块完成时间、后续动作质量和连续任务成功；不要将首动作去噪步数下降直接换算成整链路加速。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应上集讲解章节：5. A2C2；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="core" data-search="realtime-vla v2: learning to run vlas fast, smooth, and accurate 2603.26360 核心方法/结果核验 快速、平滑且跟踪准确地执行 upper lower" id="paper-2603.26360"><summary><div><b>Realtime-VLA V2</b><small>2603.26360 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>Realtime-VLA V2</h1>
+<p>Realtime-VLA V2: Learning to Run VLAs Fast, Smooth, and Accurate</p>
+<p>首发：2026/03/27；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2603.26360">arXiv</a> · <a href="https://arxiv.org/pdf/2603.26360">在线PDF</a> · <a href="https://arxiv.org/abs/2603.26360v1">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>快速、平滑且跟踪准确地执行</p>
+<h2>2. 方法与运行机制</h2>
+<p>速度前馈让柔顺控制器除了“去哪”还知道“以什么速度经过”。离散近似是v_des≈(x_next-x_now)/Δt；旋转部分需要SO(3)上的相对旋转而不是任意欧拉角差。差分会放大噪声，接缝跳变也会放大速度指令，因此平滑、时间戳和限幅必须一致设计。</p>
+<p>2603.16218中π0.5的插孔任务，有限差分组成功试次平均用时6.05秒，基线7.35秒，B样条7.45秒；数据采集有前馈但部署去掉时为10.01秒。表中的N是用于时间统计的有效成功试次数，不能把更短平均时间直接等同于更高成功率。论文微调了π0.5，既比较表征也比较控制器，不能称为在任意冻结模型上完全不改数据的纯部署证明。<a href="https://arxiv.org/html/2603.16218v1">速度前馈论文，TableII与§III</a></p>
+<p>Realtime-VLA V2将系统优化推进到延迟标定、速度预测、轨迹时间重分配和带执行器滞后模型的控制。位置路径不动、重排每步时间，是帮助理解其时间优化的简化描述；整个系统还包括学习的速度模块和MPC，不能称为“只改播放频率、不需标定”。课件18.9秒叠衣服等来自Fig.1案例计时，README约3倍也是作者报告，不是完整随机试验的成功率对照。<a href="https://arxiv.org/html/2603.26360v1">Realtime-VLA V2</a> · <a href="https://github.com/Dexmal/realtime-vla-v2">官方实现</a></p>
+<h2>3. 训练和工程代价</h2>
+<p>系统改动含学习/标定/本地控制</p>
+<h2>4. 结果与条件</h2>
+<p>学习速度、轨迹重定时、执行滞后建模</p>
+<h2>5. 不能外推什么</h2>
+<p>18.9倍等不是全任务通用成功率收益</p>
+<h2>6. 你的最小实验</h2>
+<p>把推理优化、轨迹重定时和控制滞后补偿分成逐步消融，固定任务与硬件。记录端到端反应、实际跟踪误差、速度/加速度限制触发和成功率；学习组件需单列训练数据与预算。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应上集讲解章节：12. 速度；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="${\pi}_{0.7}$: a steerable generalist robotic foundation model with emergent capabilities 2604.15483 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2604.15483"><summary><div><b>${\pi}_{0.7}$: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities</b><small>2604.15483 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>${\pi}_{0.7}$: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities</h1>
+<p>${\pi}_{0.7}$: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities</p>
+<p>首发：2026/04/16；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2604.15483">arXiv</a> · <a href="https://arxiv.org/pdf/2604.15483">在线PDF</a> · <a href="https://arxiv.org/abs/2604.15483v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>背景 · 第 4 页</th><th>π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities</th><th><a href="https://arxiv.org/abs/2604.15483">arXiv:2604.15483</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>背景 · 第 4 页</th><th>π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities</th><th><a href="https://arxiv.org/abs/2604.15483">arXiv:2604.15483</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="learning from the best: smoothness-driven metrics for data quality in imitation learning 2604.23000 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2604.23000"><summary><div><b>Learning from the Best: Smoothness-Driven Metrics for Data Quality in Imitation Learning</b><small>2604.23000 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Learning from the Best: Smoothness-Driven Metrics for Data Quality in Imitation Learning</h1>
+<p>Learning from the Best: Smoothness-Driven Metrics for Data Quality in Imitation Learning</p>
+<p>首发：2026/04/24；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2604.23000">arXiv</a> · <a href="https://arxiv.org/pdf/2604.23000">在线PDF</a> · <a href="https://arxiv.org/abs/2604.23000v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>好示范 · 第 20 页</th><th>Learning from the Best: Smoothness-Driven Metrics for Data Quality in IL（RINSE）</th><th><a href="https://arxiv.org/abs/2604.23000">arXiv:2604.23000</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>好示范 · 第 20 页</th><th>Learning from the Best: Smoothness-Driven Metrics for Data Quality in IL（RINSE）</th><th><a href="https://arxiv.org/abs/2604.23000">arXiv:2604.23000</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="discretertc: discrete diffusion policies are natural asynchronous executors 2604.25050 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2604.25050"><summary><div><b>DiscreteRTC: Discrete Diffusion Policies are Natural Asynchronous Executors</b><small>2604.25050 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>DiscreteRTC: Discrete Diffusion Policies are Natural Asynchronous Executors</h1>
+<p>DiscreteRTC: Discrete Diffusion Policies are Natural Asynchronous Executors</p>
+<p>首发：2026/04/27；版本：v3。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2604.25050">arXiv</a> · <a href="https://arxiv.org/pdf/2604.25050">在线PDF</a> · <a href="https://arxiv.org/abs/2604.25050v3">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>DiscreteRTC</th><th><a href="https://arxiv.org/abs/2604.25050">arXiv:2604.25050</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>DiscreteRTC</th><th><a href="https://arxiv.org/abs/2604.25050">arXiv:2604.25050</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="understanding asynchronous inference methods for vision-language-action models 2605.08168 核心方法/结果核验 区分接缝、状态过期和干预条件 upper" id="paper-2605.08168"><summary><div><b>异步推理受控研究</b><small>2605.08168 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>异步推理受控研究</h1>
+<p>Understanding Asynchronous Inference Methods for Vision-Language-Action Models</p>
+<p>首发：2026/05/04；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2605.08168">arXiv</a> · <a href="https://arxiv.org/pdf/2605.08168">在线PDF</a> · <a href="https://arxiv.org/abs/2605.08168v1">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>区分接缝、状态过期和干预条件</p>
+<h2>2. 方法与运行机制</h2>
+<p>方法与条件见对应讲解章节；未在此卡补造细节。</p>
+<h2>3. 训练和工程代价</h2>
+<p>受控比较，不是新部署权重</p>
+<h2>4. 结果与条件</h2>
+<p>部分VLASH比较用真值未来状态上界</p>
+<h2>5. 不能外推什么</h2>
+<p>不能把特权上界当可部署成绩</p>
+<h2>6. 你的最小实验</h2>
+<p>先在同一仿真接口实现同步、对齐异步及适用的接段方法，统一观测/动作频率和延迟扫描。将可部署状态预测与特权真值状态分栏，逐项报告接缝、过期观察、成功率与长尾延迟，避免把信息优势混入算法排名。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应上集讲解章节：6. 没有；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="flashvla: streaming action decoding for fast and asynchronous vla inference 2608.27384 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2608.27384"><summary><div><b>FlashVLA: Streaming Action Decoding for Fast and Asynchronous VLA Inference</b><small>2608.27384 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>FlashVLA: Streaming Action Decoding for Fast and Asynchronous VLA Inference</h1>
+<p>FlashVLA: Streaming Action Decoding for Fast and Asynchronous VLA Inference</p>
+<p>首发：2026/08/27；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2608.27384">arXiv</a> · <a href="https://arxiv.org/pdf/2608.27384">在线PDF</a> · <a href="https://arxiv.org/abs/2608.27384v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>FlashVLA: Streaming Action Decoding</th><th><a href="https://arxiv.org/abs/2608.27384">arXiv:2608.27384</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>FlashVLA: Streaming Action Decoding</th><th><a href="https://arxiv.org/abs/2608.27384">arXiv:2608.27384</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="scaling bimanual household manipulation from 1,500 hours of demonstrations to on-policy corrections 2609.03591 核心方法/结果核验 向弱子任务分配纠正预算 lower" id="paper-2609.03591"><summary><div><b>XR-2</b><small>2609.03591 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>XR-2</h1>
+<p>Scaling Bimanual Household Manipulation from 1,500 hours of Demonstrations to On-Policy Corrections</p>
+<p>首发：2026/09/03；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2609.03591">arXiv</a> · <a href="https://arxiv.org/pdf/2609.03591">在线PDF</a> · <a href="https://arxiv.org/abs/2609.03591v1">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>向弱子任务分配纠正预算</p>
+<h2>2. 方法与运行机制</h2>
+<p>原DAgger若让人旁观机器人运动并实时打标签，人的控制意图会与未掌控的执行结果错开。HG-DAgger允许专家决定何时介入，在自己实际控制时收集动作，再聚合训练；原论文验证是仿真与真实自动驾驶，不能把后来VLA机械臂案例当作原论文实验。<a href="https://arxiv.org/html/1810.02890v2">HG-DAgger §II–IV</a>。</p>
+<p>接入动作块模型时，必须记录谁在控制，清理未执行的旧动作块，并明确人工段起止。素材演示“人工帧60–89，块长10，可用起点60–80，共21个”，是正确的区间算例，但帧号和块长都是示意。0.5秒交回延时、接管前约2秒降权、只用成功episode、每轮从同一初始权重重训，来自不同后续系统，不能合成HG-DAgger原始算法的强制条款。</p>
+<p>XR-2给出现代双臂实例：以覆盖10子任务、18,695条专家轨迹的checkpoint为起点，叠衣58%→74%→82%→93%，每轮后训练2.5 epochs。它按弱子任务分配纠正预算。另一组专家数据规模曲线从30小时34%到120小时84%，和DAgger起点不同，不能连成“84%继续到93%”的同一条曲线。论文没有充分给出各轮纠正条数，不能凭柱形图补造采集成本。<a href="https://arxiv.org/html/2609.03591v1">XR-2 §III-C、§IV-C</a>。</p>
+<h2>3. 训练和工程代价</h2>
+<p>专家轨迹预训练后on-policy corrections</p>
+<h2>4. 结果与条件</h2>
+<p>叠衣58→74→82→93，与数据规模曲线起点不同</p>
+<h2>5. 不能外推什么</h2>
+<p>不从柱图补造每轮采集条数</p>
+<h2>6. 你的最小实验</h2>
+<p>固定初始checkpoint与任务，预先定义薄弱子任务和接管准则，每轮单列采集、训练与评测。比较相同人工时长的随机补示范和有针对性纠偏，保存每轮版本，区分单轮纠偏收益与总数据规模收益。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应下集讲解章节：5.2 HG；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details><details class="study-card paper-card" data-level="index" data-search="ravel: asynchronous rolling inference for flow-based vision-language-action models 2609.34170 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2609.34170"><summary><div><b>RAVEL: Asynchronous Rolling Inference for Flow-Based Vision-Language-Action Models</b><small>2609.34170 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>RAVEL: Asynchronous Rolling Inference for Flow-Based Vision-Language-Action Models</h1>
+<p>RAVEL: Asynchronous Rolling Inference for Flow-Based Vision-Language-Action Models</p>
+<p>首发：2026/09/28；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2609.34170">arXiv</a> · <a href="https://arxiv.org/pdf/2609.34170">在线PDF</a> · <a href="https://arxiv.org/abs/2609.34170v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>RAVEL: Asynchronous Rolling Inference</th><th><a href="https://arxiv.org/abs/2609.34170">arXiv:2609.34170</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>RAVEL: Asynchronous Rolling Inference</th><th><a href="https://arxiv.org/abs/2609.34170">arXiv:2609.34170</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="react: rolling denoising and dual decoupling for reactive robot control with vla models 2610.12007 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2610.12007"><summary><div><b>REACT: Rolling Denoising and Dual Decoupling for Reactive Robot Control with VLA Models</b><small>2610.12007 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>REACT: Rolling Denoising and Dual Decoupling for Reactive Robot Control with VLA Models</h1>
+<p>REACT: Rolling Denoising and Dual Decoupling for Reactive Robot Control with VLA Models</p>
+<p>首发：2026/10/08；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2610.12007">arXiv</a> · <a href="https://arxiv.org/pdf/2610.12007">在线PDF</a> · <a href="https://arxiv.org/abs/2610.12007v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>REACT: Rolling Denoising and Dual Decoupling</th><th><a href="https://arxiv.org/abs/2610.12007">arXiv:2610.12007</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>REACT: Rolling Denoising and Dual Decoupling</th><th><a href="https://arxiv.org/abs/2610.12007">arXiv:2610.12007</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="barrier-constrained guidance for real-time asynchronous vla execution 2610.14997 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2610.14997"><summary><div><b>Barrier-Constrained Guidance For Real-time Asynchronous VLA Execution</b><small>2610.14997 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Barrier-Constrained Guidance For Real-time Asynchronous VLA Execution</h1>
+<p>Barrier-Constrained Guidance For Real-time Asynchronous VLA Execution</p>
+<p>首发：2026/10/10；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2610.14997">arXiv</a> · <a href="https://arxiv.org/pdf/2610.14997">在线PDF</a> · <a href="https://arxiv.org/abs/2610.14997v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>Barrier-Constrained Guidance For Real-time Asynchronous VLA Execution</th><th><a href="https://arxiv.org/abs/2610.14997">arXiv:2610.14997</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>Barrier-Constrained Guidance For Real-time Asynchronous VLA Execution</th><th><a href="https://arxiv.org/abs/2610.14997">arXiv:2610.14997</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="pact-vla: speculative action-chunk verification with pre-commit observations 2610.28019 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2610.28019"><summary><div><b>PACT-VLA: Speculative Action-Chunk Verification with Pre-Commit Observations</b><small>2610.28019 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>PACT-VLA: Speculative Action-Chunk Verification with Pre-Commit Observations</h1>
+<p>PACT-VLA: Speculative Action-Chunk Verification with Pre-Commit Observations</p>
+<p>首发：2026/10/20；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2610.28019">arXiv</a> · <a href="https://arxiv.org/pdf/2610.28019">在线PDF</a> · <a href="https://arxiv.org/abs/2610.28019v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>PACT-VLA: Speculative Action-Chunk Verification</th><th><a href="https://arxiv.org/abs/2610.28019">arXiv:2610.28019</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>同一层的其他做法 · 第 22 页</th><th>PACT-VLA: Speculative Action-Chunk Verification</th><th><a href="https://arxiv.org/abs/2610.28019">arXiv:2610.28019</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="vla-hwbench: where the time goes when vla models run on edge hardware 2610.34717 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2610.34717"><summary><div><b>VLA-HWBench: Where the Time Goes When VLA Models Run on Edge Hardware</b><small>2610.34717 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>VLA-HWBench: Where the Time Goes When VLA Models Run on Edge Hardware</h1>
+<p>VLA-HWBench: Where the Time Goes When VLA Models Run on Edge Hardware</p>
+<p>首发：2026/10/26；版本：v2。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2610.34717">arXiv</a> · <a href="https://arxiv.org/pdf/2610.34717">在线PDF</a> · <a href="https://arxiv.org/abs/2610.34717v2">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>有线局域网 GPU · 第 27、31 页</th><th>VLA-HWBench: Where the Time Goes When VLA Models Run on Edge Hardware</th><th><a href="https://arxiv.org/abs/2610.34717">arXiv:2610.34717</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>有线局域网 GPU · 第 27、31 页</th><th>VLA-HWBench: Where the Time Goes When VLA Models Run on Edge Hardware</th><th><a href="https://arxiv.org/abs/2610.34717">arXiv:2610.34717</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="meituan-robotics-0: a vision-language-action foundation model for desktop manipulation 2611.08577 扩展索引：元数据核对，未逐篇精读  lower" id="paper-2611.08577"><summary><div><b>Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation</b><small>2611.08577 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation</h1>
+<p>Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation</p>
+<p>首发：2026/11/05；版本：v3。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2611.08577">arXiv</a> · <a href="https://arxiv.org/pdf/2611.08577">在线PDF</a> · <a href="https://arxiv.org/abs/2611.08577v3">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>HG-DAgger · 谁在用</th><th>Meituan-Robotics-0（美团）</th><th><a href="https://arxiv.org/abs/2611.08577">arXiv:2611.08577</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>HG-DAgger · 谁在用</th><th>Meituan-Robotics-0（美团）</th><th><a href="https://arxiv.org/abs/2611.08577">arXiv:2611.08577</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="index" data-search="what makes a vla reactive? a study of execution strategies for dynamic manipulation 2611.15491 扩展索引：元数据核对，未逐篇精读  upper" id="paper-2611.15491"><summary><div><b>What Makes a VLA Reactive? A Study of Execution Strategies for Dynamic Manipulation</b><small>2611.15491 · 扩展索引：元数据核对，未逐篇精读</small></div></summary><div class="paper-body"><h1>What Makes a VLA Reactive? A Study of Execution Strategies for Dynamic Manipulation</h1>
+<p>What Makes a VLA Reactive? A Study of Execution Strategies for Dynamic Manipulation</p>
+<p>首发：2026/11/11；版本：v1。覆盖：扩展索引：元数据核对，未逐篇精读。</p>
+<p><a href="https://arxiv.org/abs/2611.15491">arXiv</a> · <a href="https://arxiv.org/pdf/2611.15491">在线PDF</a> · <a href="https://arxiv.org/abs/2611.15491v1">原文（联网）</a></p>
+<h2>在讲解中的位置</h2>
+<div class="scroll"><table>
+<tr><th>背景 · 第 4 页</th><th>What Makes a VLA Reactive? A Study of Execution Strategies for Dynamic Manipulation</th><th><a href="https://arxiv.org/abs/2611.15491">arXiv:2611.15491</a></th></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>背景 · 第 4 页</th><th>What Makes a VLA Reactive? A Study of Execution Strategies for Dynamic Manipulation</th><th><a href="https://arxiv.org/abs/2611.15491">arXiv:2611.15491</a></th></tr>
+</table></div>
+<h2>阅读边界</h2>
+<p>本条用于追溯课件背景与扩展方法；已核对元数据/下载状态，不提供未经正文核验的成功率、结论或复现声明。建议先读对应讲解和核心卡，再查原文的方法、任务、训练预算与评测条件。</p></div></details><details class="study-card paper-card" data-level="core" data-search="hidden variables behind real-robot data quality: lessons from hundreds of thousands of hours 2611.22388 核心方法/结果核验 示范表面成功掩盖观察/标定问题 lower" id="paper-2611.22388"><summary><div><b>Hidden Variables数据质量</b><small>2611.22388 · 核心方法/结果核验</small></div></summary><div class="paper-body"><h1>Hidden Variables数据质量</h1>
+<p>Hidden Variables Behind Real-Robot Data Quality: Lessons from Hundreds of Thousands of Hours</p>
+<p>首发：2026/11/17；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2611.22388">arXiv</a> · <a href="https://arxiv.org/pdf/2611.22388">在线PDF</a> · <a href="https://arxiv.org/abs/2611.22388v1">原文（联网）</a></p>
+<h2>1. 为什么读</h2>
+<p>示范表面成功掩盖观察/标定问题</p>
+<h2>2. 方法与运行机制</h2>
+<p>一条成功轨迹仍可能包含操作设备导致的绕路，或者依赖采集者肉眼看到、机器人相机却没录到的信息。智元数据质量报告提供两个易误传的数字：主动搜索使选手准确率约50%→100%，但后续抓放只有60%，不是整任务100%；推理机器人的关节零位失配导致30次全败，但在测试配置中，混合标定训练数据只要保留推理对齐子集仍可能有用。因此“所有历史数据必须标定完全一样，否则全废”也过度推断。<a href="https://arxiv.org/html/2611.22388v1">Hidden Variables §4.1–4.3、表6–7</a>。</p>
+<p>这提示采集规程应记录操作依据、标定版本和恢复段，而不只保存最终成功标志。增加物体与环境覆盖，和混入相互冲突的处理策略也不是同一种“多样性”。本地第20页的八条准则来自多篇实验与经验汇合，其中RINSE、GO-1-Pro、robomimic和ALOHA Unleashed的具体数，本轮未全部独立复核，不能在本报告改写成统一量化规律。</p>
+<h2>3. 训练和工程代价</h2>
+<p>采集规程与数据条件研究</p>
+<h2>4. 结果与条件</h2>
+<p>主动搜索选手准确率与最终抓放成功分开</p>
+<h2>5. 不能外推什么</h2>
+<p>不是所有混标定历史数据都必须丢弃</p>
+<h2>6. 你的最小实验</h2>
+<p>先审计相机标定、可见范围、物体位置和示范过程，再一次只改变一个采集规程。将主动搜索/选物准确率与最终抓放成功分别记账，隔离训练和测试场景；数据条数相同不代表质量或覆盖相同。这是本报告建议，不是已完成实验。</p>
+<h2>7. 精读定位</h2>
+<p>对应下集讲解章节：4.3 高质量；具体原文节/表与链接见方法段。未运行代码或模型。</p></div></details></section><section id="slides"><div class="chapter-kicker">06 / 回到讲解</div><h2>73页逐页文字与原课件入口</h2><p>下列文字来自用户课件，保留其说法；不表示本报告对每页所有数字均完成独立核验。详细出处请同时读原notes。</p><details class="paper-card"><summary>上集 第1页 · 具身 Infra 的 trick · 上集 真机部署方法总结 部署时就能改的：模型训好以后， 不重训、最多微调一下 ，让真机跑得又</summary><div class="paper-body"><p>具身 Infra 的 trick · 上集 真机部署方法总结 部署时就能改的：模型训好以后， 不重训、最多微调一下 ，让真机跑得又快又稳 边做边想 · 推理提速 · 送进电机 可lip</p><a href="sources/upper/slides/deck.html#1">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第2页 · 00 开场 同一个模型， 只改跑法， 左边先点着了 RTC · 边做边想 同步 · 走一段停一段 PI · 同一段动作 快 20%</summary><div class="paper-body"><p>00 开场 同一个模型， 只改跑法， 左边先点着了 RTC · 边做边想 同步 · 走一段停一段 PI · 同一段动作 快 20% PI · 人为加推理延迟 超过 300 毫秒 也能点着 产线插装 · 同一份权重，只改部署参数 成功率 93 % 原来 53%</p><a href="sources/upper/slides/deck.html#2">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第3页 · 00 开场 一个动作从模型到电机， 这一集的 19 招 落在哪 相机拍一帧 GPU 推理一段动作 02 排进队列 · 新旧两段接上</summary><div class="paper-body"><p>00 开场 一个动作从模型到电机， 这一集的 19 招 落在哪 相机拍一帧 GPU 推理一段动作 02 排进队列 · 新旧两段接上 01 控制器 → 电机 03 01 实时执行 想一次要上百毫秒，怎么边做边想、新旧两段接得上 01 异步推理 02 RTC 03 训练时 RTC 04 VLASH 05 A2C2 06 FASTER 07 RTC 上真机怎么调 02 算得快 让「想一次」本身变快，放在对的地方 08 放在有线局域网的 GPU 09 CUDA Graph + 算子融合 10 bf16 + 编译 11 TensorRT · 低比特 12 少走几步去噪 13 快慢双系统 03 送到电机 一个个目标点，怎么变成电机顺滑、安全的动作 14 位置目标 + 阻抗控制 15 插值升频 16 速度前馈 17 时间重分配 + MPC 18 比示范跑得快 19 安全兜底 下集 训练前和数据侧 相对动作 · 分位数归一化 · 少喂本体状态 · 腕部广角相机 · 延迟匹配 · 去静止帧 · DAgger</p><a href="sources/upper/slides/deck.html#3">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第4页 · 00 开场 前提： 一次想好一段， 执行一半再想 第 1 段 模型一次想好 50 步 ≈ 1 秒 执行前 25 步 后 25 步不</summary><div class="paper-body"><p>00 开场 前提： 一次想好一段， 执行一半再想 第 1 段 模型一次想好 50 步 ≈ 1 秒 执行前 25 步 后 25 步不用了 0.5 秒后：看新画面，再想一段 新一段从这一刻接上 第 2 段 · 执行 25 步 执行这 25 步的时候 不看新画面 块内开环 · open loop 时间 → 出处 ACT · 斯坦福 · RSS 2023 同期的 Diffusion Policy 也是一次出一段 思想 一次想好一整段，执行一部分，再重新想 动作分块 · action chunking 现在的标配 预测约 1 秒，执行一半左右 π0：50 Hz 的机器人一段 50 步、执行 25 步；GR00T N1.7 一段 40 步 证据 1% → 44% ACT 段长 1 → 100 步</p><a href="sources/upper/slides/deck.html#4">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第5页 · 实时执行</summary><div class="paper-body"><p>实时执行</p><a href="sources/upper/slides/deck.html#5">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第6页 · 01 实时执行 异步推理 async inference ： 边做边想， 机器人不停下来等 TRICK 01 PI 官方视频 · </summary><div class="paper-body"><p>01 实时执行 异步推理 async inference ： 边做边想， 机器人不停下来等 TRICK 01 PI 官方视频 · 同步执行 · 1 倍速 看左边 同步执行：走半秒多就 顿一下 ，在等模型想下一段；每停一次速度归零，训练数据里没有这种走走停停 同步和异步差在哪 同步 异步 执行动作 停下等 后台推理 名词 队列 排好、等着一个个执行的动作 推理 模型算下一段，一次上百毫秒 异步 队列快见底就去算，执行不停</p><a href="sources/upper/slides/deck.html#6">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第7页 · 01 实时执行 怎么做： 快见底就发新画面， 回来先扔掉过时的 TRICK 01 同步 synchronous 机器人 GPU 停</summary><div class="paper-body"><p>01 实时执行 怎么做： 快见底就发新画面， 回来先扔掉过时的 TRICK 01 同步 synchronous 机器人 GPU 停 停 空闲 空闲 想 想 异步 async 机器人 GPU 空闲 空闲 旧段剩下的 剩一半就拍照发出去 想 d = 5 步 这 5 步照常执行 新的一段 过时，作废 aligned：扔掉过时的，只换未来部分 可选：前几格新旧混合（blend） 0 10 15 20 30 时间 → 控制步 示意 · 一格 = 一个控制步 一笔账 LeRobot 文档的例子 GPU 推理 新的一段 1.67 秒 50 个动作 · 30 Hz 推理 1 秒 推理这 1 秒已经过去，作废 剩 0.67 秒 下一次推理，又要 1 秒 空了 0 秒 0.5 秒 1 秒 1.5 秒 2 秒 队列先空了， 调阈值也救不了 1 同步 一段做完才拍照去想，想时机器人停着 2 快见底就发 队列剩不多就拍照发给 GPU，机器人不停 3 扔掉过时的 推理期间已经执行掉的前 d 个作废 4 对齐换上 剩下的换掉队列里的未来部分，可选混合 5 算一笔账 扔掉过时的以后，剩下的要盖得住下一次推理 开源 LeRobot： --inference.type=remote 默认 aligned；openpi 自带的是同步 证据 9→19 限时 60 秒放方块，几轮合计放好的个数 三个任务平均成功率反而 78.3% → 73.3%：不管换段跳变</p><a href="sources/upper/slides/deck.html#7">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第8页 · 01 实时执行 RTC real-time chunking ： 新的一段， 接着旧的一段往下补 TRICK 02 朴素实时执行 </summary><div class="paper-body"><p>01 实时执行 RTC real-time chunking ： 新的一段， 接着旧的一段往下补 TRICK 02 朴素实时执行 · ≈200 ms 延迟 · 1 倍速 RTC · ≈200 ms 延迟 · 1 倍速 看左边 同样约 200 ms 延迟。上：朴素异步，叠衣服时衣服 被甩来甩去 ；下： RTC ，插网线一下就进 换段那一下 换段 旧段 旧段原本打算从上面绕 RTC：开头贴着旧段补 朴素异步：另起一种走法，跳一下 同一个场景本来就有好几种走法，新段两次各自生成，可能抽到另一种 名词 换段 新的一段接手旧段的那一刻 补全 inpainting 开头已知，照着补出后面</p><a href="sources/upper/slides/deck.html#8">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第9页 · 01 实时执行 怎么做： 每一步去噪， 都往旧的一段上拉一把 TRICK 02 d = 6 旧段：正在执行 旧段原来的打算 25 </summary><div class="paper-body"><p>01 实时执行 怎么做： 每一步去噪， 都往旧的一段上拉一把 TRICK 02 d = 6 旧段：正在执行 旧段原来的打算 25 31 50 74 时间 →（控制步，一格 20 ms） 权重 W 示意：1 个关节 · 玩具模型上按 RTC 算法真跑 第 25 步：拍照，开始想 推理这 6 步，旧段照常执行 1 0.88 0.49 0.19 0.04 前 6 个动作冻结：权重 1 必须和旧段一样 中间 19 个：1 → 0 参考旧段，越远越不当真 最后 25 个 = 0 旧段里没有，全新生成 ① 估出的干净动作：想往下绕 ② 按权重和旧段比差（箭头） ③ 一次反传，换成这一步的修正 第 3 步起就贴上了旧段 跳 不加引导：另一种走法，接缝一跳 从第 6 个接着执行，接缝是平的 1 估延迟 d 最近 10 次推理取最大，折成控制步：d = 6 2 给权重 W 新段每个位置要多像旧段，不是模型参数：前 d 个 1，中间衰减，最后 s 个 0 3 拉一步 估终稿 → 差 × 权重 → 反传成修正 4 走完 5 步 重叠的部分越走越贴旧段，后面照常生成 5 从第 d 个执行 前 d 个时刻已过，接着走，接缝是平的</p><a href="sources/upper/slides/deck.html#9">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第10页 · 01 实时执行 拉一把： 终稿上量差， 反传回带噪的这份 TRICK 02 手上这份 带噪的动作 第 2 步：八成是噪声 模型 出</summary><div class="paper-body"><p>01 实时执行 拉一把： 终稿上量差， 反传回带噪的这份 TRICK 02 手上这份 带噪的动作 第 2 步：八成是噪声 模型 出动作的那一块 估出的终稿 一步外推到底 × 权重 每个位置一个分 示意 · 1 个关节 · 玩具模型 参数全程不动 ③ 反传：对动作求导，不对参数 多出来的就是这一趟：5 步去噪 14 → 35 ms 权重是 0 的后 25 个，也被挪了 挪完一步，还要再估一次 旧段：这一段原来的打算 模型估的终稿：想往下绕 再估：贴着旧段往上走 冻结 × 1 打折 × 0，不算 1 前向：估终稿 带噪的这份过一遍模型，一步外推到底 2 量差：乘权重 和旧段逐个位置比，差 × 权重；后 25 个乘 0 3 反传：变成修正 对带噪的动作求导，参数不动；50 个位置都挪 4 挪一点，再来 修正加进去噪速度，走 1/5；5 步每步都这样 5 代价 每步多一趟反传；训练时 RTC 把它省掉 开源 LeRobot： --inference.type=rtc Pi0、Pi0.5、SmolVLA 等能用；官方仓库只有仿真（JAX） 证据 +200 ms 人为加延迟，吞吐不掉 代价：π0.5 一次推理 76 → 97 ms</p><a href="sources/upper/slides/deck.html#10">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第11页 · 01 实时执行 训练时 RTC training-time RTC ： 训练时学会接， 推理零额外开销 TRICK 03 做浓缩咖</summary><div class="paper-body"><p>01 实时执行 训练时 RTC training-time RTC ： 训练时学会接， 推理零额外开销 TRICK 03 做浓缩咖啡 · π0.6 折纸箱 · π0.6 看左边 PI 的 π0.6 做浓缩咖啡、折纸箱，推理放在远程 GPU 上，用的就是这一招 和上一招比 推理时 RTC 训练时 RTC 功夫花在 每次推理现场往旧段拉 训练时就学会接 推理多花 76 → 97 ms 0 要不要重训 不用 要微调一轮 名词 d 步延迟 推理期间机器人会走掉的步数 给真值 前 d 步直接用录像里的动作，只学后面</p><a href="sources/upper/slides/deck.html#11">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第12页 · 01 实时执行 怎么做： 随机抽延迟 d， 前 d 格给真值、只学后面 TRICK 03 训练 一条样本 用的时候 每次换段 录像</summary><div class="paper-body"><p>01 实时执行 怎么做： 随机抽延迟 d， 前 d 格给真值、只学后面 TRICK 03 训练 一条样本 用的时候 每次换段 录像里接下来 1 秒的 50 个真值动作 ground truth d = 5 随机抽 前 d = 5 个 前 5 个：真值，τ = 1（已经去完噪） 后 45 个：照常加噪，τ 随机（这条 0.3） 不算 损失只算这 45 个：前 5 个是已知条件，不用学 旧段还没执行的 前 5 个推理期间照常执行 τ = 1 照常去噪 5 步，前 5 个每步都换回旧段的值；没有反传 新段 旧段 推理时 RTC 训练时 RTC 前向 反传 前向 反传 前向 反传 前向 反传 前向 反传 去噪 5 步 35 ms 前向 前向 前向 前向 前向 ≈ 14 ms，和原版一样 π0.5 · 去噪 5 步 · RTX 4090 1 一条样本 录像里接下来 1 秒的 50 个真值动作 2 抽延迟 d 每条随机抽：真机 0–10 步，π0.7 0–12 步 3 前 d 格给真值 时间标成「去完噪」τ = 1，后面照常加噪 4 只算后面的损失 前 d 格是已知条件，不用学 5 用的时候 前 d 格换成旧段的动作，正常去噪，没有反传 开源 LeRobot： --inference.rtc.mode=trained Pi0.5 训练时设 rtc_training_max_delay；Kinetix 仓库也有 证据 38 ms π0.7 正式采用，单张 H100 最小配置 π0.6 真机端到端 108 ms，推理时 RTC 135 ms</p><a href="sources/upper/slides/deck.html#12">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第13页 · 反应更快</summary><div class="paper-body"><p>反应更快</p><a href="sources/upper/slides/deck.html#13">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第14页 · 01 实时执行 VLASH： 按新段 开始执行那一刻 的状态来规划 TRICK 04 π0.5 + VLASH 和人打乒乓球 · </summary><div class="paper-body"><p>01 实时执行 VLASH： 按新段 开始执行那一刻 的状态来规划 TRICK 04 π0.5 + VLASH 和人打乒乓球 · 官方视频 · 1 倍速 打地鼠 · 1 倍速 = VLASH 看左边 打地鼠，三台都是 π0.5。左同步：想好时地鼠 已缩回 ；中朴素异步： 按错出局 ；右 VLASH ：一路打赢 差在喂哪个状态 t 拍照 t+d 新段开始 推理中，机器人照旧段走 s(t)：朴素异步喂这个 拍照那一刻的，已经过期 s(t+d) VLASH 喂这个 = s(t) + 旧段剩下几步 名词 状态 关节角这些读数 状态过期 stale state 拿到时机器人已经走开了</p><a href="sources/upper/slides/deck.html#14">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第15页 · 01 实时执行 怎么做： 把推理期间要走的几步， 先加到状态上 TRICK 04 相机 GPU 机器人状态 示意 · 一个关节 t</summary><div class="paper-body"><p>01 实时执行 怎么做： 把推理期间要走的几步， 先加到状态上 TRICK 04 相机 GPU 机器人状态 示意 · 一个关节 t t+1 t+2 t+3 时间 旧段 t 时刻的画面 o(t) GPU 推理中 · 要 d = 3 步 a1 a2 a3 +a1 +a2 +a3 推算出的 s(t+3) s(t+3) = s(t) + a1 + a2 + a3 delta 动作直接累加；绝对动作取最后一个目标点 → 新段 = π( o(t), s(t+3) ) 新段从 t+3 接上 朴素异步：按 s(t) 规划的段，接上时差一截 1 拍照，送去推理 t 时刻拍一张；这次推理要 d 步（图里 d = 3） 2 旧段照常执行 推理这段时间，机器人照着旧段走完 a1、a2、a3 3 累加出未来状态 future state s(t+3) = s(t) + a1 + a2 + a3，t 时刻就能算 4 按未来状态出新段 喂「t 时刻的画面 + s(t+3)」，新段从 t+3 接上；前提是模型肯看状态 开源 mit-han-lab/vlash ，Apache-2.0，接 LeRobot 微调 vlash train …/pi05/async.yaml · 部署 vlash run …/async.yaml 证据 0 → 11 /20 和人打乒乓球，回球成功的次数 同步、朴素异步、RTC 都是 0（π0.5，都开了动作量化）</p><a href="sources/upper/slides/deck.html#15">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第16页 · 01 实时执行 偏移增强： 同一张图， 答案只随状态变 TRICK 04 平时微调 图和状态同一时刻 手臂在 10° + s(t)</summary><div class="paper-body"><p>01 实时执行 偏移增强： 同一张图， 答案只随状态变 TRICK 04 平时微调 图和状态同一时刻 手臂在 10° + s(t) = 10° 12° 14° 16° … 手臂在哪，画面里已经看得见 → 状态是多余的，模型不看它 第一版实验：去掉状态 96.8 → 97.7% s(t) = 10° 12° 14° 16° … s(t+1) = 12° 14° 16° 18° … s(t+2) = 14° 16° 18° 20° … s(t+3) = 16° 18° 20° 22° … 偏移增强 同一张图配不同时刻的状态 输入的状态 要学的答案：示范里往后的动作 同一张图 o(t) 手臂在 10° s(t) = 10° 12° 14° 16° … s(t+1) = 12° 14° 16° 18° … s(t+2) = 14° 16° 18° 20° … s(t+3) = 16° 18° 20° 22° … 只看图 15° 17° 19° 差 3° 15° 17° 19° 差 1° 15° 17° 19° 差 1° 15° 17° 19° 差 3° 四行的图一样， 只能给同一个答案 最多对一行 看状态 ✓ 对 ✓ 对 ✓ 对 ✓ 对 画面和状态 对不上时 以状态为准 部署时拿到的就是这一行 t 时刻的画面 + 推算出的 s(t+3) 1 平时：状态是多余的 图和状态同一时刻，画面里就看得见手臂在哪 2 同一张图配不同状态 o(t) 配 s(t+δ)，答案换成从 t+δ 往后的动作 3 只看图：最多对一行 四行的图一样，只能给同一个答案，误差降不下去 4 看状态：四行都对 唯一不同的输入是状态，不看就答不对 5 这样配不算教错 答案是真的；旧图 + 新状态就是部署时的输入 范围 δ 从 0 到上限，部署时取不小于实测延迟的最小 δ 含 0，同步跑不掉点；上限按部署延迟定，放太大低延迟反而掉 代价 +31% 序列 650 → 850 token，图只编码一次 一张图配 5 个状态；同样批量下每步快 3.26×，3 万步追平</p><a href="sources/upper/slides/deck.html#16">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第17页 · 01 实时执行 A2C2： 大模型照常出段， 小修正头每一步补一下 TRICK 05 示意：执行这一段的时候，目标挪了 旧画面里 </summary><div class="paper-body"><p>01 实时执行 A2C2： 大模型照常出段， 小修正头每一步补一下 TRICK 05 示意：执行这一段的时候，目标挪了 旧画面里 目标在这 底座按旧画面出的一段 夹爪 最新画面： 目标挪到这 每一步加一个 Δa 实际执行 = 底座这一步的动作 + Δa 控制步 底座 VLA 一段想一次 修正头 每一步都跑 想一次 ≈ 101 ms 想一次 ≈ 101 ms ≈ 4.7 ms / 步 出处 Leave No Observation Behind: Real-time Correction for VLA Action Chunks 东京大学 · 2025-09 · arXiv 治什么 一段动作是开环执行的，执行时新看到的东西用不上；延迟越大、段越长越糟 思想 底座照常出段，旁边挂个小修正头，每一步看最新画面，给这一步补个 Δa 怎么做 修正头吃：最新画面、底座这一步的动作、段里第几步、底座的特征；底座冻结，只训修正头 residual 开源 k1000dai/a2c2-libero （基于 SmolVLA）· a2c2-kinetix 证据 64 → 84% LIBERO 仿真 执行 40 步、延迟 10 步；只有仿真，没有真机</p><a href="sources/upper/slides/deck.html#17">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第18页 · 01 实时执行 FASTER： 让第一个动作 先去完噪、先发出去 TRICK 06 原来：50 个动作一起去噪 同一个时间表，第 </summary><div class="paper-body"><p>01 实时执行 FASTER： 让第一个动作 先去完噪、先发出去 TRICK 06 原来：50 个动作一起去噪 同一个时间表，第 10 步做完，第一个动作才能发 第 1 步 FASTER：越靠前的动作，越早去完噪 按位置的时间表，第 1 个动作 1 步就干净 第 10 步 第 1 个动作 第 50 个 这一段里的第几个动作 → 第 1 个动作 第 50 个 这一段里的第几个动作 → 第 10 步 才发 第 1 步 就发 还在去噪 去完了，可以发 第一个动作要等多久（示意） 原来 FASTER VLM 预填充 去噪 10 步，第一个动作才出来 VLM 预填充 去噪 1 步，第一个动作先发 VLM 那一段省不掉 出处 FASTER: Rethinking Real-Time Flow VLAs 香港大学 + ACE Robotics · 2026-03 · arXiv 治什么 一整段要去完 10 步噪，第一个动作才出得来，反应慢 time to first action 思想 越靠前的动作越早去完噪： 第一个 1 步就干净，先发出去 怎么做 微调时一半样本换成按位置的时间表；服务端去完一个就发一个，执行段够了就提前停 开源 没找到代码；arXiv 上挂的项目页打开是 404（2026-11-19） 证据 10 → 1 步 首个动作的去噪 π0.5 · RTX 4090：首个动作 80 → 62 ms；第三方（KIT）：和 RTC 打平</p><a href="sources/upper/slides/deck.html#18">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第19页 · RTC 怎么调</summary><div class="paper-body"><p>RTC 怎么调</p><a href="sources/upper/slides/deck.html#19">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第20页 · 01 实时执行 RTC 上真机怎么调： 部署参数 和训练一样值钱 TRICK 07 旧段 GPU 新段 队列 reinfer ：队</summary><div class="paper-body"><p>01 实时执行 RTC 上真机怎么调： 部署参数 和训练一样值钱 TRICK 07 旧段 GPU 新段 队列 reinfer ：队列还剩 30 个，就去要下一段 推理 ≈ 140 ms = 7 步 冻结 7 往旧段上拉 9 自由生成 34 blend ：新段开头多少步往旧段上拉（含冻结的 7 步） 他们的设置：一段 50 步 = 1 秒（50 Hz），图里是默认的 reinfer 30 · blend 16 同一份权重，只改部署参数 成功率 · 每柱约 40 次，误差约 ±15 个点 50% 100% 同步 不开 RTC 默认 R30 · B16 B1 B16 B20 B25 B50 53 % 76 % 80 % 88 % 93 % 85 % 55 % reinfer 拉满（R50），只改 blend 73 % 编译后推理更快，没变好 B25 编译后 两个旋钮 reinfer 什么时候去要下一段 管换段有多勤 · 影响小 blend 新段开头贴着旧段走几步 管新段听旧计划多少 · 影响大 blend 两头都不行 灰：旧计划 蓝：新段 ◎：新画面里的目标 太少 · B1 接缝会跳 80% 刚好 · B20 接得顺，又能改 93% ✕ 太多 · B50 新画面白看 55% 红柱：编译后推理更快，没变好 博客原话是「没帮上忙」：再勤地重新规划，好处有限 85 → 73% 只差 12 个点，在 ±15 的误差里</p><a href="sources/upper/slides/deck.html#20">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第21页 · 01 实时执行 怎么做： 引导再狠一点， 上限跟着去噪步数走 TRICK 07 当前段 GPU 下一段 每格 5 个动作 = 10</summary><div class="paper-body"><p>01 实时执行 怎么做： 引导再狠一点， 上限跟着去噪步数走 TRICK 07 当前段 GPU 下一段 每格 5 个动作 = 100 ms 还剩 100 ms ＞ 推理 90 ms：现在就送最新观测 新段到手时，旧段刚好用完，直接接上 引导强度：每个去噪步往旧段拉多狠 guidance weight 1 10 100 纯噪声 去完噪 去噪进度 τ → σ d = 1（RTC 论文默认） σ d = 0.2：整条抬高 上限 β = n = 10（去噪 10 步） β = 14：真机动作异常 截掉的部分 先离线调：拿示范模拟换段 旧段：示范里录好的 50 步 新段：用第 25 步的画面生成，接旧段补全 末端位置差 第 34 步切换（推理延迟 9 步） 切换点平均差多少（cm，从博客图上估读） σ d =1 β=5 ≈0.40 σ d =1 β=10 ≈0.27 σ d =0.2 β=10 ≈0.14 1 提前开始推理 推理要 90 ms，就在当前段还剩 90 ms 以上时送最新观测 2 σ d 从 1 降到 0.2 给定画面，合理动作的范围很窄，引导该更狠 3 上限 β ≈ 去噪步数 去噪 10 步就取 10；试过 14，真机动作异常 4 先离线调参 拿录好的示范模拟换段，量切换点两段末端差多少 开源 LeRobot 默认 max_guidance_weight=10 就是 10 步时的 β = n；σ d 那条没合进主干 证据 0.40→0.14 切换点末端差（cm） 估读 · 离线 · 只有一个任务 配方 HF 叠衣服： execution_horizon=20 再加插值 30 → 90 Hz；RTC 比同步至少快 2 倍</p><a href="sources/upper/slides/deck.html#21">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第22页 · 01 实时执行 其他做法： 多是 2026 年的新论文， 了解即可 接缝 BID 斯坦福 · ICLR 2025 每一步都重想、采</summary><div class="paper-body"><p>01 实时执行 其他做法： 多是 2026 年的新论文， 了解即可 接缝 BID 斯坦福 · ICLR 2025 每一步都重想、采 16 条，挑和上一步接得上的那条 ≥ 2 倍 动态真机任务的成功率；代价是算力约翻倍 接缝 Legato RSS 2026 训练时就学「接着往下写」：去噪起点是已知动作和噪声按时间表混合 ≈ 10% 5 个真机任务，比 RTC 更平滑、完成更快 接缝 FreeBar CoRL 2026 段与段之间加一个控制屏障式的约束，闭式求解，不用反传 −45% 每段的推理延迟，对比 RTC 接缝 DiscreteRTC 2026-04 · arXiv 离散扩散本来就是一步步揭开动作，天生会补全，接段 0 行额外代码 +65% 真机冰球防守，对比 flow 版 RTC（摘要原话） 段内平滑 ACG KAIST · ICRA 2026 生成时往「不连贯」的反方向推一把，段内更顺，不用训练 43.6 → 74.4% 真机摘草莓（SO-101 · GR00T N1） 段内平滑 ABPolicy 2026-02 · arXiv 动作改在 B 样条控制点上出：段内天然平滑，段间重拟合接上 95% 第三方（KIT）传送带，几种方法里最好 反应快 REACT · FlashVLA · RAVEL 2026-08 ～ 10 · REACT 进了 CoRL Spotlight 滚动缓冲：近处的动作少去噪、先执行，每一步都看最新画面 ≥ 30 Hz FlashVLA 单卡的控制频率 看得新 PACT-VLA 2026-10 · arXiv 推理期间新来的画面不浪费，用它从几条候选段里挑一条 60 → 82% 三个真机任务，对比朴素异步（π0.5）</p><a href="sources/upper/slides/deck.html#22">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第23页 · 01 实时执行 怎么选： 先认清是哪种病； 跑法和模型一样要紧 第三方横评 arXiv 2605.08168 · 2026-05 </summary><div class="paper-body"><p>01 实时执行 怎么选： 先认清是哪种病； 跑法和模型一样要紧 第三方横评 arXiv 2605.08168 · 2026-05 四种办法， 各治一种病 推理时 RTC 训练时 RTC VLASH A2C2 换段那一下会跳 chunk-boundary discontinuity 画面、状态过期 observation staleness 段内开环，新画面用不上 open-loop degradation 不能重训，延迟低 → 推理时 RTC 能微调，段短 → 训练时 RTC，几乎白送 段长，延迟高 → A2C2，还能和别的叠 能算准未来状态、延迟范围定得下来 → VLASH 单作者（本科毕业论文）· 仿真为主（Kinetix、LIBERO + SmolVLA）· 数字只当方向 KIT 真机研究 arXiv 2611.15491 · 2026-11 · CoRL workshop 反应能力既看模型， 也同样看执行管线 传送带抓方块 · 每段执行 10 步 · 成功率 同步 异步 20 % 60–75% 异步的各种方法（RTC、FASTER 等）落在这个范围 保住接缝连续，比只把延迟降下来更管用： RTC 和 FASTER 打平 ，虽然 FASTER 延迟更低 一点不训练、只换每段执行几步，就到 71% ；专门训一个 DSRL 也只到 64–69% 一段预测 1 秒 左右最好；每段执行几步，得按检查点去试 π0.5 · Franka 真机三个动态任务 · 每组 15–20 次，数字只当方向</p><a href="sources/upper/slides/deck.html#23">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第24页 · 算得快</summary><div class="paper-body"><p>算得快</p><a href="sources/upper/slides/deck.html#24">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第25页 · 02 算得快 时间花在哪： VLA 花在看， 世界模型花在想象 0 20 40 60 80 100 120 140 160 ms </summary><div class="paper-body"><p>02 算得快 时间花在哪： VLA 花在看， 世界模型花在想象 0 20 40 60 80 100 120 140 160 ms 0 100 200 300 400 500 600 700 800 900 ms PI · 固定双臂 π0.5 + RTC · 网线连工作站 模型 97.4 网络 6.9 缩图 1.4 其他 3.0 108.8 ms PI · 移动机器人 同上 · 机器人上是小电脑 模型 96.9 网络 21.2 缩图 11.2 其他 9.7 139.0 ms 模型外面 42 ms，占三成 拆开模型那一段（π0.5，不开 RTC） π0.5 模型本身 4090 · bf16 · 5 步去噪 视觉编码 18 语言模型预填充 44 去噪 14 76 ms 去噪 5 步只占 14 ms 视觉编码 + 预填充 62 ms 才是大头 换成世界模型：Fast-WAM，同一个 6B 模型，只换推理时怎么做（这一块刻度不同：0–900 ms） 不想象，直接出动作 190 190 ms 视频和动作一起去噪 190 想象未来：多 390 580 ms 先生成视频，再反推动作 190 想象未来：多 620 810 ms 三种成功率只差 1 个多点 RoboTwin 91.8 / 90.6 / 91.3 DreamZero（14B）：单卡朴素实现出一段要 5.7 s；只出动作、不出视频也快不了，时间几乎全在「去噪步数 × 大模型层数」上 压到 150 ms（GB200）：去噪砍到 1 步，外加双卡并行、缓存、编译、量化</p><a href="sources/upper/slides/deck.html#25">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第26页 · 02 算得快 推理放网线另一头： 机器人只管 相机和电机 TRICK 08 一次推理的来回 图过去，动作回来 机器人电脑 只管相机</summary><div class="paper-body"><p>02 算得快 推理放网线另一头： 机器人只管 相机和电机 TRICK 08 一次推理的来回 图过去，动作回来 机器人电脑 只管相机和电机 相机 原图 uint8 电机 照着一段动作走 网线 · 同一个局域网 有线 · Ethernet GPU 工作站 一张 4090 · 跑策略服务 推理完，一次发回一段动作 serve_policy.py openpi 的策略服务 → → → → 224 状态 GPU ① 缩到 224 ② 发过去 ③ GPU 推理 ④ 发回一段动作 ⑤ 电机执行 示意 为什么要挪 VLA 一般 3B 左右，机器人自带的电脑 带不动 ；放到网线另一头的工作站，网络只多几毫秒 网线上的开销 6.9 ms PI 固定双臂这套整条链路 ≈ 110 ms，网络只占这么多 名词 上位机 / 下位机 GPU 工作站跑模型；机器人这边只管拍照、读关节、驱动电机 策略服务 GPU 那边常驻模型：收一张图，回一段动作 uint8 每个颜色只占 1 字节，224 的图一百多 KB</p><a href="sources/upper/slides/deck.html#26">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第27页 · 02 算得快 怎么做： 起服务、插网线、先缩图， 网络只多几毫秒 TRICK 08 同一个 π0、同一张 4090 π0.5 + </summary><div class="paper-body"><p>02 算得快 怎么做： 起服务、插网线、先缩图， 网络只多几毫秒 TRICK 08 同一个 π0、同一张 4090 π0.5 + RTC · GPU 在网线另一头的工作站 不用工作站，直接放在机器人上 0 50 100 150 ms 模型 网络 缩图 其他 GPU 装在机器人上 π0 · 4090 · 机载 模型 73 73 ms GPU 放外面 · Wi-Fi 同一张卡，走无线 模型 73 86 ms 网络 +13 ms 固定双臂 · 网线 台式机缩图 模型 97.4 108.8 ms 网络只占 6.9 ms 移动机器人 · 网线 机载小电脑缩图 模型 96.9 网络 21 139.0 ms 缩图 11.2 ms（台式机 1.4） Jetson AGX Thor · 机载 π0.5 · LeRobot 原样 · 第三方测 模型 405（太长，截断画） 405 ms 1 起服务 policy server GPU 工作站上起策略服务，机器人只发观测、收动作 2 插网线 两边接同一个有线局域网；openpi 文档：推理慢、不稳，先换有线 3 先缩图 机器人端缩到 224、转 uint8 再发；CPU 弱就让相机直接出小图 4 对照：小板子原样跑 机载 Jetson 不做优化，一次要几百毫秒 开源 openpi serve_policy.py · LeRobot lerobot-policy-server GR00T 是 run_gr00t_server.py （ZMQ） 证据 6.9 ms 有线局域网的网络开销 π0.5 + RTC 整条链路 108.8 ms，PI 真机 50 次均值</p><a href="sources/upper/slides/deck.html#27">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第28页 · 02 算得快 realtime-vla： π0 的时间， 大半花在发任务上 TRICK 09 接下落的笔 30 fps 相机，一帧</summary><div class="paper-body"><p>02 算得快 realtime-vla： π0 的时间， 大半花在发任务上 TRICK 09 接下落的笔 30 fps 相机，一帧 33 ms 看到笔 相机读出 66 ms 拍到 → 图到手，两帧 VLA 推理 &lt; 33 ms 只有一帧的时间 夹子合上 60 ms 约两帧 接住 看到 → 接住 &lt; 200 ms 和普通人接笔差不多 原力灵机论文图 1 · 7 帧放慢约 15 倍 为什么慢：GPU 在等命令 原版：一道一道发 CPU GPU CUDA Graph：整串一次交过去 CPU GPU CPU 发一次任务 GPU 真正在算 π0 想一次要发一千多个 kernel；原版 106.5 ms 里约 63 ms 是 GPU 在空等 名词 kernel GPU 上的一道小计算，比如一次矩阵乘 发任务 CPU 把一个 kernel 交给 GPU 去算 算子融合 连着的几道小计算并成一道，少发几次</p><a href="sources/upper/slides/deck.html#28">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第29页 · 02 算得快 怎么做： 三步把 106.5 毫秒 压进一帧 TRICK 09 GPU 在算 GPU 空等，CPU 在发下一个任务 </summary><div class="paper-body"><p>02 算得快 怎么做： 三步把 106.5 毫秒 压进一帧 TRICK 09 GPU 在算 GPU 空等，CPU 在发下一个任务 CPU 发任务 示意：一格代表几十个小任务 30 fps 相机一帧 33 ms 0 20 40 60 80 100 ms 理论下限 20.6 ms 按 4090 的带宽和算力算 原版 PyTorch 一个个发 106.5 ms + CUDA Graph 录一次，整串重放 43.5 ms −63 ms · 空隙没了 视觉 语言模型 动作专家 × 10 步 + 化简计算图 合并、预先算好 35.7 ms −7.8 ms · 少算几步 + 手写内核 Triton 调切块、融合 27.3 ms −8.4 ms · 每块更快，进了一帧 1 起点：一个个发 PyTorch 一个算子发一次任务，一次推理 1000 多个，GPU 大半时间在等 2 CUDA Graph 录一次完整推理，之后只换输入、整串重放；π0 版的提示词得写死 3 化简计算图 graph simplification RMSNorm 并进下一层，Q/K/V 拼成一个，时间编码查表 4 手写内核 + 融合 kernel fusion 用 Triton 给每个矩阵乘挑切块；门控两路、bias 和激活并进矩阵乘 5 离下限不远 按 4090 的带宽和算力，理论下限 20.6 ms 开源 Dexmal/realtime-vla （MIT），把 pi0_infer.py 拷进工程 支持 π0、π0.5；openpi、LeRobot 都没内置 证据 27.3 ms 4090 · 2 路相机，官方 JAX 版 53.7 ms 接下落的笔，连续 10 次全接住</p><a href="sources/upper/slides/deck.html#29">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第30页 · 02 算得快 bf16 + 编译： 最便宜的一步， 开完要重新验收 TRICK 10 bf16：一个数从 32 位变成 16 位 </summary><div class="paper-body"><p>02 算得快 bf16 + 编译： 最便宜的一步， 开完要重新验收 TRICK 10 bf16：一个数从 32 位变成 16 位 bfloat16 float32 符号 指数 8 位 尾数 23 位 后 16 位不要了 bfloat16 尾数只留 7 位 指数位一样多，能表示的范围不变；每个数小一半 编译：一万多个小任务，并成 15 个 torch.compile 不编译 编译后 π0.5（LeRobot），Jetson Thor 上第三方实测：一次推理启动 1.3 万次 → 15 次 坑：编译完，动作可能变 同一帧画面，两次编译的结果 合上 张开 ≠ 夹爪指令被翻转 第三方 · π0.5 · Jetson 同一套 RTC 设置，产线插装 85% vs 73% 编译后推得更快，成功率没变好 Dream Machines · 68/80 vs 29/40，差距在 ±15 误差内 出处 PyTorch 自带的 torch.compile openpi 的 PyTorch 版（2025-09 发布）默认就开 治什么 LeRobot 的 π0 / π0.5 默认 float32、不编译，一个算子一个算子地跑 思想 数换成 16 位，让编译器把小算子并成大块 怎么做 LeRobot 训练加 --policy.dtype=bfloat16 ，部署加 --use_torch_compile=true 开源 openpi PyTorch 版默认 bf16 + max-autotune ；GR00T 部署脚本自带对比 证据 405 → 159 ms · π0.5 · Jetson Thor · 第三方</p><a href="sources/upper/slides/deck.html#30">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第31页 · 02 算得快 机载 Jetson： 编成专用引擎再降位数， 快三倍 TRICK 11 GR00T N1.7 · Jetson AG</summary><div class="paper-body"><p>02 算得快 机载 Jetson： 编成专用引擎再降位数， 快三倍 TRICK 11 GR00T N1.7 · Jetson AGX Thor NVIDIA 官方表 · 一次完整推理 · 不含网络 PyTorch 106.8 torch.compile 100.5 TensorRT 整图编成引擎 76.8 TensorRT + 4 比特 mixed NVFP4 35.6 快 3 倍 ms π0.5 换 FlashRT 引擎 + 4 比特：318 → 44 ms（第三方，Thor，同一工作量） 坑 1 · 4 比特会改动作 0.934 π0.5 最差一帧，和原输出的余弦相似度 8 比特是 0.998 上机前拿同一批画面对一遍 坑 2 · int8 掉点，是因为变慢 71.3% → 58.1% OpenVLA · bf16 → int8 · 真机 int8 在那张卡上 1.2 Hz，采数据时 5 Hz 做完一步再推下一步，就一样了 出处 NVIDIA Isaac-GR00T 部署脚本 · 开源引擎 FlashRT 第三方测评 VLA-HWBench，2026-10 治什么 机器人上的 Jetson 用 PyTorch 跑，一次一百到三百多毫秒 思想 在目标板子上把模型编成专用引擎，权重降到 8 位、4 位 怎么做 GR00T： build_trt_pipeline.py 导出、编引擎、和 PyTorch 对输出；Thor 上再加 --quantization mixed_nvfp4 开源 Isaac-GR00T；FlashRT（Apache-2.0）支持 π0、π0.5、GR00T，能挂到 LeRobot、openpi 上 证据 106.8 → 35.6 ms · GR00T N1.7 · Thor 只测了延迟，没有 TensorRT 的真机成功率对比</p><a href="sources/upper/slides/deck.html#31">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第32页 · 02 算得快 少走几步去噪： 步数减半， 只省十几毫秒 TRICK 12 一次推理的账 · 4090 · PI 实测 视觉编码 预</summary><div class="paper-body"><p>02 算得快 少走几步去噪： 步数减半， 只省十几毫秒 TRICK 12 一次推理的账 · 4090 · PI 实测 视觉编码 预填充 去噪 π0 去噪 10 步 视觉 14 预填充 32 73 ms π0.5 去噪 5 步 视觉 18 预填充 44 76 ms 去噪 27 ms 视觉 + 预填充 62 ms，减步数碰不到它 去噪只占 14 10 步减到 5 步，大约省 10–15 ms 步数太少会崩 · OpenVLA-OFT 扩散版 · LIBERO-Long 仿真 91.1% 50 步 91.0% 10 步 90.0% 5 步 85.7% 2 步 0% 1 步 成功率 出处 PI 的真机实验全用 5 步（RTC、π0.7） openpi / LeRobot 默认 10 步，GR00T 默认 4 步 治什么 每走一步去噪，都要把动作专家 action expert 跑一遍 思想 步数砍一半，省的只是动作专家那一小段 怎么做 openpi num_steps=5 ；LeRobot --policy.num_inference_steps=5 ；开着 RTC 时 β 跟着改 开源 三个框架都是一个参数 证据 14 / 76 ms · π0.5 去噪 5 步的占比 没找到 10 步 vs 5 步的真机成功率对比</p><a href="sources/upper/slides/deck.html#32">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第33页 · 02 算得快 快慢双系统： 要换模型结构， 部署时开不了 TRICK 13 Figure Helix 的两层 两层各跑各的频率，都</summary><div class="paper-body"><p>02 算得快 快慢双系统： 要换模型结构， 部署时开不了 TRICK 13 Figure Helix 的两层 两层各跑各的频率，都在机器人上 慢 7B 视觉语言模型 7–9 Hz 想一次 想一次 想一次 想一次 隐向量 快 8000 万参数小策略 200 Hz 每 5 ms 出一次动作，用的是最新的那个隐向量 0 100 200 300 400 500 ms 系统 慢的一层 快的一层 Figure Helix 7B VLM · 7–9 Hz 8000 万参数 · 200 Hz 都在机器人上 GR00T N1 VLM · 10 Hz DiT 动作头 · 120 Hz 开源 Gemini Robotics 云端 · 一次 &lt; 160 ms 机载解码器 · 50 Hz 端到端 ≈ 250 ms 出处 Figure Helix · NVIDIA GR00T N1 · Gemini Robotics 都是 2025 年 2–3 月 治什么 大模型一秒只能想几次，电机一秒要上百个指令 思想 大模型低频想，小模型高频动 双系统 · System 2 想、System 1 动 怎么做 慢的把画面和指令压成隐向量，快的拿最新那个出动作；Helix、GR00T 两层一起训练 开源 GR00T 开源（Isaac-GR00T）；Helix、Gemini Robotics 没开源 证据 7–9 → 200 Hz · Helix 慢层 → 快层 了解即可：换成这种结构的模型才有</p><a href="sources/upper/slides/deck.html#33">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第34页 · 送到电机</summary><div class="paper-body"><p>送到电机</p><a href="sources/upper/slides/deck.html#34">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第35页 · 03 送到电机 VLA 只管去哪， 多大劲 交给底层控制器 TRICK 14 VLA 一次出一段 50 Hz 去哪 位置目标 底层</summary><div class="paper-body"><p>03 送到电机 VLA 只管去哪， 多大劲 交给底层控制器 TRICK 14 VLA 一次出一段 50 Hz 去哪 位置目标 底层控制器 PD 或阻抗 impedance 1 kHz 跟着目标走 多大劲 电流 · 力矩 电机 PD 位置控制 PD control 每个关节一根弹簧 + 阻尼 力矩 = Kp ×（目标角 − 当前角） + Kd ×（目标速度 − 当前速度） Kp：弹簧多硬 Kd：阻尼，防冲过头 增益一般调得高：跟得准，偏硬 舵机、PI 的机器人都用它 目标角 关节上的弹簧：拉回目标角 阻抗控制 impedance 末端一根弹簧 + 阻尼 力 = K ×（目标位置 − 末端位置） + D ×（目标速度 − 末端速度） K：弹簧多硬，按任务自己定 刚度可以调软：碰到东西能让 要能直接控力矩的臂，比如 Franka 目标位置 末端 末端上的弹簧 两层各管什么 VLA 每秒发 50 个「去哪」； 底层控制器 （Franka 这类）每秒算 1000 次，决定用多大劲推过去 名词 P 比例 离目标多远，就用多大劲拉：弹簧 D 微分 转得越快越往回收：阻尼 增益 Kp、Kd 合起来，越大越硬 刚度 弹簧多硬：拉力 = 刚度 × 离目标多远 两种差在哪 都是 弹簧 + 阻尼 。PD 挂在每个关节上，一般调硬；阻抗挂在末端，软硬按任务定。擦桌子、插零件这种 接触多 的用阻抗</p><a href="sources/upper/slides/deck.html#35">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第36页 · 03 送到电机 怎么做： 碰到东西时， 阻抗像弹簧一样让一下 TRICK 14 位置环 PD 刚 阻抗 impedance 柔 桌</summary><div class="paper-body"><p>03 送到电机 怎么做： 碰到东西时， 阻抗像弹簧一样让一下 TRICK 14 位置环 PD 刚 阻抗 impedance 柔 桌面 目标 目标 接触力 接触力 越顶越大 增益高：差一点也用大力拉 小 力 = 刚度 × 压进去多少 各平台怎么跟 PI 自家双臂 关节位置目标 + 简单 PD，不做轨迹规划 50 Hz ALOHA · openpi 例子 每 20 ms 直接发关节角，不插值 50 Hz SO-100 / 101 · LeRobot 舵机位置模式，P 增益 32 → 16 防抖 Franka · DROID / UMI 阻抗控制跟踪位置目标 UMI 1 kHz UR5 / UR5e RTDE servoL，lookahead 0.1 s 125–500 Hz 采数据：阻抗 · 刚度 K ＝ 部署：阻抗 · 刚度 K 1 目标压进桌面 按、擦、插的时候，VLA 给的位置常常在物体「里面」一点 2 位置环：硬顶 增益高，差一点也用大力拉，目标越往里力越大 3 阻抗：让一下 力 = 刚度 × 压进去多少；擦、插这类任务把刚度调软 4 按平台选 舵机臂降 P 防抖；Franka 用阻抗；UR 用 servoL 5 照抄采数据时的 控制模式、增益和采数据时一模一样 开源 各家驱动自带：LeRobot SO 系列默认 position_p_coefficient=16 Franka 阻抗：Polymetis、CRISP（MIT） 证据 14→96% UR5e 翻物体 100 次：刚 14%、统一柔 23%、按任务学刚度 96% ACP · 小模型，不是 VLA</p><a href="sources/upper/slides/deck.html#36">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第37页 · 03 送到电机 插值升频 interpolation ： 两个动作之间， 补几个中间点 TRICK 15 直接发：30 Hz 的台</summary><div class="paper-body"><p>03 送到电机 插值升频 interpolation ： 两个动作之间， 补几个中间点 TRICK 15 直接发：30 Hz 的台阶 电机一顿一顿 位置 加速度 插成 90 Hz 又顺又静 位置 加速度 0 ms 100 ms 200 ms 300 ms 示意 策略给的点 插出来的点 电机实际走的 看左边 上：不插值，目标一级级 跳台阶 ，加速度一个个尖；下：每两点补两个，变成小碎步 密度 30 → 90 点 / 秒 模型照旧每秒给 30 个；补点在机器人电脑上算，几乎不花时间 名词 插值 两个点之间补中间点 升频 电机收到的目标变密 只改「怎么走过去」，不改「去哪」</p><a href="sources/upper/slides/deck.html#37">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第38页 · 03 送到电机 怎么做： 一个参数就能开， 动态任务换五次样条 TRICK 15 时间 · 每格 33 ms（30 Hz） 位置 </summary><div class="paper-body"><p>03 送到电机 怎么做： 一个参数就能开， 动态任务换五次样条 TRICK 15 时间 · 每格 33 ms（30 Hz） 位置 LeRobot ×3 按时间戳插 五次样条 速度 线性：速度一跳一跳 五次样条：速度、加速度都连续 计划这一刻该在的位置 LeRobot ×3 实际发出去的 晚 2/3 个周期 ≈ 22 ms 示意 1 LeRobot 一个参数 --interpolation_multiplier=3 ，30 Hz 变 90 Hz；录数据还是 30 Hz 2 Franka / UR：高频进程 每个动作带时间戳，1 kHz 进程按时间插；或用 Ruckig 限 jerk 3 动态任务：五次样条 quintic spline 线性插值的速度一跳一跳；五次样条速度、加速度都连续 4 坑：线性插值晚一拍 LeRobot 从上一个动作走向这一个，到周期末才到位 开源 LeRobot 现成： --interpolation_multiplier=3 默认 1 = 不插；openpi 客户端没有插值，要自己写 证据 60→90% LiPo 扔球：线性插值 vs 五次样条 各 10 次 · HF 叠衣服所有实验都开 ×3，「安静得多、顺得多」</p><a href="sources/upper/slides/deck.html#38">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第39页 · 03 送到电机 速度前馈： 柔着也跟得上， 采数据和部署要一致 TRICK 16 低刚度下跟一段搬运动作 示意 时间 只给位置：一</summary><div class="paper-body"><p>03 送到电机 速度前馈： 柔着也跟得上， 采数据和部署要一致 TRICK 16 低刚度下跟一段搬运动作 示意 时间 只给位置：一路落后 + 速度前馈：贴着走 目标 π0.5 插 1 mm 间隙的孔 · 平均完成时间 纯位置（基线） 7.35 s + 差分速度前馈 6.05 s + B 样条动作 7.45 s 数据带前馈，部署去掉 10.01 s 出处 Enabling Dynamic Tracking in VLA Models via … Velocity Feedforward 西门子 + 纽伦堡工业大学 · arXiv 2026-03 治什么 VLA 只给位置不给速度：柔顺控制器调硬才跟得上，调软就一路落后 思想 不光告诉控制器去哪，还告诉它以多快经过这里 怎么做 动作块里相邻两个点做差分、除以时间间隔，当目标速度一起发 feedforward ；采数据也用带前馈的控制器 开源 没找到代码；模型不用改，只改遥操作、数据处理和底层控制器 证据 7.35→6.05 秒，π0.5 插孔 数据带前馈、部署换回纯位置：10.01 秒，所有组里最慢</p><a href="sources/upper/slides/deck.html#39">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第40页 · 动作本身变快</summary><div class="paper-body"><p>动作本身变快</p><a href="sources/upper/slides/deck.html#40">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第41页 · 03 送到电机 Realtime-VLA V2： 路径不动， 只改每一步走多久 TRICK 17 直接压缩 3 倍 一段猛冲，加速</summary><div class="paper-body"><p>03 送到电机 Realtime-VLA V2： 路径不动， 只改每一步走多久 TRICK 17 直接压缩 3 倍 一段猛冲，加速度冒尖 每段速度 上限 重排时间 路径点不动，急的段多给时间 每段速度 上限 示意 完成一次要多久 论文图 1 的单次计时，人随手做的时间写在后面 叠衣服 遥操作示范 75.3 s VLA 18.9 s 人 19.0 s 放进治具 遥操作示范 89.5 s VLA 37.8 s 人 37.6 s 取放 + 锁扣 遥操作示范 98.6 s VLA 42.6 s 人 36.0 s 出处 Realtime-VLA V2: Learning to Run VLAs Fast, Smooth, and Accurate 原力灵机 Dexmal · arXiv 2026-03 治什么 想比示范跑得快，直接把动作块的时间压短，轻量机械臂在急加速的地方发抖、失稳 思想 路径点一个不动，只重排每一步的时长：先平顺，才能快 怎么做 服务器端：速度模型给倍数，二次规划 QP 把加速度摊匀；机器人端：MPC 算上电机滞后，跟不上就预放大指令 pre-amplify 开源 dexmal/realtime-vla-v2 （MIT）：π0.5 服务端 + MPC 客户端 证据 ≈ 3 倍 README 自述，比标准执行快 论文只给了时间对比，没有成功率表</p><a href="sources/upper/slides/deck.html#41">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第42页 · 03 送到电机 比示范跑得快： 变快的是 动作本身 TRICK 18 改数据 原速示范 加速后再训 随意（熵高）多降采样 精细（熵</summary><div class="paper-body"><p>03 送到电机 比示范跑得快： 变快的是 动作本身 TRICK 18 改数据 原速示范 加速后再训 随意（熵高）多降采样 精细（熵低）少动 DemoSpeedup 清华叉院许华哲组等 · 2025-06 先估每一帧动作的不确定性（熵 entropy ）：随意的段多降采样，精细的段少动，再用加速后的示范重训 3× 执行最多快 3 倍，成功率不降 开源：lingxiao-guo/DemoSpeedup 改整套系统 时间 示范速度 1× 抓取 对准 空走：快 SAIL 佐治亚理工 · CoRL 2025 四件一起改：新段接旧段、训练目标换成实际到达的位姿 + 高增益控制器、对准时慢别处快、推理时继续走旧计划 3.2× 真机最多快 3.2 倍 仿真最多 4 倍 · 开源：nadunRanawaka1/SAIL 部署时合并动作 a0 a1 a2 一步走完 q = 3：â₀ = a₀ + a₁ + a₂ VLASH 动作量化 MIT 韩松组 · arXiv v2，2026-07 相对动作直接相加 action quantization ：连续 q 个小步合成一大步；每个任务挑不掉精度的最大 q 1.5–2× 任务完成再快 1.5–2 倍，精度基本不掉 开源：mit-han-lab/vlash 治什么 人遥操作的示范普遍偏慢，学出来的策略也一样慢 注意 三家的倍数是各自任务上的自报， 不能横着比</p><a href="sources/upper/slides/deck.html#42">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第43页 · 03 送到电机 安全兜底： 模型和电机之间， 加一层硬规则 TRICK 19 每步最多走这么远 当前 模型要的 超出就裁到边上 单</summary><div class="paper-body"><p>03 送到电机 安全兜底： 模型和电机之间， 加一层硬规则 TRICK 19 每步最多走这么远 当前 模型要的 超出就裁到边上 单步限幅 LeRobot 目标离当前位置太远，每个关节各自裁到上限 --robot.max_relative_target 每个关节的速度上限 模型要的 各自裁 方向偏了 整体缩 方向不变 限速保方向 DROID 超速时整个向量按同一个比例缩，方向不变 每步 ≤ 0.2 rad · 15 Hz 防撞桌 高度下限 两臂碰撞球 一重叠 各退一半 防撞桌 + 碰撞球 UMI 指尖低于高度下限就抬起来；两臂的球一重叠，各退一半 height_threshold sphere_radius 末端只能在盒子里 模型要的 位置裁进盒子，姿态裁进范围 工作空间盒 HIL-SERL 末端位置裁进 xyz 盒子，姿态裁进角度范围 clip_safety_box() 动作队列 照常执行 原地保持 ≤ 1 s 停机 回初始位 断粮保护 LeRobot 动作队列空了，原地保持最后一个目标；等不来新动作就停机、回初始位 action_starvation_grace_s=1.0 治什么 模型偶尔出一个离谱动作；推理卡一下，动作队列就空了 思想 和模型无关的硬规则， 只管别出事 ，不管做得好不好 证据 没找到「加不加限幅」的成功率对比，只当保险</p><a href="sources/upper/slides/deck.html#43">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第44页 · 上真机</summary><div class="paper-body"><p>上真机</p><a href="sources/upper/slides/deck.html#44">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第45页 · 04 收尾 上真机： 先同步跑通， 一次只改一个 从 LeRobot 部署文档、Seeed 中文课程和 openpi / LeRo</summary><div class="paper-body"><p>04 收尾 上真机： 先同步跑通， 一次只改一个 从 LeRobot 部署文档、Seeed 中文课程和 openpi / LeRobot 的高频 issue 里归纳的经验 1 先同步跑通 看节拍日志：循环频率、超预算次数、推理最慢的那次 2 频率和相机跟训练一致 控制频率 = 录制频率；分辨率、帧率、编码都别变 3 换了机器人先查接口 关节顺序、弧度还是度、夹爪怎么归一化 4 对一下归一化 把推理时的原始观测打出来，和训练数据的分布比 5 抖或停：开异步 + RTC openpi issue 里 PI 的标准回答就是 RTC 6 开之前先算硬账 推理 1 秒、一段 1.67 秒：裁掉过时的只剩 0.67 秒，来不及 7 第一次上机 降增益、限速、清空桌面，人在旁边随时接管 8 还没定论 同一份数据从 openpi 换到 LeRobot 训，动作变抖</p><a href="sources/upper/slides/deck.html#45">在原始课件打开此页</a></div></details><details class="paper-card"><summary>上集 第46页 · 04 收尾 部署时， 先开这 九个 开关 TRICK 怎么开 一个数 实时执行 01 异步推理 LeRobot remote_in</summary><div class="paper-body"><p>04 收尾 部署时， 先开这 九个 开关 TRICK 怎么开 一个数 实时执行 01 异步推理 LeRobot remote_inference 9 → 19 个 02 RTC --inference.type=rtc +200 ms 不掉 03 训练时 RTC π0.5 微调时抽随机延迟 π0.7 在用 04 VLASH mit-han-lab/vlash 乒乓 0 → 11/20 07 RTC 怎么调 混合长度按真机扫；β ≈ 去噪步数 53 → 93% 算得快 08 有线局域网 GPU 策略服务端 + 网线 网络 6.9 ms 09 CUDA Graph + 融合 Dexmal/realtime-vla 106.5 → 27.3 ms 送到电机 14 位置目标 + 阻抗 和采数据时用同一个控制器 14 / 23 / 96% 15 插值升频 --interpolation_multiplier=3 30 → 90 Hz 下集 训练前和数据侧 动作写成相对还是绝对 · 怎么归一化 本体状态喂不喂 · 相机装在哪 延迟怎么对齐 · 静止帧怎么去 跑偏了，人在旁边怎么补数据 可lip</p><a href="sources/upper/slides/deck.html#46">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第1页 · 具身 Infra 的 trick · 下集 真机部署方法总结 训练前和数据侧：模型还没开训， 这些设置已经决定了真机好不好用 动作</summary><div class="paper-body"><p>具身 Infra 的 trick · 下集 真机部署方法总结 训练前和数据侧：模型还没开训， 这些设置已经决定了真机好不好用 动作怎么写 · 模型看什么 · 整理数据 · 偏了怎么补 可lip</p><a href="sources/lower/slides/deck.html#1">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第2页 · 00 开场 一条训练样本： 这一刻看到的， 配上 接下来 50 步 动作 一条示范录像 人遥操作做一遍，每秒 50 帧 t t+4</summary><div class="paper-body"><p>00 开场 一条训练样本： 这一刻看到的， 配上 接下来 50 步 动作 一条示范录像 人遥操作做一遍，每秒 50 帧 t t+49 第 t 帧的输入 + 往后 50 帧的动作 = 一条样本 · t 往后挪一帧，又是一条 输入 第 t 帧这一刻 俯视 左手腕 右手腕 状态 -0.01 -0.80 +1.22 -0.03 -0.40 -0.01 +0.16 -0.13 -0.03 +1.04 -0.01 -0.28 +0.04 +0.61 指令 把电池装进遥控器 状态 = 两只手各 6 个关节角 + 1 个夹爪（数为示意） VLA 输出 接下来 50 步动作 左手 右手 t t+49 一格一个数：14 行 × 50 步，颜色越深数越大（示意） 01 动作怎么写 02 模型看什么 03 整理数据 自己跑 跑偏 人接管 上真机以后补进来 04 偏了怎么补</p><a href="sources/lower/slides/deck.html#2">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第3页 · 动作怎么写</summary><div class="paper-body"><p>动作怎么写</p><a href="sources/lower/slides/deck.html#3">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第4页 · 01 动作怎么写 相对动作 relative action ： 整段动作 以 推理那一拍 为原点 出处 UMI 斯坦福 宋舒然组 </summary><div class="paper-body"><p>01 动作怎么写 相对动作 relative action ： 整段动作 以 推理那一拍 为原点 出处 UMI 斯坦福 宋舒然组 · RSS 2024 TRICK 01 俯视 · 示意 示范 碟子 坐标系 手 · 推理那一拍 标定差 3 cm 落在碟子外 绝对动作 每一步都是坐标，整段一起偏 相对动作 每一步都从手现在的位置量 照样放上 看左边 坐标系标定差了 3 cm： 绝对动作 每一步都是坐标，整段跟着平移，杯子落在碟子外； 相对动作 每一步都从手现在的位置量，照样放上 坐标系为什么会偏 底座挪了 机器人换个位置摆 标定差一点 相机和机器人没对准 换一台 装的位置、零点都不一样 名词 绝对动作 absolute 每一步直接给目标坐标 相对动作 relative 每一步给离原点差多少 原点 推理那一拍的状态</p><a href="sources/lower/slides/deck.html#4">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第5页 · 01 动作怎么写 怎么做： 整段减掉当前状态， 推理时再加回来 TRICK 01 +1 +3 +6 +10 +15 第 5 步差 </summary><div class="paper-body"><p>01 动作怎么写 怎么做： 整段减掉当前状态， 推理时再加回来 TRICK 01 +1 +3 +6 +10 +15 第 5 步差 2.5° 在这上面算 q01 / q99 用 30°–70° 算的统计量：+1 → −2.45 ＋ 此刻的 52° 53 55 58 … 整段都减此刻的状态 示意 · 一个关节的角度 时间 → 30° 40° 此刻 关节 · 绝对 30 31 33 36 40 45 原点 关节 · 相对 减 30 +1 +3 +6 +10 +15 对照：每步减上一步 UMI 论文叫 delta 第 5 步差 2.5° 存成 +1 +2 +3 +4 +5 模型每步多算 0.5°（示意），一路加回去越加越偏 整段减：每步只差自己那 0.5° openpi 的 DeltaActions 做的是左边这种 夹爪 1 1 1 0 0 0 夹爪不减，照样存 0（开）/ 1（合） ALOHA 双臂 14 维：make_bool_mask(6, −1, 6, −1) 训练 +1 +3 +6 … 在这上面算 q01 / q99 归一化 → 模型 用 30°–70° 算的统计量：+1 → −2.45 推理 模型输出 反归一化 → +1 +3 +6 … ＋ 此刻的 52° 53 55 58 … 发给机器人 1 示范存的是绝对角 此刻关节 30°，接下来 31、33、36 … 2 整段减 30 变成 +1、+3、+6 …，一整段只有一个原点 3 别每步减上一步 要一路加回去，误差越积越大 4 夹爪不减 存的就是开 / 合；双臂 14 维只减 12 个关节 5 统计量减完再算 拿绝对角的统计量，+1 会缩成 −2.45 6 推理时加回来 先反归一化，再加此刻的状态：52 + 1 = 53 谁在用 主流 openpi 微调 ALOHA 默认开 · GR00T N1.6 起默认 LeRobot 有开关、默认关；ACT、OFT 在 ALOHA 上用绝对角 证据 100% vs 25% UMI 摆杯子各 20 次：相对 vs 绝对 每步减上一步 80%；绝对低主要是坐标系标定误差</p><a href="sources/lower/slides/deck.html#5">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第6页 · 01 动作怎么写 分位数归一化 quantile normalization ： 两头 1% 不算， 坏数据拉不偏 出处 Open</summary><div class="paper-body"><p>01 动作怎么写 分位数归一化 quantile normalization ： 两头 1% 不算， 坏数据拉不偏 出处 OpenVLA 斯坦福等 · CoRL 2024 → π0.5 PI · 2025 TRICK 02 坏的那帧 → +6.1 权重 统计量 左臂肘关节的目标角 ALOHA 真机遥操作 · 50 条 × 400 帧 = 2 万帧 30° 40° 50° 60° 70° 80° 180° −1 +1 1 帧坏数据（示意） 最大最小值 −1 0 +1 98% 的数挤在 -0.95 ~ -0.40 −1 +1 1% / 99% 分位 −1 0 +1 98% 的数铺满 −1 ~ +1 坏的那帧 → +6.1 很少动的一维（示意） −0.1° +0.1° 1% 和 99% 分位只差 0.2° 动 5° 就变成 + 50 loss 发散 统计量跟着 checkpoint 走 checkpoint 权重 统计量 一起存、一起发 换了动作表示：重算 在预训练数据里：先用官方的 1 最大最小值 混进一帧坏数据，+1 就被拉走，正常的数挤成一小段 2 1% / 99% 分位 排好序，第 1% 当 −1、第 99% 当 +1，最极端的 1% 不参与定标 3 很少动的维度 两个分位挨太近，一除就爆、loss 发散；训练前看一眼统计量 4 跟着 checkpoint 走 一起存、一起发；换了动作表示就重算；机器人在预训练数据里，先试官方那份 谁在用 主流 π0.5、π0-FAST 默认 · OpenVLA 分箱也用 openpi 训 π0.5、π0-FAST 默认开，LeRobot 训 π0.5 也是；π0、ACT 默认还是均值方差 证据 没有单独的对照实验 OpenVLA 的理由：躲开离群值，免得把区间撑大；π0.5 预训练就这么缩放</p><a href="sources/lower/slides/deck.html#6">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第7页 · 01 动作怎么写 夹爪单独处理： 只发开、合两种， 加死区防抽搐 出处 HIL-SERL 伯克利 Levine 组 · Scien</summary><div class="paper-body"><p>01 动作怎么写 夹爪单独处理： 只发开、合两种， 加死区防抽搐 出处 HIL-SERL 伯克利 Levine 组 · Science Robotics 2025 TRICK 03 夹爪抽搐：来回翻 7 次 翻完 0.6 秒内不再翻 这一下被挡住 过 0.75 才合 低于 0.25 才开 模型输出的夹爪值（示意） 0 秒 1 秒 2 秒 3 秒 1 合 0 开 0.5 过 0.5 就合 夹爪抽搐：来回翻 7 次 死区 + 隔 0.6 秒 只翻 1 次 翻完 0.6 秒内不再翻 这一下被挡住 1 存开合程度 0 全开、1 全合，不减状态；模型输出 0 到 1 之间的数 2 过 0.5 就合 快抓到时输出在 0.5 上下晃，夹爪跟着来回翻 3 死区 deadband + 间隔 过 0.75 才合、低于 0.25 才开；翻完 0.6 秒内不再翻 谁在用 主流 存绝对值、执行前变开 / 合：openpi、OpenVLA 少数在用 死区 + 0.6 秒间隔：HIL-SERL，openpi 要自己加 证据 没有对照数字 Octo 试过相对夹爪：抓空以后不再重抓，最终更差</p><a href="sources/lower/slides/deck.html#7">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第8页 · 01 动作怎么写 滑窗平均 moving average ： 附近 5 步取平均， 抹掉 来回抖 出处 冠军 TARS 队 蚂蚁灵</summary><div class="paper-body"><p>01 动作怎么写 滑窗平均 moving average ： 附近 5 步取平均， 抹掉 来回抖 出处 冠军 TARS 队 蚂蚁灵波具身大赛 · 2026 TRICK 04 30.7 31.1 31.2 31.9 32.1 32.8 33.2 33.8 0 0 0.2 0.4 0.6 0.8 1 1 半开半合 夹爪不平均 平均只剩 2 5 步一个窗口 模型出 50 步 只执行前 25 步，平滑就在这里面做 后 25 步扔掉，下一段重新算 一个关节的角度（示意） 第 1 步 第 3 步 第 5 步 第 7 步 第 9 步 第 11 步 往回退一下 原始 30 31.4 30.6 32.2 31.8 33.4 32.6 34.2 平均后 30.7 31.1 31.2 31.9 32.1 32.8 33.2 33.8 前后 5 个数的平均 夹爪 0 开 1 合 0 0 0 0 1 1 1 1 一平均 0 0 0.2 0.4 0.6 0.8 1 1 半开半合 夹爪不平均 窗口太大：急转弯被削平 0 0 10 0 0 平均只剩 2 窗口越大越平，也越钝 示意 1 只执行前一半 模型出 50 步，只执行前 25 步，平滑就在这 25 步里做 2 5 步滑窗平均 每个关节，每一步换成附近 5 步的平均；窗口一步一步往后滑 3 夹爪不平均 一平均 0 和 1 会被磨成 0.4、0.6，夹爪半开半合 4 窗口别太大 越大越平，急转弯也被削平；它治抖，治不了动作本身不对 谁在用 主流 灵波大赛决赛的队伍几乎都加了平滑 openpi、LeRobot 推理默认不带，要自己写几行 证据 冠军队：推理时涨了不少点，没公开数 ACG 论文：GR00T N1 输出只加高斯平滑，平均 38.8% → 39.9%</p><a href="sources/lower/slides/deck.html#8">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第9页 · 模型看什么</summary><div class="paper-body"><p>模型看什么</p><a href="sources/lower/slides/deck.html#9">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第10页 · 02 模型看什么 少喂本体状态 proprioception ： 喂了关节角， 模型就不怎么看图 出处 State-free Po</summary><div class="paper-body"><p>02 模型看什么 少喂本体状态 proprioception ： 喂了关节角， 模型就不怎么看图 出处 State-free Policy 上海交大 + 千寻智能 · 2025 TRICK 05 80 cm 训练时的桌高 72 cm 降 8 cm 90 cm 升 10 cm 喂状态 不喂状态 State-free 项目页视频 · 把笔放进笔筒 · 原片未标倍速 看左边 示范只在 80 cm 的桌上录。上排喂状态：降到 72 cm 笔没夹起来 ，升到 90 cm 笔落在笔筒外 ；下排不喂，三个高度都 放进去了 毛病在哪 示意 模型记住的 合夹爪高度 训练：桌高 80 cm 换成 72 cm 差 8 cm 抓空 名词 因果混淆 causal confusion 拿「手在哪」决定下一步，画面没用上；也叫 copycat 空间泛化 spatial generalization 桌高、物体位置和训练时不一样，照样能做</p><a href="sources/lower/slides/deck.html#10">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第11页 · 02 模型看什么 怎么做： 动作改相对末端、相机看得全， 再拿掉状态 TRICK 05 1 动作：相对末端 relative EE</summary><div class="paper-body"><p>02 模型看什么 怎么做： 动作改相对末端、相机看得全， 再拿掉状态 TRICK 05 1 动作：相对末端 relative EEF 训练 80 cm 5 cm 现在 72 cm 5 cm 画面一样 → 输出一样：往下 5 cm 去掉状态后 · 换桌高 0.98 相对 末端 0 绝对 末端 0 相对 关节 0 绝对 关节 2 相机：上下两个广角 wide-angle wrist cams 笔筒 上方广角 下方广角 手边、笔、下面的笔筒都在画面里 3 训练、推理都不喂状态 state-free π0 图像 ×3 指令 状态 动作 ×50 状态单独编码成一个 token，送到出动作的那一侧 不加 π0.5 Task: 把笔放进笔筒, State: 128 45 …; 不写 discrete_state_input=False openpi 里一个开关 4 离不开状态：抹掉或加噪 state dropout 0 0 训练时每条 20% 概率把状态清零 GR00T 微调默认；论文试的是给高度加噪 换桌高 0 喂 状态 0.63 高度 加噪 0.98 不喂 1 动作：相对末端 手从现在往哪挪多少；写成关节角或绝对坐标，去掉状态就全错 2 相机：上下两个广角 不给状态，手在哪、笔在哪全靠画面 3 拿掉状态 训练、推理都不进模型；执行时照样读，用来把相对动作加回去 4 做不到就抹掉 / 加噪 训练时随机清零或加噪，逼模型也看图；比直接不喂差 谁在用 少数在用 不喂：π0.5 的 LIBERO 配置 · 随机抹掉：GR00T 微调 π0、π0.5 默认还在喂状态；论文没放代码 证据 0→85% 换桌高，三个抓放任务平均 水平挪位 6% → 64%；训练时的桌高基本不掉</p><a href="sources/lower/slides/deck.html#11">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第12页 · 02 模型看什么 腕部广角相机 wrist camera ： 装在夹爪上， 视野尽量广 出处 Hsu 等 斯坦福 Finn 组 ·</summary><div class="paper-body"><p>02 模型看什么 腕部广角相机 wrist camera ： 装在夹爪上， 视野尽量广 出处 Hsu 等 斯坦福 Finn 组 · ICLR 2022 TRICK 06 夹爪上下两个广角相机拍到的 普通腕部相机只看到框里这块 笔筒在下面，拍不到 上方相机 下方相机 只抖颜色 随机裁剪会裁掉一截 换桌高的成功率 π0 · 不喂状态 · 把笔放进笔筒 · 只换相机 0.22 只有 俯视 0.87 俯视 + 普通腕部 0.98 俯视 + 双广角腕部 1.0 只用 双广角腕部 俯视去掉 1 装在夹爪上 跟着手走；和手指相对固定，不用做相机—机器人标定 2 视野尽量广 UMI 用 155° 鱼眼；这篇 120°，上下各一个 3 俯视可以不要 桌子一变高，俯视画面整个变样；腕部跟着手走，看到的和训练时差不多 4 腕部图只抖颜色 不随机裁剪：会裁掉一截夹爪。俯视照常裁 95%、转 ±5° 谁在用 标配 π0、ALOHA、DROID、UMI、智元 G1 都带 openpi、LeRobot、GR00T 都直接支持多路相机 证据 100→55% UMI 把鱼眼裁成 69° 普通视角 摆杯子 20 次；看得见杯子时动作也更抖</p><a href="sources/lower/slides/deck.html#12">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第13页 · 02 模型看什么 部署时修图 run-time intervention ： 不动模型， 修掉 干扰它的 东西 出处 BYOVLA</summary><div class="paper-body"><p>02 模型看什么 部署时修图 run-time intervention ： 不动模型， 修掉 干扰它的 东西 出处 BYOVLA 普林斯顿 Majumdar 组 · ICRA 2025 TRICK 07 原样输入 BYOVLA 修过图 BYOVLA 项目页视频 · 4 倍速 看左边 同一个 Octo 把胡萝卜放到黄盘子上，旁边多摆了 5 样东西。上面原样输入： 胡萝卜没抓起来 ，还碰掉了橙子；下面修过图： 放上了 毛病在哪 VLA 对和任务 无关 的东西也敏感 没摆 67 % 多摆 5 样 27 % Octo 把胡萝卜放到黄盘子上的成功率 · 每种 30 次 名词 干扰物 distractor 和任务无关、摆在画面里的东西 修图 inpainting 把一块抹掉，照周围补上</p><a href="sources/lower/slides/deck.html#13">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第14页 · 02 模型看什么 怎么做： 无关的一块块试， 只修 模型敏感 的那几块 TRICK 07 3.2 mm 4.1 mm 0.6 mm</summary><div class="paper-body"><p>02 模型看什么 怎么做： 无关的一块块试， 只修 模型敏感 的那几块 TRICK 07 3.2 mm 4.1 mm 0.6 mm 2.6 mm 0.4 mm 刀 留着 杯子 留着 1 原图：GPT-4o 挑出 5 样无关的，每帧圈出来 橙子 毛巾 刀 甜甜圈 杯子 3.2 mm 4.1 mm 0.6 mm 2.6 mm 0.4 mm 2 糊掉一块，比末端平移差多少 示意 阈值 2 mm 末端 原图出的动作 杯子糊掉：差 0.4 mm 毛巾糊掉：差 4.1 mm 3 修过的图：只抹掉敏感的 3 样 刀 留着 杯子 留着 超过 2 mm 才修 对照：5 样全修掉 画面太干净，更差 4 原来的 VLA Octo · 不训练、不碰权重 一段动作 静态场景：开头测一次，之后每帧照着修 1 找无关的 开局拿第一帧问 GPT-4o；Grounded-SAM2 每一帧把它们圈出来 2 一块一块试 糊掉一块，VLA 再出一次动作；末端平移变了超过 2 mm，就算对它敏感 3 只修敏感的 物体抹掉照周围补，背景换中性色；不敏感的不动，全修掉反而更差 4 喂给原来的 VLA 不训练、不碰权重；静态场景只在开头测一次 谁在用 还在论文里 代码开源，主流框架都没带 openpi、LeRobot、GR00T 都没有这一步 证据 27→67% Octo 多摆 5 样东西，修过图回到没摆时的水平 每种 30 次；全修掉只有 50%；OpenVLA 60% → 80%</p><a href="sources/lower/slides/deck.html#14">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第15页 · 整理数据</summary><div class="paper-body"><p>整理数据</p><a href="sources/lower/slides/deck.html#15">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第16页 · 03 整理数据 延迟匹配 latency matching ： 每一路晚多少， 量出来再对齐 出处 UMI 斯坦福 宋舒然组 · </summary><div class="paper-body"><p>03 整理数据 延迟匹配 latency matching ： 每一路晚多少， 量出来再对齐 出处 UMI 斯坦福 宋舒然组 · RSS 2024 TRICK 08 不做延迟匹配 · UMI 官方视频 · ≈1 倍速 延迟匹配 · UMI 官方视频 · 1 倍速 看左边 同一个模型往两个箱子里扔东西。上：延迟全当成 0，手臂 发抖、松手不准 ，扔不进；下： 对齐以后 一个个扔进去 同一个时间戳，其实是不同时刻 · 示意 电脑记下的时间戳 画面 关节读数 发出的动作 真实拍下：早 100 ms 早 10 ms 80 ms 后手臂才走到 名词 时间戳 timestamp 电脑收到这条数据时记下的时刻 观测延迟 真实发生，到电脑收到 执行延迟 指令发出，到手臂真走到</p><a href="sources/lower/slides/deck.html#16">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第17页 · 03 整理数据 怎么做： 先量出每一路晚多少， 再对齐、提前发 TRICK 08 电脑收到这一帧：10.100 相机延迟 = 10</summary><div class="paper-body"><p>03 整理数据 怎么做： 先量出每一路晚多少， 再对齐、提前发 TRICK 08 电脑收到这一帧：10.100 相机延迟 = 10.100 − 10.000 = 100 ms 1 量相机 camera latency 相机 10.000 秒 屏幕上滚动显示当前时间 电脑收到这一帧： 10.100 相机延迟 = 10.100 − 10.000 = 100 ms 挪了 80 ms → 执行延迟 = 80 ms 2 量手臂 execution latency 发出的指令 实际走到的位置 晚 80 ms 往前挪到最重合 cross-correlation 挪了 80 ms → 执行延迟 = 80 ms 另一种测法 · 原力灵机 Realtime-VLA V2：LED 灯带测相机，手机 120 fps 拍正弦摆动 以拍照那一刻为准，其他读数插值过去 3 对齐读数 alignment 画面 关节 10.00 10.05 10.10 秒 电脑同时收到 10.10 其实 10.00 拍的 其实 10.09 的 插值到 10.00 以拍照那一刻为准，其他读数插值过去 10.30 要到位的，10.22 就发出去 4 提前发 latency compensation 模型出的一段动作：每个都有要到位的时刻 10.0 10.2 10.4 10.6 秒 发出 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 算好 10.15 +80 ms = 10.23 来不及，丢掉 10.30 要到位的，10.22 就发出去 1 量相机 屏幕滚动显示时间的二维码，相机拍它：收到的时刻 − 码里的时刻 2 量手臂 发一串正弦指令、记实际位置，两条曲线挪到最重合，挪的量就是执行延迟 3 对齐读数 以拍照那一刻为准，关节、夹爪读数插值过去；采数据、上机都这样 4 提前发 每个动作在「目标时刻 − 执行延迟」发出，来不及的直接丢 谁在用 少数在用 UMI 一系：相机、夹爪、机械臂三个标定脚本开源 openpi、LeRobot、GR00T 都没有内置分路测延迟 证据 57.5→87.5% 扔东西进箱子，同一个模型 延迟全设成 0 时动作明显更抖（UMI）</p><a href="sources/lower/slides/deck.html#17">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第18页 · 03 整理数据 去静止帧 idle filter ： 示范里一大段不动， 模型就学会不动 出处 openpi DROID 训练配方</summary><div class="paper-body"><p>03 整理数据 去静止帧 idle filter ： 示范里一大段不动， 模型就学会不动 出处 openpi DROID 训练配方 · Physical Intelligence TRICK 09 在动 机器人没动 DROID 真实示范 · 一行一条 0 5 10 15 20 秒 开头等了 1.1 秒 中途停了 0.5 秒 看左边 DROID 的真实示范，一行一条，往右是时间。 红 的是机器人没动的那几步：开头几乎每条都先等一会儿，中途也会停 从不动的地方取一条样本 · 示意 输入：起点的画面 0 0 0 0 0 0 0 0 答案：后面 8 步动作，全是「不动」 → 模型学到：看到这种画面，原地不动就对了 名词 静止帧 idle frame 动作和上一步几乎一样的那一步 取样 挑一个时刻，拿那时的画面配后面一段动作，做成一条训练样本</p><a href="sources/lower/slides/deck.html#18">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第19页 · 03 整理数据 怎么做： 长时间不动的地方， 不取训练样本 TRICK 09 DROID 真实一条：把水龙头挪到水池中间 · 15</summary><div class="paper-body"><p>03 整理数据 怎么做： 长时间不动的地方， 不取训练样本 TRICK 09 DROID 真实一条：把水龙头挪到水池中间 · 15 Hz，一格一步，一行 7 秒 在动 静止 不取样 变化 动作 变化 动作 0 秒 7 秒 和上一步每一维都差 &lt; 1e-3 → 静止 12 步 8 步 34 步 6 步，留着 开环 8 步全不动 12 步 运动段 12 步 &lt; 16，去掉 10 步 每段最后 10 步不取 夹爪也算进去 · 示意 手臂 夹爪 一起判 9 步没动 在合 留着 只看手臂，会把「原地合夹爪」当成静止删掉 OpenVLA 的判法：手臂没动、夹爪也没变，才算静止 只是不取样 133 / 210 步 能当训练样本的起点（蓝框） 视频和数据一帧没删， 训练时只从蓝框里的位置取样本 1 判静止 相邻两步动作，每一维都差不到 1e-3 2 长的不取 连着 ≥ 7 步静止，整段不取样：一次开环跑 8 步 3 短的也去 不到 16 步的运动段去掉，每段最后 10 步不取 4 夹爪算进去 手臂停着、夹爪在合，不算静止 5 只是不取样 视频和数据都留着，只从蓝框里取样本 谁在用 主流 π0-FAST、π0.5 训 DROID 默认开 · OpenVLA 也去了 OpenVLA 重做 LIBERO 时去掉不动的步；智元 AgiBot World 也加了；LeRobot 没现成工具 证据 openpi：过滤后策略明显更少卡住 只有定性说法；官方区间表只对 DROID 1.0.1 有效</p><a href="sources/lower/slides/deck.html#19">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第20页 · 03 整理数据 好示范： 做法一致、动作利落， 采和用 对得上 1 做法一致 72% vs 42% 混采：同画面各走各路 答案打架</summary><div class="paper-body"><p>03 整理数据 好示范： 做法一致、动作利落， 采和用 对得上 1 做法一致 72% vs 42% 混采：同画面各走各路 答案打架 · 模型犹豫 定规程：同画面同一走法 3 条重合 · 毫不纠结 熟练 200 条 &gt; 6 人混采 300 条 · robomimic 2 动作利落 ≈90% 设备别扭：停顿、绕圈、反复修 策略照学 90% 先调顺手：不犹豫、一把直达目标 示范多绕的路策略照走九成 · 智元 / TARS队 3 平滑不抖 68→88% 手抖示范：高频毛刺干扰标签 筛掉后 50% 平滑示范：曲线干净无毛刺 只留前 50% ✓ 按平滑度留一半真机推方块 · UCLA RINSE 4 节奏一致 0.46→0.53 ① 空中赶路：利落快走 ② 对准抓取：放慢 速度 全员对齐同一快慢节奏（非盲目求快） 只对齐不同操作员速度 · 智元 GO-1-Pro 5 看得见 50→100% 视野外盲抓：瞎猜 50% ? 人眼看见 · 相机没拍到 先探头看清：选对 100% 先进画面 · 再决定伸手 先探身看一眼再选哪只手 · 智元报告 6 采和用对得上 0 / 30 标定 · 关节零位 · 重力补偿必须一致 第 2 层目标 坠到第 1 层 (0/30) 采 = 用 · 1:1 严丝合缝 ✓ 上机零位或重力补偿错位全败 · 智元 / 比赛 7 场景铺开 32×50条 单场景死堆 &gt;50条就饱和 铺开 32 组环境×物体（各50条） 新场景泛化 ≈ 90% ✓ 单组 50 条饱和，铺开新场景约九成 · 清华 8 留点恢复 30→55→40% 删掉拖沓失败，但保留「顺手补救」动作 30% 全用 含慢/乱数据 55% 留最短一半 ✓ 成功+带小补救 40% 只留最完美1/4 太窄不会救场! 挂衬衫筛太狠反掉点；扫三四下也留 · DeepMind</p><a href="sources/lower/slides/deck.html#20">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第21页 · 03 整理数据 只留好的示范 data curation ： 先删失败的， 再删教坏它的 出处 CUPID 斯坦福 + 英伟达 ·</summary><div class="paper-body"><p>03 整理数据 只留好的示范 data curation ： 先删失败的， 再删教坏它的 出处 CUPID 斯坦福 + 英伟达 · CoRL 2025 TRICK 10 先删一刀 · 示意 时长上限 9 秒 12 秒 11 秒 22 秒 10 秒 7 秒 失败 太拖沓 失败 π0.5 后训练：只留成功、且短于时长上限的 真机跑 25 次 · 全部示范训的 横着抽，压着的那本掉了 44 % 成功 11 / 25 抽书的 120 条示范 白底 · 单本 · 横着抽 60 条 白底 · 上面压着书 · 竖着抽 20 条 深底 · 上面压着书 · 竖着抽 40 条 − + + 拖后腿 模型学成了「白底就横着抽」，上面压着书也照样横着抽 成败往回追到每条示范 删掉影响最负的一半，再训 竖着抽，压着的那本还在 84 % 成功 21 / 25 1 先删一刀 失败的不要；成功了但拖得太久的也删 2 真机跑 25 次 用全部示范训一个策略，记下每次成败 3 算影响 每条示范让成功率涨还是跌 influence function 4 删掉拖后腿的 按影响删掉最负的一半，再训 谁在用 主流 按成败、时长筛：π0.5、openpi、OpenVLA 还在论文里 CUPID：代码开源，主流框架都还没有 证据 44→84% Franka 抽书，CUPID 智元：人工核验过的数据，完成分 +0.18</p><a href="sources/lower/slides/deck.html#21">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第22页 · 偏了怎么补</summary><div class="paper-body"><p>偏了怎么补</p><a href="sources/lower/slides/deck.html#22">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第23页 · 04 偏了怎么补 HG-DAgger human-gated DAgger ： 要出事人就接管， 只录这一段 出处 HG-DAgg</summary><div class="paper-body"><p>04 偏了怎么补 HG-DAgger human-gated DAgger ： 要出事人就接管， 只录这一段 出处 HG-DAgger 斯坦福 + UIUC · ICRA 2019 TRICK 11 DAgger 作者视频 · 先专家，再纯模仿 · 卡住那段原片快进 看左边 专家离水管 老远就起跳 ，示范里没有贴着水管的画面。纯模仿学了 10 万条样本，走到跟前一直按「右」， 卡到时间用完 谁来给标签 DAgger · 2011 机器人开，专家给每一帧补标签 机器人在开 人手里没有控制权：标不准，也不安全 HG-DAgger · 2019 人觉得要出事就接管 机器人在开 人在开 只录这一段 名词 标签 这个画面下该做的动作 接管 takeover 人拿过控制权，机器人听人的 DAgger 新数据并进旧数据，重训一遍</p><a href="sources/lower/slides/deck.html#23">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第24页 · 04 偏了怎么补 怎么做： 逐帧记谁在开， 只用整块都是人的动作 TRICK 11 0 40 60 90 120 第几帧 一条 e</summary><div class="paper-body"><p>04 偏了怎么补 怎么做： 逐帧记谁在开， 只用整块都是人的动作 TRICK 11 0 40 60 90 120 第几帧 一条 episode：120 帧，每秒 10 帧 示意 谁在开 机器人自己跑 机器人 主从臂 SpaceMouse VR 手柄 按住就接管 人接管 手握手柄 手抖一下 松手 接管标志 0：机器人在开 1：人在开 0 松手后再等 0.5 秒才交回 丢掉 / 降权 接管前 ≈2 秒 动作块 一块 10 帧 起点 55：前 5 帧是机器人的 起点 60 起点 80 起点 81：带上第 90 帧 能用的起点：60–80，共 21 个 成功的才留 失败的整条丢掉 示范 第 1 轮 第 2 轮 第 3 轮 并进数据：旧的一条不丢 每一轮都从同一个初始权重重训 初始权重 第 1 轮模型 第 2 轮模型 第 3 轮模型 不接着上一轮训 免得越训越漂 XR-2 叠衣服：三轮 DAgger 北大 + PrimeBot · 论文数 58 % 起点 74 % 第 1 轮 +16 82 % 第 2 轮 +8 93 % 第 3 轮 +11 1 按住就接管 VR 手柄、SpaceMouse 或主从臂；人一动手，执行的就是人的动作 2 逐帧打标 每帧记「是不是人在开」；松手 0.5 秒后才交回，手抖不来回切 3 丢掉接管前 人动手前约 2 秒多半是坏动作，丢掉或降权 4 整块是人的 一个动作块里每帧都是接管帧，才拿去训 5 攒够了重训 只留成功的；每轮从同一个初始权重重训，一般 1–5 轮 谁在用 主流 智元、美团、PrimeBot 后训练都用 · PI 的 π*0.6 也让人接管 RLinf 有真机中文教程（Franka + PICO 手柄 + π0 / π0.5） 证据 58→93% XR-2 叠衣服，三轮 DAgger 北大董豪组 + PrimeBot，2026；每轮从同一个初始权重重训</p><a href="sources/lower/slides/deck.html#24">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第25页 · 04 偏了怎么补 RaC recovery and correction ： 先退回见过的状态， 再纠正 出处 RaC CMU ·</summary><div class="paper-body"><p>04 偏了怎么补 RaC recovery and correction ： 先退回见过的状态， 再纠正 出处 RaC CMU · 2025 TRICK 12 RaC 官方视频 · 采数据 · 2 倍速 两条规则 示范里见过的状态 子任务 1 做完 子任务 2 策略出错 规则 1 先退回，再纠正 HG-DAgger：直接往前推 ① 先退回 recovery ② 再把这一步做完 correction 留给策略下一条自己跑 规则 2 交回就结束这一条 名词 子任务 长任务拆成的一小步，比如把衣架穿进衬衫领口 谁在用 少数在用 智元 GCENT 也先倒回 3 秒再纠正 RaC 还没放代码（项目页写着 Coming Soon） 证据 78.3% 挂衬衫，只用 5 小时数据 ALOHA Unleashed 约 89 小时 75%：跨论文比，设置不同</p><a href="sources/lower/slides/deck.html#25">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第26页 · 04 偏了怎么补 CR-DAgger： 不接管，推一把， 只训一个小残差 出处 CR-DAgger 斯坦福 宋舒然组 · Neur</summary><div class="paper-body"><p>04 偏了怎么补 CR-DAgger： 不接管，推一把， 只训一个小残差 出处 CR-DAgger 斯坦福 宋舒然组 · NeurIPS 2025 TRICK 13 CR-DAgger 官方视频 · 翻书 · 1 倍速 看左边 人推末端的手柄，机器人 顺着力让一点 ；策略一直在开，控制权不切换 怎么做 采数据 人推手柄，策略照常在开 策略的目标 实际走的 人推一把：手柄测到力 F 差多少 = 位姿修正标签；力 F = 期望力标签 训练 原策略不动，只训一个小残差 原策略 · 冻结 出一段目标位姿 + 残差 residual · 约 2 MB 出位姿修正 + 期望力 叠起来执行 每一步补一点 吃图像 + 力；只有它在学 谁在用 还在论文里 代码开源 要带力传感器的手柄和柔顺控制，主流框架都没有 证据 40→100% 翻书，只采 50 条纠正 皮带装配 20 → 70%（v1 版）</p><a href="sources/lower/slides/deck.html#26">在原始课件打开此页</a></div></details><details class="paper-card"><summary>下集 第27页 · 05 收尾 开训之前， 先把 这几项 定下来 TRICK 怎么做 一个数 谁在用 动作怎么写 01 相对动作 整段减推理那一拍的状</summary><div class="paper-body"><p>05 收尾 开训之前， 先把 这几项 定下来 TRICK 怎么做 一个数 谁在用 动作怎么写 01 相对动作 整段减推理那一拍的状态，夹爪不减 25 → 100% 主流 02 分位数归一化 1%、99% 分位当 ±1，统计量跟着模型存 无对照 主流 模型看什么 05 少喂本体状态 不喂，或训练时随机抹掉 0 → 85% 少数在用 06 腕部广角相机 装在夹爪上；腕部图只抖颜色 0.22 → 1.0 标配 整理数据 08 延迟匹配 先测每一路延迟，对齐了再训 57.5 → 87.5% 少数在用 09 去静止帧 连续不动的整段不取样 少卡在起点 主流 偏了怎么补 11 HG-DAgger 要出事人就接管，只把接管那段加回去 58 → 93% 主流 两集合起来 从采数据到上真机 下集 · 训练前和数据侧 动作怎么写 · 模型看什么 整理数据 · 偏了怎么补 上集 · 部署时就能改 边做边想 · 推理提速 · 送进电机 可lip</p><a href="sources/lower/slides/deck.html#27">在原始课件打开此页</a></div></details></section><div class="foot"><a href="README.md.html">资料说明</a> · <a href="%E6%A0%B8%E6%9F%A5%E4%B8%8E%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95.md.html">核查边界</a> · <a href="download_manifest.json">下载清单</a> · <a href="references.bib">BibTeX</a></div></main></div><a class="backtop" href="#top">回到顶部</a><script>const q=document.getElementById('query'),s=document.getElementById('level'),cs=[...document.querySelectorAll('.study-card')];function filter(){let n=0;for(const c of cs){c.hidden=!(c.dataset.search.includes(q.value.toLowerCase())&&(!s.value||c.dataset.level===s.value));if(!c.hidden)n++}document.getElementById('count').textContent=`显示 ${n} / ${cs.length} 篇`};q.oninput=filter;s.onchange=filter;filter();document.getElementById('openall').onclick=()=>cs.filter(c=>!c.hidden).forEach(c=>c.open=true);document.getElementById('closeall').onclick=()=>cs.forEach(c=>c.open=false);if(innerWidth<741)document.querySelector('aside details').open=false;function reveal(){const c=document.getElementById(location.hash.slice(1));if(c&&c.classList.contains('study-card')){q.value='';s.value='';filter();c.open=true}}addEventListener('hashchange',reveal);reveal();</script></body></html>

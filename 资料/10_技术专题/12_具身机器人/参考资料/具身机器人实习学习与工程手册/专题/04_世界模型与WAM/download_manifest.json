@@ -1,0 +1,2348 @@
+[
+  {
+    "id": "1803.10122",
+    "parts": [
+      "dreamer"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:02.259019+00:00",
+    "title": "World Models",
+    "authors": [
+      "Ha, David",
+      "Schmidhuber, Jürgen"
+    ],
+    "first_date": "2018/03/27",
+    "history": [
+      [
+        "1",
+        "27 Mar 2018"
+      ],
+      [
+        "2",
+        "2 Apr 2018"
+      ],
+      [
+        "3",
+        "9 Apr 2018"
+      ],
+      [
+        "4",
+        "9 May 2018"
+      ]
+    ],
+    "version": "v4",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/1803.10122v4",
+    "bytes": 3147467,
+    "sha256": "b0c1e30aab53efd28ddf61d661f680150918d4d03b77bae62bc52d62dbd76cce",
+    "pages": 21,
+    "原资料包路径": "papers/1803.10122.pdf"
+  },
+  {
+    "id": "2206.14176",
+    "parts": [
+      "dreamer"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:02.259496+00:00",
+    "title": "DayDreamer: World Models for Physical Robot Learning",
+    "authors": [
+      "Wu, Philipp",
+      "Escontrela, Alejandro",
+      "Hafner, Danijar",
+      "Goldberg, Ken",
+      "Abbeel, Pieter"
+    ],
+    "first_date": "2022/06/28",
+    "history": [
+      [
+        "1",
+        "28 Jun 2022"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2206.14176v1",
+    "bytes": 3126052,
+    "sha256": "2ee10ae0961bef97ca522bb7ee5b7514e7a918a637dedad569b572b18bccb35e",
+    "pages": 15,
+    "原资料包路径": "papers/2206.14176.pdf"
+  },
+  {
+    "id": "1811.04551",
+    "parts": [
+      "dreamer"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:05.733481+00:00",
+    "title": "Learning Latent Dynamics for Planning from Pixels",
+    "authors": [
+      "Hafner, Danijar",
+      "Lillicrap, Timothy",
+      "Fischer, Ian",
+      "Villegas, Ruben",
+      "Ha, David",
+      "Lee, Honglak",
+      "Davidson, James"
+    ],
+    "first_date": "2018/11/12",
+    "history": [
+      [
+        "1",
+        "12 Nov 2018"
+      ],
+      [
+        "2",
+        "3 Dec 2018"
+      ],
+      [
+        "3",
+        "14 Feb 2019"
+      ],
+      [
+        "4",
+        "15 May 2019"
+      ],
+      [
+        "5",
+        "4 Jun 2019"
+      ]
+    ],
+    "version": "v5",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/1811.04551v5",
+    "bytes": 3146899,
+    "sha256": "abac727526e6a45669d3ab9957126587e22aacf4dc9bcd60ffe5c853108e5bcc",
+    "pages": 20,
+    "原资料包路径": "papers/1811.04551.pdf"
+  },
+  {
+    "id": "1912.01603",
+    "parts": [
+      "dreamer"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:06.053253+00:00",
+    "title": "Dream to Control: Learning Behaviors by Latent Imagination",
+    "authors": [
+      "Hafner, Danijar",
+      "Lillicrap, Timothy",
+      "Ba, Jimmy",
+      "Norouzi, Mohammad"
+    ],
+    "first_date": "2019/12/03",
+    "history": [
+      [
+        "1",
+        "3 Dec 2019"
+      ],
+      [
+        "2",
+        "14 Feb 2020"
+      ],
+      [
+        "3",
+        "17 Mar 2020"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/1912.01603v3",
+    "bytes": 1999946,
+    "sha256": "318891d59ba0065f57eb0e735735700e5eb528f53bf08b81c773437385586c64",
+    "pages": 20,
+    "原资料包路径": "papers/1912.01603.pdf"
+  },
+  {
+    "id": "2010.02193",
+    "parts": [
+      "dreamer"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:09.297776+00:00",
+    "title": "Mastering Atari with Discrete World Models",
+    "authors": [
+      "Hafner, Danijar",
+      "Lillicrap, Timothy",
+      "Norouzi, Mohammad",
+      "Ba, Jimmy"
+    ],
+    "first_date": "2020/10/05",
+    "history": [
+      [
+        "1",
+        "5 Oct 2020"
+      ],
+      [
+        "2",
+        "22 Dec 2020"
+      ],
+      [
+        "3",
+        "3 May 2021"
+      ],
+      [
+        "4",
+        "12 Feb 2022"
+      ]
+    ],
+    "version": "v4",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2010.02193v4",
+    "bytes": 5261247,
+    "sha256": "037dce26de328dd86ce4ab71dfb54f44513fef49a02f2995a1c05848ccef158f",
+    "pages": 26,
+    "原资料包路径": "papers/2010.02193.pdf"
+  },
+  {
+    "id": "2301.04104",
+    "parts": [
+      "dreamer"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:15.263170+00:00",
+    "title": "Mastering Diverse Domains through World Models",
+    "authors": [
+      "Hafner, Danijar",
+      "Pasukonis, Jurgis",
+      "Ba, Jimmy",
+      "Lillicrap, Timothy"
+    ],
+    "first_date": "2023/01/10",
+    "history": [
+      [
+        "1",
+        "10 Jan 2023"
+      ],
+      [
+        "2",
+        "17 Apr 2024"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2301.04104v2",
+    "bytes": 2874717,
+    "sha256": "d0385798e8bada8e81b915c1743be81d9ce8776f12ed937e09351995e099ce37",
+    "pages": 40,
+    "原资料包路径": "papers/2301.04104.pdf"
+  },
+  {
+    "id": "2506.09985",
+    "parts": [
+      "jepa"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:15.386689+00:00",
+    "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+    "authors": [
+      "Assran, Mido",
+      "Bardes, Adrien",
+      "Fan, David",
+      "Garrido, Quentin",
+      "Howes, Russell",
+      "Mojtaba",
+      "Komeili",
+      "Muckley, Matthew",
+      "Rizvi, Ammar",
+      "Roberts, Claire",
+      "Sinha, Koustuv",
+      "Zholus, Artem",
+      "Arnaud, Sergio",
+      "Gejji, Abha",
+      "Martin, Ada",
+      "Hogan, Francois Robert",
+      "Dugas, Daniel",
+      "Bojanowski, Piotr",
+      "Khalidov, Vasil",
+      "Labatut, Patrick",
+      "Massa, Francisco",
+      "Szafraniec, Marc",
+      "Krishnakumar, Kapil",
+      "Li, Yong",
+      "Ma, Xiaodong",
+      "Chandar, Sarath",
+      "Meier, Franziska",
+      "LeCun, Yann",
+      "Rabbat, Michael",
+      "Ballas, Nicolas"
+    ],
+    "first_date": "2025/06/11",
+    "history": [
+      [
+        "1",
+        "11 Jun 2025"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2506.09985v1",
+    "bytes": 20240380,
+    "sha256": "9cfcfde5fb0d9730637da5b9e7317825c3f3d09e91f3553e22eeba42c74d2226",
+    "pages": 48,
+    "原资料包路径": "papers/2506.09985.pdf"
+  },
+  {
+    "id": "2404.08471",
+    "parts": [
+      "jepa"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:19.127498+00:00",
+    "title": "Revisiting Feature Prediction for Learning Visual Representations from Video",
+    "authors": [
+      "Bardes, Adrien",
+      "Garrido, Quentin",
+      "Ponce, Jean",
+      "Chen, Xinlei",
+      "Rabbat, Michael",
+      "LeCun, Yann",
+      "Assran, Mahmoud",
+      "Ballas, Nicolas"
+    ],
+    "first_date": "2024/02/15",
+    "history": [
+      [
+        "1",
+        "15 Feb 2024"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2404.08471v1",
+    "bytes": 4601259,
+    "sha256": "fb84f79be128e7425263e8674fbc3f2ec991575c4b5880556cfb8f5fa9fd91ba",
+    "pages": 23,
+    "原资料包路径": "papers/2404.08471.pdf"
+  },
+  {
+    "id": "2411.04983",
+    "parts": [
+      "jepa"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:25.727926+00:00",
+    "title": "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning",
+    "authors": [
+      "Zhou, Gaoyue",
+      "Pan, Hengkai",
+      "LeCun, Yann",
+      "Pinto, Lerrel"
+    ],
+    "first_date": "2024/11/07",
+    "history": [
+      [
+        "1",
+        "7 Nov 2024"
+      ],
+      [
+        "2",
+        "1 Feb 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2411.04983v2",
+    "bytes": 6891479,
+    "sha256": "7683c366109c091a47b7ae8a3d6520131edd3db1a5aa594d74c7636d2f9745d6",
+    "pages": 21,
+    "原资料包路径": "papers/2411.04983.pdf"
+  },
+  {
+    "id": "2301.08243",
+    "parts": [
+      "jepa"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "LeCun 立场文和 V-JEPA 2 是这期展开讲的两篇；V-JEPA 和 DINO-WM 各讲它改了哪一处。I-JEPA（arXiv:2301.08243）只讲了挖法和两个消融，没有单独的笔记。VLA-JEPA 和 LeWorldModel 出现在最后「后来谁在用 JEPA」那一页，笔记放这里备查。"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:29.188439+00:00",
+    "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+    "authors": [
+      "Assran, Mahmoud",
+      "Duval, Quentin",
+      "Misra, Ishan",
+      "Bojanowski, Piotr",
+      "Vincent, Pascal",
+      "Rabbat, Michael",
+      "LeCun, Yann",
+      "Ballas, Nicolas"
+    ],
+    "first_date": "2023/01/19",
+    "history": [
+      [
+        "1",
+        "19 Jan 2023"
+      ],
+      [
+        "2",
+        "30 Mar 2023"
+      ],
+      [
+        "3",
+        "13 Apr 2023"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2301.08243v3",
+    "bytes": 3571832,
+    "sha256": "eddbdc093eb4d48662bcf4fbd1c6735ccd606205cc9070977ce317d68aff3941",
+    "pages": 17,
+    "原资料包路径": "papers/2301.08243.pdf"
+  },
+  {
+    "id": "2602.10098",
+    "parts": [
+      "jepa"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:30.002378+00:00",
+    "title": "VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model",
+    "authors": [
+      "Sun, Jingwen",
+      "Zhang, Wenyao",
+      "Qi, Zekun",
+      "Ren, Shaojie",
+      "Liu, Zezhi",
+      "Zhu, Hanxin",
+      "Sun, Guangzhong",
+      "Jin, Xin",
+      "Chen, Zhibo"
+    ],
+    "first_date": "2026/02/10",
+    "history": [
+      [
+        "1",
+        "10 Feb 2026"
+      ],
+      [
+        "2",
+        "14 Feb 2026"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2602.10098v2",
+    "bytes": 1375265,
+    "sha256": "5deec841d5a7da63e5bab3593798e1741d44d354507586bec8a2f9b576f12677",
+    "pages": 18,
+    "原资料包路径": "papers/2602.10098.pdf"
+  },
+  {
+    "id": "2603.19312",
+    "parts": [
+      "jepa"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:32.639187+00:00",
+    "title": "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels",
+    "authors": [
+      "Maes, Lucas",
+      "Lidec, Quentin Le",
+      "Scieur, Damien",
+      "LeCun, Yann",
+      "Balestriero, Randall"
+    ],
+    "first_date": "2026/03/13",
+    "history": [
+      [
+        "1",
+        "13 Mar 2026"
+      ],
+      [
+        "2",
+        "24 Mar 2026"
+      ],
+      [
+        "3",
+        "3 Jun 2026"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2603.19312v3",
+    "bytes": 5661568,
+    "sha256": "553a01501ac74ec56721cfdb936d3825ac941734133a1fd761f614c01b6887e9",
+    "pages": 28,
+    "原资料包路径": "papers/2603.19312.pdf"
+  },
+  {
+    "id": "2601.16163",
+    "parts": [
+      "video"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:32.640116+00:00",
+    "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
+    "authors": [
+      "Kim, Moo Jin",
+      "Gao, Yihuai",
+      "Lin, Tsung-Yi",
+      "Lin, Yen-Chen",
+      "Ge, Yunhao",
+      "Lam, Grace",
+      "Liang, Percy",
+      "Song, Shuran",
+      "Liu, Ming-Yu",
+      "Finn, Chelsea",
+      "Gu, Jinwei"
+    ],
+    "first_date": "2026/01/22",
+    "history": [
+      [
+        "1",
+        "22 Jan 2026"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2601.16163v1",
+    "bytes": 21715508,
+    "sha256": "05696475c9b5481afbf88673a65f80a46cf3fb87a5755c1410e83d0f468cc6e0",
+    "pages": 22,
+    "原资料包路径": "papers/2601.16163.pdf"
+  },
+  {
+    "id": "2606.02800",
+    "parts": [
+      "video"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:36.258986+00:00",
+    "title": "Cosmos 3: Omnimodal World Models for Physical AI",
+    "authors": [
+      "NVIDIA",
+      ":",
+      "Aditi",
+      "Agarwal, Niket",
+      "Ali, Arslan",
+      "Allen, Jon",
+      "Antolini, Martin",
+      "Aubame, Adeline",
+      "Azzolini, Alisson",
+      "Bai, Junjie",
+      "Bala, Maciej",
+      "Balaji, Yogesh",
+      "Bapst, Josh",
+      "Basant, Aarti",
+      "Beladiya, Mukesh",
+      "Bhat, Mohammad Qazim",
+      "Bhat, Zaid Pervaiz",
+      "Blick, Dan",
+      "Brighella, Vanni",
+      "Cai, Han",
+      "Cai, Tiffany",
+      "Cameracci, Eric",
+      "Cao, Jiaxin",
+      "Cao, Yulong",
+      "Carlson, Mark",
+      "Casanova, Carlos",
+      "Chang, Ting-Yun",
+      "Chang, Yan",
+      "Chao, Yu-Wei",
+      "Chattopadhyay, Prithvijit",
+      "Chaudhari, Roshan",
+      "Chen, Chieh-Yun",
+      "Chen, Junyu",
+      "Chen, Ke",
+      "Chen, Qizhi",
+      "Chen, Wenkai",
+      "Chen, Xiaotong",
+      "Chen, Yu",
+      "Cheng, An-Chieh",
+      "Cheng, Click",
+      "Chia, Xiu",
+      "Choi, Jeana",
+      "Chung, Chaeyeon",
+      "Cong, Wenyan",
+      "Cui, Yin",
+      "Dadela, Magdalena",
+      "Dadhich, Nalin",
+      "Dai, Wenliang",
+      "Daw, Joyjit",
+      "Degirmenci, Alperen",
+      "Del Monte, Rodrigo Vieira",
+      "Denomme, Robert",
+      "Dharur, Sameer",
+      "Di Lucca, Marco",
+      "Ding, Ke",
+      "Ding, Wenhao",
+      "Ding, Yifan",
+      "Dong, Yuzhu",
+      "Drumheller, Nicole",
+      "Du, Yilun",
+      "Dzhumamuratova, Aigul",
+      "Efitorov, Aleksandr",
+      "Eghbalzadeh, Hamid",
+      "Eigbe, Naomi",
+      "Hanafi, Imad El",
+      "Eslami, Hassan",
+      "Falk, Benedikt",
+      "Fan, Jiaojiao",
+      "Fan, Jim",
+      "Fasale, Amol",
+      "Fefilatyev, Sergiy",
+      "Feng, Liang",
+      "Ferroni, Francesco",
+      "Fidler, Sanja",
+      "Fu, Xiao",
+      "Fugro, Vikram",
+      "Gaikwad, Prashant",
+      "Galda, TJ",
+      "Gao, Katelyn",
+      "Gao, Yihuai",
+      "Ge, Wenhang",
+      "Ghosh, Sreyan",
+      "Goel, Arushi",
+      "Goel, Vivek",
+      "Gokul, Akash",
+      "Govindaraju, Rama",
+      "Gu, Jinwei",
+      "Guerrero, Miguel",
+      "Guo, Elfie",
+      "Gupta, Aryaman",
+      "Gururani, Siddharth",
+      "Hadfield, Hugo",
+      "Han, Song",
+      "Handa, Ankur",
+      "Hao, Zekun",
+      "Harrim, Mohammad",
+      "Hassani, Ali",
+      "Hayes-Roth, Nathan",
+      "He, Yufan",
+      "Helvig, Chris",
+      "Hogg, Cyrus",
+      "Huang, Madison",
+      "Huang, Michael",
+      "Huang, Sophia",
+      "Huang, Yufan",
+      "Huffman, Jacob",
+      "Hutchins, DeLesley",
+      "Indupuru, Suneel",
+      "Ivanovic, Boris",
+      "Jain, Arihant",
+      "Jang, Joel",
+      "Ji, Ryan",
+      "Jian, Yanan",
+      "Jiang, Dongfu",
+      "Jin, Jingyi",
+      "Joshi, Atharva",
+      "Joshi, Nikhilesh",
+      "Joshi, Pranjali",
+      "Ju, Andy",
+      "Jung, Jaehun",
+      "Kang, Weiwei",
+      "Kassekert, Scott",
+      "Kautz, Jan",
+      "Khetan, Ashna",
+      "Kiczka, Julia",
+      "Kierat, Slawek",
+      "Kim, Gwanghyun",
+      "Kim, Kuno",
+      "Kim, Sunny",
+      "Kong, Kezhi",
+      "Kong, Xin",
+      "Kong, Zhifeng",
+      "Kornuta, Tomasz",
+      "Krivov, Egor",
+      "Kuang, Hui",
+      "Kumar, Saurav",
+      "Kuo, Chia-Wen",
+      "Kurian, George",
+      "Kutak, Wojciech",
+      "Lafleche, JF",
+      "Lahkar, Himangshu",
+      "Laymoun, Omar",
+      "Lee, Jayjun",
+      "Lee, Sanggil",
+      "Leone, Gabriele",
+      "Li, Boyi",
+      "Li, Freya",
+      "Li, Jiajun",
+      "Li, Jinfeng",
+      "Li, Ling",
+      "Li, Pengcheng",
+      "Li, Shangru",
+      "Li, Tingle",
+      "Li, Xiaolong",
+      "Li, Xuan",
+      "Li, Zhaoshuo",
+      "Li, Zhiqi",
+      "Liang, Hao",
+      "Liao, Maosheng",
+      "Lin, Chen-Hsuan",
+      "Lin, Tsung-Yi",
+      "Liu, Ming-Yu",
+      "Liu, Sifei",
+      "Liu, Zihan",
+      "Lu, Hai Loc",
+      "Lu, Xiangyu",
+      "Luo, Alice",
+      "Luo, Ruipu",
+      "Luo, Wenjie",
+      "Lyu, Jiangran",
+      "Ma, Martin Ding",
+      "Ma, Nic",
+      "Ma, Qianli",
+      "Majchrowski, Dawid",
+      "Marcoux, Louis",
+      "Martin, Miguel",
+      "Miao, Qing",
+      "Mirzaei, Ashkan",
+      "Misra, Shreyas",
+      "Mo, Kaichun",
+      "Mohsin, Durra",
+      "Moon, Hyejin",
+      "Morkisz, Pawel",
+      "Motiian, Saeid",
+      "Motkov, Kirill",
+      "Nah, Seungjun",
+      "Narang, Yashraj",
+      "Narayanan, Deepak",
+      "Ngazimbi, Thabang",
+      "Ouyang, Julian",
+      "Pachori, Shubham",
+      "Page, David",
+      "Pang, Yatian",
+      "Park, Sehwi",
+      "Patekar, Mahesh",
+      "Patwary, Mostofa",
+      "Pavone, Marco",
+      "Pham, Trung",
+      "Ping, Wei",
+      "Pouya, Soha",
+      "Prabhumoye, Shrimai",
+      "Praveen, Varun",
+      "Qu, Delin",
+      "Rabeti, Hesam",
+      "Ramezanali, Morteza",
+      "Reeb, Marilyn",
+      "Ren, Xuanchi",
+      "Rumley, Kristen",
+      "Rymer, Wojciech",
+      "Saito, Jun",
+      "Seol, Yeongho",
+      "Shao, John",
+      "Shekdar, Piyush",
+      "Shen, Tianwei",
+      "Shi, Humphrey",
+      "Shi, Min",
+      "Shi, Stella",
+      "Shih, Kevin",
+      "Shoeybi, Mohammad",
+      "Sieniawski, Mateusz",
+      "Song, Shuran",
+      "Sotelo, Alexander",
+      "Sotoodeh, Amir",
+      "Srinivasa, Sunil",
+      "Srinivasakumar, Vignesh",
+      "Stefaniak, Bartosz",
+      "Steiger, Rahul Heinrich",
+      "Sun, Shangkun",
+      "Tang, Jiaxiang",
+      "Tang, Shitao",
+      "Tang, Yangyang",
+      "Tang, Yue",
+      "Tavakkoli, Tolou",
+      "Ting, Kayley",
+      "Tomala, Krzysztof",
+      "Tseng, Wei-Cheng",
+      "Varghese, Jibin",
+      "Vasilev, Sergei",
+      "Volk, Thomas",
+      "Wagwani, Raju",
+      "Waleffe, Roger",
+      "Wang, Andrew Z.",
+      "Wang, Boxiang",
+      "Wang, Haoxiang",
+      "Wang, Qiao",
+      "Wang, Shihao",
+      "Wang, Shijie",
+      "Wang, Ting-Chun",
+      "Wang, Yan",
+      "Wang, Yu",
+      "Watve, Rohit",
+      "Wehr, David",
+      "Wei, Fangyin",
+      "Weng, Xinshuo",
+      "Wu, Jay Zhangjie",
+      "Wu, Kedi",
+      "Xia, Hongchi",
+      "Xiao, Summer",
+      "Xiao, Tianjun",
+      "Xie, Kevin",
+      "Xu, Daguang",
+      "Xu, Jiashu",
+      "Xu, Mengyao",
+      "Xu, Ruqing",
+      "Xu, Xingqian",
+      "Xu, Yao",
+      "Yang, Dinghao",
+      "Yang, Dong",
+      "Yang, Hans",
+      "Yang, Xiaodong",
+      "Yang, Xuning",
+      "Yang, Yichu",
+      "You, Yurong",
+      "Yu, Zhiding",
+      "Yuan, Hao",
+      "Yuen, Simon",
+      "Zeng, Xiaohui",
+      "Zeren, Pengcuo",
+      "Zha, Cindy",
+      "Zhang, Haotian",
+      "Zhang, Jenny",
+      "Zhang, Jing",
+      "Zhang, Liangkai",
+      "Zhang, Paris",
+      "Zhang, Shun",
+      "Zhang, Xuanmeng",
+      "Zhang, Zhizheng",
+      "Zhao, Ann",
+      "Zhao, Yilin",
+      "Zhautouskaya, Yuliya",
+      "Zhou, Charles",
+      "Zhou, Fengzhe",
+      "Zhu, Shilin",
+      "Zhu, Yuke",
+      "Zhylko, Dima",
+      "Zolkowski, Artur"
+    ],
+    "first_date": "2026/06/01",
+    "history": [
+      [
+        "1",
+        "1 Jun 2026"
+      ],
+      [
+        "2",
+        "5 Jun 2026"
+      ],
+      [
+        "3",
+        "16 Jun 2026"
+      ],
+      [
+        "4",
+        "23 Jun 2026"
+      ]
+    ],
+    "version": "v4",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2606.02800v4",
+    "bytes": 29956210,
+    "sha256": "df058bd2447fbdd83d13fd63be60a8b0aceb00ef6e50ba428b0a6bdbbed64b8d",
+    "pages": 139,
+    "原资料包路径": "papers/2606.02800.pdf"
+  },
+  {
+    "id": "2302.00111",
+    "parts": [
+      "video",
+      "wam"
+    ],
+    "source_lines": [
+      "[本地路径已移除]",
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:38.393931+00:00",
+    "title": "Learning Universal Policies via Text-Guided Video Generation",
+    "authors": [
+      "Du, Yilun",
+      "Yang, Mengjiao",
+      "Dai, Bo",
+      "Dai, Hanjun",
+      "Nachum, Ofir",
+      "Tenenbaum, Joshua B.",
+      "Schuurmans, Dale",
+      "Abbeel, Pieter"
+    ],
+    "first_date": "2023/01/31",
+    "history": [
+      [
+        "1",
+        "31 Jan 2023"
+      ],
+      [
+        "2",
+        "2 Feb 2023"
+      ],
+      [
+        "3",
+        "20 Nov 2023"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2302.00111v3",
+    "bytes": 6171147,
+    "sha256": "5ded462cfcad30a6317610a4f991d3c1eca7826cbe208dbd9929c3837529708e",
+    "pages": 17,
+    "原资料包路径": "papers/2302.00111.pdf"
+  },
+  {
+    "id": "2402.15391",
+    "parts": [
+      "video"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:42.214871+00:00",
+    "title": "Genie: Generative Interactive Environments",
+    "authors": [
+      "Bruce, Jake",
+      "Dennis, Michael",
+      "Edwards, Ashley",
+      "Parker-Holder, Jack",
+      "Shi, Yuge",
+      "Hughes, Edward",
+      "Lai, Matthew",
+      "Mavalankar, Aditi",
+      "Steigerwald, Richie",
+      "Apps, Chris",
+      "Aytar, Yusuf",
+      "Bechtle, Sarah",
+      "Behbahani, Feryal",
+      "Chan, Stephanie",
+      "Heess, Nicolas",
+      "Gonzalez, Lucy",
+      "Osindero, Simon",
+      "Ozair, Sherjil",
+      "Reed, Scott",
+      "Zhang, Jingwei",
+      "Zolna, Konrad",
+      "Clune, Jeff",
+      "de Freitas, Nando",
+      "Singh, Satinder",
+      "Rocktäschel, Tim"
+    ],
+    "first_date": "2024/02/23",
+    "history": [
+      [
+        "1",
+        "23 Feb 2024"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2402.15391v1",
+    "bytes": 42346194,
+    "sha256": "94c63a5ced89355326706c88236591c2972ced12f3dece4f8982f020110c81f3",
+    "pages": 27,
+    "原资料包路径": "papers/2402.15391.pdf"
+  },
+  {
+    "id": "2501.03575",
+    "parts": [
+      "video"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:51.271962+00:00",
+    "title": "Cosmos World Foundation Model Platform for Physical AI",
+    "authors": [
+      "NVIDIA",
+      ":",
+      "Agarwal, Niket",
+      "Ali, Arslan",
+      "Bala, Maciej",
+      "Balaji, Yogesh",
+      "Barker, Erik",
+      "Cai, Tiffany",
+      "Chattopadhyay, Prithvijit",
+      "Chen, Yongxin",
+      "Cui, Yin",
+      "Ding, Yifan",
+      "Dworakowski, Daniel",
+      "Fan, Jiaojiao",
+      "Fenzi, Michele",
+      "Ferroni, Francesco",
+      "Fidler, Sanja",
+      "Fox, Dieter",
+      "Ge, Songwei",
+      "Ge, Yunhao",
+      "Gu, Jinwei",
+      "Gururani, Siddharth",
+      "He, Ethan",
+      "Huang, Jiahui",
+      "Huffman, Jacob",
+      "Jannaty, Pooya",
+      "Jin, Jingyi",
+      "Kim, Seung Wook",
+      "Klár, Gergely",
+      "Lam, Grace",
+      "Lan, Shiyi",
+      "Leal-Taixe, Laura",
+      "Li, Anqi",
+      "Li, Zhaoshuo",
+      "Lin, Chen-Hsuan",
+      "Lin, Tsung-Yi",
+      "Ling, Huan",
+      "Liu, Ming-Yu",
+      "Liu, Xian",
+      "Luo, Alice",
+      "Ma, Qianli",
+      "Mao, Hanzi",
+      "Mo, Kaichun",
+      "Mousavian, Arsalan",
+      "Nah, Seungjun",
+      "Niverty, Sriharsha",
+      "Page, David",
+      "Paschalidou, Despoina",
+      "Patel, Zeeshan",
+      "Pavao, Lindsey",
+      "Ramezanali, Morteza",
+      "Reda, Fitsum",
+      "Ren, Xiaowei",
+      "Sabavat, Vasanth Rao Naik",
+      "Schmerling, Ed",
+      "Shi, Stella",
+      "Stefaniak, Bartosz",
+      "Tang, Shitao",
+      "Tchapmi, Lyne",
+      "Tredak, Przemek",
+      "Tseng, Wei-Cheng",
+      "Varghese, Jibin",
+      "Wang, Hao",
+      "Wang, Haoxiang",
+      "Wang, Heng",
+      "Wang, Ting-Chun",
+      "Wei, Fangyin",
+      "Wei, Xinyue",
+      "Wu, Jay Zhangjie",
+      "Xu, Jiashu",
+      "Yang, Wei",
+      "Yen-Chen, Lin",
+      "Zeng, Xiaohui",
+      "Zeng, Yu",
+      "Zhang, Jing",
+      "Zhang, Qinsheng",
+      "Zhang, Yuxuan",
+      "Zhao, Qingqing",
+      "Zolkowski, Artur"
+    ],
+    "first_date": "2025/01/07",
+    "history": [
+      [
+        "1",
+        "7 Jan 2025"
+      ],
+      [
+        "2",
+        "18 Mar 2025"
+      ],
+      [
+        "3",
+        "9 Jul 2025"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2501.03575v3",
+    "bytes": 43473963,
+    "sha256": "c3c61f0a6f9a32700fc47d9898db573628d72bdea07562ca319ceba046e95c84",
+    "pages": 75,
+    "原资料包路径": "papers/2501.03575.pdf"
+  },
+  {
+    "id": "2511.00062",
+    "parts": [
+      "video"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:42:53.062982+00:00",
+    "title": "World Simulation with Video Foundation Models for Physical AI",
+    "authors": [
+      "NVIDIA",
+      ":",
+      "Ali, Arslan",
+      "Bai, Junjie",
+      "Bala, Maciej",
+      "Balaji, Yogesh",
+      "Blakeman, Aaron",
+      "Cai, Tiffany",
+      "Cao, Jiaxin",
+      "Cao, Tianshi",
+      "Cha, Elizabeth",
+      "Chao, Yu-Wei",
+      "Chattopadhyay, Prithvijit",
+      "Chen, Mike",
+      "Chen, Yongxin",
+      "Chen, Yu",
+      "Cheng, Shuai",
+      "Cui, Yin",
+      "Diamond, Jenna",
+      "Ding, Yifan",
+      "Fan, Jiaojiao",
+      "Fan, Linxi",
+      "Feng, Liang",
+      "Ferroni, Francesco",
+      "Fidler, Sanja",
+      "Fu, Xiao",
+      "Gao, Ruiyuan",
+      "Ge, Yunhao",
+      "Gu, Jinwei",
+      "Gupta, Aryaman",
+      "Gururani, Siddharth",
+      "Hanafi, Imad El",
+      "Hassani, Ali",
+      "Hao, Zekun",
+      "Huffman, Jacob",
+      "Jang, Joel",
+      "Jannaty, Pooya",
+      "Kautz, Jan",
+      "Lam, Grace",
+      "Li, Xuan",
+      "Li, Zhaoshuo",
+      "Liao, Maosheng",
+      "Lin, Chen-Hsuan",
+      "Lin, Tsung-Yi",
+      "Lin, Yen-Chen",
+      "Ling, Huan",
+      "Liu, Ming-Yu",
+      "Liu, Xian",
+      "Lu, Yifan",
+      "Luo, Alice",
+      "Ma, Qianli",
+      "Mao, Hanzi",
+      "Mo, Kaichun",
+      "Nah, Seungjun",
+      "Narang, Yashraj",
+      "Panaskar, Abhijeet",
+      "Pavao, Lindsey",
+      "Pham, Trung",
+      "Ramezanali, Morteza",
+      "Reda, Fitsum",
+      "Reed, Scott",
+      "Ren, Xuanchi",
+      "Shao, Haonan",
+      "Shen, Yue",
+      "Shi, Stella",
+      "Song, Shuran",
+      "Stefaniak, Bartosz",
+      "Sun, Shangkun",
+      "Tang, Shitao",
+      "Tasmeen, Sameena",
+      "Tchapmi, Lyne",
+      "Tseng, Wei-Cheng",
+      "Varghese, Jibin",
+      "Wang, Andrew Z.",
+      "Wang, Hao",
+      "Wang, Haoxiang",
+      "Wang, Heng",
+      "Wang, Ting-Chun",
+      "Wei, Fangyin",
+      "Xu, Jiashu",
+      "Yang, Dinghao",
+      "Yang, Xiaodong",
+      "Ye, Haotian",
+      "Ye, Seonghyeon",
+      "Zeng, Xiaohui",
+      "Zhang, Jing",
+      "Zhang, Qinsheng",
+      "Zheng, Kaiwen",
+      "Zhu, Andrew",
+      "Zhu, Yuke"
+    ],
+    "first_date": "2025/10/28",
+    "history": [
+      [
+        "1",
+        "28 Oct 2025"
+      ],
+      [
+        "2",
+        "24 Feb 2026"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2511.00062v2",
+    "bytes": 35004944,
+    "sha256": "2597170ef9e8128c1ec3c87aa1eaf321cd599268451da1f61aead325eca576fe",
+    "pages": 44,
+    "原资料包路径": "papers/2511.00062.pdf"
+  },
+  {
+    "id": "2602.15922",
+    "parts": [
+      "wam"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T12:38:29.801615+00:00",
+    "title": "World Action Models are Zero-shot Policies",
+    "authors": [
+      "Ye, Seonghyeon",
+      "Ge, Yunhao",
+      "Zheng, Kaiyuan",
+      "Gao, Shenyuan",
+      "Yu, Sihyun",
+      "Kurian, George",
+      "Indupuru, Suneel",
+      "Tan, You Liang",
+      "Zhu, Chuning",
+      "Xiang, Jiannan",
+      "Malik, Ayaan",
+      "Lee, Kyungmin",
+      "Liang, William",
+      "Ranawaka, Nadun",
+      "Gu, Jiasheng",
+      "Xu, Yinzhen",
+      "Wang, Guanzhi",
+      "Hu, Fengyuan",
+      "Narayan, Avnish",
+      "Bjorck, Johan",
+      "Wang, Jing",
+      "Kim, Gwanghyun",
+      "Niu, Dantong",
+      "Zheng, Ruijie",
+      "Xie, Yuqi",
+      "Wu, Jimmy",
+      "Wang, Qi",
+      "Julian, Ryan",
+      "Xu, Danfei",
+      "Du, Yilun",
+      "Chebotar, Yevgen",
+      "Reed, Scott",
+      "Kautz, Jan",
+      "Zhu, Yuke",
+      "Fan, Linxi \"Jim\"",
+      "Jang, Joel"
+    ],
+    "first_date": "2026/02/17",
+    "history": [
+      [
+        "1",
+        "17 Feb 2026"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 36,
+    "bytes": 9094847,
+    "sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+    "file": "https://arxiv.org/abs/2602.15922v1",
+    "status": "downloaded",
+    "原资料包路径": "papers/2602.15922.pdf"
+  },
+  {
+    "id": "2601.21998",
+    "parts": [
+      "wam"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:43:01.470521+00:00",
+    "title": "Causal World Modeling for Robot Control",
+    "authors": [
+      "Li, Lin",
+      "Zhang, Qihang",
+      "Luo, Yiming",
+      "Yang, Shuai",
+      "Wang, Ruilin",
+      "Han, Fei",
+      "Yu, Mingrui",
+      "Gao, Zelin",
+      "Xue, Nan",
+      "Zhu, Xing",
+      "Shen, Yujun",
+      "Xu, Yinghao"
+    ],
+    "first_date": "2026/01/29",
+    "history": [
+      [
+        "1",
+        "29 Jan 2026"
+      ],
+      [
+        "2",
+        "22 Mar 2026"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2601.21998v2",
+    "bytes": 7846557,
+    "sha256": "57bd993b298765c005fc143e2550243cecb1e76c0682653634a85d34045b0442",
+    "pages": 31,
+    "原资料包路径": "papers/2601.21998.pdf"
+  },
+  {
+    "id": "2312.13139",
+    "parts": [
+      "wam"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:43:05.519712+00:00",
+    "title": "Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation",
+    "authors": [
+      "Wu, Hongtao",
+      "Jing, Ya",
+      "Cheang, Chilam",
+      "Chen, Guangzeng",
+      "Xu, Jiafeng",
+      "Li, Xinghang",
+      "Liu, Minghuan",
+      "Li, Hang",
+      "Kong, Tao"
+    ],
+    "first_date": "2023/12/20",
+    "history": [
+      [
+        "1",
+        "20 Dec 2023"
+      ],
+      [
+        "2",
+        "21 Dec 2023"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2312.13139v2",
+    "bytes": 9571426,
+    "sha256": "9a623a395e4eb6229e125f9b037603084421fbec775069e13eda71c941599ae5",
+    "pages": 22,
+    "原资料包路径": "papers/2312.13139.pdf"
+  },
+  {
+    "id": "2412.14803",
+    "parts": [
+      "wam"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:43:10.810277+00:00",
+    "title": "Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations",
+    "authors": [
+      "Hu, Yucheng",
+      "Guo, Yanjiang",
+      "Wang, Pengchao",
+      "Chen, Xiaoyu",
+      "Wang, Yen-Jen",
+      "Zhang, Jianke",
+      "Sreenath, Koushil",
+      "Lu, Chaochao",
+      "Chen, Jianyu"
+    ],
+    "first_date": "2024/12/19",
+    "history": [
+      [
+        "1",
+        "19 Dec 2024"
+      ],
+      [
+        "2",
+        "4 May 2025"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2412.14803v2",
+    "bytes": 18264569,
+    "sha256": "7a6d966b78a205efe0943e9188f16ec33e470526da1066df5406922fafb4f0d6",
+    "pages": 18,
+    "原资料包路径": "papers/2412.14803.pdf"
+  },
+  {
+    "id": "2504.02792",
+    "parts": [
+      "wam"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:43:12.593906+00:00",
+    "title": "Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets",
+    "authors": [
+      "Zhu, Chuning",
+      "Yu, Raymond",
+      "Feng, Siyuan",
+      "Burchfiel, Benjamin",
+      "Shah, Paarth",
+      "Gupta, Abhishek"
+    ],
+    "first_date": "2025/04/03",
+    "history": [
+      [
+        "1",
+        "3 Apr 2025"
+      ],
+      [
+        "2",
+        "16 Apr 2025"
+      ],
+      [
+        "3",
+        "23 May 2025"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2504.02792v3",
+    "bytes": 16420408,
+    "sha256": "00412b2405481445df0dfc43dbc1037f7af63b9eb66fa25280844d9d5add2b88",
+    "pages": 17,
+    "原资料包路径": "papers/2504.02792.pdf"
+  },
+  {
+    "id": "2607.08639",
+    "parts": [
+      "wam"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:43:17.215724+00:00",
+    "title": "Native Video-Action Pretraining for Generalizable Robot Control",
+    "authors": [
+      "Zhang, Qihang",
+      "Li, Lin",
+      "Zhang, Luyao",
+      "Yang, Shuai",
+      "Luo, Yiming",
+      "Li, Shuaiting",
+      "Wang, Ruilin",
+      "Wang, Junke",
+      "Shao, Jiahao",
+      "Xu, Gangwei",
+      "Zhou, Jiaming",
+      "Shen, Yishu",
+      "Jin, Yudong",
+      "Xu, Fangyi",
+      "Ma, Shuailei",
+      "Liao, Jiaqi",
+      "Lu, Guanxing",
+      "Shi, Zifan",
+      "Wen, Yongkun",
+      "Zhao, Yujie",
+      "Tang, Weixuan",
+      "Wang, Xinyang",
+      "Li, Chaojian",
+      "Zhu, Jiapeng",
+      "Cheng, Ka Leong",
+      "Xue, Nan",
+      "Zhu, Xing",
+      "Shen, Yujun",
+      "Xu, Yinghao"
+    ],
+    "first_date": "2026/07/09",
+    "history": [
+      [
+        "1",
+        "9 Jul 2026"
+      ],
+      [
+        "2",
+        "16 Jul 2026"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2607.08639v2",
+    "bytes": 11000071,
+    "sha256": "d0de54d1e931c29a7f079a96f87d6b883f87c20415573a552e7878ce752dbdbd",
+    "pages": 30,
+    "原资料包路径": "papers/2607.08639.pdf"
+  },
+  {
+    "id": "2603.16666",
+    "parts": [
+      "wam"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T12:38:27.201889+00:00",
+    "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
+    "authors": [
+      "Yuan, Tianyuan",
+      "Dong, Zibin",
+      "Liu, Yicheng",
+      "Zhao, Hang"
+    ],
+    "first_date": "2026/03/17",
+    "history": [
+      [
+        "1",
+        "17 Mar 2026"
+      ],
+      [
+        "2",
+        "23 Mar 2026"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "pages": 13,
+    "bytes": 2715028,
+    "sha256": "4eea24883dcc4d8a5c0f760870f501baabb07db4eb65e5fd6c3b4b500601be8d",
+    "file": "https://arxiv.org/abs/2603.16666v2",
+    "status": "downloaded",
+    "原资料包路径": "papers/2603.16666.pdf"
+  },
+  {
+    "id": "2607.00836",
+    "parts": [
+      "wam"
+    ],
+    "source_lines": [
+      "[本地路径已移除]"
+    ],
+    "origin": "user_course",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:43:21.617952+00:00",
+    "title": "From World Models to World Action Models: A Concise Tutorial for Robotics",
+    "authors": [
+      "Zhang, Xiaoxiong",
+      "Zeng, Xiong",
+      "Zhang, Wei"
+    ],
+    "first_date": "2026/07/01",
+    "history": [
+      [
+        "1",
+        "1 Jul 2026"
+      ],
+      [
+        "2",
+        "2 Jul 2026"
+      ],
+      [
+        "3",
+        "6 Jul 2026"
+      ],
+      [
+        "4",
+        "25 Jul 2026"
+      ],
+      [
+        "5",
+        "12 Aug 2026"
+      ],
+      [
+        "6",
+        "19 Aug 2026"
+      ],
+      [
+        "7",
+        "26 Aug 2026"
+      ],
+      [
+        "8",
+        "8 Sep 2026"
+      ]
+    ],
+    "version": "v8",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2607.00836v8",
+    "bytes": 2540871,
+    "sha256": "ac202d7149afca1296cd4a66bffb585314c7c107806400269a2fbd8a6975b13b",
+    "pages": 10,
+    "原资料包路径": "papers/2607.00836.pdf"
+  },
+  {
+    "id": "2603.14482",
+    "parts": [
+      "jepa"
+    ],
+    "source_lines": [
+      "V-JEPA 2.1：官方JEPA后续，课外补充。"
+    ],
+    "origin": "supplement",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:43:24.586581+00:00",
+    "title": "V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning",
+    "authors": [
+      "Mur-Labadia, Lorenzo",
+      "Muckley, Matthew",
+      "Bar, Amir",
+      "Assran, Mido",
+      "Sinha, Koustuv",
+      "Rabbat, Mike",
+      "LeCun, Yann",
+      "Ballas, Nicolas",
+      "Bardes, Adrien"
+    ],
+    "first_date": "2026/03/15",
+    "history": [
+      [
+        "1",
+        "15 Mar 2026"
+      ],
+      [
+        "2",
+        "17 Mar 2026"
+      ],
+      [
+        "3",
+        "11 Jun 2026"
+      ]
+    ],
+    "version": "v3",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2603.14482v3",
+    "bytes": 37389706,
+    "sha256": "b40580916242ade00e2ac177cb01473d511f021d5a25f7552fd17512b3a72bbb",
+    "pages": 37,
+    "原资料包路径": "papers/2603.14482.pdf"
+  },
+  {
+    "id": "2611.12732",
+    "parts": [
+      "jepa",
+      "recent"
+    ],
+    "source_lines": [
+      "Σ-LeWM：2026-11-09首发，LeWorldModel的近期结构化学习补充。"
+    ],
+    "origin": "recent",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:43:26.025256+00:00",
+    "title": "$\\Sigma$-LeWM: Learning World Models via S-Information for Robot Control",
+    "authors": [
+      "Zu, Xinrui",
+      "Przystupa, Michael",
+      "Yang, Zhao",
+      "Yu, Shujian",
+      "Luck, Kevin Sebastian"
+    ],
+    "first_date": "2026/11/09",
+    "history": [
+      [
+        "1",
+        "9 Nov 2026"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.12732v1",
+    "bytes": 1761627,
+    "sha256": "961930631b714dd2b27443196a02d1ea965eee01108b38ff41d1169dd4c19e6b",
+    "pages": 15,
+    "原资料包路径": "papers/2611.12732.pdf"
+  },
+  {
+    "id": "2611.14048",
+    "parts": [
+      "wam",
+      "recent"
+    ],
+    "source_lines": [
+      "LaST0.5：2026-11-10首发，交互中心潜表示。"
+    ],
+    "origin": "recent",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:43:28.810619+00:00",
+    "title": "LaST0.5: A Generalist World Action Model with Interaction-Centric Latent Reasoning",
+    "authors": [
+      "Zhang, Xuheng",
+      "Zhang, Yiming",
+      "Gao, Jialin",
+      "Chen, Hao",
+      "Liu, Jiaming",
+      "Li, Ji",
+      "Huang, Runzhong",
+      "Wang, Yinxi",
+      "Gu, Chenyang",
+      "Yang, Zihan",
+      "Liu, Yaowei",
+      "Yan, Zhonghao",
+      "Guo, Ziyu",
+      "Zhang, Renrui",
+      "Jia, Peng",
+      "Heng, Pheng-Ann",
+      "Zhang, Shanghang"
+    ],
+    "first_date": "2026/11/10",
+    "history": [
+      [
+        "1",
+        "10 Nov 2026"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.14048v1",
+    "bytes": 6874379,
+    "sha256": "f8949a1e4d1d40fef4075d5c00612010531ff9179339ef7fa31f8f0bcf86459a",
+    "pages": 16,
+    "原资料包路径": "papers/2611.14048.pdf"
+  },
+  {
+    "id": "2611.30898",
+    "parts": [
+      "wam",
+      "recent"
+    ],
+    "source_lines": [
+      "World Models as Native Latent Action Models：2026-11-23首发。"
+    ],
+    "origin": "recent",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:43:34.395911+00:00",
+    "title": "World Models as Native Latent Action Models",
+    "authors": [
+      "Li, Qinyue",
+      "Qiao, Weijie",
+      "Tao, Qingyi",
+      "Gong, Zerui",
+      "Yang, Zhe",
+      "Li, Quanzhou",
+      "Zhang, Taolin",
+      "He, Jinglin",
+      "Wu, Zhonghua",
+      "Loy, Chen Change"
+    ],
+    "first_date": "2026/11/23",
+    "history": [
+      [
+        "1",
+        "23 Nov 2026"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.30898v1",
+    "bytes": 3863521,
+    "sha256": "b8c2d3de6d58128b01d44bb633615437a7fd2753be988cf3362d880900f2d098",
+    "pages": 19,
+    "原资料包路径": "papers/2611.30898.pdf"
+  },
+  {
+    "id": "2609.36413",
+    "parts": [
+      "wam",
+      "recent"
+    ],
+    "source_lines": [
+      "One from Infinity / RoboActualizer：冻结世界模型先验到动作。"
+    ],
+    "origin": "recent",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:43:35.040871+00:00",
+    "title": "One from Infinity: Actualizing Futures from Pretrained World Models into Robot Actions",
+    "authors": [
+      "Du, Bang",
+      "Xie, Yichen",
+      "Zhao, Shuqi",
+      "Chen, Yuxin",
+      "Wu, Menglin",
+      "Tomizuka, Masayoshi"
+    ],
+    "first_date": "2026/09/29",
+    "history": [
+      [
+        "1",
+        "29 Sep 2026"
+      ],
+      [
+        "2",
+        "1 Oct 2026"
+      ],
+      [
+        "3",
+        "3 Oct 2026"
+      ],
+      [
+        "4",
+        "16 Nov 2026"
+      ]
+    ],
+    "version": "v4",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2609.36413v4",
+    "bytes": 2380068,
+    "sha256": "dbf853ed4178e5f604f7deb20441b1a04d26f17989ed4dc7c55c03182f044381",
+    "pages": 20,
+    "原资料包路径": "papers/2609.36413.pdf"
+  },
+  {
+    "id": "2611.31822",
+    "parts": [
+      "wam",
+      "recent"
+    ],
+    "source_lines": [
+      "G0.7：2026-11-24首发，Fast-WAM长上下文扩展。"
+    ],
+    "origin": "recent",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:44:17.929460+00:00",
+    "title": "G0.7: Scaling Up a Fast World Action Model with Long Context",
+    "authors": [
+      "Yuan, Tianyuan",
+      "Ye, Baijun",
+      "Cao, Shicheng",
+      "Nie, Xing",
+      "Yu, Xiaopeng",
+      "Dong, Ke",
+      "Zhao, Zijie",
+      "Qiu, Shenling",
+      "Xu, Yizhao",
+      "Xue, Feiyang",
+      "Liu, Haonan",
+      "Zhang, Haoyu",
+      "Jia, Haobo",
+      "Liu, Zheng",
+      "Zhang, Bowen",
+      "Yang, Haodong",
+      "Yang, Anqi",
+      "Niu, Jiahui",
+      "Sun, Yue",
+      "Cheng, Tailai",
+      "Yu, Jianpeng",
+      "Wen, Yang",
+      "Wei, Longhao",
+      "Dong, Zibin",
+      "Zhang, Shiduo",
+      "Liu, Yicheng",
+      "Zhao, Hang"
+    ],
+    "first_date": "2026/11/24",
+    "history": [
+      [
+        "1",
+        "24 Nov 2026"
+      ],
+      [
+        "2",
+        "25 Nov 2026"
+      ]
+    ],
+    "version": "v2",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.31822v2",
+    "bytes": 3280407,
+    "sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+    "pages": 13,
+    "原资料包路径": "papers/2611.31822.pdf"
+  },
+  {
+    "id": "2610.10515",
+    "parts": [
+      "jepa",
+      "recent"
+    ],
+    "source_lines": [
+      "RoboJEPA：2026-10-07首发，多本体latent scaling与MPC。"
+    ],
+    "origin": "recent",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:44:17.929792+00:00",
+    "title": "RoboJEPA: Scaling Robotic Latent World Models",
+    "authors": [
+      "Zholus, Artem",
+      "Beltran-Velez, Nicolas",
+      "Yuan, Jianhao",
+      "Chandar, Sarath",
+      "Nagarajan, Tushar",
+      "Severo, Daniel",
+      "Sinha, Koustuv",
+      "Drozdzal, Michal",
+      "Soriano, Adriana Romero",
+      "Bohg, Jeannette",
+      "Ballas, Nicolas",
+      "Assran, Mahmoud"
+    ],
+    "first_date": "2026/10/07",
+    "history": [
+      [
+        "1",
+        "7 Oct 2026"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2610.10515v1",
+    "bytes": 45367651,
+    "sha256": "78a0772ca15fd68f7970c3c6f66f3abfa89d12ff1ef345af5c5b699278d5794c",
+    "pages": 73,
+    "原资料包路径": "papers/2610.10515.pdf"
+  },
+  {
+    "id": "2612.04352",
+    "parts": [
+      "wam",
+      "recent"
+    ],
+    "source_lines": [
+      "Praxis-1：2026-12-02 arXiv，11月技术报告与权重发布另外标注。"
+    ],
+    "origin": "recent",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:44:24.667433+00:00",
+    "title": "Praxis-1: From Video Pretraining to Robot Control",
+    "authors": [
+      "Gupta, Aarush",
+      "Germanidis, Anastasis",
+      "Chen, Andy",
+      "Pankratov, Anton",
+      "Filkey, Áron",
+      "Bellot-Gurlet, Baptiste",
+      "Wang, Cindy",
+      "Garry, Cole",
+      "Mendelevitch, Daniel",
+      "Rosenthal, Ethan",
+      "Savva, Georgy",
+      "Zhang, Hui",
+      "Couser, Jill",
+      "Yang, Jimei",
+      "Mozley, Kyra",
+      "Kabela, Lucas",
+      "Khalifi, Omar El",
+      "Fossey, Oscar",
+      "Pernías, Pablo",
+      "Gengo, Pedro",
+      "Esposito, Piero",
+      "Heijdens, Rik",
+      "Ayed, Tarek",
+      "Rossi, Thomas",
+      "Zhang, Wei",
+      "Tahi, Yassine",
+      "Tang, Ziyi"
+    ],
+    "first_date": "2026/12/02",
+    "history": [
+      [
+        "1",
+        "2 Dec 2026"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2612.04352v1",
+    "bytes": 1329743,
+    "sha256": "a2adf2013439f423fd099c1da66cf6c66cf0c9f314fd67c131dd0e875798bb52",
+    "pages": 47,
+    "原资料包路径": "papers/2612.04352.pdf"
+  },
+  {
+    "id": "2612.12474",
+    "parts": [
+      "spatial",
+      "recent"
+    ],
+    "source_lines": [
+      "Atlas：2026-12-08首发，空间重建与生成统一的原始技术报告。"
+    ],
+    "origin": "recent",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:46:21.703726+00:00",
+    "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+    "authors": [
+      "Atlas Team",
+      "Park, Keunhong",
+      "Johnson, Justin",
+      "Mildenhall, Ben",
+      "Bhamidipati, Panini",
+      "Bunk, Jason",
+      "Chen, Minhao",
+      "Chen, Zeyi",
+      "Cheng, Jen-Hao",
+      "Desai, Karan",
+      "Banani, Mohamed El",
+      "Garg, Raghav",
+      "Gupta, Nikunj",
+      "Lin, Winnie",
+      "Liu, Baqiao",
+      "Miller, Bailey",
+      "Qian, Eryn",
+      "Schwarz, Katja",
+      "Somepalli, Gowthami",
+      "Wendler, Chris",
+      "Wu, Chao-Yuan",
+      "Ye, Chongjie",
+      "Zhang, Hao",
+      "Zhuang, Bingbing",
+      "Chao, Daniel",
+      "Hira, Mukesh",
+      "Hua, Yi",
+      "Kim, Eunjae",
+      "Koerner-Safrata, Neilson",
+      "Lorentzon, Oscar",
+      "Sagar, Anushka",
+      "Sarwar, Joned",
+      "Sivaraj, Madhumitha",
+      "Sivaraman, Vibhaa",
+      "Sundquist, Andreas",
+      "Teed, Zach",
+      "Tian, David",
+      "van der Westhuizen, Jos",
+      "Zhang, Yunhua",
+      "Zhou, Yufeng",
+      "Casado, Martin",
+      "Duisterhof, Bardienus",
+      "Lewis, Sheldon",
+      "Mcneilly, Alexander",
+      "Pantera, David",
+      "Fei-Fei, Li"
+    ],
+    "first_date": "2026/12/08",
+    "history": [
+      [
+        "1",
+        "8 Dec 2026"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2612.12474v1",
+    "bytes": 27925314,
+    "sha256": "453c9179c1fc677dc9ea9362816830e16a3cbb9ee3715fced5396a1ebe8d4bfe",
+    "pages": 73,
+    "原资料包路径": "papers/2612.12474.pdf"
+  },
+  {
+    "id": "2611.06627",
+    "parts": [
+      "video",
+      "recent"
+    ],
+    "source_lines": [
+      "Interactive World Simulation with Cosmos for Physical AI：2026-11-04首发，交互模拟与外部状态渲染。"
+    ],
+    "origin": "recent",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:46:21.704213+00:00",
+    "title": "Interactive World Simulation with Cosmos for Physical AI",
+    "authors": [
+      "NVIDIA",
+      ":",
+      "Ahmad, Anis",
+      "Allen, Jon",
+      "Anwar, Malik Aqeel",
+      "Archer, Jesse",
+      "Bala, Maciej",
+      "Barejko, Piotr",
+      "Basant, Aarti",
+      "Blick, Dan",
+      "Bolzhelarskyi, Taras",
+      "Che, Henry",
+      "Chen, Jin",
+      "Chen, Yukang",
+      "Choe, Tae Eun",
+      "Dong, Yuzhu",
+      "Duca, Nat",
+      "Feng, Liang",
+      "Ferroni, Francesco",
+      "Fu, Xiao",
+      "Gambhir, Mohit",
+      "Goel, Vivek",
+      "Goldenthal, Rony",
+      "Gupta, Aryaman",
+      "Hassani, Ali",
+      "Hayes-Roth, Nathan",
+      "He, Yong",
+      "Honke, Michael",
+      "Huang, Shengyu",
+      "Huang, Wei",
+      "Hutchins, DeLesley",
+      "Indupuru, Suneel",
+      "Jannaty, Pooya",
+      "Jin, Jingyi",
+      "Kalra, Janmesh",
+      "Khetan, Ashna",
+      "Kong, Xin",
+      "Korovko, Aleksandr",
+      "Kuang, Hui",
+      "Kuang, Zhengfei",
+      "Kurian, George",
+      "Lafleche, Jean-Francois",
+      "Lee, Jayjun",
+      "Leung, Justin",
+      "Lew, William",
+      "Li, Xiang",
+      "Li, Zhaoshuo",
+      "Lin, Chen-Hsuan",
+      "Liu, Ming-Yu",
+      "Lu, Xiangyu",
+      "Lu, Yuhang",
+      "Ma, Martin Ding",
+      "Ma, Qianli",
+      "Mahajan, Aditya",
+      "Martin, Miguel",
+      "Matai, Janarbek",
+      "McCaffrey, Jonathan",
+      "Miao, Qing",
+      "Mirzaei, Ashkan",
+      "Munir, Mustafa",
+      "Oh, Sangmin",
+      "Pankratz, David",
+      "Pham, Trung",
+      "Reeb, Marilyn",
+      "State, Gavriel",
+      "Tang, Jiaxiang",
+      "Tang, Shitao",
+      "Tang, Yue",
+      "Tavakkoli, Tolou",
+      "Temirov, Alexander",
+      "Tsou, Hweimi",
+      "Vasilev, Sergei",
+      "Volk, Thomas",
+      "Wang, Andrew Z.",
+      "Wang, Hao",
+      "Wang, Shijie",
+      "Wang, Zhonghao",
+      "Wehr, David",
+      "Xin, Shumian",
+      "Xu, Mengyao",
+      "Xu, Yao",
+      "Yang, Shuai",
+      "Zalewski, Sophia",
+      "Zeren, Pengcuo",
+      "Zha, Cindy",
+      "Zhang, Jing",
+      "Zhautouskaya, Yuliya",
+      "Zheng, Kaiwen",
+      "Zhu, Andrew",
+      "Zhuang, Rick"
+    ],
+    "first_date": "2026/11/04",
+    "history": [
+      [
+        "1",
+        "4 Nov 2026"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2611.06627v1",
+    "bytes": 49786524,
+    "sha256": "a43ef4e3539280e5267ad4738c2663b81a4775f6791bfc7400bfebe7060f429a",
+    "pages": 119,
+    "原资料包路径": "papers/2611.06627.pdf"
+  },
+  {
+    "id": "2602.06949",
+    "parts": [
+      "video"
+    ],
+    "source_lines": [
+      "DreamDojo：人类视频到机器人动作条件模拟，期外重要补充。"
+    ],
+    "origin": "supplement",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:50:57.602004+00:00",
+    "title": "DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos",
+    "authors": [
+      "Gao, Shenyuan",
+      "Liang, William",
+      "Zheng, Kaiyuan",
+      "Malik, Ayaan",
+      "Ye, Seonghyeon",
+      "Yu, Sihyun",
+      "Tseng, Wei-Cheng",
+      "Dong, Yuzhu",
+      "Mo, Kaichun",
+      "Lin, Chen-Hsuan",
+      "Ma, Qianli",
+      "Nah, Seungjun",
+      "Magne, Loic",
+      "Xiang, Jiannan",
+      "Xie, Yuqi",
+      "Zheng, Ruijie",
+      "Niu, Dantong",
+      "Tan, You Liang",
+      "Zentner, K. R.",
+      "Kurian, George",
+      "Indupuru, Suneel",
+      "Jannaty, Pooya",
+      "Gu, Jinwei",
+      "Zhang, Jun",
+      "Malik, Jitendra",
+      "Abbeel, Pieter",
+      "Liu, Ming-Yu",
+      "Zhu, Yuke",
+      "Jang, Joel",
+      "Fan, Linxi \"Jim\""
+    ],
+    "first_date": "2026/02/06",
+    "history": [
+      [
+        "1",
+        "6 Feb 2026"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2602.06949v1",
+    "bytes": 10175581,
+    "sha256": "c8f02e22c8fbe98e0b50215e10e1f6baf2f589b1987e5c6dc07175bfe6fe8587",
+    "pages": 33,
+    "原资料包路径": "papers/2602.06949.pdf"
+  },
+  {
+    "id": "2607.07534",
+    "parts": [
+      "video"
+    ],
+    "source_lines": [
+      "LingBot-World 2.0：可交互视频环境，期外重要补充。"
+    ],
+    "origin": "supplement",
+    "landing_url": "[本地路径已移除]",
+    "retrieved_at_utc": "2026-12-09T20:50:57.602475+00:00",
+    "title": "Infinite Worlds with Versatile Interactions",
+    "authors": [
+      "Gao, Zelin",
+      "Wang, Qiuyu",
+      "Zhu, Jiapeng",
+      "Chen, Jingye",
+      "Liu, Zichen",
+      "Bai, Qingyan",
+      "Wang, Jiahao",
+      "Yuan, Yufeng",
+      "Wang, Hanlin",
+      "Lu, Yichong",
+      "Cheng, Ka Leong",
+      "Zhang, Haojie",
+      "Gao, Jian",
+      "Feng, Tianrui",
+      "Liu, Yuzheng",
+      "Yao, Yao",
+      "Xu, Yinghao",
+      "Zhu, Xing",
+      "Shen, Yujun",
+      "Ouyang, Hao"
+    ],
+    "first_date": "2026/07/08",
+    "history": [
+      [
+        "1",
+        "8 Jul 2026"
+      ]
+    ],
+    "version": "v1",
+    "pdf_url": "[本地路径已移除]",
+    "status": "downloaded",
+    "file": "https://arxiv.org/abs/2607.07534v1",
+    "bytes": 33920199,
+    "sha256": "e38f60f0a520a4ba6461797d4ce7f3b45a60d54586cd264a2eda9e2d5f4648e9",
+    "pages": 19,
+    "原资料包路径": "papers/2607.07534.pdf"
+  }
+]

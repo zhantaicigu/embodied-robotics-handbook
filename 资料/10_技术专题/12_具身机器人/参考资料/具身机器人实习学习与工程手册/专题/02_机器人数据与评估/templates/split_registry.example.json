@@ -1,0 +1,15 @@
+{
+  "synthetic_example": true,
+  "version": "example-v0",
+  "grouping_rule": "按原始session分组的合成示例；实际项目还需检查对象/场景与内容近重复",
+  "groups": [
+    {
+      "group_id": "demo_session_001",
+      "split": "train",
+      "episode_ids": [
+        "demo_ep_0001"
+      ]
+    }
+  ],
+  "content_deduplication_status": "not_executed"
+}

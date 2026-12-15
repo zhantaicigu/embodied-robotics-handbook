@@ -1,0 +1,293 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>README</title><link rel="stylesheet" href="../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-53-期-robotic-agent-详解">第 53 期 · Robotic Agent 详解</h1>
+<p><strong>视频标题</strong>：Robotic Agent 详解：大模型怎么控制机器人</p>
+<p>GPT-6 Astra 发布后，Robocurve 只给它一个 move_to 工具，放方块 20 次就成了 19 次，用通用大模型（不专门为机器人训练）通过外面一层 harness 直接控制机器人这条路一下火了，两个月冒出了几百个工作。这期按「机械臂的手往哪走，由谁来算」把它们分成三类：<strong>直接控制</strong>（大模型自己算坐标：Robocurve、RoboProbe、VIA、SOLVE、JustRUA、Embo-Harness、AMP1、Show-Harness，开源模型 ZAP、PEAR，以及 Auriga 的诊断实验）；<strong>调技能</strong>（大模型从菜单里挑技能、给 VLA 发指令：Gemini Robotics、Harness VLA、ForceHarness，以及「审 VLA」的银河通用和 Embo-Harness 对照）；<strong>写程序</strong>（大模型写一段代码去控机器人：Code as Policies、CaP-X、OpenRUA、COAP、RESET）。每一类先讲架构，再用同一个「把积木放进碗里」的例子一步步走一遍，每个代表工作一页讲清它和之前的做法差在哪；最后是三类对比、混着用（SEAR、X-Harness），以及怎么看 RoboDojo 榜单上的数字。</p>
+<h2 id="这期的材料从哪来">这期的材料从哪来</h2>
+<p>下表是 deck 里每个代表工作的论文（arXiv 链接，标题都核过）、项目页、官方博客和开源代码，每页数字的出处在 <code>notes/技术事实核查.md</code>。这些工作都是预印本、博客或第三方报告，没有一篇经过独立复现。deck 里的 20 段视频来自 Robocurve 的评测报告和各篇的项目页、官方博客，仓库里不放，视频页换成了片段的一帧。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>材料</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起源 · 第 2 页</td>
+<td>OpenAI：GPT-6 Astra 发布页</td>
+<td><a href="https://openai.com/index/gpt-6-astra">https://openai.com/index/gpt-6-astra</a></td>
+</tr>
+<tr>
+<td>起源 · 第 2 页</td>
+<td>Robocurve CEO 的推文（2026-09-05）</td>
+<td><a href="https://x.com/chooi_jeq/status/2096064315115839904">https://x.com/chooi_jeq/status/2096064315115839904</a></td>
+</tr>
+<tr>
+<td>起源 · 第 2 页</td>
+<td>ARX 的推文（2026-09-06）</td>
+<td><a href="https://x.com/ARXrobotics/status/2096328304794210604">https://x.com/ARXrobotics/status/2096328304794210604</a></td>
+</tr>
+<tr>
+<td>Robocurve · 第 3、12 页</td>
+<td>Robocurve：GPT-6 Astra on robot arms（评测报告，第 3、12 页的录像来自这里）</td>
+<td><a href="https://openai.robocurve.org/gpt-6-astra/">https://openai.robocurve.org/gpt-6-astra/</a></td>
+</tr>
+<tr>
+<td>Robocurve · 代码</td>
+<td>robocurve/inspect-robots</td>
+<td><a href="https://github.com/robocurve/inspect-robots">https://github.com/robocurve/inspect-robots</a></td>
+</tr>
+<tr>
+<td>热潮 · 第 4 页</td>
+<td>Phillip Isola：Robot-Use Agents（博客，robot-use agent 这个说法的来源）</td>
+<td><a href="https://web.mit.edu/phillipi/www/writing/robot-use-agents.html">https://web.mit.edu/phillipi/www/writing/robot-use-agents.html</a></td>
+</tr>
+<tr>
+<td>热潮 · 第 4 页</td>
+<td>Awesome-Robot-Use-Agent（社区整理的列表）</td>
+<td><a href="https://github.com/visitworld123/Awesome-Robot-Use-Agent">https://github.com/visitworld123/Awesome-Robot-Use-Agent</a></td>
+</tr>
+<tr>
+<td>中间的桥 · 第 6 页</td>
+<td>Envisioning Agentic Robotics: A New Era of Robotic Systems</td>
+<td><a href="https://arxiv.org/abs/2611.18359">arXiv:2611.18359</a></td>
+</tr>
+<tr>
+<td>三种搭法 · 第 7 页</td>
+<td>SayCan: Do As I Can, Not As I Say（调技能这条线的起点）</td>
+<td><a href="https://arxiv.org/abs/2204.01691">arXiv:2204.01691</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 13 页</td>
+<td>RoboProbe: An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond</td>
+<td><a href="https://arxiv.org/abs/2609.24170">arXiv:2609.24170</a></td>
+</tr>
+<tr>
+<td>直接控制 · 代码</td>
+<td>RoboProbe/RoboProbe</td>
+<td><a href="https://github.com/RoboProbe/RoboProbe">https://github.com/RoboProbe/RoboProbe</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 14 页</td>
+<td>VIA: Visual Interface Agent for Robot Control</td>
+<td><a href="https://arxiv.org/abs/2607.11119">arXiv:2607.11119</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 14 页</td>
+<td>VIA 项目页（真机开台灯的视频来自这里）</td>
+<td><a href="https://via.hengyuanhu.com/">https://via.hengyuanhu.com/</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 15 页</td>
+<td>SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator</td>
+<td><a href="https://arxiv.org/abs/2611.34750">arXiv:2611.34750</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 15 页</td>
+<td>SOLVE 项目页</td>
+<td><a href="https://serenos.github.io/solve-website/">https://serenos.github.io/solve-website/</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 16 页</td>
+<td>JustRUA: A Controlled Study of GPT-6 Robot-Use Agents</td>
+<td><a href="https://arxiv.org/abs/2611.16009">arXiv:2611.16009</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 16 页</td>
+<td>JustRUA 项目页 / 代码</td>
+<td><a href="https://zefanw.github.io/JustRUA/">https://zefanw.github.io/JustRUA/</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 17、33 页</td>
+<td>Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness</td>
+<td><a href="https://arxiv.org/abs/2611.31201">arXiv:2611.31201</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 17 页</td>
+<td>Embo-Harness 项目页</td>
+<td><a href="https://dravenalg.github.io/projects/Embo-Harness/">https://dravenalg.github.io/projects/Embo-Harness/</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 18、34 页</td>
+<td>AMP1: On Agentic Manipulation Policies</td>
+<td><a href="https://arxiv.org/abs/2611.09892">arXiv:2611.09892</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 18 页</td>
+<td>AMP1 项目页</td>
+<td><a href="https://apple-aiml-research.github.io/ml-amp/">https://apple-aiml-research.github.io/ml-amp/</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 19 页</td>
+<td>Show-Harness: Just a VLM Agent Can Play Robots</td>
+<td><a href="https://arxiv.org/abs/2609.10522">arXiv:2609.10522</a></td>
+</tr>
+<tr>
+<td>开源模型 · 第 21 页</td>
+<td>ZAP: Pretraining Knows What, Simulation Teaches How</td>
+<td><a href="https://arxiv.org/abs/2610.35817">arXiv:2610.35817</a></td>
+</tr>
+<tr>
+<td>开源模型 · 第 21 页</td>
+<td>ZAP 项目页</td>
+<td><a href="https://zero-real.github.io/">https://zero-real.github.io/</a></td>
+</tr>
+<tr>
+<td>开源模型 · 第 22 页</td>
+<td>PEAR: Training Reasoning Models in Simulation to Natively Use Real Robots</td>
+<td><a href="https://arxiv.org/abs/2611.18562">arXiv:2611.18562</a></td>
+</tr>
+<tr>
+<td>开源模型 · 第 22 页</td>
+<td>PEAR 博客（真机录像和画画演示来自这里）</td>
+<td><a href="https://mit-han-lab.github.io/pear-blog/">https://mit-han-lab.github.io/pear-blog/</a></td>
+</tr>
+<tr>
+<td>开源模型 · 代码</td>
+<td>mit-han-lab/pear</td>
+<td><a href="https://github.com/mit-han-lab/pear">https://github.com/mit-han-lab/pear</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 23、24 页</td>
+<td>Auriga Technical Report: A Task-Agnostic Agent Harness for Zero-Shot Embodied Manipulation</td>
+<td><a href="https://arxiv.org/abs/2611.01112">arXiv:2611.01112</a></td>
+</tr>
+<tr>
+<td>直接控制 · 第 23 页</td>
+<td>Auriga 项目页</td>
+<td><a href="https://auriga.stelledge.com/">https://auriga.stelledge.com/</a></td>
+</tr>
+<tr>
+<td>调技能 · 第 28 页</td>
+<td>Gemini Robotics 1.5（技术报告）</td>
+<td><a href="https://arxiv.org/abs/2510.03342">arXiv:2510.03342</a></td>
+</tr>
+<tr>
+<td>调技能 · 第 28 页</td>
+<td>Google DeepMind 博客：Gemini Robotics 1.5（ER 演示片段来自这里）</td>
+<td><a href="https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/">https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/</a></td>
+</tr>
+<tr>
+<td>调技能 · 第 29 页</td>
+<td>Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents</td>
+<td><a href="https://arxiv.org/abs/2607.08448">arXiv:2607.08448</a></td>
+</tr>
+<tr>
+<td>调技能 · 第 29 页</td>
+<td>Harness VLA 项目页</td>
+<td><a href="https://harnessvla.github.io/">https://harnessvla.github.io/</a></td>
+</tr>
+<tr>
+<td>调技能 · 代码</td>
+<td>RLinf/RPent（Harness VLA 的代码）</td>
+<td><a href="https://github.com/RLinf/RPent">https://github.com/RLinf/RPent</a></td>
+</tr>
+<tr>
+<td>调技能 · 第 30 页</td>
+<td>ForceHarness: Turning Force into Action and Physics for Frozen Frontier Models</td>
+<td><a href="https://arxiv.org/abs/2611.21099">arXiv:2611.21099</a></td>
+</tr>
+<tr>
+<td>调技能 · 第 32 页</td>
+<td>银河通用：Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies</td>
+<td><a href="https://arxiv.org/abs/2609.38537">arXiv:2609.38537</a></td>
+</tr>
+<tr>
+<td>调技能 · 第 32 页</td>
+<td>银河通用报告页（三栏对比视频来自这里）</td>
+<td><a href="https://galaxygeneralrobotics.github.io/astra-policy/">https://galaxygeneralrobotics.github.io/astra-policy/</a></td>
+</tr>
+<tr>
+<td>写程序 · 第 38 页</td>
+<td>Code as Policies: Language Model Programs for Embodied Control</td>
+<td><a href="https://arxiv.org/abs/2209.07753">arXiv:2209.07753</a></td>
+</tr>
+<tr>
+<td>写程序 · 第 38 页</td>
+<td>Code as Policies 项目页</td>
+<td><a href="https://code-as-policies.github.io/">https://code-as-policies.github.io/</a></td>
+</tr>
+<tr>
+<td>写程序 · 第 39 页</td>
+<td>CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation</td>
+<td><a href="https://arxiv.org/abs/2603.22435">arXiv:2603.22435</a></td>
+</tr>
+<tr>
+<td>写程序 · 第 39 页</td>
+<td>CaP-X 项目页</td>
+<td><a href="https://capgym.github.io/">https://capgym.github.io/</a></td>
+</tr>
+<tr>
+<td>写程序 · 第 40 页</td>
+<td>OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies</td>
+<td><a href="https://arxiv.org/abs/2610.02459">arXiv:2610.02459</a></td>
+</tr>
+<tr>
+<td>写程序 · 第 40 页</td>
+<td>OpenRUA 项目页</td>
+<td><a href="https://openrua.sh/">https://openrua.sh/</a></td>
+</tr>
+<tr>
+<td>写程序 · 第 42 页</td>
+<td>COAP: Embodied Turing Machines: Stateful Code for Robot Recursive Self-Improvement</td>
+<td><a href="https://arxiv.org/abs/2610.12369">arXiv:2610.12369</a></td>
+</tr>
+<tr>
+<td>写程序 · 第 43 页</td>
+<td>RESET: One Demonstration, One Verified World, Self-Improved Skills Across Embodiments</td>
+<td><a href="https://arxiv.org/abs/2611.31894">arXiv:2611.31894</a></td>
+</tr>
+<tr>
+<td>写程序 · 第 43 页</td>
+<td>RESET 项目页</td>
+<td><a href="https://zainzh.github.io/RESET/">https://zainzh.github.io/RESET/</a></td>
+</tr>
+<tr>
+<td>写程序 · 第 44 页</td>
+<td>URAI: Make Code as Policy Great Again</td>
+<td><a href="https://arxiv.org/abs/2609.39018">arXiv:2609.39018</a></td>
+</tr>
+<tr>
+<td>混着用 · 第 47 页</td>
+<td>SEAR: Self-Evolving Agentic Robotics</td>
+<td><a href="https://arxiv.org/abs/2610.18792">arXiv:2610.18792</a></td>
+</tr>
+<tr>
+<td>混着用 · 第 47 页</td>
+<td>SEAR 项目页</td>
+<td><a href="https://sear.bot/">https://sear.bot/</a></td>
+</tr>
+<tr>
+<td>混着用 · 第 44、48 页</td>
+<td>X-Harness: Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</td>
+<td><a href="https://arxiv.org/abs/2611.34778">arXiv:2611.34778</a></td>
+</tr>
+<tr>
+<td>数字怎么看 · 第 49 页</td>
+<td>RoboDojo 榜单</td>
+<td><a href="https://robodojo-benchmark.com/">https://robodojo-benchmark.com/</a></td>
+</tr>
+<tr>
+<td>数字怎么看 · 第 49 页</td>
+<td>Learning the Task or Learning the Verifier? Rethinking Criteria Exposure in Embodied Self-Improvement</td>
+<td><a href="https://arxiv.org/abs/2611.08318">arXiv:2611.08318</a></td>
+</tr>
+<tr>
+<td>数字怎么看 · 第 49 页</td>
+<td>Anthropic：Claude Fable 5.2 发布页（RoboDojo 64.9 的出处）</td>
+<td><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">https://www.anthropic.com/claude-fable-and-mythos-5-2</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="笔记">笔记</h2>
+<ul>
+<li><a href="%E6%8A%80%E6%9C%AF%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5.md.html"><code>notes/技术事实核查.md</code></a>：每页数字和说法的出处（论文标题、arXiv 号、表 / 节 / 图号），每条标「已核 / 推算 / 示意 / 未核实 / 只读了摘要」；对比图和三个「放积木」例子里的坐标、夹爪宽度、行号是示意。</li>
+</ul>
+<h2 id="slides">Slides</h2>
+<ul>
+<li><a href="slides_text.json">课件逐页文字（50 页）</a> · 从第 53 期原始 HTML 课件提取的页面文字。</li>
+<li>原课件预览图（由课程附件提供）：全部页面缩略图，不想下载时先看这张</li>
+</ul>
+<blockquote>
+<p>这期 deck 里有 20 段视频（第 3 页两段，第 12、14、15、16、17、18、21 页，第 22 页两段，第 28、29、30、32、38、39、40、43、47 页），仓库里不放视频文件，视频页换成了片段的一帧，原片链接见上表。工作页的第一张是「之前 vs 这篇」的对比示意图，按 <code>J</code> 依次换成论文原图和视频那一帧；分步页的页码见 <code>slides/使用说明.md</code>。</p>
+</blockquote></main></body></html>

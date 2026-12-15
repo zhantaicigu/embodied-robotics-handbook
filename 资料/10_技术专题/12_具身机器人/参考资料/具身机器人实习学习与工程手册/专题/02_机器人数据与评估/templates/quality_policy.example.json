@@ -1,0 +1,87 @@
+{
+  "synthetic_example": true,
+  "policy_id": "example_policy_unconfigured",
+  "version": "example-v0",
+  "scope": "项目建议结构，不是国家/行业统一门槛",
+  "gates": [
+    {
+      "id": "G0",
+      "owner": null,
+      "measurement_method_version": null,
+      "evidence": [],
+      "release_required": true
+    },
+    {
+      "id": "G1",
+      "owner": null,
+      "measurement_method_version": null,
+      "evidence": [],
+      "release_required": true
+    },
+    {
+      "id": "G2",
+      "owner": null,
+      "measurement_method_version": null,
+      "evidence": [],
+      "release_required": true
+    },
+    {
+      "id": "G3",
+      "owner": null,
+      "measurement_method_version": null,
+      "evidence": [],
+      "release_required": true
+    },
+    {
+      "id": "G4",
+      "owner": null,
+      "measurement_method_version": null,
+      "evidence": [],
+      "release_required": true
+    },
+    {
+      "id": "G5",
+      "owner": null,
+      "measurement_method_version": null,
+      "evidence": [],
+      "release_required": true
+    },
+    {
+      "id": "G6",
+      "owner": null,
+      "measurement_method_version": null,
+      "evidence": [],
+      "release_required": true
+    },
+    {
+      "id": "G7",
+      "owner": null,
+      "measurement_method_version": null,
+      "evidence": [],
+      "release_required": true
+    },
+    {
+      "id": "G8",
+      "owner": null,
+      "measurement_method_version": null,
+      "evidence": [],
+      "release_required": true
+    }
+  ],
+  "thresholds": {
+    "camera_state_alignment_p95_ms": null,
+    "clock_drift_limit": null,
+    "continuous_missing_limit_ms": null,
+    "independent_calibration_error": null,
+    "annotation_review_rule": null,
+    "coverage_per_stratum": null,
+    "model_regression_limit": null
+  },
+  "threshold_status": "unconfigured_null_is_not_pass",
+  "exception_approvals": [],
+  "known_unchecked_items": [
+    "physical_task_success",
+    "true_exposure_timing",
+    "calibration_accuracy"
+  ]
+}

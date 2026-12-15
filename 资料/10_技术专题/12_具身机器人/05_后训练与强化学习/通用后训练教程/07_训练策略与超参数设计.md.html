@@ -1,0 +1,178 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>07_训练策略与超参数设计</title><link rel="stylesheet" href="../../../../../assets/site.css"></head><body><nav><a href="../../../../../index.html">具身机器人学习资料</a><a href="../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="07训练策略与超参数设计">07｜训练策略与超参数设计</h1>
+<h2 id="1-先定义实验问题">1. 先定义实验问题</h2>
+<p>每轮训练只回答一个主要问题，例如：</p>
+<ul>
+<li>新数据是否比原始模型更适合目标任务？</li>
+<li>加入第二个数据源是否提升泛化？</li>
+<li>冻结视觉骨干是否足够？</li>
+<li>更换归一化策略是否改善动作预测？</li>
+<li>更改 Action Chunk 是否影响闭环表现？</li>
+</ul>
+<p>一次同时改变数据、模型参数、Loss、学习率、Batch 和 Chunk，结果将很难归因。</p>
+<h2 id="2-checkpoint-选择">2. Checkpoint 选择</h2>
+<p>常见起点：</p>
+<ul>
+<li><strong>Foundation/Base Checkpoint：</strong> 通用预训练起点；</li>
+<li><strong>已有下游 Checkpoint：</strong> 已在特定任务或本体上适配过；</li>
+<li><strong>实验 Checkpoint：</strong> 之前某轮后训练得到的权重。</li>
+</ul>
+<p>选择原则：</p>
+<ol>
+<li>比较源任务和目标任务的接近程度；</li>
+<li>核对机器人本体和动作表示是否兼容；</li>
+<li>核对数据合同、归一化统计量和模型结构；</li>
+<li>建立相同测试集上的对照；</li>
+<li>保留 Base 作为基线。</li>
+</ol>
+<p>不能仅因为某个 Checkpoint 名称中有 Robot 或 Manipulation，就默认它更适合当前机器人。</p>
+<h2 id="3-参数更新范围">3. 参数更新范围</h2>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>含义</th>
+<th>优点</th>
+<th>风险/成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冻结视觉骨干、训练动作部分</td>
+<td>主要适配动作映射和任务行为</td>
+<td>可训练参数较少</td>
+<td>视觉域差异大时适配不足</td>
+</tr>
+<tr>
+<td>部分模块微调</td>
+<td>逐步开放需要适配的模块</td>
+<td>可控制更新范围</td>
+<td>需要清楚模块依赖</td>
+</tr>
+<tr>
+<td>全参数微调</td>
+<td>更多模型参数参与更新</td>
+<td>适配能力更强</td>
+<td>数据和算力要求高，过拟合风险更高</td>
+</tr>
+<tr>
+<td>LoRA 等 PEFT</td>
+<td>在指定模块增加低秩可训练参数</td>
+<td>参数效率高</td>
+<td>需确认当前代码入口和模块支持</td>
+</tr>
+</tbody>
+</table>
+<p>参数更新范围是实验变量。LoRA 是参数高效微调方法，不等于 SFT，也不等于 Action Expert Only。</p>
+<h2 id="4-loss-与动作训练目标">4. Loss 与动作训练目标</h2>
+<p>LingBot-VLA 2.0 公开训练配置提供 Flow Matching 相关目标，配置中可见：</p>
+<ul>
+<li><code>fm</code>：默认的 MSE Flow Matching 形式；</li>
+<li><code>L1_fm</code>：L1 Flow Matching 形式。</li>
+</ul>
+<p>不同任务、数据源和噪声分布可能适合不同设置。不要只根据 Loss 数值大小判断模型优劣，因为不同 Loss 定义之间不一定可直接比较。</p>
+<p>若启用深度或未来视频辅助监督，还需要检查：</p>
+<ul>
+<li>数据是否提供所需未来图像；</li>
+<li>未来帧时间间隔是否符合配置；</li>
+<li>辅助分支是否正常计算；</li>
+<li>辅助 Loss 是否影响动作分支；</li>
+<li>资源占用是否可接受。</li>
+</ul>
+<h2 id="5-optimizer-与学习率">5. Optimizer 与学习率</h2>
+<p>官方配置文档列出 AdamW、AnyPrecision AdamW 和 Muon 等优化器选项。具体支持范围以当前代码版本为准。</p>
+<p>学习率应结合：</p>
+<ul>
+<li>从 Base 还是下游 Checkpoint 开始；</li>
+<li>可训练参数规模；</li>
+<li>数据规模和重复度；</li>
+<li>Batch Size；</li>
+<li>训练步数；</li>
+<li>Loss 曲线和验证表现。</li>
+</ul>
+<p>不要把某个公开示例的学习率直接当成所有机器人任务的默认值。</p>
+<h2 id="6-batch-size-与梯度累积">6. Batch Size 与梯度累积</h2>
+<p>全局 Batch 通常由以下因素决定：</p>
+<p>$$
+B_{\text{global}}=
+B_{\text{micro}}\times N_{\text{GPU}}\times K_{\text{accum}}
+$$</p>
+<p>其中：</p>
+<ul>
+<li><code>micro_batch_size</code>：单次前向每卡样本数；</li>
+<li><code>N_GPU</code>：数据并行参与训练的 GPU 数；</li>
+<li><code>gradient_accumulation_steps</code>：梯度累积次数。</li>
+</ul>
+<p>实际训练配置还可能受到并行策略、有效样本数和数据加载方式影响，应检查训练日志中的真实全局 Batch。</p>
+<p>大 Batch 不必然更好。应结合显存、吞吐、梯度稳定性和泛化表现评估。</p>
+<h2 id="7-action-chunk">7. Action Chunk</h2>
+<p>Action Chunk 表示模型一次预测的未来动作长度。它与相机 FPS、控制器频率和部署时实际执行步数不是同一概念。</p>
+<ul>
+<li>Chunk 较长：策略调用频率可能降低，但对环境变化的反馈可能变慢；</li>
+<li>Chunk 较短：反馈更频繁，但推理调用和系统调度开销可能增加。</li>
+</ul>
+<p>还要区分：</p>
+<ul>
+<li>模型预测长度 H；</li>
+<li>部署每次执行的步数 K；</li>
+<li>控制器实际执行频率。</li>
+</ul>
+<h2 id="8-训练时长与早停">8. 训练时长与早停</h2>
+<p>训练步数不是模型能力的直接指标。建议：</p>
+<ul>
+<li>先做烟测；</li>
+<li>再做小规模试验；</li>
+<li>观察 Train/Validation 趋势；</li>
+<li>定期保存 Checkpoint；</li>
+<li>根据验证表现和闭环结果选择模型；</li>
+<li>记录过拟合、退化和不稳定现象。</li>
+</ul>
+<h2 id="9-推荐实验矩阵">9. 推荐实验矩阵</h2>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>数据</th>
+<th>模型起点</th>
+<th>更新范围</th>
+<th>主要问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0</td>
+<td>无目标数据</td>
+<td>Base</td>
+<td>不训练</td>
+<td>原始模型基线</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>数据集 A</td>
+<td>Base</td>
+<td>固定一种策略</td>
+<td>单数据源适配</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>A + B</td>
+<td>Base</td>
+<td>与 E1 相同</td>
+<td>数据混合收益</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>A + B</td>
+<td>Base</td>
+<td>改变更新范围</td>
+<td>参数策略影响</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>A + B + 定向补采</td>
+<td>E1/E2 最优</td>
+<td>固定策略</td>
+<td>数据闭环收益</td>
+</tr>
+</tbody>
+</table>
+<p>每个实验固定代码版本、数据版本、统计量、配置、随机种子和评估集。</p></main></body></html>

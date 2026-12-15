@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1811.04551</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="planetrssm与每步潜在空间规划">PlaNet：RSSM与每步潜在空间规划</h1>
+<p>Learning Latent Dynamics for Planning from Pixels</p>
+<p><a href="https://arxiv.org/abs/1811.04551v5">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>从像素学习足够准确的多步动态，并在部分可观测和接触任务中直接用模型规划动作；兼顾历史记忆与多种可能后果。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>确定性记忆h与随机高斯状态z构成RSSM；训练预测观察和奖励，规划仅滚动latent/奖励，不解码全部候选图像。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>DMC连续低层动作，上一动作进入状态转移；动作repeat按环境设置，规划步数不等于模拟器原始步或物理秒。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>真实交互replay上联合学习观察/奖励预测与KL正则，使看过观察的后验与仅基于过去的先验对应。论文提出latent overshooting的多步KL思想。<a href="https://arxiv.org/html/1811.04551v4">§3—4</a></p>
+<p>重要版本边界：v4附录A明确早期版本使用overshooting和额外全局先验，最终发现不必要。因此不能把overshooting写成最终默认实验必用组件；应分别比较思想、消融和最终设置。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>h_t=f(h_(t-1),z_(t-1),a_(t-1))；先验p(z_t|h_t)只看过去，后验q(z_t|h_t,o_t)利用当前图像修正。h保留确定性记忆，z为随机不确定性路径；原论文以s命名随机部分。<a href="https://arxiv.org/html/1811.04551v4">§3，Fig.2，式3—4</a></p>
+<p>真实观察过滤与开环想象不同：未来没有o_t时只能用先验。附录配置GRU200与30维高斯，不是手工真实物理状态；重建解码器主要提供训练信号。RSSM消融结论以所测任务为限。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>5个随机seed episodes起步，交互—训练循环加入新episode；附录A batch50×50，每100次更新收集新episode并加探索噪声。数据采样由规划策略逐渐改变，非固定互联网视频预训练。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>每步CEM搜索候选动作序列并预测累计奖励，执行第一动作，随后用真实观察重估latent再规划。附录A H12/I10/J1000/K100，无独立actor网络。<a href="https://arxiv.org/html/1811.04551v4">§2、附录B Algorithm2</a></p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>6个视觉DMC任务；v4概述平均约200倍更少环境交互、近似/更好的最终表现，基线和各任务预算须见§5/Table1。旧项目页仍有50倍口径，本文不混用。精确seed数与各任务置信区间本轮未逐项重核，未补写。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>规划每步需多轮候选搜索，数据效率并非决策延迟。DMC动作repeat分别为2/4/8等；H12不能直接换为秒。训练和在线CEM开销应分别记录；本卡不将v1论文重跑PlaNet的11h数字当原PlaNet通用运行时间。</p>
+<h2 id="局限">局限</h2>
+<p>长horizon累积动态误差且增大搜索空间；模型外分布高估奖励；先验/后验过度KL约束会丢信息。像素重建好看不证明任务相关后果正确。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>官方google-research/planet可访问，README为原PlaNet开源入口。未安装或验证旧TensorFlow/控制套件环境；论文v4与当前代码快照需锁定后再对照。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>与World Models相比，用RSSM联合学习并持续收集交互；与Dreamer相比，没有训练actor/critic来摊销决策，实时动作选择本身包含模型rollout和CEM。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>同一任务/数据/动作repeat对照纯确定性、纯随机与RSSM；分别检查单步/开环误差和闭环规划。固定模型后扫CEM候选/迭代/horizon，画延迟—回报曲线；overshooting须单独标注版本和消融。建议未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>PlaNet v4 §2—5、Fig.2/4、Table1、附录A/B/J；overshooting最终配置说明见附录A。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>arXiv1811.04551v4（2019-05-15）；项目旧网页倍率与早期overshooting配方分列。</p>
+<p><a href="https://arxiv.org/abs/1811.04551v4">来源1</a> · <a href="https://arxiv.org/html/1811.04551v4">来源2</a> · <a href="https://planetrl.github.io/">来源3</a> · <a href="https://github.com/google-research/planet">来源4</a></p></main></body></html>

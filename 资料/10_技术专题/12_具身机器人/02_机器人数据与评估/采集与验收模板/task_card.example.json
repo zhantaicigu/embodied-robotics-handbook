@@ -1,0 +1,31 @@
+{
+  "synthetic_example": true,
+  "task_id": "demo_pick_sku",
+  "version": "example-v0",
+  "purpose": "用于说明需求字段，非企业实际任务或默认参数",
+  "goal": "将指定SKU放入指定容器并用独立证据判断结果",
+  "success_definition": {
+    "correct_object": null,
+    "target_pose_tolerance": null,
+    "settling_time_seconds": null,
+    "product_quality_check": null,
+    "evidence_channel": null
+  },
+  "initial_distribution": {
+    "object_instances": [],
+    "positions_and_orientations": null,
+    "containers": [],
+    "lighting": [],
+    "camera_variants": []
+  },
+  "allowed_retries": null,
+  "intervention_policy": null,
+  "reset_procedure_id": null,
+  "failure_taxonomy_version": null,
+  "coverage_targets": [],
+  "heldout_groups": [],
+  "action_contract_version": null,
+  "required_modalities": [],
+  "approved_by": null,
+  "approval_date": null
+}

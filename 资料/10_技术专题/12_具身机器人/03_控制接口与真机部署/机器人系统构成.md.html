@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>机器人系统构成</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h3 id="机器人身体本体与驱动设计">🤖 机器人“身体”：本体与驱动设计</h3>
+<p>这部分是机器人的物理实体，决定了其运动能力和应用边界。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">研究方向</th>
+<th style="text-align: left;">具体研究分支</th>
+<th style="text-align: left;">关键技术/案例</th>
+<th style="text-align: left;">核心挑战与前沿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>机构与构型设计</strong></td>
+<td style="text-align: left;">串联/并联/混联机器人、轮式/履带/足式移动平台、机械臂/灵巧手、折纸/可重构机器人</td>
+<td style="text-align: left;">Delta并联机器人（高速分拣）、波士顿动力Atlas（双足行走）、SpaceX机械臂（太空舱捕捉）</td>
+<td style="text-align: left;">如何在<strong>动态复杂环境</strong>中实现稳定、高效、高负载的运动。<strong>前沿</strong>：生成式AI驱动的新型构型自动设计。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>驱动与传动</strong></td>
+<td style="text-align: left;">电机驱动、液压驱动、气压驱动、形状记忆合金、介电弹性体、静电粘附</td>
+<td style="text-align: left;">协作机器人的直驱电机、Soft Robotics的柔性夹爪、仿生机器鱼使用的IPMC材料</td>
+<td style="text-align: left;">如何实现<strong>高功率密度、高响应速度、高柔顺性</strong>。<strong>前沿</strong>：<strong>柔性驱动</strong>技术，使机器人更安全、更具适应性。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>材料与制造</strong></td>
+<td style="text-align: left;">轻质合金、碳纤维复合材料、液态金属、柔性可拉伸电子、智能材料（自愈、变刚度）</td>
+<td style="text-align: left;">四足机器人使用的碳纤维骨架、用于微创手术的<strong>连续体机器人</strong>（由超弹性材料制成）</td>
+<td style="text-align: left;">如何通过新材料实现新功能（如自感知、自修复）。<strong>前沿</strong>：<strong>结构与功能一体化</strong>的智能材料。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="机器人感官环境感知与融合">👁️ 机器人“感官”：环境感知与融合</h3>
+<p>这相当于机器人的“眼睛”和“耳朵”，是其理解世界的基础。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">研究方向</th>
+<th style="text-align: left;">具体研究分支</th>
+<th style="text-align: left;">关键技术/案例</th>
+<th style="text-align: left;">核心挑战与前沿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>视觉感知</strong></td>
+<td style="text-align: left;">单目/双目/多目视觉、RGB-D深度相机、事件相机、三维点云处理、语义与实例分割</td>
+<td style="text-align: left;">Tesla Autopilot纯视觉方案、机器人抓取中的<strong>实例分割</strong>、无人机避障使用的<strong>事件相机</strong></td>
+<td style="text-align: left;">如何在<strong>极端光照、遮挡、动态场景</strong>下实现<strong>实时、鲁棒</strong>的感知。<strong>前沿</strong>：<strong>神经辐射场（NeRF）</strong> 用于高保真环境重建。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>其他传感器</strong></td>
+<td style="text-align: left;">激光雷达、毫米波雷达、超声波、惯性测量单元（IMU）、麦克风阵列、触觉/力觉传感器</td>
+<td style="text-align: left;">自动驾驶多传感器融合、机器人灵巧手上的<strong>触觉传感皮肤</strong>、IMU用于无人机姿态估计</td>
+<td style="text-align: left;">如何实现高精度、低成本、小型化、多模态感知。<strong>前沿</strong>：<strong>仿生触觉</strong>传感器，实现接近人类的触觉反馈。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>多传感器融合</strong></td>
+<td style="text-align: left;">前融合/后融合算法、标定与同步、不确定性建模、基于深度学习的融合</td>
+<td style="text-align: left;">自动驾驶中融合相机、激光雷达和毫米波雷达数据</td>
+<td style="text-align: left;">如何处理<strong>海量异构数据</strong>并进行<strong>时空同步</strong>。<strong>前沿</strong>：基于<strong>Transformer架构</strong>的端到端融合感知。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="机器人大脑认知学习与决策">🧠 机器人“大脑”：认知、学习与决策</h3>
+<p>这是智能的核心，负责将感知转化为行动。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">研究方向</th>
+<th style="text-align: left;">具体研究分支</th>
+<th style="text-align: left;">关键技术/案例</th>
+<th style="text-align: left;">核心挑战与前沿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>传统规划与控制</strong></td>
+<td style="text-align: left;">基于模型的规划（RRT、A*）、最优控制（LQR、MPC）、任务与行为规划</td>
+<td style="text-align: left;">工业机械臂的<strong>轨迹规划</strong>、无人机编队飞行的<strong>模型预测控制（MPC）</strong></td>
+<td style="text-align: left;">如何在存在<strong>模型不确定性</strong>和<strong>环境扰动</strong>的情况下保证最优性和实时性。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>机器/强化学习</strong></td>
+<td style="text-align: left;">深度强化学习、模仿学习、元学习、离线强化学习、世界模型</td>
+<td style="text-align: left;">OpenAI用<strong>强化学习</strong>训练机械臂解魔方、<strong>模仿学习</strong>让机器人学习人类操作</td>
+<td style="text-align: left;">如何解决<strong>样本效率低下</strong>、<strong>仿真到真实</strong>的迁移问题。<strong>前沿</strong>：基于<strong>大模型</strong>的通用策略学习与规划。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>具身智能与AI大模型</strong></td>
+<td style="text-align: left;">视觉-语言-动作模型、具身决策大模型、物理常识推理</td>
+<td style="text-align: left;">Google的<strong>RT-2</strong>模型、将大语言模型作为机器人任务规划器</td>
+<td style="text-align: left;">如何让AI模型理解<strong>物理常识</strong>并泛化到<strong>无限开放</strong>的真实任务。<strong>前沿</strong>：构建真实世界的<strong>数字孪生</strong>作为训练场。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="机器人定位与地图空间认知">🗺️ 机器人“定位与地图”：空间认知</h3>
+<p>这是移动机器人实现自主的基石。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">研究方向</th>
+<th style="text-align: left;">具体研究分支</th>
+<th style="text-align: left;">关键技术/案例</th>
+<th style="text-align: left;">核心挑战与前沿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>经典SLAM</strong></td>
+<td style="text-align: left;">视觉SLAM（ORB-SLAM）、<a href="../../../../%E8%AF%B4%E6%98%8E.html#privacy">激光SLAM</a>（LOAM）、惯性导航、后端优化与闭环检测</td>
+<td style="text-align: left;">扫地机器人使用的激光SLAM、AR设备使用的视觉惯性里程计（VIO）</td>
+<td style="text-align: left;">如何在<strong>大尺度、动态、弱纹理</strong>环境中保持<strong>长期精度</strong>。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>高级SLAM与语义理解</strong></td>
+<td style="text-align: left;">语义SLAM、动态SLAM、多机器人SLAM、基于学习的SLAM</td>
+<td style="text-align: left;">将物体语义信息（如“椅子”“门”）加入地图</td>
+<td style="text-align: left;">如何构建可供机器人高层任务理解的<strong>语义地图</strong>，并处理环境中大量<strong>移动物体</strong>。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>长期自主</strong></td>
+<td style="text-align: left;">地图管理与更新、跨季节/跨天气定位、终身学习</td>
+<td style="text-align: left;">自动驾驶车辆需要识别同一地点在不同季节（如冬夏）的特征</td>
+<td style="text-align: left;">如何让地图<strong>“活”</strong>起来，适应环境的长期变化。<strong>前沿</strong>：<strong>神经隐式地图</strong>，实现更紧凑、更丰富的环境表达。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="机器人交互界面人机共生">🤝 机器人“交互界面”：人机共生</h3>
+<p>这是机器人融入人类社会的接口，强调安全与自然。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">研究方向</th>
+<th style="text-align: left;">具体研究分支</th>
+<th style="text-align: left;">关键技术/案例</th>
+<th style="text-align: left;">核心挑战与前沿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>物理交互</strong></td>
+<td style="text-align: left;">导纳/阻抗控制、物理人机交互、安全碰撞检测、协作机器人</td>
+<td style="text-align: left;">协作机器人（如UR、Franka）的<strong>力控安全</strong>、康复机器人的<strong>柔顺辅助</strong></td>
+<td style="text-align: left;">如何在<strong>物理接触</strong>中实现真正的<strong>安全与顺应</strong>。<strong>前沿</strong>：基于<strong>触觉</strong>的意图预测。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>信息交互</strong></td>
+<td style="text-align: left;">自然语言处理、手势/表情识别、语音交互、增强现实（AR）交互</td>
+<td style="text-align: left;">服务机器人通过语音接受指令、AR远程维修指导</td>
+<td style="text-align: left;">如何实现<strong>多模态、情境化</strong>的交互理解。<strong>前沿</strong>：结合大模型的<strong>多轮、多模态对话系统</strong>。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>神经交互</strong></td>
+<td style="text-align: left;">脑机接口、肌电信号控制</td>
+<td style="text-align: left;">用意念控制机械臂、通过肌电信号预测人手动作</td>
+<td style="text-align: left;">如何实现<strong>高带宽、低侵入、鲁棒</strong>的神经信号解码。</td>
+</tr>
+</tbody>
+</table>
+<p>这些子领域并非孤立的，最激动人心的突破往往发生在它们的<strong>交叉点</strong>。例如，“具身智能”需要将<strong>感知（感官）、决策（大脑）、控制（小脑）和物理交互（身体）</strong> 深度整合。</p>
+<p>如果你对其中任何一个具体分支（比如“<strong>触觉传感的最新进展</strong>”或“<strong>强化学习中的仿真到现实迁移方法</strong>”）特别感兴趣，我可以为你提供更深入的资料。</p></main></body></html>

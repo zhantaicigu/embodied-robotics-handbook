@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2603.16218</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="速度前馈">速度前馈</h1>
+<p>Enabling Dynamic Tracking in Vision-Language-Action Models via Time-Discrete and Time-Continuous Velocity Feedforward</p>
+<p>首发：2026/03/17；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2603.16218">arXiv</a> · <a href="https://arxiv.org/pdf/2603.16218">在线PDF</a> · <a href="https://arxiv.org/abs/2603.16218v1">原文（联网）</a></p>
+<h2 id="1-为什么读">1. 为什么读</h2>
+<p>动态跟踪滞后及训练部署控制不匹配</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>速度前馈让柔顺控制器除了“去哪”还知道“以什么速度经过”。离散近似是v_des≈(x_next-x_now)/Δt；旋转部分需要SO(3)上的相对旋转而不是任意欧拉角差。差分会放大噪声，接缝跳变也会放大速度指令，因此平滑、时间戳和限幅必须一致设计。</p>
+<p>2603.16218中π0.5的插孔任务，有限差分组成功试次平均用时6.05秒，基线7.35秒，B样条7.45秒；数据采集有前馈但部署去掉时为10.01秒。表中的N是用于时间统计的有效成功试次数，不能把更短平均时间直接等同于更高成功率。论文微调了π0.5，既比较表征也比较控制器，不能称为在任意冻结模型上完全不改数据的纯部署证明。<a href="https://arxiv.org/html/2603.16218v1">速度前馈论文，TableII与§III</a></p>
+<p>Realtime-VLA V2将系统优化推进到延迟标定、速度预测、轨迹时间重分配和带执行器滞后模型的控制。位置路径不动、重排每步时间，是帮助理解其时间优化的简化描述；整个系统还包括学习的速度模块和MPC，不能称为“只改播放频率、不需标定”。课件18.9秒叠衣服等来自Fig.1案例计时，README约3倍也是作者报告，不是完整随机试验的成功率对照。<a href="https://arxiv.org/html/2603.26360v1">Realtime-VLA V2</a> · <a href="https://github.com/Dexmal/realtime-vla-v2">官方实现</a></p>
+<h2 id="3-训练和工程代价">3. 训练和工程代价</h2>
+<p>π0.5适配与控制器对照</p>
+<h2 id="4-结果与条件">4. 结果与条件</h2>
+<p>成功试验时间和总体成功率需分开</p>
+<h2 id="5-不能外推什么">5. 不能外推什么</h2>
+<p>不能把成功局均时当所有试验性能</p>
+<h2 id="6-你的最小实验">6. 你的最小实验</h2>
+<p>固定轨迹与执行频率，对照位置跟踪和带速度前馈的跟踪，再单独加入VLA适配。同步记录目标/实测位置与速度、延迟估计、成功次数和全部试验墙钟，成功局用时另列以免幸存者偏差。这是本报告建议，不是已完成实验。</p>
+<h2 id="7-精读定位">7. 精读定位</h2>
+<p>对应上集讲解章节：12. 速度；具体原文节/表与链接见方法段。未运行代码或模型。</p></main></body></html>

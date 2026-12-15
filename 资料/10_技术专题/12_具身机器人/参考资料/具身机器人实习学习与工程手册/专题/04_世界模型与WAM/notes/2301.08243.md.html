@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2301.08243</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="i-jepa-self-supervised-learning-from-images-with-a-joint-embedding-predictive-architecture">I-JEPA: Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture</h1>
+<p>Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture</p>
+<p><a href="https://arxiv.org/abs/2301.08243v3">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>从图像学习高层语义表征，同时减少对人为多视图增强和像素恢复的依赖。它解决静态表征学习，不解决机器人行动后的状态转移。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>同一张图中，根据较大的可见上下文区域，预测多个目标块在目标编码器输出空间的特征。目标的位置 token 提供要预测哪里，不是动作 token。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>没有物理动作输入，没有机器人 action-conditioned rollout，也没有动作解码头。把当前图像和下一张图像直接替换进接口，不等于已经训练出动力学。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>目标块预测误差为表征空间 L2；目标分支 stop-gradient，目标编码器参数通过在线编码器 EMA 更新。遮挡方案、非对称预测器和缓慢变化目标共同组成实用训练配方，不能声称 EMA 单独提供普遍防塌陷定理。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>§3：在线编码器处理上下文，预测器结合目标位置信息输出目标块表征；目标编码器对完整图像编码后抽取目标区域，避免目标特征只来自孤立局部纹理。</p>
+<p>方法采用多块目标和大上下文的非对称设置，论文默认目标约占图像 15–20% 的多个区域。它强调语义，不应以静态分类结果直接推断毫米级接触状态是否被保留。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>主要在 ImageNet-1K 等图像设置预训练，后续采用冻结表征或下游迁移评估。无需图像类别监督的预训练，与评测阶段使用标注训练线性分类器是两回事。无手工多视图增强也不代表完全无裁剪等输入变换。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>没有机器人决策步骤。若用于 VLA，只能把编码器作为视觉特征来源或研究目标设计；规划所需的时间状态、动作接口、成本和控制器需要额外学习/实现。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>论文报告图像分类及下游任务的表征质量，不是机器人任务成功率。不同架构、分辨率和训练周期需分别对比；本卡不把原文多种线性探针设置拼成一个统一得分。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>原文的 ViT-H/14 ImageNet 训练示例使用 16 张 A100、少于 72 小时；此口径是该预训练配置，不是微调、完整超参搜索或机器人部署总成本。模型权重未在本项目实际运行。</p>
+<h2 id="局限">局限</h2>
+<p>单图像目标没有时间因果性和动作干预信息；语义不变性可能舍弃控制需要的细小几何变化。表征维度、方差或有效秩有助于发现塌陷，但不能替代控制任务测试。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>https://github.com/facebookresearch/ijepa ：官方训练/评估和模型入口；仓库在 2024-08-01 归档为只读。归档说明维护状态，不等于代码不可用；本次未安装依赖或验证权重推理。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>与 V-JEPA 共享 masked representation prediction 的思路，但后者扩展到视频；与 LeWM 不同，I-JEPA 使用 EMA+stop-gradient，而 LeWM 通过分布正则端到端更新。三者均预测表征，但控制职责和防塌陷机制不同。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>项目建议：固定一组物体位置图像，在冻结 I-JEPA 特征上训练位置和接触标记探针，同时做类别探针；比较遮挡、光照与小幅位置变化的敏感性。若语义稳定而几何分辨率不足，再决定是否微调或换 patch/层，不先假定它适合动作规划。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>arXiv:2301.08243v3；§3 Method：context/target masking、EMA target、predictor；§4 图像下游实验；训练效率与配置以原文对应 ViT-H/14 设置为限。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>v3，2023-04-13；核方法与训练效率条目，未重新运行表格。不同后续实现可能改变遮挡和 EMA 日程，应以其配置为准。</p>
+<p><a href="https://arxiv.org/abs/2301.08243v3">来源1</a> · <a href="https://arxiv.org/html/2301.08243v3">来源2</a> · <a href="https://github.com/facebookresearch/ijepa">来源3</a></p></main></body></html>

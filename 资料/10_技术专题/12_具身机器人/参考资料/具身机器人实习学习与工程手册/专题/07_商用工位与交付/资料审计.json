@@ -1,0 +1,1479 @@
+{
+  "scope": "Six HTML entry pages and manifest-listed PDFs; excludes historical backups, snapshots, and original-slide embedded references.",
+  "packs": {
+    "vla_foundation": {
+      "report": "vla_foundation/阅读报告.html",
+      "local_link_occurrences": 217,
+      "broken_local_links": [],
+      "manifests": [
+        "download_manifest.json",
+        "official_manifest.json"
+      ],
+      "listed_pdf_records": 39
+    },
+    "world_models": {
+      "report": "world_models/阅读报告.html",
+      "local_link_occurrences": 166,
+      "broken_local_links": [],
+      "manifests": [
+        "download_manifest.json",
+        "document_manifest.json"
+      ],
+      "listed_pdf_records": 40
+    },
+    "dataset_operations": {
+      "report": "dataset_operations/阅读报告.html",
+      "local_link_occurrences": 237,
+      "broken_local_links": [],
+      "manifests": [
+        "background_papers.json"
+      ],
+      "listed_pdf_records": 6
+    },
+    "vla_deployment": {
+      "report": "vla_deployment/阅读报告.html",
+      "local_link_occurrences": 250,
+      "broken_local_links": [],
+      "manifests": [
+        "download_manifest.json"
+      ],
+      "listed_pdf_records": 64
+    },
+    "embodied_rl": {
+      "report": "embodied_rl/阅读报告.html",
+      "local_link_occurrences": 399,
+      "broken_local_links": [],
+      "manifests": [
+        "download_manifest.json",
+        "supplement_manifest.json"
+      ],
+      "listed_pdf_records": 72
+    },
+    "robotics_agent_2026Q4": {
+      "report": "robotics_agent_2026Q4/阅读报告.html",
+      "local_link_occurrences": 433,
+      "broken_local_links": [],
+      "manifests": [
+        "download_manifest.json"
+      ],
+      "listed_pdf_records": 36
+    }
+  },
+  "pdf_records": 257,
+  "verified_sha256": 257,
+  "pdf_mismatches": [],
+  "arxiv_records": 252,
+  "arxiv_unique_base_ids": 219,
+  "arxiv_seen_in_multiple_packs": [
+    {
+      "arxiv_id": "2204.01691",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2204.01691.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+          "arxiv_id": "2204.01691",
+          "version": "v2",
+          "bytes": 12827088,
+          "recorded_sha256": "48c22d36a044bbbd34e640beb1db4fb4ba57e74d97fefa0fb121d55c31282312",
+          "actual_sha256": "48c22d36a044bbbd34e640beb1db4fb4ba57e74d97fefa0fb121d55c31282312",
+          "sha256_match": true
+        },
+        {
+          "pack": "robotics_agent_2026Q4",
+          "path": "robotics_agent_2026Q4/papers/2204.01691_SayCan.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+          "arxiv_id": "2204.01691",
+          "version": "v2",
+          "bytes": 12827088,
+          "recorded_sha256": "48c22d36a044bbbd34e640beb1db4fb4ba57e74d97fefa0fb121d55c31282312",
+          "actual_sha256": "48c22d36a044bbbd34e640beb1db4fb4ba57e74d97fefa0fb121d55c31282312",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2402.10329",
+      "locations": [
+        {
+          "pack": "dataset_operations",
+          "path": "dataset_operations/papers/2402.10329.pdf",
+          "manifest": "background_papers.json",
+          "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+          "arxiv_id": "2402.10329",
+          "version": "v3",
+          "bytes": 7570839,
+          "recorded_sha256": "a9452cbaf9f5d2a77d5f8b631632fa7f45ae4bbc32400be1cc939b91a36e1609",
+          "actual_sha256": "a9452cbaf9f5d2a77d5f8b631632fa7f45ae4bbc32400be1cc939b91a36e1609",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2402.10329.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+          "arxiv_id": "2402.10329",
+          "version": "v3",
+          "bytes": 7570839,
+          "recorded_sha256": "a9452cbaf9f5d2a77d5f8b631632fa7f45ae4bbc32400be1cc939b91a36e1609",
+          "actual_sha256": "a9452cbaf9f5d2a77d5f8b631632fa7f45ae4bbc32400be1cc939b91a36e1609",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2403.12945",
+      "locations": [
+        {
+          "pack": "dataset_operations",
+          "path": "dataset_operations/papers/2403.12945.pdf",
+          "manifest": "background_papers.json",
+          "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+          "arxiv_id": "2403.12945",
+          "version": "v2",
+          "bytes": 9707714,
+          "recorded_sha256": "9e40a9c934ce78ea315d2c05593d60f9e18edf6dcd3785cd66439518965c3b07",
+          "actual_sha256": "9e40a9c934ce78ea315d2c05593d60f9e18edf6dcd3785cd66439518965c3b07",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2403.12945.pdf",
+          "manifest": "download_manifest.json",
+          "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+          "arxiv_id": "2403.12945",
+          "version": "v2",
+          "bytes": 9707714,
+          "recorded_sha256": "9e40a9c934ce78ea315d2c05593d60f9e18edf6dcd3785cd66439518965c3b07",
+          "actual_sha256": "9e40a9c934ce78ea315d2c05593d60f9e18edf6dcd3785cd66439518965c3b07",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2406.09246",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2406.09246.pdf",
+          "manifest": "download_manifest.json",
+          "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+          "arxiv_id": "2406.09246",
+          "version": "v3",
+          "bytes": 13240309,
+          "recorded_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+          "actual_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2406.09246.pdf",
+          "manifest": "download_manifest.json",
+          "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+          "arxiv_id": "2406.09246",
+          "version": "v3",
+          "bytes": 13240309,
+          "recorded_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+          "actual_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2406.09246.pdf",
+          "manifest": "download_manifest.json",
+          "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+          "arxiv_id": "2406.09246",
+          "version": "v3",
+          "bytes": 13240309,
+          "recorded_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+          "actual_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2410.21845",
+      "locations": [
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2410.21845.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning",
+          "arxiv_id": "2410.21845",
+          "version": "v3",
+          "bytes": 23020066,
+          "recorded_sha256": "547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526",
+          "actual_sha256": "547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2410.21845.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning",
+          "arxiv_id": "2410.21845",
+          "version": "v3",
+          "bytes": 23020066,
+          "recorded_sha256": "547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526",
+          "actual_sha256": "547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2410.24164",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2410.24164.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control",
+          "arxiv_id": "2410.24164",
+          "version": "v4",
+          "bytes": 7893845,
+          "recorded_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+          "actual_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2410.24164.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control",
+          "arxiv_id": "2410.24164",
+          "version": "v4",
+          "bytes": 7893845,
+          "recorded_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+          "actual_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2410.24164.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control",
+          "arxiv_id": "2410.24164",
+          "version": "v4",
+          "bytes": 7893845,
+          "recorded_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+          "actual_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2502.19645",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2502.19645.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+          "arxiv_id": "2502.19645",
+          "version": "v2",
+          "bytes": 26994977,
+          "recorded_sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+          "actual_sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2502.19645.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+          "arxiv_id": "2502.19645",
+          "version": "v2",
+          "bytes": 26994977,
+          "recorded_sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+          "actual_sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2502.19645.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+          "arxiv_id": "2502.19645",
+          "version": "v2",
+          "bytes": 26994977,
+          "recorded_sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+          "actual_sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2503.06669",
+      "locations": [
+        {
+          "pack": "dataset_operations",
+          "path": "dataset_operations/papers/2503.06669.pdf",
+          "manifest": "background_papers.json",
+          "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
+          "arxiv_id": "2503.06669",
+          "version": "v5",
+          "bytes": 2685924,
+          "recorded_sha256": "68336fa33a45f57ee5f077915684594fe7cc079187c06e881f9bea477b337df4",
+          "actual_sha256": "68336fa33a45f57ee5f077915684594fe7cc079187c06e881f9bea477b337df4",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2503.06669.pdf",
+          "manifest": "download_manifest.json",
+          "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
+          "arxiv_id": "2503.06669",
+          "version": "v5",
+          "bytes": 2685924,
+          "recorded_sha256": "68336fa33a45f57ee5f077915684594fe7cc079187c06e881f9bea477b337df4",
+          "actual_sha256": "68336fa33a45f57ee5f077915684594fe7cc079187c06e881f9bea477b337df4",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2503.14734",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2503.14734.pdf",
+          "manifest": "download_manifest.json",
+          "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+          "arxiv_id": "2503.14734",
+          "version": "v2",
+          "bytes": 21021950,
+          "recorded_sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+          "actual_sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2503.14734.pdf",
+          "manifest": "download_manifest.json",
+          "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+          "arxiv_id": "2503.14734",
+          "version": "v2",
+          "bytes": 21021950,
+          "recorded_sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+          "actual_sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2503.14734.pdf",
+          "manifest": "download_manifest.json",
+          "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+          "arxiv_id": "2503.14734",
+          "version": "v2",
+          "bytes": 21021950,
+          "recorded_sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+          "actual_sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2504.16054",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2504.16054.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+          "arxiv_id": "2504.16054",
+          "version": "v1",
+          "bytes": 16213397,
+          "recorded_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+          "actual_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2504.16054.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+          "arxiv_id": "2504.16054",
+          "version": "v1",
+          "bytes": 16213397,
+          "recorded_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+          "actual_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2504.16054.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+          "arxiv_id": "2504.16054",
+          "version": "v1",
+          "bytes": 16213397,
+          "recorded_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+          "actual_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2506.01844",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2506.01844.pdf",
+          "manifest": "download_manifest.json",
+          "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+          "arxiv_id": "2506.01844",
+          "version": "v1",
+          "bytes": 8921356,
+          "recorded_sha256": "cb1bb9a8f824187fcdc32af8c290214487c524f139a3c2def1c6d97adb1fa40c",
+          "actual_sha256": "cb1bb9a8f824187fcdc32af8c290214487c524f139a3c2def1c6d97adb1fa40c",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2506.01844.pdf",
+          "manifest": "download_manifest.json",
+          "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+          "arxiv_id": "2506.01844",
+          "version": "v1",
+          "bytes": 8921356,
+          "recorded_sha256": "cb1bb9a8f824187fcdc32af8c290214487c524f139a3c2def1c6d97adb1fa40c",
+          "actual_sha256": "cb1bb9a8f824187fcdc32af8c290214487c524f139a3c2def1c6d97adb1fa40c",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2506.07339",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2506.07339.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Real-Time Execution of Action Chunking Flow Policies",
+          "arxiv_id": "2506.07339",
+          "version": "v2",
+          "bytes": 9502903,
+          "recorded_sha256": "dd6d602be1f50b894d88517bf68916c4272885b2e29d96cffc426dacff41898f",
+          "actual_sha256": "dd6d602be1f50b894d88517bf68916c4272885b2e29d96cffc426dacff41898f",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2506.07339.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Real-Time Execution of Action Chunking Flow Policies",
+          "arxiv_id": "2506.07339",
+          "version": "v2",
+          "bytes": 9502903,
+          "recorded_sha256": "dd6d602be1f50b894d88517bf68916c4272885b2e29d96cffc426dacff41898f",
+          "actual_sha256": "dd6d602be1f50b894d88517bf68916c4272885b2e29d96cffc426dacff41898f",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2511.14759",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2511.14759.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi^{*}_{0.6}$: a VLA That Learns From Experience",
+          "arxiv_id": "2511.14759",
+          "version": "v2",
+          "bytes": 25075375,
+          "recorded_sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+          "actual_sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2511.14759.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi^{*}_{0.6}$: a VLA That Learns From Experience",
+          "arxiv_id": "2511.14759",
+          "version": "v2",
+          "bytes": 25075375,
+          "recorded_sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+          "actual_sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2511.14759.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi^{*}_{0.6}$: a VLA That Learns From Experience",
+          "arxiv_id": "2511.14759",
+          "version": "v2",
+          "bytes": 25075375,
+          "recorded_sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+          "actual_sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2602.15922",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2602.15922.pdf",
+          "manifest": "download_manifest.json",
+          "title": "World Action Models are Zero-shot Policies",
+          "arxiv_id": "2602.15922",
+          "version": "v1",
+          "bytes": 9094847,
+          "recorded_sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+          "actual_sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+          "sha256_match": true
+        },
+        {
+          "pack": "world_models",
+          "path": "world_models/papers/2602.15922.pdf",
+          "manifest": "download_manifest.json",
+          "title": "World Action Models are Zero-shot Policies",
+          "arxiv_id": "2602.15922",
+          "version": "v1",
+          "bytes": 9094847,
+          "recorded_sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+          "actual_sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2602.15922.pdf",
+          "manifest": "download_manifest.json",
+          "title": "World Action Models are Zero-shot Policies",
+          "arxiv_id": "2602.15922",
+          "version": "v1",
+          "bytes": 9094847,
+          "recorded_sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+          "actual_sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2603.16666",
+      "locations": [
+        {
+          "pack": "world_models",
+          "path": "world_models/papers/2603.16666.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
+          "arxiv_id": "2603.16666",
+          "version": "v2",
+          "bytes": 2715028,
+          "recorded_sha256": "4eea24883dcc4d8a5c0f760870f501baabb07db4eb65e5fd6c3b4b500601be8d",
+          "actual_sha256": "4eea24883dcc4d8a5c0f760870f501baabb07db4eb65e5fd6c3b4b500601be8d",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2603.16666.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
+          "arxiv_id": "2603.16666",
+          "version": "v2",
+          "bytes": 2715028,
+          "recorded_sha256": "4eea24883dcc4d8a5c0f760870f501baabb07db4eb65e5fd6c3b4b500601be8d",
+          "actual_sha256": "4eea24883dcc4d8a5c0f760870f501baabb07db4eb65e5fd6c3b4b500601be8d",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2604.15483",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2604.15483.pdf",
+          "manifest": "download_manifest.json",
+          "title": "${\\pi}_{0.7}$: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+          "arxiv_id": "2604.15483",
+          "version": "v2",
+          "bytes": 15587236,
+          "recorded_sha256": "54843c88fbabf6bce53ab2ee94cafc9a55c3d5639f7b74c5e8ad24485fe6863b",
+          "actual_sha256": "54843c88fbabf6bce53ab2ee94cafc9a55c3d5639f7b74c5e8ad24485fe6863b",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2604.15483.pdf",
+          "manifest": "download_manifest.json",
+          "title": "${\\pi}_{0.7}$: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+          "arxiv_id": "2604.15483",
+          "version": "v2",
+          "bytes": 15587236,
+          "recorded_sha256": "54843c88fbabf6bce53ab2ee94cafc9a55c3d5639f7b74c5e8ad24485fe6863b",
+          "actual_sha256": "54843c88fbabf6bce53ab2ee94cafc9a55c3d5639f7b74c5e8ad24485fe6863b",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2604.23073",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2604.23073.pdf",
+          "manifest": "download_manifest.json",
+          "title": "RL Token: Bootstrapping Online RL with Vision-Language-Action Models",
+          "arxiv_id": "2604.23073",
+          "version": "v2",
+          "bytes": 13810193,
+          "recorded_sha256": "a64c94a365332756ee45c5762a630bae9bfa13fdba80bd626744883032ac4c8b",
+          "actual_sha256": "a64c94a365332756ee45c5762a630bae9bfa13fdba80bd626744883032ac4c8b",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2604.23073.pdf",
+          "manifest": "download_manifest.json",
+          "title": "RL Token: Bootstrapping Online RL with Vision-Language-Action Models",
+          "arxiv_id": "2604.23073",
+          "version": "v2",
+          "bytes": 13810193,
+          "recorded_sha256": "a64c94a365332756ee45c5762a630bae9bfa13fdba80bd626744883032ac4c8b",
+          "actual_sha256": "a64c94a365332756ee45c5762a630bae9bfa13fdba80bd626744883032ac4c8b",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2607.08639",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2607.08639.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Native Video-Action Pretraining for Generalizable Robot Control",
+          "arxiv_id": "2607.08639",
+          "version": "v2",
+          "bytes": 11000071,
+          "recorded_sha256": "d0de54d1e931c29a7f079a96f87d6b883f87c20415573a552e7878ce752dbdbd",
+          "actual_sha256": "d0de54d1e931c29a7f079a96f87d6b883f87c20415573a552e7878ce752dbdbd",
+          "sha256_match": true
+        },
+        {
+          "pack": "world_models",
+          "path": "world_models/papers/2607.08639.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Native Video-Action Pretraining for Generalizable Robot Control",
+          "arxiv_id": "2607.08639",
+          "version": "v2",
+          "bytes": 11000071,
+          "recorded_sha256": "d0de54d1e931c29a7f079a96f87d6b883f87c20415573a552e7878ce752dbdbd",
+          "actual_sha256": "d0de54d1e931c29a7f079a96f87d6b883f87c20415573a552e7878ce752dbdbd",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2611.30898",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2611.30898.pdf",
+          "manifest": "download_manifest.json",
+          "title": "World Models as Native Latent Action Models",
+          "arxiv_id": "2611.30898",
+          "version": "v1",
+          "bytes": 3863521,
+          "recorded_sha256": "b8c2d3de6d58128b01d44bb633615437a7fd2753be988cf3362d880900f2d098",
+          "actual_sha256": "b8c2d3de6d58128b01d44bb633615437a7fd2753be988cf3362d880900f2d098",
+          "sha256_match": true
+        },
+        {
+          "pack": "world_models",
+          "path": "world_models/papers/2611.30898.pdf",
+          "manifest": "download_manifest.json",
+          "title": "World Models as Native Latent Action Models",
+          "arxiv_id": "2611.30898",
+          "version": "v1",
+          "bytes": 3863521,
+          "recorded_sha256": "b8c2d3de6d58128b01d44bb633615437a7fd2753be988cf3362d880900f2d098",
+          "actual_sha256": "b8c2d3de6d58128b01d44bb633615437a7fd2753be988cf3362d880900f2d098",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2611.31822",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2611.31822.pdf",
+          "manifest": "download_manifest.json",
+          "title": "G0.7: Scaling Up a Fast World Action Model with Long Context",
+          "arxiv_id": "2611.31822",
+          "version": "v2",
+          "bytes": 3280407,
+          "recorded_sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+          "actual_sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+          "sha256_match": true
+        },
+        {
+          "pack": "world_models",
+          "path": "world_models/papers/2611.31822.pdf",
+          "manifest": "download_manifest.json",
+          "title": "G0.7: Scaling Up a Fast World Action Model with Long Context",
+          "arxiv_id": "2611.31822",
+          "version": "v2",
+          "bytes": 3280407,
+          "recorded_sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+          "actual_sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2612.04352",
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2612.04352.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Praxis-1: From Video Pretraining to Robot Control",
+          "arxiv_id": "2612.04352",
+          "version": "v1",
+          "bytes": 1329743,
+          "recorded_sha256": "a2adf2013439f423fd099c1da66cf6c66cf0c9f314fd67c131dd0e875798bb52",
+          "actual_sha256": "a2adf2013439f423fd099c1da66cf6c66cf0c9f314fd67c131dd0e875798bb52",
+          "sha256_match": true
+        },
+        {
+          "pack": "world_models",
+          "path": "world_models/papers/2612.04352.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Praxis-1: From Video Pretraining to Robot Control",
+          "arxiv_id": "2612.04352",
+          "version": "v1",
+          "bytes": 1329743,
+          "recorded_sha256": "a2adf2013439f423fd099c1da66cf6c66cf0c9f314fd67c131dd0e875798bb52",
+          "actual_sha256": "a2adf2013439f423fd099c1da66cf6c66cf0c9f314fd67c131dd0e875798bb52",
+          "sha256_match": true
+        }
+      ]
+    }
+  ],
+  "sha256_groups_seen_in_multiple_packs": [
+    {
+      "sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+      "bytes": 13240309,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2406.09246.pdf",
+          "manifest": "download_manifest.json",
+          "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+          "arxiv_id": "2406.09246",
+          "version": "v3",
+          "bytes": 13240309,
+          "recorded_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+          "actual_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2406.09246.pdf",
+          "manifest": "download_manifest.json",
+          "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+          "arxiv_id": "2406.09246",
+          "version": "v3",
+          "bytes": 13240309,
+          "recorded_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+          "actual_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2406.09246.pdf",
+          "manifest": "download_manifest.json",
+          "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+          "arxiv_id": "2406.09246",
+          "version": "v3",
+          "bytes": 13240309,
+          "recorded_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+          "actual_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "48c22d36a044bbbd34e640beb1db4fb4ba57e74d97fefa0fb121d55c31282312",
+      "bytes": 12827088,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2204.01691.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+          "arxiv_id": "2204.01691",
+          "version": "v2",
+          "bytes": 12827088,
+          "recorded_sha256": "48c22d36a044bbbd34e640beb1db4fb4ba57e74d97fefa0fb121d55c31282312",
+          "actual_sha256": "48c22d36a044bbbd34e640beb1db4fb4ba57e74d97fefa0fb121d55c31282312",
+          "sha256_match": true
+        },
+        {
+          "pack": "robotics_agent_2026Q4",
+          "path": "robotics_agent_2026Q4/papers/2204.01691_SayCan.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+          "arxiv_id": "2204.01691",
+          "version": "v2",
+          "bytes": 12827088,
+          "recorded_sha256": "48c22d36a044bbbd34e640beb1db4fb4ba57e74d97fefa0fb121d55c31282312",
+          "actual_sha256": "48c22d36a044bbbd34e640beb1db4fb4ba57e74d97fefa0fb121d55c31282312",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "4eea24883dcc4d8a5c0f760870f501baabb07db4eb65e5fd6c3b4b500601be8d",
+      "bytes": 2715028,
+      "locations": [
+        {
+          "pack": "world_models",
+          "path": "world_models/papers/2603.16666.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
+          "arxiv_id": "2603.16666",
+          "version": "v2",
+          "bytes": 2715028,
+          "recorded_sha256": "4eea24883dcc4d8a5c0f760870f501baabb07db4eb65e5fd6c3b4b500601be8d",
+          "actual_sha256": "4eea24883dcc4d8a5c0f760870f501baabb07db4eb65e5fd6c3b4b500601be8d",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2603.16666.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
+          "arxiv_id": "2603.16666",
+          "version": "v2",
+          "bytes": 2715028,
+          "recorded_sha256": "4eea24883dcc4d8a5c0f760870f501baabb07db4eb65e5fd6c3b4b500601be8d",
+          "actual_sha256": "4eea24883dcc4d8a5c0f760870f501baabb07db4eb65e5fd6c3b4b500601be8d",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526",
+      "bytes": 23020066,
+      "locations": [
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2410.21845.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning",
+          "arxiv_id": "2410.21845",
+          "version": "v3",
+          "bytes": 23020066,
+          "recorded_sha256": "547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526",
+          "actual_sha256": "547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2410.21845.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning",
+          "arxiv_id": "2410.21845",
+          "version": "v3",
+          "bytes": 23020066,
+          "recorded_sha256": "547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526",
+          "actual_sha256": "547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "54843c88fbabf6bce53ab2ee94cafc9a55c3d5639f7b74c5e8ad24485fe6863b",
+      "bytes": 15587236,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2604.15483.pdf",
+          "manifest": "download_manifest.json",
+          "title": "${\\pi}_{0.7}$: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+          "arxiv_id": "2604.15483",
+          "version": "v2",
+          "bytes": 15587236,
+          "recorded_sha256": "54843c88fbabf6bce53ab2ee94cafc9a55c3d5639f7b74c5e8ad24485fe6863b",
+          "actual_sha256": "54843c88fbabf6bce53ab2ee94cafc9a55c3d5639f7b74c5e8ad24485fe6863b",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2604.15483.pdf",
+          "manifest": "download_manifest.json",
+          "title": "${\\pi}_{0.7}$: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+          "arxiv_id": "2604.15483",
+          "version": "v2",
+          "bytes": 15587236,
+          "recorded_sha256": "54843c88fbabf6bce53ab2ee94cafc9a55c3d5639f7b74c5e8ad24485fe6863b",
+          "actual_sha256": "54843c88fbabf6bce53ab2ee94cafc9a55c3d5639f7b74c5e8ad24485fe6863b",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "68336fa33a45f57ee5f077915684594fe7cc079187c06e881f9bea477b337df4",
+      "bytes": 2685924,
+      "locations": [
+        {
+          "pack": "dataset_operations",
+          "path": "dataset_operations/papers/2503.06669.pdf",
+          "manifest": "background_papers.json",
+          "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
+          "arxiv_id": "2503.06669",
+          "version": "v5",
+          "bytes": 2685924,
+          "recorded_sha256": "68336fa33a45f57ee5f077915684594fe7cc079187c06e881f9bea477b337df4",
+          "actual_sha256": "68336fa33a45f57ee5f077915684594fe7cc079187c06e881f9bea477b337df4",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2503.06669.pdf",
+          "manifest": "download_manifest.json",
+          "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
+          "arxiv_id": "2503.06669",
+          "version": "v5",
+          "bytes": 2685924,
+          "recorded_sha256": "68336fa33a45f57ee5f077915684594fe7cc079187c06e881f9bea477b337df4",
+          "actual_sha256": "68336fa33a45f57ee5f077915684594fe7cc079187c06e881f9bea477b337df4",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+      "bytes": 16213397,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2504.16054.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+          "arxiv_id": "2504.16054",
+          "version": "v1",
+          "bytes": 16213397,
+          "recorded_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+          "actual_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2504.16054.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+          "arxiv_id": "2504.16054",
+          "version": "v1",
+          "bytes": 16213397,
+          "recorded_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+          "actual_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2504.16054.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+          "arxiv_id": "2504.16054",
+          "version": "v1",
+          "bytes": 16213397,
+          "recorded_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+          "actual_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+      "bytes": 21021950,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2503.14734.pdf",
+          "manifest": "download_manifest.json",
+          "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+          "arxiv_id": "2503.14734",
+          "version": "v2",
+          "bytes": 21021950,
+          "recorded_sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+          "actual_sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2503.14734.pdf",
+          "manifest": "download_manifest.json",
+          "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+          "arxiv_id": "2503.14734",
+          "version": "v2",
+          "bytes": 21021950,
+          "recorded_sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+          "actual_sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2503.14734.pdf",
+          "manifest": "download_manifest.json",
+          "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+          "arxiv_id": "2503.14734",
+          "version": "v2",
+          "bytes": 21021950,
+          "recorded_sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+          "actual_sha256": "76e38cf679637b816b16edf7170340883dd09175bf334aeeaed49392777731b9",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+      "bytes": 3280407,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2611.31822.pdf",
+          "manifest": "download_manifest.json",
+          "title": "G0.7: Scaling Up a Fast World Action Model with Long Context",
+          "arxiv_id": "2611.31822",
+          "version": "v2",
+          "bytes": 3280407,
+          "recorded_sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+          "actual_sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+          "sha256_match": true
+        },
+        {
+          "pack": "world_models",
+          "path": "world_models/papers/2611.31822.pdf",
+          "manifest": "download_manifest.json",
+          "title": "G0.7: Scaling Up a Fast World Action Model with Long Context",
+          "arxiv_id": "2611.31822",
+          "version": "v2",
+          "bytes": 3280407,
+          "recorded_sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+          "actual_sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "9e40a9c934ce78ea315d2c05593d60f9e18edf6dcd3785cd66439518965c3b07",
+      "bytes": 9707714,
+      "locations": [
+        {
+          "pack": "dataset_operations",
+          "path": "dataset_operations/papers/2403.12945.pdf",
+          "manifest": "background_papers.json",
+          "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+          "arxiv_id": "2403.12945",
+          "version": "v2",
+          "bytes": 9707714,
+          "recorded_sha256": "9e40a9c934ce78ea315d2c05593d60f9e18edf6dcd3785cd66439518965c3b07",
+          "actual_sha256": "9e40a9c934ce78ea315d2c05593d60f9e18edf6dcd3785cd66439518965c3b07",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2403.12945.pdf",
+          "manifest": "download_manifest.json",
+          "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+          "arxiv_id": "2403.12945",
+          "version": "v2",
+          "bytes": 9707714,
+          "recorded_sha256": "9e40a9c934ce78ea315d2c05593d60f9e18edf6dcd3785cd66439518965c3b07",
+          "actual_sha256": "9e40a9c934ce78ea315d2c05593d60f9e18edf6dcd3785cd66439518965c3b07",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+      "bytes": 25075375,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2511.14759.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi^{*}_{0.6}$: a VLA That Learns From Experience",
+          "arxiv_id": "2511.14759",
+          "version": "v2",
+          "bytes": 25075375,
+          "recorded_sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+          "actual_sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2511.14759.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi^{*}_{0.6}$: a VLA That Learns From Experience",
+          "arxiv_id": "2511.14759",
+          "version": "v2",
+          "bytes": 25075375,
+          "recorded_sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+          "actual_sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2511.14759.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi^{*}_{0.6}$: a VLA That Learns From Experience",
+          "arxiv_id": "2511.14759",
+          "version": "v2",
+          "bytes": 25075375,
+          "recorded_sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+          "actual_sha256": "9f4f5a3070ad9549ea7687ea54baa19858820dbcc0834cc805212d68fd6c8cb3",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "a2adf2013439f423fd099c1da66cf6c66cf0c9f314fd67c131dd0e875798bb52",
+      "bytes": 1329743,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2612.04352.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Praxis-1: From Video Pretraining to Robot Control",
+          "arxiv_id": "2612.04352",
+          "version": "v1",
+          "bytes": 1329743,
+          "recorded_sha256": "a2adf2013439f423fd099c1da66cf6c66cf0c9f314fd67c131dd0e875798bb52",
+          "actual_sha256": "a2adf2013439f423fd099c1da66cf6c66cf0c9f314fd67c131dd0e875798bb52",
+          "sha256_match": true
+        },
+        {
+          "pack": "world_models",
+          "path": "world_models/papers/2612.04352.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Praxis-1: From Video Pretraining to Robot Control",
+          "arxiv_id": "2612.04352",
+          "version": "v1",
+          "bytes": 1329743,
+          "recorded_sha256": "a2adf2013439f423fd099c1da66cf6c66cf0c9f314fd67c131dd0e875798bb52",
+          "actual_sha256": "a2adf2013439f423fd099c1da66cf6c66cf0c9f314fd67c131dd0e875798bb52",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "a64c94a365332756ee45c5762a630bae9bfa13fdba80bd626744883032ac4c8b",
+      "bytes": 13810193,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2604.23073.pdf",
+          "manifest": "download_manifest.json",
+          "title": "RL Token: Bootstrapping Online RL with Vision-Language-Action Models",
+          "arxiv_id": "2604.23073",
+          "version": "v2",
+          "bytes": 13810193,
+          "recorded_sha256": "a64c94a365332756ee45c5762a630bae9bfa13fdba80bd626744883032ac4c8b",
+          "actual_sha256": "a64c94a365332756ee45c5762a630bae9bfa13fdba80bd626744883032ac4c8b",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2604.23073.pdf",
+          "manifest": "download_manifest.json",
+          "title": "RL Token: Bootstrapping Online RL with Vision-Language-Action Models",
+          "arxiv_id": "2604.23073",
+          "version": "v2",
+          "bytes": 13810193,
+          "recorded_sha256": "a64c94a365332756ee45c5762a630bae9bfa13fdba80bd626744883032ac4c8b",
+          "actual_sha256": "a64c94a365332756ee45c5762a630bae9bfa13fdba80bd626744883032ac4c8b",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "a9452cbaf9f5d2a77d5f8b631632fa7f45ae4bbc32400be1cc939b91a36e1609",
+      "bytes": 7570839,
+      "locations": [
+        {
+          "pack": "dataset_operations",
+          "path": "dataset_operations/papers/2402.10329.pdf",
+          "manifest": "background_papers.json",
+          "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+          "arxiv_id": "2402.10329",
+          "version": "v3",
+          "bytes": 7570839,
+          "recorded_sha256": "a9452cbaf9f5d2a77d5f8b631632fa7f45ae4bbc32400be1cc939b91a36e1609",
+          "actual_sha256": "a9452cbaf9f5d2a77d5f8b631632fa7f45ae4bbc32400be1cc939b91a36e1609",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2402.10329.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+          "arxiv_id": "2402.10329",
+          "version": "v3",
+          "bytes": 7570839,
+          "recorded_sha256": "a9452cbaf9f5d2a77d5f8b631632fa7f45ae4bbc32400be1cc939b91a36e1609",
+          "actual_sha256": "a9452cbaf9f5d2a77d5f8b631632fa7f45ae4bbc32400be1cc939b91a36e1609",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+      "bytes": 26994977,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2502.19645.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+          "arxiv_id": "2502.19645",
+          "version": "v2",
+          "bytes": 26994977,
+          "recorded_sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+          "actual_sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2502.19645.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+          "arxiv_id": "2502.19645",
+          "version": "v2",
+          "bytes": 26994977,
+          "recorded_sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+          "actual_sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2502.19645.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+          "arxiv_id": "2502.19645",
+          "version": "v2",
+          "bytes": 26994977,
+          "recorded_sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+          "actual_sha256": "b860aa1206b6cfb0ce8be177f961379dd6a133d52cc74ac346636e0f4952a596",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "b8c2d3de6d58128b01d44bb633615437a7fd2753be988cf3362d880900f2d098",
+      "bytes": 3863521,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2611.30898.pdf",
+          "manifest": "download_manifest.json",
+          "title": "World Models as Native Latent Action Models",
+          "arxiv_id": "2611.30898",
+          "version": "v1",
+          "bytes": 3863521,
+          "recorded_sha256": "b8c2d3de6d58128b01d44bb633615437a7fd2753be988cf3362d880900f2d098",
+          "actual_sha256": "b8c2d3de6d58128b01d44bb633615437a7fd2753be988cf3362d880900f2d098",
+          "sha256_match": true
+        },
+        {
+          "pack": "world_models",
+          "path": "world_models/papers/2611.30898.pdf",
+          "manifest": "download_manifest.json",
+          "title": "World Models as Native Latent Action Models",
+          "arxiv_id": "2611.30898",
+          "version": "v1",
+          "bytes": 3863521,
+          "recorded_sha256": "b8c2d3de6d58128b01d44bb633615437a7fd2753be988cf3362d880900f2d098",
+          "actual_sha256": "b8c2d3de6d58128b01d44bb633615437a7fd2753be988cf3362d880900f2d098",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "cb1bb9a8f824187fcdc32af8c290214487c524f139a3c2def1c6d97adb1fa40c",
+      "bytes": 8921356,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2506.01844.pdf",
+          "manifest": "download_manifest.json",
+          "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+          "arxiv_id": "2506.01844",
+          "version": "v1",
+          "bytes": 8921356,
+          "recorded_sha256": "cb1bb9a8f824187fcdc32af8c290214487c524f139a3c2def1c6d97adb1fa40c",
+          "actual_sha256": "cb1bb9a8f824187fcdc32af8c290214487c524f139a3c2def1c6d97adb1fa40c",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2506.01844.pdf",
+          "manifest": "download_manifest.json",
+          "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+          "arxiv_id": "2506.01844",
+          "version": "v1",
+          "bytes": 8921356,
+          "recorded_sha256": "cb1bb9a8f824187fcdc32af8c290214487c524f139a3c2def1c6d97adb1fa40c",
+          "actual_sha256": "cb1bb9a8f824187fcdc32af8c290214487c524f139a3c2def1c6d97adb1fa40c",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+      "bytes": 9094847,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2602.15922.pdf",
+          "manifest": "download_manifest.json",
+          "title": "World Action Models are Zero-shot Policies",
+          "arxiv_id": "2602.15922",
+          "version": "v1",
+          "bytes": 9094847,
+          "recorded_sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+          "actual_sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+          "sha256_match": true
+        },
+        {
+          "pack": "world_models",
+          "path": "world_models/papers/2602.15922.pdf",
+          "manifest": "download_manifest.json",
+          "title": "World Action Models are Zero-shot Policies",
+          "arxiv_id": "2602.15922",
+          "version": "v1",
+          "bytes": 9094847,
+          "recorded_sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+          "actual_sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2602.15922.pdf",
+          "manifest": "download_manifest.json",
+          "title": "World Action Models are Zero-shot Policies",
+          "arxiv_id": "2602.15922",
+          "version": "v1",
+          "bytes": 9094847,
+          "recorded_sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+          "actual_sha256": "cb91d24a04717a6c77fd39594af7f3f85a05317b7078b0d9c8d8b4ddd932f483",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "d0de54d1e931c29a7f079a96f87d6b883f87c20415573a552e7878ce752dbdbd",
+      "bytes": 11000071,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2607.08639.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Native Video-Action Pretraining for Generalizable Robot Control",
+          "arxiv_id": "2607.08639",
+          "version": "v2",
+          "bytes": 11000071,
+          "recorded_sha256": "d0de54d1e931c29a7f079a96f87d6b883f87c20415573a552e7878ce752dbdbd",
+          "actual_sha256": "d0de54d1e931c29a7f079a96f87d6b883f87c20415573a552e7878ce752dbdbd",
+          "sha256_match": true
+        },
+        {
+          "pack": "world_models",
+          "path": "world_models/papers/2607.08639.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Native Video-Action Pretraining for Generalizable Robot Control",
+          "arxiv_id": "2607.08639",
+          "version": "v2",
+          "bytes": 11000071,
+          "recorded_sha256": "d0de54d1e931c29a7f079a96f87d6b883f87c20415573a552e7878ce752dbdbd",
+          "actual_sha256": "d0de54d1e931c29a7f079a96f87d6b883f87c20415573a552e7878ce752dbdbd",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "dd6d602be1f50b894d88517bf68916c4272885b2e29d96cffc426dacff41898f",
+      "bytes": 9502903,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2506.07339.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Real-Time Execution of Action Chunking Flow Policies",
+          "arxiv_id": "2506.07339",
+          "version": "v2",
+          "bytes": 9502903,
+          "recorded_sha256": "dd6d602be1f50b894d88517bf68916c4272885b2e29d96cffc426dacff41898f",
+          "actual_sha256": "dd6d602be1f50b894d88517bf68916c4272885b2e29d96cffc426dacff41898f",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2506.07339.pdf",
+          "manifest": "download_manifest.json",
+          "title": "Real-Time Execution of Action Chunking Flow Policies",
+          "arxiv_id": "2506.07339",
+          "version": "v2",
+          "bytes": 9502903,
+          "recorded_sha256": "dd6d602be1f50b894d88517bf68916c4272885b2e29d96cffc426dacff41898f",
+          "actual_sha256": "dd6d602be1f50b894d88517bf68916c4272885b2e29d96cffc426dacff41898f",
+          "sha256_match": true
+        }
+      ]
+    },
+    {
+      "sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+      "bytes": 7893845,
+      "locations": [
+        {
+          "pack": "vla_foundation",
+          "path": "vla_foundation/papers/2410.24164.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control",
+          "arxiv_id": "2410.24164",
+          "version": "v4",
+          "bytes": 7893845,
+          "recorded_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+          "actual_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+          "sha256_match": true
+        },
+        {
+          "pack": "vla_deployment",
+          "path": "vla_deployment/papers/2410.24164.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control",
+          "arxiv_id": "2410.24164",
+          "version": "v4",
+          "bytes": 7893845,
+          "recorded_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+          "actual_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+          "sha256_match": true
+        },
+        {
+          "pack": "embodied_rl",
+          "path": "embodied_rl/papers/2410.24164.pdf",
+          "manifest": "download_manifest.json",
+          "title": "$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control",
+          "arxiv_id": "2410.24164",
+          "version": "v4",
+          "bytes": 7893845,
+          "recorded_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+          "actual_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+          "sha256_match": true
+        }
+      ]
+    }
+  ],
+  "sha256_distinct_payloads": 226
+}

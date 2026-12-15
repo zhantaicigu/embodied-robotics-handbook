@@ -1,0 +1,392 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>π系列模型比较</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><pre><code>π0 - FAST - Hi Robot - π0.5 - π0.6 / RECAP - π0.7
+</code></pre>
+<hr/>
+<h1 id="π0">π0</h1>
+<pre><code>Vision（视觉输入）
+        +
+Language（语言指令）
+        ↓
+VLM Backbone（视觉语言模型骨干网络）
+        ↓
+Action Expert（动作专家模块）
+        ↓
+Flow Matching（连续动作生成方法）
+        ↓
+Robot Action（机器人执行动作）
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>名词</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vision</td>
+<td>获取机器人所处环境信息，为模型提供视觉感知</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>提供任务目标，使机器人理解用户需求</td>
+</tr>
+<tr>
+<td>VLM Backbone</td>
+<td>融合视觉和语言信息，形成任务理解能力</td>
+</tr>
+<tr>
+<td>Action Expert</td>
+<td>根据任务理解生成机器人动作表示</td>
+</tr>
+<tr>
+<td>Flow Matching</td>
+<td>学习连续动作分布，生成平滑机器人轨迹</td>
+</tr>
+<tr>
+<td>Robot Action</td>
+<td>输出机器人实际执行的控制动作</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h1 id="fast">FAST</h1>
+<pre><code>Robot Trajectory（机器人运动轨迹）
+        ↓
+DCT Transformation（频域转换）
+        ↓
+Action Token（动作Token表示）
+        ↓
+Autoregressive Model（自回归模型）
+        ↓
+Robot Action（机器人执行动作）
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>名词</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Robot Trajectory</td>
+<td>表示机器人连续运动过程中的轨迹数据</td>
+</tr>
+<tr>
+<td>DCT Transformation</td>
+<td>将时间域动作转换到频域，压缩轨迹信息</td>
+</tr>
+<tr>
+<td>Action Token</td>
+<td>将连续动作转换为模型可学习的离散表示</td>
+</tr>
+<tr>
+<td>Autoregressive Model</td>
+<td>按序预测动作 token，生成机器人行为</td>
+</tr>
+<tr>
+<td>Robot Action</td>
+<td>输出最终控制动作</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h1 id="hi-robot">Hi Robot</h1>
+<pre><code>User Instruction（用户任务）
+        ↓
+System 2（高层任务规划）
+        ↓
+Sub-task Generation（子任务生成）
+        ↓
+System 1（低层动作执行）
+        ↓
+Robot Action（机器人执行动作）
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>名词</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User Instruction</td>
+<td>提供机器人需要完成的目标任务</td>
+</tr>
+<tr>
+<td>System 2</td>
+<td>负责理解任务、规划步骤和生成行为目标</td>
+</tr>
+<tr>
+<td>Sub-task Generation</td>
+<td>将复杂任务拆分为多个可执行子任务</td>
+</tr>
+<tr>
+<td>System 1</td>
+<td>负责实时动作控制和技能执行</td>
+</tr>
+<tr>
+<td>Robot Action</td>
+<td>输出机器人运动指令</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h1 id="π05">π0.5</h1>
+<pre><code>Vision + Language
+        ↓
+VLM Backbone
+        ↓
+        ├───────────────┐
+        ↓               ↓
+FAST Token        Action Expert
+        ↓               ↓
+High-level Reasoning   Flow Matching
+        ↓               ↓
+        └────── Robot Action ──────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>名词</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vision + Language</td>
+<td>提供环境信息和任务目标</td>
+</tr>
+<tr>
+<td>VLM Backbone</td>
+<td>负责视觉语言理解和任务推理</td>
+</tr>
+<tr>
+<td>FAST Token</td>
+<td>表示高层任务和离散动作语义</td>
+</tr>
+<tr>
+<td>Action Expert</td>
+<td>负责生成连续机器人控制行为</td>
+</tr>
+<tr>
+<td>Flow Matching</td>
+<td>生成精细连续动作轨迹</td>
+</tr>
+<tr>
+<td>Robot Action</td>
+<td>综合生成最终机器人动作</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h1 id="π06">π0.6</h1>
+<pre><code>Vision + Language
+        ↓
+VLM Backbone
+        ↓
+High-level Subtask Prediction
+        ↓
+FAST Token + Action Expert
+        ↓
+Flow Matching
+        ↓
+Robot Action
+        ↓
+RECAP Experience Learning
+        ↓
+Improved Robot Policy
+</code></pre>
+<h3 id="名词作用解释">名词作用解释</h3>
+<table>
+<thead>
+<tr>
+<th>名词</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vision + Language</td>
+<td>提供环境信息和任务目标，使机器人理解当前任务</td>
+</tr>
+<tr>
+<td>VLM Backbone</td>
+<td>融合视觉和语言信息，形成任务语义表示</td>
+</tr>
+<tr>
+<td>High-level Subtask Prediction</td>
+<td>预测任务下一阶段目标，提高长时间任务执行能力</td>
+</tr>
+<tr>
+<td>FAST Token</td>
+<td>提供离散动作表示，用于学习高层动作语义</td>
+</tr>
+<tr>
+<td>Action Expert</td>
+<td>负责生成连续机器人运动</td>
+</tr>
+<tr>
+<td>Flow Matching</td>
+<td>生成平滑连续动作轨迹</td>
+</tr>
+<tr>
+<td>Robot Action</td>
+<td>输出机器人控制指令</td>
+</tr>
+<tr>
+<td>RECAP Experience Learning</td>
+<td>利用机器人自主执行、失败经验和人工纠正持续优化策略</td>
+</tr>
+<tr>
+<td>Improved Robot Policy</td>
+<td>得到经过真实经验优化后的机器人策略</td>
+</tr>
+</tbody>
+</table>
+<p><strong>RECAP</strong></p>
+<pre><code>Robot Experience（机器人经验数据）
+        ↓
+Value Function（价值评估模型）
+        ↓
+Advantage Estimation（优势评估）
+        ↓
+Policy Optimization（策略优化）
+        ↓
+Robot Action（改进后的动作）
+</code></pre>
+<h3 id="名词作用解释_1">名词作用解释</h3>
+<table>
+<thead>
+<tr>
+<th>名词</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Robot Experience</td>
+<td>收集机器人执行过程中的成功和失败数据</td>
+</tr>
+<tr>
+<td>Value Function</td>
+<td>评价当前动作或状态的价值</td>
+</tr>
+<tr>
+<td>Advantage Estimation</td>
+<td>判断动作相比其他选择的优势程度</td>
+</tr>
+<tr>
+<td>Policy Optimization</td>
+<td>根据经验持续优化机器人策略</td>
+</tr>
+<tr>
+<td>Robot Action</td>
+<td>输出经过经验优化后的动作</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h1 id="π07">π0.7</h1>
+<pre><code>Vision + Language
+        +
+Memory
+        +
+Context
+        +
+World Information
+        ↓
+VLM Backbone
+        ↓
+Context-aware Policy
+        ↓
+Action Expert
+        ↓
+Flow Matching
+        ↓
+Robot Action
+</code></pre>
+<h3 id="名词作用解释_2">名词作用解释</h3>
+<table>
+<thead>
+<tr>
+<th>名词</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vision + Language</td>
+<td>提供当前环境和任务目标</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>保存历史任务经验，提高长期任务能力</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>提供动作质量、策略类型、控制模式等额外信息</td>
+</tr>
+<tr>
+<td>World Information</td>
+<td>提供任务状态和目标状态信息</td>
+</tr>
+<tr>
+<td>VLM Backbone</td>
+<td>负责视觉语言理解和高层推理</td>
+</tr>
+<tr>
+<td>Context-aware Policy</td>
+<td>根据不同条件选择合适策略</td>
+</tr>
+<tr>
+<td>Action Expert</td>
+<td>生成机器人连续动作</td>
+</tr>
+<tr>
+<td>Flow Matching</td>
+<td>产生平滑动作轨迹</td>
+</tr>
+<tr>
+<td>Robot Action</td>
+<td>输出最终机器人控制行为</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h1 id="π-系列整体演进逻辑">π 系列整体演进逻辑</h1>
+<pre><code>π0
+解决：
+如何让机器人理解语言并生成连续动作
+
+↓
+
+FAST
+解决：
+如何高效表示机器人动作
+
+↓
+
+Hi Robot
+解决：
+如何完成复杂多步骤任务
+
+↓
+
+π0.5
+解决：
+如何融合任务推理与动作控制
+
+↓
+
+π0.6 / RECAP
+解决：
+如何利用机器人经验持续优化
+
+↓
+
+π0.7
+解决：
+如何构建具备记忆、知识保持和经验融合能力的通用机器人模型
+</code></pre></main></body></html>

@@ -1,0 +1,570 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>技术事实核查</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="世界模型-第-2-期-jepa-技术事实核查">世界模型 · 第 2 期 · JEPA · 技术事实核查</h1>
+<p>口播里每个数字的出处。论文原文见各条的 arXiv 链接；调研笔记在本目录。V-JEPA 2 的代码指 github.com/facebookresearch/vjepa2（HEAD 204698b），行号以它为准。
+「估读」= 从无数值的曲线上读的，口播里说「左右」；「代码」= 论文没写、从开源代码或配置里查的；「我的解释」= 论文没这么说，是我读出来的。</p>
+<h2 id="lecun-2022a-path-towards-autonomous-machine-intelligenceopenreviewversion-0922022-06-27">LeCun 2022（A Path Towards Autonomous Machine Intelligence，OpenReview，Version 0.9.2，2022-06-27）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>62 页，无实验、无代码；不在 arXiv，只在 OpenReview</td>
+<td>PDF 本身</td>
+</tr>
+<tr>
+<td>「不是学术论文，是 position paper；几乎所有想法都是别人提过的」</td>
+<td>§1 序言</td>
+</tr>
+<tr>
+<td>三个挑战：靠观察学；与梯度学习兼容的推理规划；多层级多时间尺度</td>
+<td>§2</td>
+</tr>
+<tr>
+<td>六模块：configurator / perception / world model / cost（intrinsic cost + critic）/ actor / short-term memory，全部可微</td>
+<td>§3，Fig.2</td>
+</tr>
+<tr>
+<td>世界模型两个作用：补全缺失信息、预测未来状态；潜变量表示多个未来</td>
+<td>§3</td>
+</tr>
+<tr>
+<td>Mode-1 / Mode-2 对应 Kahneman 系统 1 / 2；Mode-2 五步；「就是 MPC，区别是模型和代价是学出来的」</td>
+<td>§3.1.1–3.1.2，Fig.3 / Fig.4</td>
+</tr>
+<tr>
+<td>「推理 = 用世界模型模拟 + 对动作序列做能量最小化」</td>
+<td>§3.1.4</td>
+</tr>
+<tr>
+<td>Mode-2 → Mode-1 蒸馏 = 摊销推断</td>
+<td>§3.1.3，Fig.5</td>
+</tr>
+<tr>
+<td>自监督 = 模式补全，预测未来只是特例；能量模型 F(x, y)</td>
+<td>§4，§4.1，Fig.8</td>
+</tr>
+<tr>
+<td>JEPA：两个编码器可不同；能量 = D(s_y, Pred(s_x, z))；y 编码器可剔除不可预测细节；「地毯纹理、树叶、涟漪」</td>
+<td>§4.4，式 (10)–(12)，Fig.12；§4.5 末段</td>
+</tr>
+<tr>
+<td>多模态两条路：编码器不变性、潜变量 z；岔路口左 / 右的例子</td>
+<td>§4.2、§4.4</td>
+</tr>
+<tr>
+<td>坍缩的定义；对比式 vs 正则化式；对比样本随维度指数增长</td>
+<td>§4.3，§4.5，Fig.11</td>
+</tr>
+<tr>
+<td>四条准则；z 作弊思想实验；z 要离散 / 低维 / 稀疏 / 带噪声</td>
+<td>§4.5，Fig.13</td>
+</tr>
+<tr>
+<td>VICReg：方差 hinge + 协方差去相关（Bardes 等 2021，LeCun 组）</td>
+<td>§4.5.1，Fig.14</td>
+</tr>
+<tr>
+<td>H-JEPA；开车的例子；高层动作 = 低层状态的条件（子目标）</td>
+<td>§4.6–4.7，Fig.15 / Fig.16</td>
+</tr>
+<tr>
+<td>「configurator 是最神秘的模块」是原文的话</td>
+<td>§8.1</td>
+</tr>
+<tr>
+<td>第 3 页 JEPA 全称的拆解（联合嵌入 / 预测 / 架构）</td>
+<td>我的解释；原文 §4.4 只给了名字和定义</td>
+</tr>
+<tr>
+<td>第 4 页「表征 ≈ 摘要」的比喻、卡片上「臂在哪 / 夹爪开合 / 杯子在哪」和划掉的「背景纹理 反光」</td>
+<td>我的比喻和我编的例子（按你要求加的），不是原文；原文的例子是岔路口左 / 右转和地毯、树叶、涟漪</td>
+</tr>
+<tr>
+<td>第 4 页对比图里的机械臂帧</td>
+<td>V-JEPA 2 附录 Fig.15 顶行的真实轨迹帧；ŷ 那张糊图是 t2、t3 两帧平均再高斯模糊做的示意，不是任何模型的输出</td>
+</tr>
+</tbody>
+</table>
+<h2 id="i-jepaassran-等arxiv-230108243cvpr-2023">I-JEPA（Assran 等，arXiv 2301.08243，CVPR 2023）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 个目标块，各占 15–20%，长宽比 0.75–1.5；1 个上下文块占 85–100%，挖掉重叠</td>
+<td>Fig.3 说明，Sec.3</td>
+</tr>
+<tr>
+<td>第 5 页的图是我按第 4 页的形状重画的；狗的上下文视图和原图取自论文 Fig.4 第一行（<code>ijepa_mask-samples-4.png</code>），四个目标框的位置是从同一行的四张目标视图里算出来的；s_x 卡上「狗头朝上 / 橙色项圈 / 蓝天」是我编的示意</td>
+<td>我的重画；原图 Fig.3 还在 <code>media/ijepa_ijepa.png</code></td>
+</tr>
+<tr>
+<td>目标编码器 = 上下文编码器的 EMA + stop-gradient；L2</td>
+<td>Sec.3</td>
+</tr>
+<tr>
+<td>不用手工增广，只用 ImageNet-1k</td>
+<td>摘要 / Sec.1</td>
+</tr>
+<tr>
+<td>线性探针：ViT-H/14（300 ep）79.3，ViT-H/16@448 81.1，iBOT ViT-L/16 81.0，MAE ViT-H/14 77.2</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>比 MAE 收敛快约 5 倍（迭代数）；ViT-H/14 在 16 张 A100 上不到 72 小时</td>
+<td>Sec.5「converges in roughly 5× fewer iterations」；Sec.1</td>
+</tr>
+<tr>
+<td>mask 消融（1% 标签，ViT-B/16，300 ep）：multi-block 54.2、单块 20.2、随机 17.6、四象限 15.5</td>
+<td>Table 6</td>
+</tr>
+<tr>
+<td>目标换成像素：66.9 → 40.7（1% 标签，ViT-L/16）</td>
+<td>Table 7</td>
+</tr>
+<tr>
+<td>预测器可视化：鸟背、车顶姿态对，位置有随机性</td>
+<td>Sec.7，Fig.6</td>
+</tr>
+<tr>
+<td>Clevr 计数 / 深度：I-JEPA 86.7 / 72.4，DINO 86.6 / 53.4，iBOT 85.7 / 62.8（口播只说「比 DINO 和 iBOT 好」；MAE 计数 90.5 更高，没说）</td>
+<td>Table 5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="v-jepabardes-等arxiv-2404084712024-02">V-JEPA（Bardes 等，arXiv 2404.08471，2024-02）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 帧、帧间隔 4（约 2–3 秒，原文两处说法不一）、224；tubelet 2×16×16 → 8×14×14 = 1568 token</td>
+<td>附录 B，Fig.7</td>
+</tr>
+<tr>
+<td>tube mask 贯穿时间；short-range 8 块 × 15%、long-range 2 块 × 70%；约 90%</td>
+<td>Sec.3.2</td>
+</tr>
+<tr>
+<td>第 7 页的图是我重画的；三帧机械臂画面上的白块是我画上去的示意（<code>vjepa_xm0-2.png</code>），不是 V-JEPA 的真实 mask 采样；真实的 mask 是 8 块 × 15% 或 2 块 × 70% 贯穿 16 帧</td>
+<td>我的重画；论文的架构图在 <code>media/v2_vjepa2-abstract-new.png</code></td>
+</tr>
+<tr>
+<td>L1 替代 L2；EMA + stop-grad</td>
+<td>Sec.3.1，式 (1)</td>
+</tr>
+<tr>
+<td>数据 VideoMix2M 约 200 万段；ViT-L 200M / ViT-H 630M</td>
+<td>Sec.3.4，Table 6</td>
+</tr>
+<tr>
+<td>SSv2 72.2 vs DINOv2 50.0；IN1K 77.4 vs 86.2</td>
+<td>Table 6（ViT-H/16@384 与 DINOv2 g/14）</td>
+</tr>
+<tr>
+<td>vs VideoMAE 同 ViT-L：K400 80.8 vs 77.8；样本 270M vs 410M</td>
+<td>Table 5</td>
+</tr>
+<tr>
+<td>mask 消融（ViT-L，K710+SSv2）：random-tube 51.5 / 46.4 / 55.6；causal[6] 61.3 / 49.8 / 66.9；causal[12] 71.9 / 63.6 / 72.2；multi-block 72.9 / 67.4 / 72.8</td>
+<td>Table 4</td>
+</tr>
+<tr>
+<td>目标换成像素：K400 73.7 → 68.6</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>第 8 页「为什么 causal 更差」整段（编码器丢信息、三档难度）</td>
+<td><strong>我的解释</strong>，论文只写了现象</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dino-wmzhou-等arxiv-241104983icml-2025">DINO-WM（Zhou 等，arXiv 2411.04983，ICML 2025）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 9 页的图是我按第 4 页形状重画的；PushT 四帧取自附录 Fig.（plan_pusht_same_init）第一行的真实执行；s_x 卡上「196 格 / T 块在哪 / 推杆在哪」是示意</td>
+<td>我的重画；论文 Fig.2 在 <code>media/dw_arch.png</code></td>
+</tr>
+<tr>
+<td>DINOv2 是自蒸馏训练、上亿张图（LVD-142M）；不是 JEPA</td>
+<td>DINOv2 论文（Oquab 等 2023）；口播只说「上亿张」</td>
+</tr>
+<tr>
+<td>「冻结后坍缩问题自动消失、不需要 EMA」</td>
+<td>我的解释，依据式 (1) 的目标是固定网络的输出</td>
+</tr>
+<tr>
+<td>「一帧看不出速度，只能靠三帧历史」</td>
+<td>我的解释，依据 Table 6 的 H = 1 / 2 / 3 消融（0.76 / 0.88 / 0.92）</td>
+</tr>
+<tr>
+<td>六个环境：Maze（D4RL）、Wall、Reacher（DM Control）、PushT、Rope / Granular（Nvidia Flex，XArm，约 100 个颗粒）</td>
+<td>Sec.4 / 附录 A.1</td>
+</tr>
+<tr>
+<td>在线 WM 绑 reward、离线 WM 需辅助信息；「不损害通用性的辅助信息」</td>
+<td>Sec.1</td>
+</tr>
+<tr>
+<td>DINOv2 ViT-S/14 冻结；输入 196×196 → 14×14 = 196 格 × 384 维</td>
+<td>附录 A.9</td>
+</tr>
+<tr>
+<td>预测器：去 token 化层的 ViT，深度 6、16 头，约 19M</td>
+<td>附录 A.9</td>
+</tr>
+<tr>
+<td>动作经 MLP 变 10 维，拼到每个 patch 上；H = 3（PushT）；frameskip 5</td>
+<td>Sec.3.1.2，Table 12</td>
+</tr>
+<tr>
+<td>帧级因果注意力，一次预测整帧（对比 IRIS 逐 token）</td>
+<td>Sec.3.1.2</td>
+</tr>
+<tr>
+<td>L2 损失（式 1），teacher forcing；解码器单独训（式 2）</td>
+<td>Sec.3.1.2–3.1.3</td>
+</tr>
+<tr>
+<td>单步前向 0.014 s（batch 32）；一次 CEM 规划（100 样本 × 10 轮）53 s，A6000</td>
+<td>Table 10 / 附录 A.8</td>
+</tr>
+<tr>
+<td>CEM 流程；只执行前 k 步再重规划</td>
+<td>附录 A.5.1</td>
+</tr>
+<tr>
+<td>GD 开环 0.28 vs CEM 开环 0.86 vs MPC 0.90（PushT）</td>
+<td>Table 8</td>
+</tr>
+<tr>
+<td>Table 1：IRIS 0.74 / 0.04 / 0.18 / 0.32；DreamerV3 1.00 / 1.00 / 0.64 / 0.30；TD-MPC2 全 0；DINO-WM 0.98 / 0.96 / 0.92 / 0.90</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>Table 2：ResNet 0.12 / 0.06 / 0.20；R3M 0.34 / 0.40 / 0.42；DINO CLS 0.58 / 0.60 / 0.44；DINO patch 0.96 / 0.92 / 0.90</td>
+<td>Table 2</td>
+</tr>
+<tr>
+<td>因果掩码：H = 3 时有 0.92、无 0.08</td>
+<td>Table 6</td>
+</tr>
+<tr>
+<td>重建损失回传给预测器：0.92 → 0.80</td>
+<td>Table 7</td>
+</tr>
+<tr>
+<td>PushT 目标 25 步内可达；全部仿真、单视角</td>
+<td>附录 A.1 / 局限</td>
+</tr>
+<tr>
+<td>PushT 规划图（第一版第 10 页，现已换成六环境图）：灰行 = 真实执行，白行 = 模型想象（解码）</td>
+<td>附录 Fig.（plan_pusht_same_init）说明</td>
+</tr>
+<tr>
+<td>「证明的是 patch 特征比全局向量重要，没证明 JEPA 编码器更好」</td>
+<td>我的判断，依据 Table 2 没比 I-JEPA / V-JEPA</td>
+</tr>
+</tbody>
+</table>
+<h2 id="v-jepa-2-v-jepa-2-acassran-bardes-fan-garrido-等arxiv-2506099852025-06代码-githubcomfacebookresearchvjepa2">V-JEPA 2 / V-JEPA 2-AC（Assran, Bardes, Fan, Garrido 等，arXiv 2506.09985，2025-06；代码 github.com/facebookresearch/vjepa2）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一作 Assran、Bardes、Fan、Garrido（共同一作还有多位，口播只点四位）</td>
+<td><code>main.tex</code> 作者列表（* 标共同一作）</td>
+</tr>
+<tr>
+<td>&gt;100 万小时视频；ViT-g 1B（宽 1408、40 层）；预训练预测器 22M（12 层 × 384）；AC 预测器 300M（24 层 × 1024 × 16 头）</td>
+<td>Sec.1、Table 12、Sec.3.1；配置 <code>pretrain-256px-16f.yaml</code> / <code>droid-256px-8f.yaml</code></td>
+</tr>
+<tr>
+<td>四个规模因素：+1.0 / +1.5 / +0.8 / 到 88.2，累计 +4.0；基线 84.2</td>
+<td>Sec.2.2，Fig.3（<code>v1_to_v2.pdf</code>，柱上有数 84.2 / 85.2 / 86.7 / 87.5 / 88.2）</td>
+</tr>
+<tr>
+<td>数据表：SSv2 168K、Kinetics 733K、HowTo100M 1.1M、YT-Temporal-1B 19M（160 万小时，清洗）、ImageNet 1M 复制成 16 帧</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>清洗带来 +1.4</td>
+<td>Fig.4 右</td>
+</tr>
+<tr>
+<td>3D-RoPE，对最大模型稳定性关键</td>
+<td>Sec.2.1</td>
+</tr>
+<tr>
+<td>训练调度：warmup 12K + 恒定 228K + cooldown 12K = 252K 步；cooldown 升 64 帧 / 384</td>
+<td>Sec.2.4</td>
+</tr>
+<tr>
+<td>全程高分辨率约 60 GPU-years；渐进省 8.4×（Fig.5 说明写「up to 8×」）</td>
+<td>Sec.2.4</td>
+</tr>
+<tr>
+<td>EMA 动量固定 0.99925</td>
+<td>代码 <code>pretrain-256px-16f.yaml</code> <code>ema: [0.99925, 0.99925]</code></td>
+</tr>
+<tr>
+<td>SSv2 77.3；比图像模型高二十多分（DINOv2 50.7）</td>
+<td>Table 4</td>
+</tr>
+<tr>
+<td>阶段一代码（口播不念，备查）：<code>forward_target</code>（no_grad + layer_norm）、<code>forward_context</code>、<code>loss_fn</code>、<code>loss_exp=1.0</code>；两套 mask 取平均</td>
+<td><code>app/vjepa/train.py</code> L458–480</td>
+</tr>
+<tr>
+<td>mask 是下标列表；<code>apply_masks</code> = <code>torch.gather</code> 删 token</td>
+<td><code>src/masks/utils.py</code>；<code>src/masks/multiseq_multiblock3d.py</code></td>
+</tr>
+<tr>
+<td>16 帧 @256 → 8×16×16 = 2048 token</td>
+<td>按 tubelet 2 / patch 16 换算</td>
+</tr>
+<tr>
+<td><code>mask_tokens</code> 零初始化 384 维、repeat、apply_masks、cat、argsort；双向注意力（attn_mask=None）；只取预测位置输出、投影回 1408</td>
+<td><code>src/models/predictor.py</code> L187–275；配置 <code>zero_init_mask_tokens: true</code></td>
+</tr>
+<tr>
+<td>EMA 更新 <code>_foreach_mul_</code> / <code>_foreach_add_</code></td>
+<td><code>app/vjepa/train.py</code> L515–516</td>
+</tr>
+<tr>
+<td>预训练后 <code>load_predictor: false</code>，加载 <code>target_encoder</code></td>
+<td>配置 <code>droid-256px-8f.yaml</code> meta 段</td>
+</tr>
+<tr>
+<td>Droid：左侧外部相机；4 秒 @4fps = 16 帧（正文）；&lt;62 小时；约 2.3 万条</td>
+<td>Sec.3.1，脚注（23k trajectories）</td>
+</tr>
+<tr>
+<td><strong>开源配置 <code>dataset_fpcs: 8</code>（8 帧），与正文 16 帧不一致</strong></td>
+<td>配置文件；口播里已说「跑之前要确认」</td>
+</tr>
+<tr>
+<td>左右相机同时用、不给相机位置 → 变差</td>
+<td>附录 11.1</td>
+</tr>
+<tr>
+<td>状态 7 维（xyz + 欧拉角 + 夹爪）；动作 = 相邻帧差；<code>poses_to_diffs</code> xyz 相减、相对旋转、夹爪相减</td>
+<td>Sec.3.1；<code>app/vjepa_droid/droid.py</code> L139–149</td>
+</tr>
+<tr>
+<td>不用任务标签 / reward / 成功标签，失败也用</td>
+<td>Sec.3.1</td>
+</tr>
+<tr>
+<td>每帧复制成 2 帧 <code>repeat(1,1,2,1,1)</code>；ImageNet 静止视频是它不崩的原因</td>
+<td><code>app/vjepa_droid/train.py</code> <code>forward_target</code>；Table 1 —— 后半句是<strong>我的解释</strong></td>
+</tr>
+<tr>
+<td>每帧 16×16 = 256 格 × 1408</td>
+<td>Sec.3.1</td>
+</tr>
+<tr>
+<td>第 16 页动画：四帧、三个动作、z 格子图、teacher forcing 三个预测、rollout 用 ẑ₂ 顶替 z₂ 再猜帧 3、只更新预测器</td>
+<td>按 Sec.3.1 式 (2)(3) 和 <code>app/vjepa_droid/train.py</code> 的 <code>forward_predictions</code> 画的示意（真实是 16 帧、auto_steps = 2）</td>
+</tr>
+<tr>
+<td>序列 [a][s][256 格]；<code>state_encoder</code> / <code>action_encoder</code> 7→1024；block-causal 掩码；格子 3D-RoPE、a / s 只时间维；只取格子输出、投影 1024→1408</td>
+<td><code>src/models/ac_predictor.py</code> L149–217；<code>src/models/utils/modules.py</code> <code>build_action_block_causal_attention_mask</code></td>
+</tr>
+<tr>
+<td>teacher forcing 损失 T = 15；rollout 损失 T = 2，只穿一步递归</td>
+<td>式 (2)(3)，Sec.3.1；配置 <code>auto_steps: 2</code></td>
+</tr>
+<tr>
+<td><code>loss_fn</code> 偏移 <code>h[:, 256 : ...]</code>；<code>normalize_reps: true</code>（预测和目标都 LayerNorm，正文没写）；<code>loss = jloss + sloss</code></td>
+<td><code>app/vjepa_droid/train.py</code> L428–478</td>
+</tr>
+<tr>
+<td>4 节点 × 8 卡 = 32，每卡 batch 8 → 256；315 × 300 = 94,500 步；lr 7.5e-5 → 4.25e-4；wd 0.04</td>
+<td>配置；附录 11.1</td>
+</tr>
+<tr>
+<td>第 16 页「夹爪右移 2 cm」的例子</td>
+<td>我编的玩具例子，说明损失含义</td>
+</tr>
+<tr>
+<td>能量式 (5)；CEM：零均值单位方差高斯采样、top-k 更新、取均值</td>
+<td>Sec.3.2，Fig.6 说明</td>
+</tr>
+<tr>
+<td>800 样本、10 轮、top-10、horizon 1；「更长 horizon 能用但更慢」；L1 球 0.075 ≈ 13 cm；blocking control；单张 4090 16 秒</td>
+<td>附录 11.2；Sec.4.1；Table 3</td>
+</tr>
+<tr>
+<td>8000 次预测器前向 = 800 × 10</td>
+<td>我的算术</td>
+</tr>
+<tr>
+<td>CEM 代码：只采 xyz + 夹爪，旋转置零；xyz 裁 ±maxnorm；夹爪裁 ±0.75，&lt;0.25 置零；<code>close_gripper</code>；<code>compute_new_pose</code> 运动学推进；notebook 默认 samples 400 / rollout 2 / maxnorm 0.05 与论文真机数值不同</td>
+<td><code>notebooks/utils/mpc_utils.py</code>、<code>world_model_wrapper.py</code>（代码页已删；第 17 页口播只用文字说这几个细节）</td>
+</tr>
+<tr>
+<td>仓库没有真机部署代码</td>
+<td>我的复现记录</td>
+</tr>
+<tr>
+<td>子目标切换 4 / 10 / 4 步，人给三张图</td>
+<td>Fig.10 说明</td>
+</tr>
+<tr>
+<td>reach 三方向到 4 cm 以内、单调下降；能量地形真实动作 (0, −0.1)，最低点约 (0, −0.05)</td>
+<td>Fig.8、Fig.9 说明；最低点位置<strong>估读</strong></td>
+</tr>
+<tr>
+<td>两个实验室、不在 Droid 里；Franka Panda + Robotiq；未标定单目 RGB；每项 10 次</td>
+<td>Sec.4.1，Table 2 说明</td>
+</tr>
+<tr>
+<td>Octo-base-1.5：OXE &gt;1M 轨迹预训练，全量 Droid + hindsight 目标图 BC 微调</td>
+<td>Sec.4.1</td>
+</tr>
+<tr>
+<td>Table 2 均值：Octo 100 / 15 / 0 / 15 / 70 / 15 / 10；V-JEPA 2-AC 100 / 65 / 25 / 75 / 75 / 80 / 65</td>
+<td>Table 2</td>
+</tr>
+<tr>
+<td>「杯子比盒子好抓：指头卡沿 vs 夹爪角度」</td>
+<td>我的解释</td>
+</tr>
+<tr>
+<td>Cosmos-Predict1 7B latent diffusion，20M 小时预训练，官方动作条件微调；「第一次有人拿 Cosmos 做机器人控制」</td>
+<td>Sec.4.1</td>
+</tr>
+<tr>
+<td>Table 3：Cosmos 80 样本、4 min / 动作、抓放 &gt;1 小时；80 / 0 / 20 / 0 / 0；V-JEPA 2-AC 800 样本、16 s；100 / 60 / 20 / 80 / 50</td>
+<td>Table 3</td>
+</tr>
+<tr>
+<td>「比较不完全公平」</td>
+<td>作者在 Table 3 说明里提了样本数差异；「7B 在 62 小时上吃亏」是我的补充</td>
+</tr>
+<tr>
+<td>帧解码器：ViT-L，MSE，150K 步，batch 1024 帧；只用于可视化</td>
+<td>附录 11.3</td>
+</tr>
+<tr>
+<td>rollout 可视化：机械臂动、背景 / 架子不动；闭合夹爪杯子跟着走；末帧杯子偏低</td>
+<td>附录 11.3，Fig.15 / Fig.16 说明</td>
+</tr>
+<tr>
+<td>相机敏感性：扫 35°–85°；随机动 201 步；旋转误差近似线性；平均绝对误差 1.6 cm vs 真实约 5 cm；W* 近似旋转矩阵</td>
+<td>附录 11.4</td>
+</tr>
+<tr>
+<td>「随机动几百步解最小二乘就能无监督标定，他们没做」</td>
+<td>我的推论，依据 11.4 的做法</td>
+</tr>
+<tr>
+<td>三条作者局限：相机位置、长程、图像目标</td>
+<td>Sec.4.3</td>
+</tr>
+<tr>
+<td>我读出来的三条（16 s + blocking；确定性预测器；整幅特征距离要同相机）</td>
+<td>我的判断</td>
+</tr>
+</tbody>
+</table>
+<h2 id="时间线与产业">时间线与产业</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>五篇日期：2022-06 / 2023-01 / 2024-02 / 2024-11 / 2025-06；LeWorldModel、V-JEPA 2.1 2026-03</td>
+<td>各篇 arXiv 编号 / 调研 README</td>
+</tr>
+<tr>
+<td>LeCun 已离开 Meta；AMI Labs 2026-03 融资约 10 亿美元（$1.03B）</td>
+<td>我的世界模型调研总览 第 1 节，标注为<strong>博客 / 新闻</strong>，不是论文数字</td>
+</tr>
+<tr>
+<td>LeJEPA（2025，SIGReg）；LeWorldModel（2026-03，用 SIGReg 从像素端到端训）</td>
+<td><code>notes/</code> 第 3 节；<code>notes/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-24-页-后来谁在用-jepa替换掉原来的立场文兑现了多少对照表">第 24 页 · 后来谁在用 JEPA（替换掉原来的「立场文兑现了多少」对照表）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V-JEPA 2 编码器接 Llama 3.1 8B 做 VidQA，8B 档多个 benchmark 最好；编码器没见过语言</td>
+<td>V-JEPA 2 Sec.7、Table 8（PerceptionTest 84.0、MVP 44.5、TempCompass 76.9 等）</td>
+</tr>
+<tr>
+<td>JEPA-VLA（Miao, Feng, Wu … Long，arXiv 2602.11832，2026-02）：把 V-JEPA 2 的预测式表征当 VLA 骨干；LIBERO 平均 96.4</td>
+<td>综述 arXiv:2605.00080 的源码 §3「Policies with Latent-Space World Modeling」及 Table 5；原文未读，「清华龙明盛组」按作者列表推断</td>
+</tr>
+<tr>
+<td>VLA-JEPA（Sun 等，arXiv 2602.10098，2026-02，中科大等）：冻结 V-JEPA 2 给未来帧表征当目标，未来帧不进 VLM；SSv2 22 万 + Droid 7.6 万预训练；LIBERO 97.2；LIBERO-Plus 79.5 vs OpenVLA-OFT 69.6</td>
+<td><code>notes/</code> Table 1 / Table 3</td>
+</tr>
+<tr>
+<td>LDA-1B（Lyu 等，arXiv 2602.12215，2026-02）：视觉预测放进 DINO latent 空间，视觉专家 + 动作专家共享注意力</td>
+<td>综述 arXiv:2605.00080 §3「latent-space expertization」；原文未读，「1B」按名字</td>
+</tr>
+<tr>
+<td>LeWorldModel（Maes &amp; Le Lidec 等，arXiv 2603.19312，2026-03，LeCun 合著）：SIGReg 端到端从像素训、约 15M、单卡几小时、CEM 规划 0.98 s、比 DINO-WM 快 48×</td>
+<td><code>notes/</code></td>
+</tr>
+<tr>
+<td>V-JEPA 2.1（Mur-Labadia 等，arXiv 2603.14482，2026-03）：Dense Predictive Loss + Deep Self-Supervision 学稠密特征；「真机抓取 +20%」</td>
+<td>官方 repo README（配方）；「+20%」来自 我的世界模型调研总览 A7 条目，<strong>原文未核实</strong>，口播说「二十个点左右」</td>
+</tr>
+<tr>
+<td>「工业上没人这么用」「这条线收敛到的产品是一个坐标系」</td>
+<td>我的判断</td>
+</tr>
+<tr>
+<td>FLARE（NVIDIA 2025，implicit world modeling）没上页面：它对齐的是未来观测的表征，但我没查到它用的是不是 JEPA 编码器</td>
+<td>综述 arXiv:2605.00080 §3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="口播里的判断不是论文原话标明是我的">口播里的判断（不是论文原话，标明是我的）</h2>
+<ul>
+<li>第 8 页整段「只看过去猜未来更差」的机制解释——V-JEPA 只报了 Table 4 的现象。</li>
+<li>第 11 页「这篇证明的是 patch 特征比全局向量重要，不是 JEPA 编码器更好」——依据 Table 2 的对照组里没有 I-JEPA / V-JEPA。</li>
+<li>第 16 页「复制成两帧为什么不崩：预训练见过 ImageNet 静止视频」——依据 Table 1，论文没这么解释。</li>
+<li>第 17 页「horizon = 1 够用的原因之一是本体状态不用想象」——我的解读。</li>
+<li>第 21 页「规划要成千上万次问会怎样，在像素空间太贵」——对 Table 3 的解读。</li>
+<li>第 23 页「无监督标定」和「horizon 1 本质是贪心视觉伺服、任务按贪心可解挑」——我的判断。</li>
+<li>第 25 页「私人仿真器 vs 通用预测器」的定位对比——我的总结，不是任何一篇的原话。</li>
+</ul></main></body></html>

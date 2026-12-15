@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1707.06347</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="ppo用旧策略数据稳健地改进新策略">PPO：用旧策略数据稳健地改进新策略</h1>
+<p>Proximal Policy Optimization Algorithms</p>
+<p>首发：2017/07/20；主PDF：v2；覆盖：核心方法与关键结果核验。</p>
+<p><a href="https://arxiv.org/abs/1707.06347">arXiv来源</a> · <a href="https://arxiv.org/abs/1707.06347v2">本地主PDF</a></p>
+<h2 id="1-要解决什么">1. 要解决什么</h2>
+<p>普通策略梯度重复优化同一批轨迹时可能改变策略过大；需要在可并行的实现中兼顾样本利用、稳定性与墙钟。</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>先固定行为策略并收集N×T条转移，缓存旧log probability、价值和终止信息；再计算优势，以概率比ρ=π_new(a|o)/π_old(a|o)构造裁剪代理目标，同一批数据做K个epoch的小批量更新，然后重新采样。on-policy不等于每个样本只能算一次梯度。</p>
+<p>裁剪取min(ρA, clip(ρ,1−ε,1+ε)A)。对正优势抑制继续增大有利比值，对负优势抑制继续减小有利比值；它是目标函数上的激励限制，不是把真实策略比值投影到区间，也不是电机动作限幅。完整actor-critic训练还含价值回归与可能的熵项。<a href="https://arxiv.org/pdf/1707.06347">原文§3，式6—9；§5，Algorithm 1</a></p>
+<h2 id="3-数据观察与动作">3. 数据、观察与动作</h2>
+<p>每条转移至少含观察、实际动作、奖励、旧log probability、旧价值和终止/超时信息。当前批次与旧策略绑定；不把多年经验池直接按同一PPO目标无条件复用。</p>
+<h2 id="4-更新谁训练与工程成本">4. 更新谁、训练与工程成本</h2>
+<p>需要交互采样、动作密度/概率、优势估计和梯度更新。可共享或分离actor/critic；部署通常只保留策略。记录rollout长度、epoch、mini-batch、学习率、clip、熵与KL处理，不能只写PPO。</p>
+<h2 id="5-结果与对照条件">5. 结果与对照条件</h2>
+<p>PPO原论文在当时模拟连续控制与Atari任务上比较多种代理目标和算法；本卡不把其算法基准直接换算为ANYmal成功率。课件ε=0.2为具体常用设置，0.8—1.2不是每轮所有动作概率的硬界。</p>
+<h2 id="6-结论边界与失败条件">6. 结论边界与失败条件</h2>
+<p>裁剪不保证真实任务回报每轮单调提升；改变奖励、终止或动作概率定义可使曲线失去可比性。模型输出高频动作也不自动满足物理限幅。</p>
+<h2 id="7-代码与当前入口">7. 代码与当前入口</h2>
+<p>本文没有复现PPO原始实验。legged_gym/rsl_rl是后续具体实现入口，算法相同不代表默认值与原文一致；<a href="https://github.com/leggedrobotics/legged_gym">官方legged_gym</a>目前指向Isaac Lab迁移说明。</p>
+<h2 id="8-针对你的最小实验">8. 针对你的最小实验</h2>
+<p>先在小型连续控制环境固定种子比较有/无clip，记录实际ratio分布、经验KL、clip fraction、价值误差与独立评测回报。明确每次更新后仍可能出现ratio越界；不以“超界样本不为零”就判定实现错误。本方案是学习建议，尚未运行。</p>
+<h2 id="9-精读定位">9. 精读定位</h2>
+<p>课件第7—17、46页；PPO §2—5，式6—9与Algorithm 1。</p>
+<p>实验条目是本报告建议，不代表已经运行训练、代码或真机。</p></main></body></html>

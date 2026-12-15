@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>groot-n17</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="gr00t-n17-cosmos-reason2-与连续动作级联">GR00T N1.7 · Cosmos-Reason2 与连续动作级联</h1>
+<p>GR00T N1.7</p>
+<p><a href="https://huggingface.co/nvidia/GR00T-N1.7-3B">官方发布</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>提高 VLA 的图文理解、任务/子任务控制及目标本体灵巧操作，同时提供端侧运行与适配接口。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>3B Action Cascade。Cosmos-Reason2-2B 为 Qwen3-VL 系图文底座。官方 base config.json 与 G1 Factory 卡均注明后级 DiT 32 层，当前代码变更说明还列出 16 层默认值，具体层数以所用 checkpoint 为准。</p>
+<h2 id="输出与动作表示">输出与动作表示</h2>
+<p>连续机器人动作块。公开 base action_horizon=40，max_action_dim=132 是内部填充能力。实际输出由 checkpoint 的本体配置决定。</p>
+<h2 id="输入与控制接口">输入与控制接口</h2>
+<p>图像、指令、本体状态、embodiment tag。训练使用相对 EEF 接通人类和机器人数据。G1 Factory 独立适配模型读头图像和双臂/双手/腰状态，输出 35 维，含高度及导航命令。DROID/LIBERO 的官方运行示例执行前缀 8。N1.7 另有 UNITREE_G1_SONIC 潜动作工作流。</p>
+<h2 id="训练目标与后训练">训练目标与后训练</h2>
+<p>VLM 提供语义条件，连续动作头采用 flow matching。NVIDIA 的人类数据说明援引 EgoScale 的带动作标签人类视频学习。对目标本体使用专属后训练；精细的训练混采比例与各公开 checkpoint 对照以官方披露为限。</p>
+<h2 id="训练数据与适配">训练数据与适配</h2>
+<p>NVIDIA 发布文章援引 20,854 小时 EgoScale 第一视角人类视频研究与动作迁移。官方基础模型卡记录真实/仿真/人类混合。Bridge、Fractal、DROID 和 LIBERO 均有独立后训练权重。</p>
+<h2 id="推理与执行">推理与执行</h2>
+<p>策略服务器或端侧执行，产生条件动作块，按应用执行前缀后反馈。G1 Factory 调用低层执行器落实基座和关节组命令。</p>
+<h2 id="结果与评估协议">结果与评估协议</h2>
+<p>G1 Factory 卡 9 个仿真任务平均 69.4%，每任务评 100 episode，CPU physics、20 秒 episode。PushButton 42%，BoxLift 98%。白皮书表 34 用相同每任务 100 示教与 GR00T 2 对照。官方实际机器人验证本体列举 G1、YAM、Genie1。</p>
+<h2 id="计算频率与延迟">计算、频率与延迟</h2>
+<p>单相机 4 去噪步，H100 Eager 85.8 ms、TensorRT 27.9 ms；AGX Thor 144.9 / 93.8 ms。模型卡时延包括数据处理、VLM、动作头。应用闭环还需考虑观测年龄、排队和控制。</p>
+<h2 id="证据范围">证据范围</h2>
+<p>官方模型卡指向原始 N1 论文，不能从原论文推知 N1.7 全部训练细节。G1 Factory 的精确数值属于仿真适配配置。EgoScale 的数据缩放结论适用其对齐流程。</p>
+<h2 id="代码权重与许可">代码、权重与许可</h2>
+<p>4 月 17 日 EA 已公开代码与 N1.7 权重，12 月核查主仓已写 GA。权重采用 NVIDIA Open Model License，代码 Apache-2.0。运行某些配置需访问 gated Cosmos-Reason2-2B。基础和微调权重身份要分别保存。</p>
+<h2 id="与相邻模型的关系">与相邻模型的关系</h2>
+<p>与 LingBot-VLA 2.0 一样采用 VLM 加连续动作头，但 VLM、动作标注体系与本体数据覆盖不同。与 GR00T 2 的差别在于动作级联和训练时/推理时信息流，N1.7 输出动作，GR00T 2 联合生成视频与动作。</p>
+<h2 id="对照实验设计">对照实验设计</h2>
+<p>优先以同预处理、相同动作定义及共同本体对照开放权重。比较 4-step、变化去噪步、RTC 和执行前缀，并记录 p50/p95 与成功率。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>NVIDIA Hugging Face 发布页 What is GR00T N1.7、Training on Human EgoCentric Video；base card System Requirements and Performance；config.json；G1 Factory 模型卡 Results。</p>
+<h2 id="版本和来源">版本和来源</h2>
+<p>2026-04-17 N1.7 Early Access，12 月 10 日核对官方主仓、基础与适配权重。One-Step Drifting 是独立第三方报告。</p>
+<p><a href="https://huggingface.co/blog/nvidia/gr00t-n1-7">来源 1</a> · <a href="https://huggingface.co/nvidia/GR00T-N1.7-3B">来源 2</a> · <a href="https://huggingface.co/nvidia/GR00T-N1.7-3B/blob/main/config.json">来源 3</a> · <a href="https://github.com/NVIDIA/Isaac-GR00T">来源 4</a> · <a href="https://arxiv.org/abs/2602.16710">来源 5</a> · <a href="https://huggingface.co/nvidia/G1-Factory-GR00T-1.7">来源 6</a></p></main></body></html>

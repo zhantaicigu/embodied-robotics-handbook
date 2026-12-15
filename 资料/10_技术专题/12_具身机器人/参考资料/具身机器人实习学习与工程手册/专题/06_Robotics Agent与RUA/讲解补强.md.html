@@ -1,0 +1,322 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>讲解补强</title><link rel="stylesheet" href="../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="从手往哪里走读懂-robotics-agent">从“手往哪里走”读懂 Robotics Agent</h1>
+<p>本章结合第53期50页讲解资料补强，面向已有VLA基础的读者。原讲解的逐页来源与示意标注已保存在<a href="sources/course53/%E6%8A%80%E6%9C%AF%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5.md.html">sources/course53/技术事实核查.md</a>。本章进一步查原论文，修正了动作块、评分口径和版本差异；不将课件中“已核”自动视为本报告独立核验。</p>
+<h2 id="先抓住三个问题">先抓住三个问题</h2>
+<p>读任何一篇论文，先回答：<strong>下一段运动目标由谁决定？多久重新调用一次大模型？执行结果变成什么证据返回？</strong> “输出是JSON还是Python”只是接口形式，不能单独决定它属于哪种控制路线。</p>
+<table>
+<thead>
+<tr>
+<th>看什么</th>
+<th>直接控制</th>
+<th>调技能</th>
+<th>写程序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>下一步手往哪里走</td>
+<td>通用模型指定几何目标或语义增量</td>
+<td>技能/VLA在调用范围内决定</td>
+<td>生成程序中的计算与条件分支决定</td>
+</tr>
+<tr>
+<td>大模型的典型调用点</td>
+<td>每轮或每个短动作段后</td>
+<td>技能完成、超时或中途审查时</td>
+<td>写程序、调试时；有的部署期不再调用</td>
+</tr>
+<tr>
+<td>本地快速闭环</td>
+<td>IK、轨迹、伺服，必要时接触终止</td>
+<td>VLA视觉动作回路、力控制、技能终止器</td>
+<td>程序读传感器、循环、重试和状态机</td>
+</tr>
+<tr>
+<td>主要风险</td>
+<td>几何失误、等待期间场景变化</td>
+<td>技能适用范围、误判完成、错误交回</td>
+<td>几何假设失效、错误分支、开发过拟合</td>
+</tr>
+</tbody>
+</table>
+<p>这三列是阅读入口，不是互斥类别。例如AMP1使用Python，但仍由模型在线决定下一段运动；COAP则在开发期改程序，部署期由冻结程序决策。两者都“写代码”，运行方式差别很大。<a href="https://arxiv.org/abs/2611.09892">AMP1</a>、<a href="https://arxiv.org/abs/2610.12369">COAP</a></p>
+<h3 id="再用两条轴处理混合系统">再用两条轴，处理混合系统</h3>
+<table>
+<thead>
+<tr>
+<th>模型介入时间 / 决策交给谁</th>
+<th>模型给具体运动目标</th>
+<th>预制技能或VLA</th>
+<th>程序计算/维护状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每轮在线</td>
+<td>RoboProbe、SOLVE；JustRUA可用代码做几何</td>
+<td>Galbot逐动作审查；Embo refinement</td>
+<td>AMP1在线写、跑、查看Python</td>
+</tr>
+<tr>
+<td>技能边界或失败时</td>
+<td>恢复时直接输出局部动作</td>
+<td>Harness VLA、PICA</td>
+<td>URAI工具调用；X-Harness选择性救援</td>
+</tr>
+<tr>
+<td>部署前开发，运行时冻结</td>
+<td>程序内仍可生成目标位姿</td>
+<td>程序可调用冻结VLA</td>
+<td>COAP、RESET；SEAR的CaP模式</td>
+</tr>
+</tbody>
+</table>
+<p>表格表达组织方式，不是声称所有实现都具备同一组开关。尤其“8步动作”可能指八个控制帧、八个目标、八段插值，必须回到接口定义。<a href="https://arxiv.org/abs/2611.31201">Embo-Harness</a></p>
+<h2 id="同一个任务走三遍把积木放进碗里">同一个任务走三遍：把积木放进碗里</h2>
+<p>以下三个流程按课件第10、27、37页重新整理，<strong>是教学示意，不是论文轨迹、可运行控制代码或性能比较</strong>。调用次数只用于显示分工，不表示某路线天然更省。坐标、宽度阈值不沿用为真机参数；是否抓住需结合图像、关节/夹爪状态或力接触证据判断。</p>
+<h3 id="a-直接控制模型负责每段目标">A. 直接控制：模型负责每段目标</h3>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>模型看到什么</th>
+<th>模型决定什么</th>
+<th>执行层负责什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>当前图像与机器人状态</td>
+<td>移到积木上方，保持夹爪张开</td>
+<td>校验目标、IK、插值和运动</td>
+</tr>
+<tr>
+<td>2</td>
+<td>新图像显示偏离目标</td>
+<td>修正横向位置并下降</td>
+<td>执行短运动、返回实测位姿</td>
+</tr>
+<tr>
+<td>3</td>
+<td>夹爪位于积木两侧</td>
+<td>合爪、短距离抬升</td>
+<td>执行并返回接触/夹持证据</td>
+</tr>
+<tr>
+<td>4</td>
+<td>积木随夹爪移动</td>
+<td>移至碗上方，逐步放置</td>
+<td>运动与夹爪控制</td>
+</tr>
+<tr>
+<td>5</td>
+<td>松爪后的场景</td>
+<td>是否完成，或继续修正</td>
+<td>再次观察、记录结果</td>
+</tr>
+</tbody>
+</table>
+<p>关键是：<code>move_to</code>不暗含“识别目标并抓取成功”的高级语义。如果把抓取和失败处理都藏进函数，它就已成为技能。SOLVE允许每轮多个关键位姿，仍要区分“模型规划的目标”与“控制器插值出的中间点”。<a href="https://arxiv.org/abs/2609.24170">RoboProbe</a>、<a href="https://arxiv.org/abs/2611.34750">SOLVE</a></p>
+<p><img alt="PEAR论文中的computer-use与robot-use回路对照" src="assets/course53/pp_pear_f2.png"/></p>
+<p>图源：课件第11/22页所用PEAR论文图2。相同的是观察—推理—调用—反馈结构；机器人还有接触、动力学和实时时延约束，不能因形式相似就视为等难度问题。<a href="https://arxiv.org/abs/2611.18562">PEAR</a></p>
+<h3 id="b-调技能模型负责选技能设目标和确认进度">B. 调技能：模型负责选技能、设目标和确认进度</h3>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>Agent调用（示意）</th>
+<th>技能内部发生什么</th>
+<th>回执与后续</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>pick("积木")</code></td>
+<td>定位→抓姿→接近→夹取→检查</td>
+<td>返回未夹住、当前物体位置</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>pick("积木", retry=True)</code></td>
+<td>从更新状态执行；参数可能调整</td>
+<td>返回夹持证据，不只一句“成功”</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>place("碗")</code></td>
+<td>规划运输与释放，或调用VLA完成</td>
+<td>返回放置后图像与执行状态</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>verify_goal()</code></td>
+<td>评估积木与碗的关系</td>
+<td>完成或重规划</td>
+</tr>
+</tbody>
+</table>
+<p>技能内部可以有很多控制步，未必每一步调用大模型。菜单也不是绝对天花板：组合、参数化或生成新技能可扩大能力，但都需要新的落地与验证。Harness VLA的重点是先重定位、把机器人调整到VLA可用的局部接触条件，再调用策略，而不只是把整个任务文本扔给VLA。<a href="https://arxiv.org/abs/2607.08448">Harness VLA</a></p>
+<p><img alt="Harness VLA原语、记忆和执行结构" src="assets/course53/sk_harnessvla.png"/></p>
+<p>图源：课件第29页所用论文图。<strong>图中82.4%等是较早模型/配置，不能替代本资料的v5 Appendix H结果</strong>；这里看的是解析原语、冻结VLA与任务记忆的分工。图中也显示历史配置含深度与机器人状态，不能假定所有Agent仅看RGB。</p>
+<h3 id="c-写程序把局部观察和检查写进运行时">C. 写程序：把局部观察和检查写进运行时</h3>
+<pre><code class="language-python"># 教学伪代码：函数未实现，不能直接运行机器人
+def place_block_in_bowl():
+    block = locate_from_fresh_observation("积木")
+    approach_and_close(block)
+    evidence = read_grasp_evidence()
+    if not evidence.supports_grasp:
+        return Failure("grasp_not_confirmed", evidence)
+    bowl = locate_from_fresh_observation("碗")
+    transport_and_release(bowl)
+    return inspect_goal_from_fresh_observation()
+</code></pre>
+<p>程序遇到失败后，可以本地调整重试，也可以把日志和图像交给大模型修改。<strong>模型不在线，不代表程序开环。</strong> 程序仍可每轮读传感器；真正的问题是它预先写好的检测与恢复分支，能否覆盖当前变化。Code as Policies本来就允许反应式控制，COAP也包含显式状态、测量和检查。<a href="https://arxiv.org/abs/2209.07753">Code as Policies</a>、<a href="https://arxiv.org/abs/2610.12369">COAP</a></p>
+<h2 id="直接控制的新证据接口改动要拆开看">直接控制的新证据：接口改动要拆开看</h2>
+<h3 id="robocurve补上9月初起源与真实统计范围">Robocurve：补上9月初起源与真实统计范围</h3>
+<p>9/4的第三方报告提供了比“9/6直接接真机”更明确的线索：YAM双臂、每臂<code>move_to</code>、三路图像和机器人状态，最多20次模型调用。Astra放块19/20，但精插拼图只有2/20。放块平均约2.5分钟与估计$0.94是该次实验条件；不是机器人总体95%的成功率，也不是当前API费用。<a href="https://openai.robocurve.org/gpt-6-astra/">Robocurve原报告</a></p>
+<p>报告的模型比较还有硬件rig不同、错开测试且不交错、评分员知道模型身份等限制。它支持早期可行性，不能独立证明跨任务通用能力。9/7的Isola博客帮助解释robot-use agent概念；不把这篇个人观点当实验论文或术语唯一首创证明。<a href="https://web.mit.edu/phillipi/www/writing/robot-use-agents.html">Isola博客</a></p>
+<h3 id="via-justrua看清空间与及时再观察">VIA → JustRUA：看清空间与及时再观察</h3>
+<p>VIA把数值坐标输入变成对虚拟夹爪的视觉操作，确认后才执行。它对较弱模型Fable5改善较大（23.3%→85.0%），对本来较高的Astra为93.3%→100%；实机Stretch4为24/25，仅测Astra。界面收益依赖模型，不能把它理解成所有模型都同幅提升。<a href="https://arxiv.org/html/2607.11119v2">VIA v2</a></p>
+<p><img alt="VIA先摆虚拟夹爪、查看、确认后执行" src="assets/course53/dc_via.png"/></p>
+<p>图源：课件第14页所用VIA方法图。读图重点是<strong>虚拟调整期间，真实夹爪不动</strong>；预览与执行分离提供了纠错机会。它与SpatialHarness都改善空间证据，但VIA主要改变交互界面，后者维护同步场景并提供额外视角。</p>
+<p>JustRUA在111局子集逐项加历史、限制开放执行长度、深度与几何代码，Score29.7→50.3，最终SR43.3%。这里20步是<strong>只执行原计划前20个控制步、然后再观察</strong>，不是将整条轨迹压缩为20步；官方行22.5% SR来自2100局，不能与43.3%写成同集SR增益。<a href="https://arxiv.org/html/2611.16009v1">JustRUA Table1</a></p>
+<h3 id="embo-harness8帧不是8个关键位姿">Embo-Harness：“8帧”不是“8个关键位姿”</h3>
+<p>课件把默认chunk8讲成8个末端位姿，容易与SOLVE混淆。本轮查正文与配置后应分三项：默认<code>chunk8</code>是单个目标执行8个控制帧；<code>direct chunk8</code>是逐帧生成多个动作；<code>multiact</code>是另一个短多动作序列选项。在20任务×3次的探索中，VLA整段选择58.3%，逐动作修正96.7%，纯前沿模型90.0%；全120任务的83.3%是另一配置/统计范围。<a href="https://arxiv.org/html/2611.31201v1">Embo-Harness Tables1–4</a></p>
+<p>这组证据支持“控制权怎么分配很关键”，不支持“加VLA必然变好”。公开仓库默认模型后来已变化；全量配方的VLA开关本轮未独立厘清，不从当前配置反推论文条件。</p>
+<h3 id="amp1写python也可能是模型在线直接决策">AMP1：写Python，也可能是模型在线直接决策</h3>
+<p>AMP1让模型在持久Python内核中使用场景、感知和末端轨迹工具，执行后继续看图决定下一段动作。默认没有预制抓放技能，模型可在当前局自己写。真机104/108<strong>包含错误恢复RfE</strong>；没有RfE是94/108；三台为同型FR3平台，不是三种本体。5分钟执行预算排除思考时间，不能当5分钟墙钟保证。<a href="https://arxiv.org/html/2611.09892v4">AMP1 v4</a></p>
+<p>basic接口检查可达性和速度，并提供模型可调用的碰撞检查；assistive接口才包含碰撞自由抓放。因此“完全没有碰撞检查”和“默认自动检查所有碰撞”都不准确。它提醒我们要检查每个工具隐藏了多少能力。</p>
+<h2 id="调技能的补强委托审查与接管">调技能的补强：委托、审查与接管</h2>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>控制权怎样流动</th>
+<th>应重点测什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>子任务委托</td>
+<td>Agent给子指令，VLA/技能运行到终止</td>
+<td>技能终止是否可信；中途错误是否可见</td>
+</tr>
+<tr>
+<td>动作审查</td>
+<td>子策略先提案，Agent批准/修改</td>
+<td>审查时延、误拒绝、丢失的原本成功轨迹</td>
+</tr>
+<tr>
+<td>按需接管</td>
+<td>VLA常态运行，风险触发Agent恢复，再交回</td>
+<td>检测漏报、恢复耗时、交回状态是否适配VLA</td>
+</tr>
+</tbody>
+</table>
+<p>Gemini Robotics1.5是窗口外的专门训练分层架构背景；Harness VLA、Galbot Hybrid、PICA则提供不同的冻结执行器编排例子，不能统称为同一种“LLM大脑＋π0.5”。<a href="https://arxiv.org/abs/2510.03342">Gemini技术报告</a>、<a href="https://arxiv.org/abs/2610.14117">PICA</a></p>
+<p>ForceHarness还说明：技能内部不一定是神经网络，也可以是自终止力闭环；返回值可以包含物理参数和不确定度。决定下一技能前，Agent获得的是可解释的执行证据，而不是自己每个伺服周期猜一次接触力。<a href="https://arxiv.org/abs/2611.21099">ForceHarness</a></p>
+<p><img alt="ForceHarness的力原语、本地终止与物理量回执" src="assets/course53/sk_forceharness.png"/></p>
+<p>图源：课件第30页所用方法图。图中USB案例的7.8mm、2.19N是单次记录，<strong>不是通用插入阈值</strong>；不能直接设为另一机器人成功标准。</p>
+<h2 id="写程序的补强开发成本闭环和学习载体">写程序的补强：开发成本、闭环和学习载体</h2>
+<h3 id="从cap到openrua删掉人工支撑后还剩什么能力">从CaP到OpenRUA：删掉人工支撑后还剩什么能力</h3>
+<p>Code as Policies提供递归函数生成和程序内反馈；CaP-X把工具、感知与示例支撑分档；OpenRUA进一步给Agent终端、ROS2接口说明和示例脚本，让它在线搭建感知/控制回路。比较前先写清高层抓放函数、物体真值、深度、示例各提供了什么。<a href="https://arxiv.org/abs/2209.07753">Code as Policies</a>、<a href="https://arxiv.org/abs/2603.22435">CaP-X</a>、<a href="https://arxiv.org/abs/2610.02459">OpenRUA</a></p>
+<p>CaP-X不能整体写作免训练：Agent0是不改权重的方案，CaP-RL则用GRPO训练Qwen2.5-Coder-7B。OpenRUA的99%来自CaP-Bench仿真；支持原生机器人接口，不等于已有同规模真机验证。</p>
+<p><img alt="OpenRUA的在线观察、程序运行与反馈过程" src="assets/course53/cp_openrua.png"/></p>
+<p>图源：课件第40页所用OpenRUA图。它展示ROS2接口架构；不能从图中机械臂的实物外观，推断99%的主评测来自真机。</p>
+<h3 id="coap-reset测试时零调用开发期做了什么">COAP → RESET：测试时零调用，开发期做了什么</h3>
+<p>COAP把改动保存为共享有状态代码，部署时运行；RESET先用一条RGB-D示范与URDF重建可反复试验的世界，验证并冻结成功判据，然后改任务图与技能代码。RESET本轮已读到正文，不再沿用课件“只读摘要”的覆盖状态。<a href="https://arxiv.org/abs/2610.12369">COAP</a>、<a href="https://arxiv.org/html/2611.31894v3">RESET v3</a></p>
+<p><img alt="COAP的开发、共享代码库与冻结执行分工" src="assets/course53/pp_coap_method.png"/></p>
+<p>图源：课件第42页所用COAP方法图。离线改进、验证、保留代码，与右侧的运行时执行是两个阶段；零在线模型调用不抹去左侧开发成本。</p>
+<p>RESET真机223/280≈80%；三固定基座为210/240，G1只做四任务。跨本体复用的是世界与任务信息，不能写成四台机器人直接执行完全相同的控制代码。人工确认的判据和开发/验证/盲测隔离，是其闭环的重要部分。</p>
+<h3 id="uraisearx-harness代码与在线推理可以混合">URAI、SEAR、X-Harness：代码与在线推理可以混合</h3>
+<p>URAI保留工具程序，但让Agent在工具调用后再看图决策；RoboDojo五任务子集中，Astra固定程序24%与逐次决策52%，不是全42任务的结论。SEAR同框架比较代码、在线Agent和自动训练VLA；真机表4的88.0、41.4等为<strong>包含部分完成的归一化任务分</strong>，不是成功率。<a href="https://arxiv.org/abs/2609.39018">URAI</a>、<a href="https://arxiv.org/html/2610.18792v2">SEAR v2</a></p>
+<p>X-Harness的65.6%→77.3%也应改写：它来自RoboCasa365五十任务、Awomo0.5I、三VLM pool、1000测试episodes，比较offline与all-task semi-online；选择性救援为75.8%。不是跨八基准总均值。正文489,380条记录与摘要470,000+可兼容，不把保守总数表述误作自相矛盾。<a href="https://arxiv.org/html/2611.34778v2">X-Harness v2 Table2/Appendix F.7</a></p>
+<p>这些工作更适合用“改进保存在哪里”比较：</p>
+<table>
+<thead>
+<tr>
+<th>改进载体</th>
+<th>代表工作</th>
+<th>下次任务能复用什么</th>
+<th>应检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型权重</td>
+<td>ZAP、PEAR；SEAR的VLA分支</td>
+<td>参数中的运动/推理能力</td>
+<td>训练分布、成本、能力退化</td>
+</tr>
+<tr>
+<td>上下文与外部记忆</td>
+<td>Harness VLA、SOLVE</td>
+<td>经验规则、失败解释</td>
+<td>任务专用信息、过期记忆</td>
+</tr>
+<tr>
+<td>可调用工具</td>
+<td>URAI、ASPIRE</td>
+<td>经过调试的函数/技能</td>
+<td>前置条件、返回证据、回归</td>
+</tr>
+<tr>
+<td>完整有状态程序</td>
+<td>COAP、RESET</td>
+<td>控制流、几何和状态逻辑</td>
+<td>标定依赖、测试隔离、异常分支</td>
+</tr>
+<tr>
+<td>世界资产与验证规则</td>
+<td>RESET</td>
+<td>场景、任务信息与可重复开发环境</td>
+<td>几何验证和物理真实性的差别</td>
+</tr>
+</tbody>
+</table>
+<h2 id="看榜单之前先核对规则与计分维度">看榜单之前，先核对规则与计分维度</h2>
+<p>课件第49页的榜单需要更新到本次能核实的官方2026-12-09数据。11/14上线规则与任务描述，当前已有九节；课件“三条”适合归纳为：不注入官方说明之外的隐藏计分实现、不预载任务专用解法、不使用RoboDojo布局rollout反馈反复调参、改harness或选版本。最后一项也包括评测前本地开发rollout，<strong>单episode内正常观察和改计划允许</strong>。官方Detail Description已公开的完成条件允许使用，不能概括成禁止所有计分信息。<a href="https://robodojo-benchmark.com/leaderboard/agent-rule">官方规则</a></p>
+<p>星号披露与最新版规则不符之处，不等于造假或无研究价值。SOLVE的逐任务guide和经验笔记容差等属于信息条件差异；不能擅自进一步写成“已证实运行时读checker”。Auriga等未出现在当前条目中的系统，也不在本报告替榜方裁决合规性。<a href="https://robodojo-benchmark.com/assets/index-Bdp1IYmn.js">官方公开数据</a></p>
+<table>
+<thead>
+<tr>
+<th>当前Agent榜四能力Avg（排除Open）</th>
+<th>Score</th>
+<th>成功率SR</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mibot-RUA*</td>
+<td>83.94</td>
+<td>79.33%</td>
+<td>官网披露任务专用知识/技能等差异</td>
+</tr>
+<tr>
+<td>SOLVE*</td>
+<td>79.50</td>
+<td>74.96%</td>
+<td>官网披露guide与额外计分容差信息</td>
+</tr>
+<tr>
+<td>Q0-Preview*</td>
+<td>73.20</td>
+<td>67.34%</td>
+<td>四能力重算；课件74.2为含Open旧口径</td>
+</tr>
+<tr>
+<td>GPT-6 Astra</td>
+<td>27.63</td>
+<td>20.36%</td>
+<td>官方固定harness；课件28.97/22.48含Open</td>
+</tr>
+</tbody>
+</table>
+<p>该表用于显示<strong>同一聚合口径下仍有信息/协议差异</strong>，不据此判模型优劣。Q0四能力数字按官网分项等权重算，已标推算；其余为官网分项聚合后的取整。历史论文的28.97 Score/22.48%仍然正确，只是不能与新的排除Open均值直接拼接。</p>
+<p>Criteria Exposure控制实验进一步提示：原checker下w/CE51.6%、w/oCE27.8%；同批轨迹换成作者设计的指令一致checker后变45.0%/47.2%。研究的是16个指令与判据不完全一致的任务、每组320次；替代checker仍是代理标准，不能据此否定所有自改进收益。<a href="https://arxiv.org/html/2611.08318v1">Criteria Exposure §4–5</a></p>
+<h2 id="把讲解变成你的实验设计">把讲解变成你的实验设计</h2>
+<p>优先以同一冻结VLA做三种运行方式：完整技能委托、周期动作审查、风险触发接管。匹配机器人、相机、初始布局与成功判据，并保留Agent每次介入前后的图像、目标/实际状态、失败原因和交回条件。这样比较的是控制分工，而不是把更强底座或更多3D信息的收益算到harness上。</p>
+<p>再加一个程序条件：先离线开发并冻结，和可触发Agent恢复版本比较。测试布局不参与调试；单独报告首次成功开发时间、全部开发交互量、部署墙钟时间、模型等待、任务SR、恢复率与约束违反。PyRUA-REAL的1.5–45小时是到首次完整成功的近似时间，提醒开发成本不能被“运行时零调用”遮住，不是统一训练成本标准。<a href="https://arxiv.org/html/2611.06768v1">PyRUA-REAL §4.3.1</a></p>
+<p>对你现有VLA知识最值得增加的能力是：设计可观察的技能接口、定义可靠的完成/失败证据、划分程序与模型的检查责任，以及验证经验在新布局能否复用。这比单独争论“坐标／技能名／代码哪个更好”更容易形成可归因、可复现的研究问题。</p></main></body></html>

@@ -1,0 +1,166 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>使用说明</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="世界模型-第-1-期-梦的开始-html-ppt-使用说明">世界模型 · 第 1 期 · 梦的开始 · HTML PPT 使用说明</h1>
+<p>打开方式：用 Chrome 直接打开 <code>deck.html</code>（双击即可，图片和视频都是本地文件，不需要联网）。操作方式与 VLA 系列完全一样：</p>
+<ul>
+<li><code>→</code> <code>空格</code> <code>↓</code> 下一页；<code>←</code> <code>↑</code> 上一页；<code>Home</code> <code>End</code> 首尾页</li>
+<li><strong>左上角</strong>：鼠标移过去会显示 <code>‹ 页码 ›  ☰</code>——左右箭头翻页，<code>☰</code> 展开全部页面列表点选跳转；<code>G</code> 键同样展开列表</li>
+<li><code>F</code> 全屏；<code>C</code> 显示或隐藏左下角页码；直接敲数字跳页</li>
+<li>鼠标点击右侧 80% 区域下一页，左侧 20% 上一页</li>
+<li>地址栏 <code>deck.html#10</code> 直接打开第 10 页；<code>deck.html?nav=1</code> 打开时展开页面列表</li>
+</ul>
+<p><strong>视频页</strong>：翻到带视频的页会从头自动播放（静音、循环），翻走自动暂停。第 18 页（A1 一小时学会走）带播放控件，一分钟长，不循环，可以拖进度条。视频文件在 <code>media/video/</code>：<code>wm_*</code> 是 worldmodels.github.io 的原文件，<code>dd_robots.mp4</code> 是 danijar.com/daydreamer 的原文件，<code>dd_a1_learn_1h.mp4</code> / <code>dd_a1_push.mp4</code> 是官方 YouTube 视频（xAXvfVTgqr0）切的两段（0–66 s 学走路，66 s 之后推倒）。</p>
+<p><strong>风格</strong>：一页一张图（或一段视频）加一个标题，页面底部只留一行注释，去掉了以前每页右下角的小字来源标注（出处全部在 <code>../notes/技术事实核查.md</code>）。浅灰底 + 黑字 + 单一蓝色强调；图卡由 <code>fitFigs()</code> 按图片比例自动收缩，换图不用调尺寸。</p>
+<p><strong>图的来源</strong>：全部从六篇论文的 arXiv LaTeX 源码里取原图（各论文 arXiv LaTeX 源码里的 <code>figures/</code>），矢量 PDF 用 pdftoppm 300–600 dpi 转 PNG；只有 PlaNet 的 RSSM 三联图是 TikZ 画的，从 <code>paper.pdf</code> 第 4 页裁的；第 11 页的循环图是页面里手写的 SVG。</p>
+<p>页码对应：</p>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>段</th>
+<th>内容</th>
+<th>图 / 视频</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>封面</td>
+<td>梦的开始；底部五张图</td>
+<td>CarRacing / Doom / cheetah / Minecraft / A1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>00 这条线</td>
+<td>时间线：六篇论文，重点两篇高亮</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>01 World Models</td>
+<td>世界模型这个词：McCloud 漫画 + 1990 年 Schmidhuber 的图</td>
+<td>WM Fig.1 / Fig.20</td>
+</tr>
+<tr>
+<td>4</td>
+<td>01 World Models</td>
+<td>三个模块 V · M · C 的流程图</td>
+<td>WM Fig.8</td>
+</tr>
+<tr>
+<td>5</td>
+<td>01 World Models</td>
+<td>训练五步 + 三个参数量</td>
+<td>自绘卡片</td>
+</tr>
+<tr>
+<td>6</td>
+<td>01 World Models</td>
+<td>CarRacing：只给 z vs 给 z 和 h（两段视频）</td>
+<td>carracing_z_only / z_and_h</td>
+</tr>
+<tr>
+<td>7</td>
+<td>01 World Models</td>
+<td>VizDoom：真实 vs V 重建；梦里训好的 C 放回真实</td>
+<td>doom_real_vae / doom_real_deploy</td>
+</tr>
+<tr>
+<td>8</td>
+<td>01 World Models</td>
+<td>作弊视频 + τ 表</td>
+<td>doom_adversarial；Table 2</td>
+</tr>
+<tr>
+<td>9</td>
+<td>02 PlaNet</td>
+<td>RSSM 三联图</td>
+<td>PlaNet Fig.2</td>
+</tr>
+<tr>
+<td>10</td>
+<td>02 PlaNet</td>
+<td>三种设计的学习曲线（cheetah run）</td>
+<td>PlaNet Fig.4 局部</td>
+</tr>
+<tr>
+<td>11</td>
+<td>03 Dreamer v1</td>
+<td>想象里训 actor-critic</td>
+<td>Dreamer Fig.3</td>
+</tr>
+<tr>
+<td>12</td>
+<td>03 Dreamer</td>
+<td>训练循环</td>
+<td>自绘 SVG</td>
+</tr>
+<tr>
+<td>13</td>
+<td>04 Dreamer v2</td>
+<td>离散 latent 模型图 + Atari 柱状图</td>
+<td>DreamerV2 Fig.2 / Fig.1</td>
+</tr>
+<tr>
+<td>14</td>
+<td>05 Dreamer v3</td>
+<td>8 个领域柱状图</td>
+<td>DreamerV3 Fig.1</td>
+</tr>
+<tr>
+<td>15</td>
+<td>06 DayDreamer</td>
+<td>四台机器人（官方视频）</td>
+<td>dd_robots.mp4</td>
+</tr>
+<tr>
+<td>16</td>
+<td>06 DayDreamer</td>
+<td>两个进程的循环图</td>
+<td>DayDreamer Fig.2</td>
+</tr>
+<tr>
+<td>17</td>
+<td>06 DayDreamer</td>
+<td>世界模型 + actor-critic</td>
+<td>DayDreamer Fig.3 左 / 右</td>
+</tr>
+<tr>
+<td>18</td>
+<td>06 DayDreamer</td>
+<td>A1 一小时学会走（官方视频，带控件）</td>
+<td>dd_a1_learn_1h.mp4</td>
+</tr>
+<tr>
+<td>19</td>
+<td>06 DayDreamer</td>
+<td>推倒视频 + Dreamer vs SAC 曲线</td>
+<td>dd_a1_push.mp4；Fig.4 右</td>
+</tr>
+<tr>
+<td>20</td>
+<td>06 DayDreamer</td>
+<td>UR5 / XArm 学习曲线</td>
+<td>Fig.5 / Fig.6 右</td>
+</tr>
+<tr>
+<td>21</td>
+<td>06 DayDreamer</td>
+<td>日出适应曲线 + 夜间 / 日出两帧</td>
+<td>Fig.A.1</td>
+</tr>
+<tr>
+<td>22</td>
+<td>07 小结</td>
+<td>代价：作者说的 / 我读出来的</td>
+<td>—</td>
+</tr>
+<tr>
+<td>23</td>
+<td>07 收尾</td>
+<td>时间线 + 四条不变的骨架 + 下期</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>全页预览 <code>预览-全部页面.png</code> 由 <code>render_preview.py</code> 生成：headless Chrome 逐页打开 <code>deck.html#N</code> 截 1920×1080，再拼成 4 列缩略图（视频页截到的是首帧）。重跑：</p>
+<pre><code class="language-bash">/opt/anaconda3/bin/python3 render_preview.py deck.html 23 /tmp/deck-render 1 &amp;&amp; cp /tmp/deck-render/contact.png 预览-全部页面.png
+</code></pre></main></body></html>

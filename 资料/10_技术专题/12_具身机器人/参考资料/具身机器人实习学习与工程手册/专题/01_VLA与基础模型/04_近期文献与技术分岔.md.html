@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>04_近期文献与技术分岔</title><link rel="stylesheet" href="../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="从动作头到后训练近三个月有哪些变化">从动作头到后训练：近三个月有哪些变化</h1>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>时间</th>
+<th>研究问题</th>
+<th>一手证据及推荐阅读章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PhysBrain 1.5</td>
+<td>09‑14</td>
+<td>人类视频能否同时给语义、可行动作和未来预测提供监督</td>
+<td><a href="https://arxiv.org/abs/2609.14973">论文</a>，区分人类视频预训练和后续真人/机器人/仿真 SFT</td>
+</tr>
+<tr>
+<td>GR00T N1.7 One‑Step Drifting</td>
+<td>09‑16</td>
+<td>保留基础策略表征，动作头能否一步出样</td>
+<td><a href="https://arxiv.org/abs/2609.18108">报告</a>，单步头与原 flow 基线</td>
+</tr>
+<tr>
+<td>Pi API Beta</td>
+<td>10‑13</td>
+<td>托管微调与推理怎样改变模型可用性</td>
+<td><a href="https://www.pi.website/blog/api-beta">官方公告</a>，数据上传、fine‑tuning 与托管推理</td>
+</tr>
+<tr>
+<td>VLA 内部因果分析</td>
+<td>10‑14</td>
+<td>动作专家从哪些层提取目标与空间信息</td>
+<td><a href="https://arxiv.org/abs/2610.20750">论文</a>，activation patching、Fig. 3–6、稀疏条件注入</td>
+</tr>
+<tr>
+<td>RoboColosseum</td>
+<td>11‑02</td>
+<td>VLA 在同数据预算下，表现随机器人怎么变</td>
+<td><a href="https://arxiv.org/abs/2611.02497">论文</a>，Table 2 和训练附录</td>
+</tr>
+<tr>
+<td>RAFT</td>
+<td>11‑03</td>
+<td>少量示范微调怎样保留任务相关推理</td>
+<td><a href="https://arxiv.org/abs/2611.04368">论文</a>，两阶段 LoRA、真机 Fig. 6</td>
+</tr>
+<tr>
+<td>GR00T 2 / Turbo 白皮书</td>
+<td>11 月</td>
+<td>从 VLA 转到联合视频动作，支持哪些迁移</td>
+<td><a href="https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf">官方报告</a>，Dexter‑50、G1 Factory、部署附录</td>
+</tr>
+<tr>
+<td>Gemini Robotics 2.5</td>
+<td>11‑10</td>
+<td>全身操作、灵巧手和多阶段工作流</td>
+<td><a href="https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/">官方披露</a>，厂线概念验证与合作伙伴入口</td>
+</tr>
+<tr>
+<td>PAWlicy / Native LAM</td>
+<td>11‑23</td>
+<td>无动作视频如何给 VLA 提供动态监督</td>
+<td><a href="https://arxiv.org/abs/2611.30898">论文</a>，反事实时间配对与 LARY 评估</td>
+</tr>
+<tr>
+<td>MFM‑VLA</td>
+<td>11‑23</td>
+<td>多模态模型怎样为已训练策略提供空间引导</td>
+<td><a href="https://arxiv.org/abs/2611.31452">论文</a>，空间泛化与任务匹配基线</td>
+</tr>
+<tr>
+<td>Galaxea G0.7</td>
+<td>11‑24</td>
+<td>长上下文和未来监督怎样与低延迟共存</td>
+<td><a href="https://arxiv.org/abs/2611.31822">论文</a>，与 G0.5、BF16/FP8 口径对照</td>
+</tr>
+<tr>
+<td>Spirit v1.8</td>
+<td>12‑02 技术页，12‑07 开放发布</td>
+<td>数据混合和 UMI 规模对未见任务的作用</td>
+<td><a href="https://www.spirit-ai.com/en/research/spirit-v1-8">技术页</a>，Moz1 适配和未见任务</td>
+</tr>
+<tr>
+<td>Praxis‑1</td>
+<td>12‑02 arXiv</td>
+<td>想象未来的误差如何影响机器人动作</td>
+<td><a href="https://arxiv.org/abs/2612.04352">报告</a>，oracle future 诊断与 DROID/YAM 服务</td>
+</tr>
+<tr>
+<td>ARISE</td>
+<td>12‑03</td>
+<td>RLT 在真机和仿真任务里为什么会失效</td>
+<td><a href="https://arxiv.org/abs/2612.05720">论文</a>，RLInf‑RLT 复现口径和逐项修正</td>
+</tr>
+<tr>
+<td>RoVLA</td>
+<td>12‑05</td>
+<td>无需新增在线交互，如何把视频先验落到目标动作空间</td>
+<td><a href="https://arxiv.org/abs/2612.08606">论文</a>，Table 1/2、Fig. 5、grounding 与 flow 偏好对齐</td>
+</tr>
+</tbody>
+</table>
+<h2 id="读取模型的方式正在变">读取模型的方式正在变</h2>
+<p><strong>动作头变快有两类手段。</strong> OpenVLA‑OFT 改解码问题，将 K 步动作并行回归。N1.7 单步 drifting 保留多模态条件，改变动作生成的迭代过程。因果分析论文改的是 VLM 与动作专家之间的层级条件注入。MolmoBot 的 209 ms 对 311 ms 属于该设置下的 chunk 时延，46.7% 对 46.9% 属于该论文的 3,000 局闭环比较。这些测量回答不同瓶颈。想用结果挑部署方案，先记录观测到动作的端到端延迟，再拆编码器、动作头、传输、执行队列。</p>
+<p><strong>后训练开始分解成更具体的研究问题。</strong> RECAP 利用价值与优势整理机器人经验。RLT 冻结 VLA，用小 actor‑critic 补精细控制。ARISE 指出公开 RLInf‑RLT 实现有 critic hacking 与继承失灵，尝试残差 actor、成功轨迹锚点等修正。RAFT 用两阶段 LoRA 保留推理监督，RoVLA 在同一示范下比较不同噪声/time 对应的 flow 假设。区分在线经验、教师标注、离线偏好后，才能判断是否有条件复现。</p>
+<p><strong>实验能力与交付方式分离。</strong> Pi API Beta 公开的是托管微调和推理工作流。openpi 仓公开列出 π0、π0‑FAST、π0.5 的基座或适配 checkpoint。Gemini Robotics 2.5 展示伙伴部署，Google 的 ER 2 和 On‑Device 2 有各自的官方入口与模型卡。对厂线概念验证，报告记录任务、硬件、指标定义和公开范围，便于判断哪些证据能用来设计你自己的对照。 <a href="https://www.pi.website/blog/api-beta">Pi API</a> · <a href="https://github.com/Physical-Intelligence/openpi">openpi</a> · <a href="https://deepmind.google/models/model-cards/">DeepMind 模型卡</a></p>
+<h2 id="vla-和-wam-一起做对照时">VLA 和 WAM 一起做对照时</h2>
+<p>选 N1.7、GR00T 2、G0.7 与 Praxis‑1 可以把推理图画清楚。前者让 VLM 观测条件进入 flow 动作头，GR00T 2/Praxis‑1 将未来视频与动作放进同一个生成过程，G0.7 强调长期上下文与动作路径的快速输出。PAWlicy 的预训练教师提取人类/异构机器人视频里的动作信息，部署 VLA 直接走动作分支。</p>
+<p>给同一任务的动作专家提供真值未来，用预测未来替换，再用打乱未来替换。若打乱几乎不影响动作，需要检查未来条件是否被忽略。再把会解码未来的策略与仅训练时加入未来损失的策略放在同一延迟预算下比较。闭环收益、恢复率、错抓率和耗时能共同解释某种未来建模值得付出多少推理成本。</p></main></body></html>

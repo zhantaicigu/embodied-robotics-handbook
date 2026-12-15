@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2402.10329</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="umi">UMI</h1>
+<p>Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots</p>
+<p>首发：2024/02/15；版本：v3。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2402.10329">arXiv</a> · <a href="https://arxiv.org/pdf/2402.10329">在线PDF</a> · <a href="https://arxiv.org/abs/2402.10329v3">原文（联网）</a></p>
+<h2 id="1-为什么读">1. 为什么读</h2>
+<p>统一动作参考与采集部署时间语义</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>UMI 的相对轨迹以本次推理的末端位姿为共同参考，动作块里的各目标都相对此刻表达。教学上可用关节角说明：当前30°，未来目标31、33、36°，整块相对量是1、3、6°。下一次推理重新读取当前角度，再以新参考解释下一块。这个例子中的角度是示意，并非UMI数据。三维末端旋转不能照搬逐分量相减，应按选定的 SE(3) 约定计算相对变换，例如共同参考下 <code>T_rel[k] = inverse(T_now) @ T_target[k]</code>，还原时再乘回 <code>T_now</code>。</p>
+<p>逐步增量则把每一步相对紧邻前一步表达，上例是1、2、3°，还原需要累加。两者误差传播方式不同。更容易混淆的是代码命名：本轮查看的 openpi <code>DeltaActions</code> 实际对整块减同一个 <code>state</code>，在这个维度上对应前一种。<strong>读实现和坐标定义，不能凭 delta 一词判断。</strong> <a href="https://arxiv.org/html/2402.10329v3">UMI §III-B、图6</a>、<a href="https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/transforms.py">openpi transforms.py</a>。</p>
+<p>UMI摆杯消融中，共同参考相对轨迹20/20，逐步delta16/20，绝对轨迹5/20。作者指出绝对方案的偏移很可能来自SLAM到机器人底座标定误差，也承认更好标定可能缩小差距。因此这组实验支持“这种手持采集和部署接口下，相对轨迹有效”，不能推出绝对关节动作普遍无效。UMI还依靠手眼视角、位姿追踪和控制接口的配合，换底座鲁棒性不是单个减法自动带来的。</p>
+<h2 id="3-训练和工程代价">3. 训练和工程代价</h2>
+<p>共同锚相对轨迹、腕部视角、延迟匹配</p>
+<h2 id="4-结果与条件">4. 结果与条件</h2>
+<p>杯20/20、delta16/20、absolute5/20；抛掷69/120→105/120</p>
+<h2 id="5-不能外推什么">5. 不能外推什么</h2>
+<p>相对优势不证明绝对表示普遍无效</p>
+<h2 id="6-你的最小实验">6. 你的最小实验</h2>
+<p>用同一原始轨迹构造绝对目标、共同锚相对轨迹和逐步delta，先做反变换往返检查再控制预算训练。另设一个独立延迟匹配对照，测试未见布局/桌高和快速运动；不同时改表示、相机和时延来归因。这是本报告建议，不是已完成实验。</p>
+<h2 id="7-精读定位">7. 精读定位</h2>
+<p>对应下集讲解章节：2.1 一整；具体原文节/表与链接见方法段。未运行代码或模型。</p></main></body></html>

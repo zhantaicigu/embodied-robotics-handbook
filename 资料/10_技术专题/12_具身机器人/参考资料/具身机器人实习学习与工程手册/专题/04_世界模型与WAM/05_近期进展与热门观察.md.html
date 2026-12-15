@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>05_近期进展与热门观察</title><link rel="stylesheet" href="../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="近期扩展未来该保留压缩还是只在训练中使用">近期扩展：未来该保留、压缩，还是只在训练中使用？</h1>
+<p>近期工作并没有收敛成一种统一架构。更值得比较的是三个分歧：未来表征需要多大、推理要不要真的生成未来、世界预测误差怎样传到动作。下表按研究问题组织，不按论文自报成功率排序。</p>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>时间范围</th>
+<th>关键增量</th>
+<th>最有解释力的对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RoboActualizer</td>
+<td>09-29首发；11-16 v4</td>
+<td>frozen JEPA+小actualizer，训练联合future/action，推理裁剪</td>
+<td>相同encoder下future辅助与action-only</td>
+</tr>
+<tr>
+<td>RoboJEPA</td>
+<td>10-07</td>
+<td>多本体动作动态规模化，目标图像MPC</td>
+<td>predictor规模、规划设置与zero-shot边界</td>
+</tr>
+<tr>
+<td>Interactive Cosmos</td>
+<td>11-04</td>
+<td>因果流式生成、蒸馏、外部sim结合</td>
+<td>learned dynamics与sim-state渲染分离</td>
+</tr>
+<tr>
+<td>Σ-LeWM</td>
+<td>11-09</td>
+<td>结构化动力学与更快规划</td>
+<td>iteration数与实测端到端速度区分</td>
+</tr>
+<tr>
+<td>LaST0.5</td>
+<td>11-10</td>
+<td>interaction latent与progress执行门控</td>
+<td>cue、latent、AWAT分别消融</td>
+</tr>
+<tr>
+<td>Native LAM / PAWlicy</td>
+<td>11-23</td>
+<td>视频模型作动态教师，policy不生成视频</td>
+<td>动作瓶颈与反事实配对的作用</td>
+</tr>
+<tr>
+<td>G0.7</td>
+<td>11-24</td>
+<td>Fast-WAM长上下文扩展</td>
+<td>BF16同精度与FP8服务优化分离</td>
+</tr>
+<tr>
+<td>Praxis-1</td>
+<td>12-02 arXiv</td>
+<td>联合视频动作MoE，oracle future诊断</td>
+<td>真值未来与想象未来的动作误差</td>
+</tr>
+<tr>
+<td>Atlas</td>
+<td>12-08报告</td>
+<td>posed spacetime views统一重建/生成</td>
+<td>相机/几何一致性与机器人动态分离</td>
+</tr>
+</tbody>
+</table>
+<p>以上为首发或实质更新口径，具体版本在逐篇卡和下载清单。G0.7及Σ-LeWM在对应主线章节展开；RoboJEPA另有独立证据备忘录，保留原文未解歧义。<a href="evidence_robojepa.md.html">RoboJEPA核查</a></p>
+<h2 id="roboactualizer60m究竟小在哪里">RoboActualizer：60M究竟小在哪里</h2>
+<p>它使用冻结V-JEPA2.1编码短时观察，训练小型两专家actualizer同时预测未来latent与action。未来latent提供训练约束，部署丢弃未来预测并复用当前图像特征。60M指可训练actualizer，不是整套系统参数，更不能解释为只凭60M从零学到视频物理。<a href="https://arxiv.org/abs/2609.36413v4">论文v4</a></p>
+<p>最有启发的是其方法消融：去掉future目标会明显下降，说明此配置的未来监督有用；同时推理可以不保留完整future路径。主表LIBERO98.0%、A6000约39.9ms和另一LIBERO-Plus消融60→17.9%属于不同协议，不应拼成同一性能提升。15小时/32GB训练属于LIBERO配置，也不是全pipeline从零预训练成本。</p>
+<p>这对VLA背景的你很有吸引力：先从现有encoder和policy加辅助目标开始，比从零训巨型视频模型更容易形成可控制的研究问题。不过实验要控制encoder、数据和计算预算，避免把视频预训练强度误认为小actualizer架构本身的全部贡献。</p>
+<h2 id="robojepascaling曲线与真正控制之间还隔着mpc">RoboJEPA：scaling曲线与真正控制之间还隔着MPC</h2>
+<p>RoboJEPA固定V-JEPA2.1 encoder、扩展动作条件predictor，并研究预测loss和目标图像planning随规模变化。K2预训练到K10 cooldown同时改变其他条件，因此不能把所有变化纯归因更长horizon。它的zero-shot也不是完全没见目标数据域：DROID相关曝光和按本体投影需要按原文理解。<a href="https://arxiv.org/abs/2610.10515">论文</a>、<a href="https://github.com/facebookresearch/robo_jepa">官方仓</a></p>
+<p>真机不是高速实时控制：大predictor多GPU CEM仍需数秒，blocking末端控制到位后才重新观察，搜索动作维度与VLA参考不同。论文明确把部分VLA结果当contextual references。8B在抓取/抬起/搬放任务有不同强弱，不能概括全面胜过VLA。</p>
+<p>还有两项原文歧义值得保留：真机试验次数说明与某些百分数的整数粒度不一致；平移范数的文字与表格也存在口径差异。官方发布脚本已说明部分环境、horizon与目标采样和论文不同，因此“运行脚本”不应自动写成“复现论文表14”。这些问题没有在本轮被作者澄清，不据此伪造置信区间。</p>
+<h2 id="last05关注机器人与物体的相互作用">LaST0.5：关注机器人与物体的相互作用</h2>
+<p>LaST0.5在world/action之间加interaction-centric latent，利用未来运动和affordance cues监督紧凑表示。三专家有独立参数而共享attention；world K/V detach限制反向梯度，防止动作路径任意改变世界先验。模型同时设计progress head，通过预测进展决定执行多长动作片段。<a href="https://arxiv.org/abs/2611.14048">论文</a></p>
+<p><img alt="LaST0.5原论文PDF第4页：三专家结构及执行门控" src="assets/papers/last_p4.png"/></p>
+<p>它的研究问题很具体：全球scene动态不一定是抓取需要的局部接触线索，单独压缩交互是否更有效？但progress不是环境真值或校准置信度；需要暂时远离目标的任务可能不单调。其14,892小时中约61%为UMI，还有仿真与human ego，不能简称全部真机teleop。LIBERO99.5%已接近天花板，研究重点应进一步转到扰动、少数据和分布外接触。</p>
+<h2 id="native-lam-pawlicy世界模型可以成为vla教师">Native LAM / PAWlicy：世界模型可以成为VLA教师</h2>
+<p>同一个video DiT在IDM模式读取视频，在FDM模式重建未来；紧凑registers是二者唯一因果桥。反事实temporal pairs共享初始画面但改变运动，迫使latent携带动态，而非偷用首帧/背景完成重建。随后PAWlicy用其作为动态教师，policy训练与部署都不生成视频。<a href="https://arxiv.org/abs/2611.30898">论文</a></p>
+<p>要留心作者“不生成视频”的对象：那是PAWlicy policy阶段，Native LAM教师本身训练时要重建未来。对照最好固定VLA backbone、额外human/robot视频和微调示范，分别去掉反事实配对、替换教师、去掉latent supervision。RoboTwin2的93.6%是带randomized demonstrations配置；clean-only均值74.02%，这两个数不能互换。</p>
+<p>真机两任务每任务100示范、30试验，PAWlicy76.7/90.0，对照同past+augmentation的π0.5为66.7/80.0。它支持特定任务上的收益，仍不够说明任意本体无需动作标注即可控制。</p>
+<h2 id="praxis-1oracle-future诊断比一个榜单名次更值得读">Praxis-1：oracle future诊断，比一个榜单名次更值得读</h2>
+<p>Praxis-1从27B MoE视频基础模型出发，小action expert读取多层视频特征，联合去噪future与action。27B总参数、2.8B每token激活参数、实际显存、训练资源是不同口径。两步联合采样和RTC在指定配置下实现单GPU实时服务，不意味着单GPU可以从零训练。<a href="https://arxiv.org/abs/2612.04352">原文</a>、<a href="https://github.com/runwayml/praxis-1-oss">代码</a></p>
+<p><img alt="Praxis-1原论文PDF第5页：视频backbone与action expert" src="assets/papers/praxis_p5.png"/></p>
+<p>最有解释力的是§7：固定动作读出，给真实未来与给生成未来，动作误差约差5倍。它指出该配置未来预测是主要瓶颈，但不能推出所有WAM必须在推理保留未来分支；Fast-WAM/RoboActualizer的训练目标、信息路径和蒸馏对象不同。合理问题是：在等算力和数据下，保留future、future dropout、蒸馏action-only分别怎样？</p>
+<p>另一个细节是评估设置会改变结果：Table3固定一种sampler、每任务5次，released C为39.2%；11月权重发布46.2%来自另一评估口径。真机不同轮次还有clutter/station变化，只有同session比较更紧。正文也承认目前未证明deployment error的scaling law，不能把oracle误差改善直接说成真实部署必然随规模改善。</p>
+<h2 id="interactive-cosmos实时是一组指标">Interactive Cosmos：实时是一组指标</h2>
+<p>119页报告把输入响应与稳定吞吐分开定义。control-to-observation latency包含等待当前chunk结束、条件准备、去噪、解码和同步；RTF则是生成墙钟与输出覆盖时长之比。RTF≤1意味着可持续供帧，仍可能需要等很久才能看到新控制的结果。<a href="https://arxiv.org/abs/2611.06627">原文</a></p>
+<p>其一类模式直接学习动作后果，另一类从外部物理sim维护state再生成画面。两类都可构建有用环境，但物理可信度来源不同。Table5比较的是给定机器人动作后的参考画面一致性，Table6的小样本阶段消融还有多项设置同变；不能将视觉分数当实机操作成功率，也不能将35→4步当端到端9倍加速。</p>
+<h2 id="atlas已经有论文不应继续只放产品观察">Atlas：已经有论文，不应继续只放产品观察</h2>
+<p>截至本轮，Atlas的技术报告已于12月8日公开。它以posed spacetime images表示世界，使用RICE相机编码和framewise AR diffusion，把有很多观察的重建与只有文本/少图的生成统一起来。14B主模型、8步蒸馏是论文主要评估配置。<a href="https://arxiv.org/abs/2612.12474">论文</a>、<a href="https://worldlabs.ai/blog/atlas-paper">官方发布</a></p>
+<p><img alt="Atlas原论文PDF第4页：相机表示与模型机制" src="assets/papers/atlas_p4.png"/></p>
+<p>它对空间理解、场景构建和多视图一致性很重要，但相机视角条件不是机械动作，novel-view LPIPS不是抓取成功率。若用Atlas做robot training场景，需要另外验证几何资产、接触模拟和sim2real增益。官方12月8日说计划2027年初发布代码/权重，本轮按“论文与产品/API已发布、完整训练权重待后续”记录；不会把未来计划写成已经开放。</p>
+<h2 id="genie4模型卡与已发布产品暂不伪装成完整学术论文">Genie4：模型卡与已发布产品，暂不伪装成完整学术论文</h2>
+<p>Genie4在10月27日介绍，11月18日官方宣布向符合条件的Google AI Ultra用户推出Project Genie更新，11月19日提供Gemini API/AI Studio入口。因此只写“少数研究者预览”已不是最新访问口径；地区、资格和配额仍以当时官方入口为准。本轮未调用产品或付费API。<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/">Project Genie发布</a>、<a href="https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/">API公告</a></p>
+<p>已保存官方6页<a href="https://deepmind.google/models/model-cards/">模型卡</a>：描述720p、最高24fps与同步音频，使用Gemini系模型辅助推理/steering。卡片没有给出足以复刻完整训练的配方、完整数据清单和统一机器人闭环成功率；它自身承认长时物体永久性、空间精度、复杂物理交互等局限。产品“已能访问”、学术“已提供足够证据复现”、机器人“已可可信评估/控制”是三件不同的事。</p>
+<h2 id="这些分歧怎样变成你的研究问题">这些分歧怎样变成你的研究问题</h2>
+<p>不要先问哪条路线会取代VLA。更可执行的问题是：未来预测监督对少样本VLA是否有增益？表征空间目标距离在接触任务中是否足够？训练时未来有用，部署时能否蒸馏掉？world score能否发现policy会失败而不是生成看似成功的画面？每个问题都能形成受控实验，也比拼接不同benchmark的最高数值更有研究解释力。</p></main></body></html>

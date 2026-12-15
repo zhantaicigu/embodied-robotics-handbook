@@ -1,0 +1,19 @@
+DROID Docs: Calibrating Cameras
+来源：https://droid-dataset.github.io/droid/example-workflows/calibrating-cameras.html
+抓取：2026-12-09T15:30:45.773858+00:00
+注意：机械抽取快照，可能含导航或遗漏交互内容；访问控制/字段状态应结合核查范围。
+
+Prerequisites
+This guide assumes you have already setup DROID application software to run on your host machine or through Docker. Proceed with this guide having launched the control server on the NUC and the GUI application on the laptop.
+Calibrating Cameras
+The GUI will let you know if any of your camera’s have yet to be calibrated, or if any of your camera’s haven’t been calibrated in a while (this is to make sure you don’t accidentally move them and forget). Since the hand camera is relatively fixed, it is okay to calibrate significantly less frequently than the other cameras, but it is still good practice to calibrate it every now and then.
+Useful Information:
+If calibration is successful, you will be brought back to the calibration hub. If it is unsuccessful, the GUI will inform you as such.
+During calibration, you will see a visualization of the pose estimation of the charuco board. Stable, green boxes along with stable axes lines are good! When these are not present, a calibration is likely to fail. If things start to significantly jumble during the automated calibration procedure, feel free to press B and try again.
+Because the board is heavy, the robot may move differently when the board is attached to the gripper.
+WARNING:
+If A button click is taking a really long time. The camera might have failed. You can confirm this by looking in the terminal for a line that resembles “can’t claim interface…”. The solution is to simply close the GUI, and load it up again. Your previous calibration info will not be lost.
+Mounting Calibration Board
+Please follow the instructions in the assembly guide for mounting the calibration board.
+Calibrating a 3rd-Person Camera
+Calibration a Hand-Mounted Camera

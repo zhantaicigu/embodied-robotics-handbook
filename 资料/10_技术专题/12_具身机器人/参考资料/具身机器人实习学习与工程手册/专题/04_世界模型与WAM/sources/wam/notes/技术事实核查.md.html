@@ -1,0 +1,840 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>技术事实核查</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="世界模型-第-4-期-技术事实核查">世界模型 · 第 4 期 · 技术事实核查</h1>
+<p>口播里每个数字的出处。论文原文见各条的 arXiv 链接，调研笔记在本目录。标「估读」的是从图上读的，口播里说「左右」「大概」。
+标 ⚠️ 的是论文内部对不上、或者我拿不到独立验证的，讲的时候别当硬数字报。</p>
+<hr/>
+<h2 id="0-七篇论文的身份证">0. 七篇论文的身份证</h2>
+<table>
+<thead>
+<tr>
+<th>简称</th>
+<th>全名</th>
+<th>arXiv</th>
+<th>日期</th>
+<th>机构</th>
+<th>开源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UniPi</td>
+<td>Learning Universal Policies via Text-Guided Video Generation</td>
+<td>2302.00111</td>
+<td>NeurIPS 2023</td>
+<td>MIT + Google DeepMind + UC Berkeley 等</td>
+<td>否（官方无代码）</td>
+</tr>
+<tr>
+<td>GR-1</td>
+<td>Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation</td>
+<td>2312.13139</td>
+<td>ICLR 2024</td>
+<td>ByteDance Research</td>
+<td>部分（bytedance/GR-1）</td>
+</tr>
+<tr>
+<td>VPP</td>
+<td>Video Prediction Policy</td>
+<td>2412.14803</td>
+<td>ICML 2025</td>
+<td>清华 IIIS + 上海 AI Lab</td>
+<td>部分</td>
+</tr>
+<tr>
+<td>UWM</td>
+<td>Unified World Models</td>
+<td>2504.02792</td>
+<td>RSS 2025</td>
+<td>华盛顿大学 WEIRD Lab + 丰田研究院</td>
+<td>是（代码 + checkpoint）</td>
+</tr>
+<tr>
+<td>LingBot-VA</td>
+<td>Causal World Modeling for Robot Control</td>
+<td>2601.21998</td>
+<td>2026-01-29（v2 03-22）</td>
+<td>蚂蚁集团 / Robbyant</td>
+<td>是（Apache-2.0，代码 + 权重 + 后训练数据）</td>
+</tr>
+<tr>
+<td>DreamZero</td>
+<td>World Action Models are Zero-shot Policies</td>
+<td>2602.15922</td>
+<td>2026-02-17</td>
+<td>NVIDIA GEAR</td>
+<td>是（代码 + 权重；AgiBot 数据集未放）</td>
+</tr>
+<tr>
+<td>LingBot-VA 2.0</td>
+<td>Native Video-Action Pretraining for Generalizable Robot Control</td>
+<td>2607.08639</td>
+<td>2026-07-09</td>
+<td>蚂蚁 / Robbyant</td>
+<td>❌ 仓库里只有一个 PDF</td>
+</tr>
+</tbody>
+</table>
+<p><strong>稿子里不报的（按 koubo-polish 的规则）</strong>：作者名单、共同一作、第二个起的机构、arXiv 版本号、许可证。
+只留一个钩子：DreamZero 出自 NVIDIA GEAR，就是做 GR00T、DreamGen、LAPA 的那个组（Jim Fan、Yuke Zhu 那拨人）。</p>
+<hr/>
+<h2 id="05-world-action-model这个词是谁起的第-15-页-dreamzero-那一段的第一页">0.5 「World Action Model」这个词是谁起的（第 15 页 · DreamZero 那一段的第一页）</h2>
+<p><strong>DreamZero 是第一个把这个词写进标题、并且正式给它下定义的。</strong> 两处原文（DreamZero 的 arXiv 源码 <code>main.tex</code>）：</p>
+<ul>
+<li>L147：「We term this architecture a <em>World Action Model (WAM)</em>—a foundation model designed to predict both actions and visual future states in an aligned manner.」</li>
+<li>L198：「We refer to these models collectively as <em>World Action Models (WAMs)</em> since they leverage world modeling capability (predicting the future state) for action prediction.
+  <strong>We use the term World Action Models (WAMs) rather than Video Action Models (VAMs)</strong> to reflect that video is just one possible world modeling objective—future WAMs may align actions with other predictive modalities such as tactile sensing, force feedback, or learned latent representations.」</li>
+</ul>
+<p>口播第 15 页念的「为什么叫 World 不叫 Video」就是第二条，是意译不是逐字译。</p>
+<p><strong>两个必须说准的地方：</strong></p>
+<ol>
+<li><strong>它是「收编」不是「发明」。</strong> L198 那段原文是 "refer to these models <strong>collectively</strong>"——它把 GR-1、UWM、Cosmos Policy、Genie Envisioner、mimic-video
+   这些<strong>已经存在的工作</strong>统一命名为 WAM，再说自己在数据多样性、自回归架构、跨本体三方面做得更彻底。
+   所以时间线上比它早的那几篇（UniPi 2023、GR-1 2023、VPP 2024、UWM 2025、LingBot-VA 2026-01）是被追认的，不是「早就叫 WAM」。</li>
+<li>⚠️ <strong>不能说「这个词之前一次都没出现过」。</strong> 下面的月度表里 <strong>2025-12 有 1 篇</strong>摘要含这个词，我没核实是哪篇。
+   稿子里的说法是「基本全是 0」「第一个把这个词写进标题，并给它下了定义」，这两句都站得住；别说成「第一次出现」。</li>
+</ol>
+<p><strong>arXiv 月度论文数</strong>（摘要字段含关键词，用 arXiv API 抓的，2026-09-06 抓取）
+—— 第 15 页那张柱状图就是这一列：</p>
+<table>
+<thead>
+<tr>
+<th>月份</th>
+<th>"world action model"</th>
+<th></th>
+<th>月份</th>
+<th>"world action model"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-09</td>
+<td>0</td>
+<td></td>
+<td>2026-03</td>
+<td>7</td>
+</tr>
+<tr>
+<td>2025-10</td>
+<td>0</td>
+<td></td>
+<td>2026-04</td>
+<td>9</td>
+</tr>
+<tr>
+<td>2025-11</td>
+<td>0</td>
+<td></td>
+<td>2026-05</td>
+<td>21</td>
+</tr>
+<tr>
+<td>2025-12</td>
+<td><strong>1</strong> ⚠️</td>
+<td></td>
+<td>2026-06</td>
+<td>46</td>
+</tr>
+<tr>
+<td>2026-01</td>
+<td>0</td>
+<td></td>
+<td>2026-07</td>
+<td>36</td>
+</tr>
+<tr>
+<td><strong>2026-02</strong></td>
+<td><strong>2</strong>（DreamZero 当月）</td>
+<td></td>
+<td><strong>2026-08</strong></td>
+<td><strong>64</strong></td>
+</tr>
+</tbody>
+</table>
+<p>同一张表里 "vision-language-action" 是每月 150–230 篇，做对照用；口播里没报，被问再说。</p>
+<p>另一个旁证：OpenMOSS 的 Awesome-WAM 列表（2026-09-06 抓）把 WAM 定义成
+"unifies predictive world modeling with action generation for embodied AI"，分类体系里收了 100 多篇，2026 年 8 月单月就列了十几篇新的。</p>
+<hr/>
+<h2 id="1-unipi第-8-页">1. UniPi（第 8 页）</h2>
+<ul>
+<li>视频规划器基于 Imagen Video，T5-XXL 编码文本；先生成稀疏关键帧，再用 temporal super-resolution 补成密集视频</li>
+<li>IDM 是任务特定的小 CNN：4 层 3×3 卷积 + 全局池化 + MLP，输出 7 维控制</li>
+<li><strong>全程开环</strong>，论文没做重规划（闭环 MPC 只是提了可行，出于算力没做）</li>
+<li>生成一段高保真视频 <strong>≈ 1 分钟</strong>（作者自己在 §6 承认）</li>
+<li>仿真组合泛化任务完成率 <strong>50–60%</strong>，baseline（BC / Diffuser）10–20%</li>
+<li>消融：三个技巧全去掉 13.2% → 加首帧条件 52.4% → 加 tiling 53.2% → 加时间层级 59.1%</li>
+<li>真机部分（Bridge）<strong>只评了视频质量，没有闭环执行成功率</strong></li>
+<li>后人复现的数字更难看：LAPA 用 AVDC 实现的 UniPi 在 SIMPLER 上只有 1.3%；VPP 报的 CALVIN ABC→D 是 0.92</li>
+<li>算力 256 TPU-v4 × 2M 步 —— <strong>稿子不报算力</strong></li>
+</ul>
+<h2 id="2-gr-1第-9-页">2. GR-1（第 9 页）</h2>
+<ul>
+<li>预训练数据 <strong>Ego4D 裁成 3 秒短片，80 万段</strong></li>
+<li>总参数 195M，可训练只有 46M（CLIP 和 MAE 编码器全冻结）</li>
+<li><strong>[OBS] 和 [ACT] 互相 mask 掉</strong>，动作预测不依赖预测出的未来帧 —— 这是稿子里「副科」那个比喻的依据</li>
+<li>消融（CALVIN ABCD→D，Avg. Len）：什么都不加 <strong>3.33</strong> → 只加视频预测损失 <strong>3.82</strong> → 加 Ego4D 预训练 <strong>4.21</strong></li>
+<li>CALVIN ABC→D（零样本新环境）：0.93 → <strong>3.06</strong></li>
+<li>⚠️ 论文说的机制和实际做的不一样：作者解释成「预见未来引导动作」，但 [ACT] 看不到 [OBS]，视频预测实际只是个表示学习正则项。这个问题直到 Fast-WAM 才说清楚。稿子按「辅助损失」讲，没按作者的说法讲。</li>
+</ul>
+<h2 id="3-vpp第-10-页">3. VPP（第 10 页）</h2>
+<ul>
+<li>视频骨干是 Stable Video Diffusion 1.5B，加 CLIP 文本 cross-attention；用 <strong>37.5 万条视频</strong>微调（SSv2 人类视频 19 万 + RT-1/Bridge/BC-Z 等机器人视频），训完<strong>冻结</strong></li>
+<li>推理只做 <strong>一次去噪前向，不迭代、不解码</strong>，从 U-Net 上采样层取中间特征</li>
+<li>延迟 <strong>140 ms</strong>；单张 4090 上 <strong>7–10 Hz</strong></li>
+<li>CALVIN ABC→D：VPP <strong>4.33</strong>，GR-1 3.06，UniPi 0.92</li>
+<li><strong>换编码器消融（Table 3）</strong>：视频扩散特征 <strong>4.33</strong> / Stable-VAE <strong>2.58</strong> / VC-1 <strong>1.23</strong> —— 稿子里「差 1.7」指的是 4.33 vs 2.58</li>
+<li>去掉 Video Former：精度掉到 3.86，延迟从 140 ms 涨到 450 ms</li>
+<li>去噪 2 步是 4.19，<strong>不比 1 步好</strong></li>
+<li>第 50 页那张图是论文 Fig. 5：绿框 ground truth、红框 30 步完整去噪、蓝框 1 步直接预测</li>
+</ul>
+<h2 id="4-uwm第-1112-页">4. UWM（第 11–12 页）</h2>
+<ul>
+<li>数据是三元组 (o, a, o')：当前观测、<strong>16 步</strong>动作块、执行完之后的未来观测</li>
+<li>两个 timestep 各自独立从 U(0,T) 采样；loss 是动作噪声 MSE + 图像噪声 MSE</li>
+<li>四种模式见第 12 页四个角，出处是论文 Fig. 1</li>
+<li><strong>Table VIII（稿子里那组 0.86 / 0.70 / 0.48）</strong>：预测未来观测 0.86 &gt; 重建当前观测 0.70 &gt; 什么都不重建的 Diffusion Policy 0.48</li>
+<li>真机 Franka + DROID 子集 2000 条预训练：分布内 0.60–0.92，Diffusion Policy 0.35–0.64</li>
+<li>加无动作视频 co-training 再涨 4–8 点，<strong>分布外偏移越大收益越明显</strong>（强光照 / 杂物下 21/30 vs 12/30）</li>
+<li>架构：12 层 768 维 DiT + ResNet-18 + 8 个 register token（去掉掉 5 个点）</li>
+<li>思想来源是 UniDiffuser（Bao et al. 2023）的「各模态独立 timestep」</li>
+<li><strong>没有语言接口</strong> —— 稿子第 13 页表里那一格</li>
+<li>⚠️ tutorial 2607.00836 把 UWM 归为「auxiliary video prediction」范式，但它能切前向动力学模式，这个归类有争议。稿子按「动作第一次能当输入」讲，不提范式分类。</li>
+</ul>
+<h2 id="5-dreamzero第-1532-页">5. DreamZero（第 15–32 页）</h2>
+<h3 id="架构与训练">架构与训练</h3>
+<ul>
+<li>骨干 <strong>Wan2.1-I2V-14B-480P</strong>，DiT 一个字没改；新增只有 state encoder / action encoder / action decoder</li>
+<li>VAE + 文本编码器冻结，所有 DiT block <strong>全参微调</strong>（LoRA 试过效果差，脚注 7）</li>
+<li>多视角图像直接<strong>拼成一帧</strong>输入</li>
+<li>训练用 flow matching：z_t = t·z1 + (1−t)·z0，网络预测两个模态拼在一起的速度场</li>
+<li><strong>视频和动作共享同一个 denoising timestep</strong> —— 原文明确说 "Unlike recent WAMs [UWM, Cosmos Policy, UVA, Genie Envisioner]"，理由是训练初期收敛更快</li>
+<li>自回归 + teacher forcing，<strong>只有视频自回归，动作不自回归</strong></li>
+<li>chunk：K = 2 个 latent 帧，默认 M = 4 个 chunk</li>
+<li>AgiBot：视频 5 FPS、动作 30 Hz、H = 48 → 一块 <strong>1.6 秒</strong></li>
+<li>DROID：视频 5 FPS、动作 15 Hz、H = 24 → 同样 1.6 秒</li>
+<li>最大上下文 8 个 latent 帧 = 33 原始帧 = <strong>6.6 秒</strong></li>
+<li>训练：100K 步，全局 batch 128，两种本体分开预训练。<strong>GPU 数量和训练时长论文一个字没写</strong> —— 稿子不报算力</li>
+</ul>
+<h3 id="推理与加速第-2324-页">推理与加速（第 23–24 页）</h3>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>手段</th>
+<th>H100</th>
+<th>GB200</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基线</td>
+<td>单卡朴素 5.7 s/chunk</td>
+<td>1×</td>
+<td>1.1×</td>
+</tr>
+<tr>
+<td>系统</td>
+<td>CFG 并行（单步 −47%）</td>
+<td>1.9×</td>
+<td>1.8×</td>
+</tr>
+<tr>
+<td>系统</td>
+<td>DiT caching（16 → 4 步）</td>
+<td>5.5×</td>
+<td>5.4×</td>
+</tr>
+<tr>
+<td>实现</td>
+<td>torch.compile + CUDA Graphs</td>
+<td>8.9×</td>
+<td>10.9×</td>
+</tr>
+<tr>
+<td>实现</td>
+<td>cuDNN attention + 调度器上 GPU</td>
+<td>9.6×</td>
+<td>14.8×</td>
+</tr>
+<tr>
+<td>实现</td>
+<td>NVFP4 量化（Blackwell 独有）</td>
+<td>—</td>
+<td>16.6×</td>
+</tr>
+<tr>
+<td>模型</td>
+<td>DreamZero-Flash</td>
+<td>—</td>
+<td><strong>38×</strong>（150 ms，7 Hz）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>作者注明：<strong>除 DiT caching 和量化外，其余优化数学等价、无性能损失</strong>。这两项掉多少没给数字。</li>
+<li>反直觉脚注：<strong>「只生成动作不生成视频」几乎不会变快</strong> —— 14B 规模下延迟主导项是去噪步数 × DiT 层数</li>
+<li>Flash：t_video = 1 − η，η ~ Beta(α, β) 且 α &gt; β；论文正文用 <strong>Beta(7, 1)</strong>，E[t_video] = <strong>0.125</strong>（predominantly noisy）。
+  ⚠️ <strong>第 24 页那张图的图例写的是 Beta(3.0, 1.0)</strong>，是示意配置，和正文的 7,1 不一致。口播里只说「平均只走到八分之一」「基本还是一团噪声」，不报 Beta 的参数。</li>
+<li>Flash 结果（收桌任务）：原模型 4 步 <strong>83% ± 6.1</strong>，1 步 <strong>52% ± 10.2</strong>，Flash 1 步 <strong>74% ± 10.1</strong>；350 ms → 150 ms</li>
+<li>动作后处理：2× 上采样 + Savitzky-Golay 滤波（窗 21、阶 3）再降回原分辨率。复现时这步不能省，稿子里没讲。</li>
+<li>⚠️ <strong>README 实测和论文对不上</strong>：README 报的是 H100 约 3 s、GB200 约 0.6 s，论文 Table 1 说 150 ms。合理解释是开源版没放 Flash 权重和 NVFP4。<strong>稿子只报论文的 150 ms，不提这个差异</strong>，被问再说。</li>
+</ul>
+<h3 id="数据第-2527-页">数据（第 25–27 页）</h3>
+<ul>
+<li>AgiBot G1 自采：<strong>500 小时 / 7,193 段 / 22 个真实环境</strong>；平均每段 <strong>4.4 分钟、42.4 个子任务</strong>；共 <strong>30.5 万子任务、244 种技能</strong></li>
+<li>22 个环境的种类：家、餐厅、超市、咖啡店、办公室、仓库、酒店、零售店</li>
+<li>技能分布四类：操作 <strong>125,062</strong> / 导航 <strong>66,355</strong> / 转向 <strong>58,442</strong> / 躯干调整 <strong>46,269</strong>，合计 304,791（图上的 Total）</li>
+<li>采集机制（附录 F）：打印的任务清单按区域分 → 每段连做 3 个粗粒度任务凑 5 分钟 → 每天登记次数 → <strong>采满 50 段就从清单上废除</strong> → 遥操作员被激励提新任务</li>
+<li>Franka 那条线用的是公开 DROID（预处理数据 131 GB 已开源）</li>
+<li>❌ <strong>500 小时 AgiBot 数据集没开源</strong>。论文脚注说 "plan to open-source in upcoming releases"，截至 2026-09 HF 组织下只有 2 个模型 + DROID 数据。
+  仓库里有 <code>convert_agibot.py</code> 和 <code>agibot_training.sh</code>，配置里 <code>agibot_data_root: ???</code> —— 工具链备好了，数据得你自己有。</li>
+</ul>
+<h3 id="实验第-2832-页">实验（第 28–32 页）</h3>
+<p>评测默认在<strong>未见环境 + 未见物体</strong>下做（采集与评测不在同一地点）；指标是<strong>任务进度（partial completion）不是成功率</strong>；
+baseline 是 GR00T N1.6 和 π0.5，各有 from-scratch 和 from-pretrained 两种，在<strong>相同数据、相同 batch 和步数</strong>下训。</p>
+<p><strong>Seen 任务（10 个，80 次 rollout，AgiBot G1）</strong></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>PnP Easy</th>
+<th>PnP Hard</th>
+<th>Contact-Rich</th>
+<th>平均</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GR00T N1.6 (scratch)</td>
+<td>2.1</td>
+<td>0</td>
+<td>0</td>
+<td><strong>0.6</strong></td>
+</tr>
+<tr>
+<td>GR00T N1.6 (pretrained)</td>
+<td>17.6</td>
+<td>4.7</td>
+<td>4.2</td>
+<td><strong>8.4</strong></td>
+</tr>
+<tr>
+<td>π0.5 (scratch)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>π0.5 (pretrained)</td>
+<td>52.1</td>
+<td>22.7</td>
+<td>9.2</td>
+<td><strong>27.4</strong></td>
+</tr>
+<tr>
+<td><strong>DreamZero (scratch)</strong></td>
+<td>93.8</td>
+<td>48.4</td>
+<td>49.0</td>
+<td><strong>62.2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>DROID-Franka seen：任务进度 62 / 69 / <strong>82</strong>，成功率 42 / 42 / <strong>75</strong>（GR00T / π0.5 / DreamZero）</p>
+<p><strong>Unseen 任务（10 个训练里完全没有的）</strong></p>
+<p>平均任务进度：GR00T scratch 0.7 / GR00T pre 5 / π0.5 scratch 0 / π0.5 pre <strong>16.3</strong> / DreamZero <strong>39.5</strong></p>
+<p>逐项（DreamZero vs 最好的 baseline）：摘帽子 85.7 vs 42.9 · 握手 59.2 vs 25 · 拉小车 50 vs 14.3 · 拿吸管 46.9 vs 18.8 ·
+用刷子画画 28.6 vs 17.9 · 熨衣服 28.6 vs 14.3 · 解鞋带 28.1 vs 9.4 · 摞方块 23.9 vs 6.2 · 叠地图 <strong>8.2 vs 0（全员 0）</strong></p>
+<p>DROID-Franka 未见动词 20 任务：任务进度 31 / 33 / <strong>49</strong>，成功率 12.5 / 7.5 / <strong>22.5</strong>
+→ <strong>稿子里「进度 49% 对应成功率只有 22.5%」用的就是这一组</strong></p>
+<p>另外做了 <strong>100+ 个自由形式任务</strong>（戳破气球、按电梯按钮、扇汉堡、压烤面包机的杆），只有视频没有数字。</p>
+<p><strong>消融（Table 4，PnP-Easy，50K 步 batch 32，标准误 4–6%）</strong></p>
+<table>
+<thead>
+<tr>
+<th>对照</th>
+<th>左</th>
+<th>右</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500h 重复数据 vs 500h 多样数据</td>
+<td>33% ± 4.2</td>
+<td><strong>50% ± 6.3</strong></td>
+</tr>
+<tr>
+<td>DreamZero 5B vs 14B</td>
+<td>21%</td>
+<td><strong>50%</strong></td>
+</tr>
+<tr>
+<td>VLA 5B vs VLA 14B（同数据）</td>
+<td><strong>0%</strong></td>
+<td><strong>0%</strong></td>
+</tr>
+<tr>
+<td>双向 vs 自回归</td>
+<td>50% ± 14.4</td>
+<td>50% ± 6.3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>正文 Q2 说放大到 <strong>8B / 32B VLM 初始化仍然是 0</strong>。⚠️ 我读到的 Table 4 文本版某一格显示 50%±0.0%，疑为格式转换错误，以正文为准。</li>
+<li>自回归赢在<strong>动作更平滑 + 推理快 3–4 倍</strong>，以及标准误更小（6.3 vs 14.4，双向更不稳）</li>
+</ul>
+<p><strong>跨本体（Table 2，9 个未见任务，只用视频损失）</strong></p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>数据量</th>
+<th>任务进度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基线</td>
+<td>—</td>
+<td>38.3% ± 7.6</td>
+</tr>
+<tr>
+<td>+ 人类第一视角视频</td>
+<td><strong>12 分钟 / 72 段</strong></td>
+<td>54.3% ± 10.4</td>
+</tr>
+<tr>
+<td>+ YAM 机器人视频</td>
+<td><strong>20 分钟 / 72 段</strong></td>
+<td>55.4% ± 9.5</td>
+</tr>
+</tbody>
+</table>
+<p>做法：从 AgiBot checkpoint 出发，跨本体数据和预训练数据 1:1 混合继续训 10K 步；
+<strong>跨本体那部分只用视频预测目标，没有动作标签</strong>。作者自己定性为 "early signal"。</p>
+<p><strong>后训练</strong>：叠衬衫 33h / 装水果 12h / 收桌 40h，各 50K 步。引言称平均任务进度比 SOTA VLA 高 10%。稿子没讲这组。
+<strong>few-shot 换本体</strong>：YAM 机器人，55 段 / 11 任务 / 约 30 分钟 play 数据。只有定性，无数字。稿子没讲。</p>
+<p><strong>失败分析（附录 H，第 32 页）</strong></p>
+<p>两个例子（口播里念的就是这两个）：
+1. AgiBot，指令是在白板上画画 → 生成的视频里机器人用左臂拿起马克笔、<strong>递给右臂</strong>、没画；实际执行一模一样
+2. DROID，指令要求先开烤箱 → 生成的视频里机器人<strong>直接去拿面包</strong>；实际执行一模一样，最后举着面包卡在烤箱前</p>
+<p>作者结论：提升 WAM 的语言跟随和视觉规划能力，可能直接带来更好的动作执行。</p>
+<h3 id="资源稿子没讲被问再答">资源（稿子没讲，被问再答）</h3>
+<ul>
+<li>推理：HF checkpoint 标 23B 参数 / 45 GB（DiT 14B + umt5-xxl ~5.5B + CLIP + VAE）。README 说最低 2 卡，但读代码 <code>ip_size == 1</code> 有完整分支，<strong>单张 80 GB 卡能跑</strong>，只是 CFG 两路串行、慢一倍。</li>
+<li>训练：全参微调 14B、ZeRO-2 + 优化器 offload，每卡 ~50–60 GB，但<strong>节点需要 200 GB+ 系统内存</strong>（Adam 的 fp32 状态 ≈ 168 GB 全在主机内存）。8×H100 跑论文配置（100K 步 × batch 128）以周计。</li>
+<li>下载总量约 210 GB（基座 28 GB + checkpoint 45 GB + DROID 预处理数据 131 GB）</li>
+</ul>
+<hr/>
+<h2 id="6-lingbot-va-10第-3440-页">6. LingBot-VA 1.0（第 34–40 页）</h2>
+<h3 id="架构">架构</h3>
+<ul>
+<li>骨干 Wan2.2-5B（causal video VAE，4×16×16 压缩 + patchify 2×），多相机沿宽度拼接，每帧 <strong>192 个空间 token</strong></li>
+<li><strong>双流 MoT</strong>：视频流 30 层 d_v = <strong>3072</strong>（5B），动作流 30 层 d_a = <strong>768</strong>（~350M），总 <strong>5.3B</strong></li>
+<li>各自的 LayerNorm / QKV 投影 / FFN；<strong>只有联合自注意力共享</strong></li>
+<li>动作 token 线性投影到 d_v 参与联合注意力，再投影回 d_a 做残差</li>
+<li>动作流初始化：预训练视频权重按动作维度插值，再乘 α = √(d_v/d_a) 保方差。随机初始化会让梯度范数震荡（Fig 7）</li>
+<li>动作维度统一 <strong>30 维</strong>：双臂各 (7 维末端位姿 + 7 维关节角 + 1 维夹爪)，缺的补零，分位数归一化；<strong>用绝对末端位姿</strong></li>
+<li>语言：冻结 T5 + cross-attention（没有 VLM）</li>
+<li>视频按 <strong>τ = 4</strong> 时间稀疏化 → <strong>1 个视频帧配 4 个动作</strong>；部署 K = 4，所以一块 = 4 帧 + 16 动作</li>
+<li>RoboTwin 上动作 <strong>50 Hz</strong>、视频 <strong>12.5 Hz</strong> → 一块 <strong>0.32 秒</strong></li>
+<li>Noisy History Augmentation：p = 0.5 把历史 latent 加噪到 s_aug ~ U[0.5, 1]</li>
+<li>损失 L = L_dyn + λ·L_inv，λ = 1；两项都是 flow matching，<strong>区别只在 L_inv 的条件里多一个 z̃_{t+1}</strong> —— 这就是「逆动力学」的全部含义</li>
+</ul>
+<p>⚠️ <strong>开源代码和论文对不上</strong>：放出的是 <strong>shared backbone 版</strong>（只有一套 blocks，inner_dim = 3072，动作 token 投到 3072 后走同一套 QKV/FFN）。
+论文里 d_a = 768 的窄动作流和 α = √(d_v/d_a) 初始化，在开源代码里<strong>都用不上</strong>。README 说 "stay tuned for our separated version"，至今没放。
+第 35 页那张自绘图画的是<strong>论文版</strong>，不是开源版。</p>
+<h3 id="推理">推理</h3>
+<ul>
+<li>同步（Alg 1）：视频 Euler <strong>3 步</strong>积分到 <strong>s = 0.6</strong>（⚠️ Alg 1 伪代码里写的是 0.5，正文写 0.6，两处对不上；口播只说「到一半左右」），
+  动作 Euler <strong>10 步</strong>积分到 s = 1.0；video CFG 5.0，action CFG 1.0</li>
+<li>异步（Alg 2）：FDM-grounded —— 用最新真实观测 z_{t−1} + 正在执行的动作 a_t 做一次前向动力学，"想象" 出 z_t 写入<strong>临时</strong> cache（真实观测写的是持久 cache）</li>
+<li>⚠️ <strong>论文没给真机的 Hz 和每步毫秒数</strong>，只说异步版任务完成时间比同步快 2×。要实时数字得看 VA 2.0（927 ms → 142 ms）。</li>
+</ul>
+<h3 id="结果">结果</h3>
+<p><strong>异步消融（Table 3，RoboTwin Easy）</strong> —— 稿子第 38 页那张表</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>全部任务</th>
+<th>长程（Horizon-3）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同步</td>
+<td><strong>92.9</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>朴素异步（陈旧预测）</td>
+<td>74.3</td>
+<td><strong>32.9</strong></td>
+</tr>
+<tr>
+<td>FDM-grounded 异步</td>
+<td>90.4</td>
+<td><strong>85.6</strong></td>
+</tr>
+</tbody>
+</table>
+<p>另外：用原始 Wan2.2-5B 而非它的预训练权重做同样的后训练只有 80.6（长程 67.6）—— 说明 16K 小时的联合预训练本身贡献很大。</p>
+<p><strong>RoboTwin 2.0（全部 50 个双臂任务）</strong></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>Clean</th>
+<th>Randomized</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>π0</td>
+<td>65.9</td>
+<td>58.4</td>
+</tr>
+<tr>
+<td>X-VLA</td>
+<td>72.9</td>
+<td>72.8</td>
+</tr>
+<tr>
+<td>π0.5</td>
+<td>82.7</td>
+<td>76.8</td>
+</tr>
+<tr>
+<td>Motus</td>
+<td>88.7</td>
+<td>87.0</td>
+</tr>
+<tr>
+<td><strong>LingBot-VA</strong></td>
+<td><strong>92.9</strong></td>
+<td><strong>91.6</strong></td>
+</tr>
+</tbody>
+</table>
+<p>按任务步数分组，Horizon = 3 时 93.2 / 93.3，比第二名高 +8.2 / +9.1 —— 这是「长程更占优」的核心证据。
+⚠️ X-VLA 的数字转引自 Motus 论文，不是同一批复现。</p>
+<p><strong>LIBERO</strong>：Spatial 98.5 / Object 99.6 / Goal 97.2 / Long 98.5，平均 <strong>98.5</strong>（高于 X-VLA 98.1、OpenVLA-OFT 97.1、π0 94.1）。⚠️ baseline 数字转引自 X-VLA 论文。</p>
+<p><strong>记忆任务（第 39 页）</strong>：Wipe Plate（必须恰好擦 6 次）<strong>100% vs π0.5 的 47%</strong>；Search Box（右盒发现空后应去开左盒）<strong>100% vs 50%</strong></p>
+<p><strong>真机</strong>：双臂平台 6 个任务，每任务 50 条 demo、lr 1e-4 微调 500 步，每任务 20 trial，和 π0.5 交替评测。
+⚠️ Fold Clothes 那一项 PS 是 48.8，<strong>低于 π0.5 的 62.9</strong>，和正文「六个任务两个指标都 SOTA」的表述矛盾。稿子没报真机逐项。</p>
+<p><strong>数据效率</strong>：RoboTwin Easy 5 demo 46.6 vs π0.5 36.3；50 demo 84.6 vs 81.2。真机 Make Breakfast 50 demo 97.0 vs 73.0。</p>
+<h3 id="数据与资源">数据与资源</h3>
+<ul>
+<li>约 <strong>16,000 小时</strong>，来源：AgiBot、RoboMind、InternData-A1（仿真）、OXE 的 OpenVLA 子集、UMI 系列人类演示（不含 DexUMI）、RoboCOIN + 自采</li>
+<li>预训练 <strong>1.4T token</strong>，AdamW，峰值 lr 1e-4，bf16，序列打包到 10K token。<strong>GPU 数量与时长论文未说明</strong></li>
+<li>Post-training：<strong>50 条 demo</strong>，lr 1e-5 训 3K 步</li>
+<li>推理显存 <strong>约 24 GB</strong>（RoboTwin 评测）、约 18 GB（开 offload）—— <strong>单张 4090 能跑</strong></li>
+<li>❌ 预训练数据含内部数据，拿不全；✅ 但 RoboTwin / LIBERO 的<strong>后训练数据放了</strong>（LeRobot 格式），这条线可以完整复现</li>
+</ul>
+<hr/>
+<h2 id="7-lingbot-va-20第-4248-页">7. LingBot-VA 2.0（第 42–48 页）</h2>
+<ul>
+<li>五个组件：语义 visual-action tokenizer / 稀疏 MoE 骨干 / Multi-Chunk Prediction / 双系统分层策略 / Foresight Reasoning</li>
+<li><strong>tokenizer</strong>：视觉 latent 对齐到冻结的 Perception Encoder（L_align）+ 重建（L_recon）+ latent action 的 IDM/FDM 对（L_fwd、L_cons）。
+  FDM 解码成「传输映射 + 残差」：ẑ_{t+1} = K_t·z_t + δ_t，另加反向一致性项</li>
+<li><strong>tokenizer 消融（Table 3，1.3B 模型同条件）</strong> —— 稿子第 43 页报的就是这组</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>WAN2.2 VAE</th>
+<th>自己的 tokenizer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>horizon = 1</td>
+<td>81.1 / 78.4</td>
+<td><strong>86.2 / 83.1</strong></td>
+</tr>
+<tr>
+<td>horizon = 2</td>
+<td>75.5 / 73.9</td>
+<td><strong>85.7 / 84.0</strong></td>
+</tr>
+<tr>
+<td>horizon = 3</td>
+<td><strong>67.2</strong> / 68.0</td>
+<td><strong>92.0</strong> / 85.4</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>MoE</strong>：视频骨干 30 层 hidden 2048，FFN 换成 128 个 SwiGLU expert、top-8 路由 + 1 个共享 expert。
+  视频骨干 ≈ 13.0B 总 / <strong>1.9B 激活</strong>；动作专家 0.6B（dense，d_a = 768）；MCP heads 1.7B；
+  <strong>合计 15.3B 训练参数，推理时每 token 激活 ≈ 2.5B</strong></li>
+<li><strong>MCP</strong>：辅助头预测未来 1–3 个 chunk，从骨干第 {3,11,19,29} 层取 hidden，权重 0.5/0.2/0.1，<strong>只在训练时用</strong>。
+  动机是「相邻 chunk 视觉上太像，只监督下一个会奖励模型抄外观」。效果：5k 步时领先基线 29.7 点；20k 步达到基线 45k 步的精度（<strong>2.3× 训练加速</strong>）</li>
+<li><strong>分层 planner</strong>：VLM 后台 <strong>~2 Hz</strong>，异步共享 buffer 解耦；输出固定四字段 JSON：<code>done</code>（只给调度器，policy 看不到）/ <code>instruction</code>（policy 的主要条件字段）/ <code>generation_instruction</code> / <code>local_scene_description</code>。
+  训练数据构造叫 boundary-crossing sampling。
+  原话要点：<strong>planner 的输出格式必须精确匹配 policy 训练时看到的条件字段，任何不匹配都会让 policy 收到分布外的条件</strong></li>
+<li><strong>推理加速（Table 4）</strong>：BF16 PyTorch 基线 <strong>927 ms/chunk</strong> → 一致性蒸馏 466 → FP8 TensorRT 编译 369 → 长程注意力优化（paged KV + FlashInfer）272 → 运行时开销削减 <strong>142 ms</strong>，6.5×
+  ⚠️ 论文那张表还有一列「异步 Hz」最高到 225，算法是 (1000/t)×K，K = 32，<strong>那是动作频率不是模型频率</strong>，别和 DreamZero 的 7 Hz 直接比。稿子只报 142 ms。</li>
+<li><strong>RoboTwin 2.0</strong>：93.8 / 93.4，比自家 1.0（92.9 / 91.6）高 <strong>1.4 个点</strong>；clean 和 randomized 的 gap 从 1.3 收到 0.6</li>
+<li>真机：4 个任务，每任务只有 <strong>20 条演示</strong>，单一 checkpoint 多任务</li>
+<li>In-context learning：给一段<strong>人类参考视频</strong>当任务上下文、不更新参数执行新任务组合。只有定性图</li>
+<li>数据：复用 LingBot-Video 语料 + 1.0 的机器人混合 + 数千小时内部数据（<strong>全部用 Qwen3.5-397B 重新标注</strong>语言提示）+ 第一人称人类数据（<strong>65.4k episodes、600+ 操作者、3.0k 场景-任务组合</strong>）</li>
+<li>❌ <strong>代码、权重、数据一概没有</strong></li>
+</ul>
+<h3 id="tokenizer-的四个损失第-43-页出处va-20-的-arxiv-源码-2_methodtex">tokenizer 的四个损失（第 43 页，出处：VA 2.0 的 arXiv 源码 <code>2_method.tex</code>）</h3>
+<p>视觉 tokenizer 是一个 <strong>ViT 自编码器</strong>：首帧编成 16×16 空间 patch，后续帧编成 4×16×16 时空 tubelet；编码器<strong>帧内全空间注意力、帧间因果注意力</strong>，解码器对称。</p>
+<ul>
+<li><strong>L_rec</strong> = λ₁·像素 L1 ＋ λ_perc·感知损失 ＋ λ_gan·对抗损失（三项）</li>
+<li><strong>L_align</strong> = ‖avg(W_align · z) − avg(G(o))‖²，G 是<strong>冻结的 Perception Encoder</strong>，avg 是<strong>时间平均池化</strong>。
+  论文解释：池化后匹配的是 clip 级语义，<strong>逐帧信息留给重建</strong>。总目标 L_vis = L_rec + λ_align·L_align</li>
+<li><strong>latent action</strong>：冻结视觉 tokenizer，训 IDM q_φ 和 FDM f_ψ</li>
+<li>ℓ_t = q_φ(z_t, z_{t+1})，<strong>d_ℓ ≪ dim(z_t)</strong>（瓶颈是关键，防止它抄整个视觉状态）</li>
+<li>ẑ_{t+1} = f_ψ(z_t, ℓ_t) = <strong>K_t·z_t + δ_t</strong>，(K_t, δ_t) 由 ℓ_t 预测；K_t 在空间 latent token 之间<strong>搬运</strong>信息，δ_t 补搬运解释不了的变化</li>
+<li>反向 transport f̄_ψ：ẑ_t = f̄<em>ψ(z</em>{t+1}, ℓ_t)</li>
+<li><strong>L_ℓ = Σ‖ẑ_{t+1} − z_{t+1}‖² + ‖ẑ_t − z_t‖²</strong>（前向预测 + 反向一致性），图上标成 L_fwd / L_cons</li>
+<li>产物是每段视频配对的 (z_{0:N}, ℓ_{0:N−1})，第二阶段直接把 ℓ_t 当动作 a_t 用</li>
+<li>图注注明「Adapted from RepWAM」</li>
+</ul>
+<h3 id="mcp-的结构第-44-页论文图-4-va-20-的-arxiv-源码-2_methodtex-l438497">MCP 的结构（第 44 页，论文图 4 + VA 2.0 的 arXiv 源码 <code>2_method.tex</code> L438–497）</h3>
+<p>灵感来自 <strong>Next Forcing</strong>；K=3（next¹ / next² / next³），权重也照抄 Next Forcing 的 <strong>(0.5, 0.2, 0.1)</strong>。</p>
+<ul>
+<li><strong>FM Loss = flow matching 损失。</strong> z^(s) = (1−s)·ε + s·z，网络预测的是<strong>速度场</strong> v，目标是 (z − ε)，loss 是两者的 L2。
+  所以每个 FM Loss 问的是「这一块的速度场准不准」，不是「画面像不像」。</li>
+<li><strong>每个模块预测的是一整个 chunk，不是一帧。</strong> 主干管 chunk t，Module k 管 chunk t+k。
+  监督的条件分布是 p(z_{t+1:t+K} | z_≤t, a_&lt;t) ≈ Π_k p_θ,k(z_{t+k} | h_t^(k−1))。</li>
+<li><strong>为什么不能「主干一次把三块都去噪出来 + 因果 mask」</strong>（稿子第 44 页回答的那个问题）：
+  一次放三块进去，t+3 那个位置能看见 t+1 / t+2 的 token，而 teacher forcing 里那两个位置是真值，
+  于是「预测 t+3」退化成「看着 t+2 猜 t+3」，压力传不回 t 的表征。
+  ⚠️ 论文没有明写这一句，这是我从 eq:mcp-cond（三个 conditional 全挂在同一个 h_t 上）和
+  "reuses previous MCP features rather than conditioning on z_{t+1:t+k−1}" 反推的，讲的时候当推理说，别说成论文原话。</li>
+<li><strong>h_t^(k−1) 是内部特征，不是画面。</strong> 原文：predictor for horizon t+k "reuses previous MCP features rather than
+  conditioning on z_{t+1:t+k−1}" —— 是一条<strong>特征链</strong>，不是对真实/预测 latent 的自回归展开。</li>
+<li><strong>关键设计：各模块自己的 noisy chunk 用「更大的 timestep shift」</strong>，噪声比主干重，
+  原文说 "it cannot solve the task from its own noisy input and must instead rely on the main model's representation"
+  —— 逼它去读主干的表征，这是整个机制成立的原因。</li>
+<li><strong>MCP 只作用在视觉流</strong>（"MCP acts only on the visual stream"）；动作那边是通过共享的视频-动作注意力和逆动力学路径间接受益。</li>
+<li>结构：主干 30 层，从 <strong>L=4 / 12 / 20 / 30</strong> 取 hidden → Multi-Layer Fusion（MLP）→ Module 1 → Module 2 → Module 3；
+  每个 Module 是 Embed → Concat → Linear Proj → <strong>Transformer Block × 3</strong>。</li>
+<li>⚠️ <strong>部署有两种模式，不是只能拆掉</strong>（原文 VA 2.0 的 arXiv 源码 <code>2_method.tex</code> L497）：
+  ① 丢掉 MCP 模块 → "zero-overhead inference, leaving the main policy improved purely by training-time supervision"；
+  ② 保留 → "retained to predict the next visual chunk in parallel with the current one, <strong>reducing rollout latency</strong> for closed-loop control"。
+  定位上它是训练时的辅助监督（框架图注：'MCP adds future-chunk supervision'），但不是只能训练时用。</li>
+<li>⚠️ <strong>142 ms 那组实时数字和 MCP 无关</strong>。异步推理靠的是 Foresight Reasoning，原文 L750：
+  "Foresight Reasoning is an inference-time scheme <strong>independent of the MCP modules</strong>: the two can be enabled separately."</li>
+<li>⚠️ <strong>论文没说它报的成绩（RoboTwin 93.8/93.4、真机 4 任务）用的是哪种部署模式</strong>，别替它说。</li>
+<li><strong>为什么有用（稿子第 44 页那「三层好处」的原文依据）</strong>：
+  ① 目标错位 —— teacher forcing 只监督下一块，保住的是 "short-term visual continuity"，
+     而 VA 2.0 要的是表征能刻画 "how the physical world evolves under actions"；
+  ② 机制 —— "Gradients from future-chunk denoising thus flow back into the backbone as <strong>dense temporal supervision</strong>,
+     pushing it to organize its latents around <strong>trajectory-level dynamics rather than local appearance</strong>"；
+  ③ 动作那边间接受益 —— "MCP acts only on the visual stream, but the more predictive visual states also improve
+     action decoding through the shared video-action attention and inverse-dynamics pathway"；
+  ④ 成本 —— 辅助头，主干结构不动，推理可拆（见下面两种部署模式）。
+  稿子把 ② 和第 12 页 UWM 的 0.86 / 0.70 / 0.48、第 9 页 GR-1 的辅助损失串成了同一条线。</li>
+<li>效果：5k 步领先基线 29.7 点；20k 步 ≈ 基线 45k 步，<strong>2.3× 训练加速</strong>。</li>
+<li>⚠️ 我早先笔记写的取层是 {3,11,19,29}（0 起）；<strong>图上标的是 4/12/20/30</strong>，稿子按图说。</li>
+</ul>
+<h3 id="实验第-47-页出处va-20-的-arxiv-源码-4_experimentstex">实验（第 47 页，出处：VA 2.0 的 arXiv 源码 <code>4_experiments.tex</code>）</h3>
+<p><strong>RoboTwin 2.0（Table，Clean/Randomized 对应 1.0 里的 Easy/Hard）</strong></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>Clean</th>
+<th>Randomized</th>
+<th>Avg.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X-VLA</td>
+<td>72.9</td>
+<td>72.8</td>
+<td>72.9</td>
+</tr>
+<tr>
+<td>π0.5</td>
+<td>82.7</td>
+<td>76.8</td>
+<td>79.8</td>
+</tr>
+<tr>
+<td>Motus</td>
+<td>88.7</td>
+<td>87.0</td>
+<td>87.9</td>
+</tr>
+<tr>
+<td>LingBot-VA 1.0</td>
+<td>92.9</td>
+<td>91.6</td>
+<td>92.2</td>
+</tr>
+<tr>
+<td><strong>VA 2.0</strong></td>
+<td><strong>93.8</strong></td>
+<td><strong>93.4</strong></td>
+<td><strong>93.6</strong></td>
+</tr>
+</tbody>
+</table>
+<p>正文自己强调的两点：比 π0.5 高 <strong>14.0</strong> 个百分点；clean 和 randomized 只差 <strong>0.6</strong> 个点（1.0 是 1.3）。
+稿子也点了「比自家 1.0 只高 1.4 个点」——这句是我加的对照，论文只说 "further improves"。</p>
+<p><strong>真机（论文图 6，<code>lva2_bar.png</code>）</strong>：内部 benchmark，四个任务——
+Pen Collection（三支笔依次放进杯子）、Fruit Sorting（苹果/梨/橙子放进篮子）、
+Drawer Tidying（开抽屉把桌面东西放进去）、Plate Handover（推盘子→拿纸垫放上去→再放目标物体）。
+<strong>每任务 20 条遥操作演示</strong>，<strong>多任务 SFT 训一个通才策略、同一个 checkpoint 跑全部四个任务</strong>（不是一任务一模型）。
+报 per-task 成功率 + 平均进度分。对手：π0.5（VLA 侧）和 LingBot-VA 1.0（VA 侧）。</p>
+<p>图上的数（成功率 / 进度分，VA 2.0 · VA 1.0 · π0.5）：
+Pen Collection 77/75/50 · 88/83/73；Fruit Sorting 67/42/42 · 90/79/75；
+Drawer Tidying 82/64/64 · 89/70/69；Plate Handover 64/55/45 · 84/64/64。
+⚠️ 这些是从柱状图上读的（图里标了百分数），论文正文没给表。</p>
+<p><strong>In-context learning</strong>：给一段人类参考视频当任务上下文、不更新参数执行未见任务组合。<strong>只有定性图，无数字。</strong></p>
+<p>⚠️ 证据面很窄：<strong>一个仿真 benchmark（RoboTwin）+ 四个内部真机任务</strong>，没有第三方榜单（见第 48 页那张三家对比表）。</p>
+<h3 id="数据第-46-页出处va-20-的-arxiv-源码-3_datatex">数据（第 46 页，出处：VA 2.0 的 arXiv 源码 <code>3_data.tex</code>）</h3>
+<p>三阶段课程：通用文生图 → 通用文生视频 → 具身 video-action 适配；前两阶段复用 LingBot-Video 的图像/视频语料。</p>
+<ul>
+<li><strong>机器人</strong>：保留 1.0 的混合（AgiBot、RoboMind、InternData-A1、OXE 含 DROID、UMI 系列、RoboCOIN）+ 数千小时内部演示。
+  <strong>统一标注流水线</strong>：每条长轨迹切成原子动作片段，每段用 <strong>Qwen3.5-397B</strong> 配语言提示 + 全局任务指令。
+  原话：这一步 "repairs missing or overly generic prompts in earlier versions" —— earlier versions 就是 1.0。</li>
+<li><strong>第一人称人类</strong>：数千小时、<strong>65.4k episodes</strong>、<strong>600+ 操作者</strong>、<strong>3.0k+ 场景-任务组合</strong>，平衡在五类桌面场景（厨房 / 餐桌 / 梳妆台 / 办公桌 / 工具台）。
+  每帧标注 <strong>双手 6-DoF 世界坐标根位姿 + 每只手 22 个手指关节角</strong>；
+  对齐到夹爪动作空间的做法是：<strong>保留两只手的 6-DoF 根轨迹，把手指关节轨迹转成左右各一个标量的平行夹爪开合度</strong>。
+  代价（稿子里说了）：灵巧手信息全丢，换五指手用不上。</li>
+<li><strong>ICL 数据</strong>：用 Zero-WAM 的流水线把机器人视频转成人类视频——VLM（Gemini-3.1-Pro）分析任务 → 生成图像编辑提示把首帧改成人手 →
+  再生成人类视频提示 → WAN-2.6 / Kling-V3 合成 → VLM 按「任务语义保持」「物理合理性」打分筛 → 和原机器人轨迹配对。
+  覆盖 10+ 个机器人视频数据集、<strong>5000+ 任务、50,000+ 样本</strong>。</li>
+</ul>
+<h3 id="第-48-页那张三家对比表的口径">第 48 页那张三家对比表的口径</h3>
+<p><strong>三家没有公共 benchmark</strong>，这张表是按维度对齐的，不是同一场比赛：
+- 圈 A：RoboTwin 2.0 —— Motus、LingBot-VA 1.0/2.0、X-VLA、π0.5
+- 圈 B：RoboArena / MolmoSpaces / RoboLab-120 —— DreamZero、Cosmos 3、π0.5、GR00T
+- 圈 C：LIBERO —— 几乎所有人，但已经饱和（98+ 挤成一团）</p>
+<p>VA 2.0 只在圈 A + 自己的 4 个内部真机任务。全文 grep 过：没有 RoboArena、没有 MolmoSpaces、没有 LIBERO、没有 SIMPLER、没有 RoboCasa。
+而且 <strong>VA 2.0 的 675 条参考文献里引了 Cosmos Policy 和 DreamZero，但没引 Cosmos 3</strong>（Cosmos 3 是 06-02 发的，VA 2.0 是 07-09 投的）。</p>
+<p><strong>圈 B 的数字（Cosmos 3 自己报的 RoboLab-120，vague / default / specific）</strong>：
+Cosmos3-Nano-Policy-DROID <strong>20.6 / 36.8 / 39.7</strong> &gt; π0.5 15.2 / 28.0 / 28.1 &gt; <strong>DreamZero 14.9 / 25.7 / 23.9</strong> &gt; π0-FAST 9.2 / 15.5 / 14.9 &gt; GR00T N1.6 5.4 / 7.2 / 5.3
+第三方榜首三个月内易主过一次：DreamZero 2026-02-27 宣称 RoboArena + MolmoSpaces 双榜第一；Cosmos 3 在 05-30 RoboArena 第一、06-20 MolmoSpaces 39.0% 第一。</p>
+<hr/>
+<h2 id="8-fast-wam第-49-页">8. Fast-WAM（第 49 页）</h2>
+<p>arXiv 2603.16666，2026-03。同骨干、同配方的受控消融：</p>
+<table>
+<thead>
+<tr>
+<th>变体</th>
+<th>RoboTwin</th>
+<th>LIBERO</th>
+<th>延迟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>推理时完全不想象</td>
+<td>91.8</td>
+<td>97.6</td>
+<td><strong>190 ms</strong></td>
+</tr>
+<tr>
+<td>联合去噪（DreamZero 那样）</td>
+<td>90.6</td>
+<td>98.5</td>
+<td>580 ms</td>
+</tr>
+<tr>
+<td>先生成视频再 IDM（UniPi 那样）</td>
+<td>91.3</td>
+<td>98.0</td>
+<td>810 ms</td>
+</tr>
+<tr>
+<td><strong>去掉训练时的视频 co-training</strong></td>
+<td><strong>83.8</strong></td>
+<td><strong>93.5</strong></td>
+<td>190 ms</td>
+</tr>
+</tbody>
+</table>
+<p>前三行差 ≤ 1.2 个点，第四行掉 8 个点。</p>
+<p><strong>没打完的架</strong>：Fast-WAM 只测<strong>分布内</strong>任务，DreamZero 主张的是<strong>零样本泛化到未见动作</strong>。两篇设置不重叠，谁也没有正面反驳谁。
+这是 2026 年这条线最大的未决问题，稿子里必须一起讲。</p>
+<hr/>
+<h2 id="9-控制不需要清晰画面三条独立证据第-5051-页">9. 「控制不需要清晰画面」三条独立证据（第 50–51 页）</h2>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>做法</th>
+<th>延迟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VPP</td>
+<td>取去噪一步的中间特征，画面糊得看不清</td>
+<td>140 ms</td>
+</tr>
+<tr>
+<td>DreamZero-Flash</td>
+<td>训练时就让视频停在接近纯噪声（E[t] = 0.125）</td>
+<td>150 ms</td>
+</tr>
+<tr>
+<td>LingBot-VA</td>
+<td>视频只去噪到 s ≈ 0.5–0.6 就拿去出动作</td>
+<td>步数减半</td>
+</tr>
+</tbody>
+</table>
+<p>三条互不相干的路线，同一个结论。代价：想截下来给 VLM 看的那段「未来」本身是模糊的，要看清就得付完整去噪的延迟。</p>
+<hr/>
+<h2 id="10-预测未来-学图像特征四篇独立验证第-12-页那段的完整证据稿子里只报了-uwm-一组">10. 「预测未来 ≠ 学图像特征」四篇独立验证（第 12 页那段的完整证据，稿子里只报了 UWM 一组）</h2>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>对照</th>
+<th>数字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UWM Table VIII</td>
+<td>预测未来 / 重建当前 / 什么都不做</td>
+<td><strong>0.86 / 0.70 / 0.48</strong></td>
+</tr>
+<tr>
+<td>Cosmos Policy Table 5</td>
+<td>有 / 无未来状态辅助目标</td>
+<td>66.6 / <strong>44.4</strong></td>
+</tr>
+<tr>
+<td>GR-1 Table 4</td>
+<td>无 / 加视频预测 / 加预训练</td>
+<td>3.33 / 3.82 / 4.21</td>
+</tr>
+<tr>
+<td>VPP Table 3</td>
+<td>预测式视频特征 / 生成式 VAE 特征</td>
+<td><strong>4.33 / 2.58</strong></td>
+</tr>
+<tr>
+<td>Fast-WAM</td>
+<td>有 / 无训练时 video co-training</td>
+<td>91.8 / <strong>83.8</strong></td>
+</tr>
+</tbody>
+</table>
+<p>UWM 那一行是关键：<strong>重建当前画面也是图像监督、也让编码器学视觉特征，但只值 0.70；预测未来值 0.86。</strong></p>
+<hr/>
+<h2 id="11-口播里刻意不报的东西按-koubo-polish-的规则">11. 口播里刻意不报的东西（按 koubo-polish 的规则）</h2>
+<ul>
+<li>所有论文的作者名单、共同一作、第二个起的机构、许可证、arXiv 版本号</li>
+<li>所有训练算力（DreamZero 和 LingBot-VA 都没披露，就算披露也不报）</li>
+<li>逐项消融的标准误、rollout 次数（只在第 29 页提了一句「每个任务只跑 8 次，方差很大」）</li>
+<li>四范式的名字（imagine-then-execute / video-feature-conditioned / joint / auxiliary）—— 第 6 页那张总图已经把这四种关系画出来了，不需要再报术语</li>
+<li>DreamZero 的后训练三个任务、few-shot 换本体、Savitzky-Golay 滤波</li>
+<li>LingBot-VA 的真机逐任务数字、数据效率曲线</li>
+<li>VA 2.0 的 MoE vs Dense loss 曲线、boundary-crossing sampling 的细节</li>
+</ul></main></body></html>

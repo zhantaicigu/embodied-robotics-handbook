@@ -1,0 +1,233 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>README</title><link rel="stylesheet" href="../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-50-期-真机部署方法总结下">第 50 期 · 真机部署方法总结（下）</h1>
+<p><strong>视频标题</strong>：真机部署方法总结（下）</p>
+<p>「真机部署方法总结」下集：开训之前和数据这一侧要定下来的事，13 招分四段。<strong>动作怎么写</strong>：相对动作（UMI）、分位数归一化、夹爪单独处理、滑窗平均（蚂蚁灵波首届具身智能大模型挑战赛冠军队的做法）。<strong>模型看什么</strong>：少喂本体状态（State-free：同一批数据不喂关节状态，换桌高成功率 0% → 85%）、腕部广角相机、部署时修图（BYOVLA）。<strong>整理数据</strong>：延迟匹配（UMI，57.5% → 87.5%）、去静止帧（openpi 的 DROID 配方）、什么样的示范算好（八条标准，每条一个对照数字）、只留好的示范和 CUPID（影响函数，44% → 84%）。<strong>偏了怎么补</strong>：HG-DAgger（XR-2 叠衣服 58% → 93%）、RaC、CR-DAgger。每招都标了出处（论文 · 机构 · 会议年份）和现在谁在用（标配 / 主流 / 少数在用 / 还在论文里）。</p>
+<h2 id="这期的材料从哪来">这期的材料从哪来</h2>
+<p>这期讲开训之前和数据侧的 13 招，外加一页「什么样的示范算好」。下表是 deck 里用到的论文（arXiv 链接）、项目页和开源代码，每页数字的出处在 <code>notes/技术事实核查.md</code>。deck 里的 7 段视频来自 State-free Policy、BYOVLA、UMI、RaC、CR-DAgger 的项目页和 DAgger 作者的演示视频，仓库里不放，视频页换成了片段的一帧。第 8 页「滑窗平均」的做法出自蚂蚁灵波首届具身智能大模型挑战赛冠军 TARS 队在直播里的分享，没有论文。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>材料</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开场 · 第 1 页 / 少喂状态 · 第 10–11 页</td>
+<td>State-free Policy: Do You Need Proprioceptive States in Visuomotor Policies?（上海交大、千寻智能等）</td>
+<td><a href="https://arxiv.org/abs/2509.18644">arXiv:2509.18644</a></td>
+</tr>
+<tr>
+<td>少喂状态 · 视频</td>
+<td>State-free Policy 项目页（第 10 页换桌高的视频来自这里）</td>
+<td><a href="https://statefreepolicy.github.io/">https://statefreepolicy.github.io/</a></td>
+</tr>
+<tr>
+<td>背景 · 第 2 页</td>
+<td>π0.5: a Vision-Language-Action Model with Open-World Generalization</td>
+<td><a href="https://arxiv.org/abs/2504.16054">arXiv:2504.16054</a></td>
+</tr>
+<tr>
+<td>相对动作 · 第 4–5 页 / 延迟匹配 · 第 16–17 页</td>
+<td>UMI: Universal Manipulation Interface（斯坦福宋舒然组，RSS 2024）</td>
+<td><a href="https://arxiv.org/abs/2402.10329">arXiv:2402.10329</a></td>
+</tr>
+<tr>
+<td>UMI · 视频</td>
+<td>UMI 项目页（第 16 页扔东西的两段视频来自这里）</td>
+<td><a href="https://umi-gripper.github.io/">https://umi-gripper.github.io/</a></td>
+</tr>
+<tr>
+<td>UMI · 代码</td>
+<td>real-stanford/universal_manipulation_interface（含三个延迟标定脚本）</td>
+<td><a href="https://github.com/real-stanford/universal_manipulation_interface">https://github.com/real-stanford/universal_manipulation_interface</a></td>
+</tr>
+<tr>
+<td>多页 · 代码</td>
+<td>openpi（Physical Intelligence 开源的 π0 / π0.5 代码：相对动作、分位数归一化、DROID 去静止帧）</td>
+<td><a href="https://github.com/Physical-Intelligence/openpi">https://github.com/Physical-Intelligence/openpi</a></td>
+</tr>
+<tr>
+<td>分位数归一化 · 第 6 页</td>
+<td>OpenVLA: An Open-Source Vision-Language-Action Model（斯坦福等，CoRL 2024）</td>
+<td><a href="https://arxiv.org/abs/2406.09246">arXiv:2406.09246</a></td>
+</tr>
+<tr>
+<td>夹爪单独处理 · 第 7 页</td>
+<td>Octo: An Open-Source Generalist Robot Policy</td>
+<td><a href="https://arxiv.org/abs/2405.12213">arXiv:2405.12213</a></td>
+</tr>
+<tr>
+<td>夹爪单独处理 · 第 7 页</td>
+<td>HIL-SERL: Precise and Dexterous Robotic Manipulation via Human-in-the-Loop RL（伯克利）</td>
+<td><a href="https://arxiv.org/abs/2410.21845">arXiv:2410.21845</a></td>
+</tr>
+<tr>
+<td>滑窗平均 · 第 8 页</td>
+<td>ACG: Action Coherence Guidance for Flow-based VLA Models（KAIST）</td>
+<td><a href="https://arxiv.org/abs/2510.22201">arXiv:2510.22201</a></td>
+</tr>
+<tr>
+<td>少喂状态 · 第 10 页</td>
+<td>Fighting Copycat Agents in Behavioral Cloning from Observation Histories</td>
+<td><a href="https://arxiv.org/abs/2010.14876">arXiv:2010.14876</a></td>
+</tr>
+<tr>
+<td>腕部相机 · 第 12 页</td>
+<td>Vision-Based Manipulators Need to Also See from Their Hands（斯坦福，ICLR 2022）</td>
+<td><a href="https://arxiv.org/abs/2203.12677">arXiv:2203.12677</a></td>
+</tr>
+<tr>
+<td>部署时修图 · 第 13–14 页</td>
+<td>BYOVLA: Run-time Observation Interventions Make VLA Models More Visually Robust（普林斯顿，ICRA 2025）</td>
+<td><a href="https://arxiv.org/abs/2410.01971">arXiv:2410.01971</a></td>
+</tr>
+<tr>
+<td>部署时修图 · 视频与代码</td>
+<td>BYOVLA 项目页（第 13 页的视频来自这里）</td>
+<td><a href="https://aasherh.github.io/byovla/">https://aasherh.github.io/byovla/</a></td>
+</tr>
+<tr>
+<td>部署时修图 · 代码</td>
+<td>irom-lab/byovla</td>
+<td><a href="https://github.com/irom-lab/byovla">https://github.com/irom-lab/byovla</a></td>
+</tr>
+<tr>
+<td>延迟匹配 · 第 17 页</td>
+<td>Realtime-VLA V2（另一种测相机延迟的办法）</td>
+<td><a href="https://arxiv.org/abs/2603.26360">arXiv:2603.26360</a></td>
+</tr>
+<tr>
+<td>去静止帧 · 第 18–19 页</td>
+<td>DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</td>
+<td><a href="https://arxiv.org/abs/2403.12945">arXiv:2403.12945</a></td>
+</tr>
+<tr>
+<td>去静止帧 · 第 19 页</td>
+<td>AgiBot World Colosseo（智元）</td>
+<td><a href="https://arxiv.org/abs/2503.06669">arXiv:2503.06669</a></td>
+</tr>
+<tr>
+<td>好示范 · 第 20 页</td>
+<td>What Matters in Learning from Offline Human Demonstrations for Robot Manipulation（robomimic）</td>
+<td><a href="https://arxiv.org/abs/2108.03298">arXiv:2108.03298</a></td>
+</tr>
+<tr>
+<td>好示范 · 第 20 页</td>
+<td>Hidden Variables Behind Real-Robot Data Quality（智元技术报告，2026-11）</td>
+<td><a href="https://arxiv.org/abs/2611.22388">arXiv:2611.22388</a></td>
+</tr>
+<tr>
+<td>好示范 · 第 20 页</td>
+<td>Learning from the Best: Smoothness-Driven Metrics for Data Quality in IL（RINSE）</td>
+<td><a href="https://arxiv.org/abs/2604.23000">arXiv:2604.23000</a></td>
+</tr>
+<tr>
+<td>好示范 · 第 20 页</td>
+<td>Is Diversity All You Need for Scalable Robotic Manipulation?（GO-1-Pro）</td>
+<td><a href="https://arxiv.org/abs/2507.06219">arXiv:2507.06219</a></td>
+</tr>
+<tr>
+<td>好示范 · 第 20 页</td>
+<td>Data Scaling Laws in Imitation Learning for Robotic Manipulation</td>
+<td><a href="https://arxiv.org/abs/2410.18647">arXiv:2410.18647</a></td>
+</tr>
+<tr>
+<td>好示范 · 第 20 页</td>
+<td>ALOHA Unleashed: A Simple Recipe for Robot Dexterity</td>
+<td><a href="https://arxiv.org/abs/2410.13126">arXiv:2410.13126</a></td>
+</tr>
+<tr>
+<td>只留好的示范 · 第 21 页</td>
+<td>CUPID: Curating Data your Robot Loves with Influence Functions（斯坦福、英伟达，CoRL 2025）</td>
+<td><a href="https://arxiv.org/abs/2506.19121">arXiv:2506.19121</a></td>
+</tr>
+<tr>
+<td>只留好的示范 · 项目页</td>
+<td>CUPID 项目页</td>
+<td><a href="https://cupid-curation.github.io">https://cupid-curation.github.io</a></td>
+</tr>
+<tr>
+<td>只留好的示范 · 代码</td>
+<td>agiachris/cupid</td>
+<td><a href="https://github.com/agiachris/cupid">https://github.com/agiachris/cupid</a></td>
+</tr>
+<tr>
+<td>HG-DAgger · 第 23 页</td>
+<td>DAgger: A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning</td>
+<td><a href="https://arxiv.org/abs/1011.0686">arXiv:1011.0686</a></td>
+</tr>
+<tr>
+<td>HG-DAgger · 视频</td>
+<td>DAgger 作者的马里奥对比视频（第 23 页的视频来自这里）</td>
+<td><a href="https://www.youtube.com/watch?v=anOI0xZ3kGM">https://www.youtube.com/watch?v=anOI0xZ3kGM</a></td>
+</tr>
+<tr>
+<td>HG-DAgger · 第 23–24 页</td>
+<td>HG-DAgger: Interactive Imitation Learning with Human Experts</td>
+<td><a href="https://arxiv.org/abs/1810.02890">arXiv:1810.02890</a></td>
+</tr>
+<tr>
+<td>HG-DAgger · 第 24 页</td>
+<td>XR-2: Scaling Bimanual Household Manipulation from 1,500 hours of Demonstrations to On-Policy Corrections</td>
+<td><a href="https://arxiv.org/abs/2609.03591">arXiv:2609.03591</a></td>
+</tr>
+<tr>
+<td>HG-DAgger · 谁在用</td>
+<td>SOP: A Scalable Online Post-Training System for VLA Models（智元）</td>
+<td><a href="https://arxiv.org/abs/2601.03044">arXiv:2601.03044</a></td>
+</tr>
+<tr>
+<td>HG-DAgger · 谁在用</td>
+<td>Meituan-Robotics-0（美团）</td>
+<td><a href="https://arxiv.org/abs/2611.08577">arXiv:2611.08577</a></td>
+</tr>
+<tr>
+<td>HG-DAgger · 谁在用</td>
+<td>π*0.6: a VLA That Learns From Experience</td>
+<td><a href="https://arxiv.org/abs/2511.14759">arXiv:2511.14759</a></td>
+</tr>
+<tr>
+<td>RaC · 第 25 页</td>
+<td>RaC: Robot Learning for Long-Horizon Tasks by Scaling Recovery and Correction（CMU）</td>
+<td><a href="https://arxiv.org/abs/2509.07953">arXiv:2509.07953</a></td>
+</tr>
+<tr>
+<td>RaC · 视频</td>
+<td>RaC 项目页（第 25 页的视频来自这里）</td>
+<td><a href="https://rac-scaling-robot.github.io/">https://rac-scaling-robot.github.io/</a></td>
+</tr>
+<tr>
+<td>RaC · 谁在用</td>
+<td>Genie Centurion（智元，先倒带再纠正）</td>
+<td><a href="https://arxiv.org/abs/2505.18793">arXiv:2505.18793</a></td>
+</tr>
+<tr>
+<td>CR-DAgger · 第 26 页</td>
+<td>Compliant Residual DAgger（斯坦福宋舒然组，NeurIPS 2025）</td>
+<td><a href="https://arxiv.org/abs/2506.16685">arXiv:2506.16685</a></td>
+</tr>
+<tr>
+<td>CR-DAgger · 视频</td>
+<td>CR-DAgger 项目页（第 26 页翻书的视频来自这里）</td>
+<td><a href="https://compliant-residual-dagger.github.io/">https://compliant-residual-dagger.github.io/</a></td>
+</tr>
+<tr>
+<td>CR-DAgger · 代码</td>
+<td>yifan-hou/cr-dagger</td>
+<td><a href="https://github.com/yifan-hou/cr-dagger">https://github.com/yifan-hou/cr-dagger</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="笔记">笔记</h2>
+<ul>
+<li><a href="notes/%E6%8A%80%E6%9C%AF%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5.md.html"><code>notes/技术事实核查.md</code></a>：每页数字的出处（论文版本、章节、表号、图号、开源代码行号），每条标「已核 / 推算 / 判断 / 估读 / 示意」；每招「谁在用」的等级按哪些公开资料判断的，也写在里面。标「示意」的数是为了一步步算给你看编的。</li>
+</ul>
+<h2 id="slides">Slides</h2>
+<ul>
+<li><a href="slides/deck.html"><code>slides/deck.html</code></a>：视频里用的 PPT，HTML 格式，下载后用 Chrome 打开即可，方向键翻页（快捷键和每页讲什么见 <a href="slides/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md.html"><code>slides/使用说明.md</code></a>）</li>
+<li><a href="slides/%E9%A2%84%E8%A7%88-%E5%85%A8%E9%83%A8%E9%A1%B5%E9%9D%A2.png"><code>slides/预览-全部页面.png</code></a>：全部页面缩略图，不想下载时先看这张</li>
+</ul>
+<blockquote>
+<p>这期 deck 里有 7 段视频（第 10、13、16、23、25、26 页），仓库里不放视频文件，视频页换成了片段的一帧，原片链接见上表。分步页（第 2、5、6、7、8、11、12、14、17、19、20、21、24、25、26 页）在这一页按 <code>G</code> 或 <code>J</code> 走一步、<code>K</code> 退一步。</p>
+</blockquote></main></body></html>

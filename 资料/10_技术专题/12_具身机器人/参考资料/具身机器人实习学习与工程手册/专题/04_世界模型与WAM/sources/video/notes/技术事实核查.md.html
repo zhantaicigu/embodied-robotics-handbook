@@ -1,0 +1,824 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>技术事实核查</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="世界模型-第-3-期-cosmos-技术事实核查">世界模型 · 第 3 期 · Cosmos · 技术事实核查</h1>
+<p>口播里每个数字和说法的出处。论文原文见各条的 arXiv 链接；调研笔记在本目录。Cosmos 3 的 cookbook 代码指 github.com/nvidia/cosmos。
+「估读」= 从无数值的图上读的，口播里说「左右」；「代码」= 论文没写、从开源代码或配置里查的；「我的解释 / 我的判断」= 论文没这么说，是读出来的；「网页」= GitHub / Hugging Face / 博客，不是论文数字。</p>
+<h2 id="unipidu-yang-等arxiv-230200111neurips-2023">UniPi（Du, Yang 等，arXiv 2302.00111，NeurIPS 2023）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>共同一作 Yilun Du、Mengjiao "Sherry" Yang；MIT、Google DeepMind、UC Berkeley、Georgia Tech、University of Alberta</td>
+<td>论文首页作者行</td>
+</tr>
+<tr>
+<td>动机：状态 / 动作空间异质（MuJoCo 关节 vs Atari 像素）、reward 难写；账算到 MDP 头上；UPDP 用图像当状态、文本当任务，规划和控制拆开</td>
+<td>引言 §2–3；§2.1、§2.2</td>
+</tr>
+<tr>
+<td>「视频即策略」的定义</td>
+<td>引言 §3、§5；<code>精读-引言与相关工作-译文.md</code> 批注</td>
+</tr>
+<tr>
+<td>视频生成器基于 Imagen Video；T5-XXL 46 亿参数，冻结</td>
+<td>§3.1；附录 A.1</td>
+</tr>
+<tr>
+<td>首帧条件：训练时显式给第 0 帧，而不是 Diffuser 那样采样时固定首帧</td>
+<td>§3.1「条件视频合成」</td>
+</tr>
+<tr>
+<td>首帧条件把 seen place 从 13.2 拉到 52.4；时间层级把 relation 从 39.4 提到 53.2</td>
+<td>表 2（<code>source/tbls/ablations.tex</code>）</td>
+</tr>
+<tr>
+<td>平铺：观测帧复制到每个时间位置、沿通道拼接；「3 通道变 6 通道」</td>
+<td>附录 A.1；6 通道是按「沿通道拼接」推的，论文没写数字</td>
+</tr>
+<tr>
+<td>「只放第 0 位、靠时间卷积传信号会淡」</td>
+<td>我的解释；论文只说平铺是「维持环境状态的强信号」</td>
+</tr>
+<tr>
+<td>两级：第一级 10×48×64 每 8 帧取 1，第二级 20×48×64 每 4 帧取 1，各 1.7B，分开训</td>
+<td>附录 A.1</td>
+</tr>
+<tr>
+<td>IDM：3×3 卷积 + 3 个残差 3×3 卷积 + 全局平均池化 + MLP(128, 7)，MSE；7 = 6 关节 + 1 接触</td>
+<td>附录 A.2、A.4</td>
+</tr>
+<tr>
+<td>IDM 精度论文没有单独报；59% 是整条链路</td>
+<td>全文检索；我的判断</td>
+</tr>
+<tr>
+<td>开环执行；闭环 MPC 提了没做；生成一段高保真视频约 1 分钟</td>
+<td>§3.2；§6</td>
+</tr>
+<tr>
+<td>Novel place 60.1 / seen place 59.1 / seen relation 53.2 / novel relation 46.1；baseline 最高 19.4</td>
+<td>表 1（<code>source/tbls/combinatorical.tex</code>）</td>
+</tr>
+<tr>
+<td>CLIPort 三个新任务：Pack Object 75.5 vs 21.7</td>
+<td>表 3</td>
+</tr>
+<tr>
+<td>真机部分只评视频质量，没有真机执行</td>
+<td>§4.3</td>
+</tr>
+<tr>
+<td>baseline 一千万参数量级</td>
+<td>附录 A.3（Transformer BC 用 Multi-Game DT 的 10M 架构）</td>
+</tr>
+<tr>
+<td>LAPA 用 AVDC 实现复现 UniPi：Language Table 13–22%、SIMPLER 1.3%</td>
+<td>调研笔记 §4（引 LAPA Table 1 / 11）</td>
+</tr>
+<tr>
+<td>「批评 Dreamer 一线 WM 和策略分离，反过来也适用于它自己」</td>
+<td><code>精读-引言与相关工作-译文.md</code> 批注；我的判断</td>
+</tr>
+<tr>
+<td>AVDC 2023-10 用光流；SuSIE 2023-11 子目标图；VPP 2024-12 取中间特征；DreamGen 2025-05 数据引擎；DreamZero / Cosmos Policy 联合生成</td>
+<td>调研笔记 §7；我的论文索引</td>
+</tr>
+</tbody>
+</table>
+<h2 id="geniebruce-dennis-等arxiv-2402153912024-02">Genie（Bruce, Dennis 等，arXiv 2402.15391，2024-02）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ICML 2024 最佳论文</td>
+<td>ICML 2024 官方公告；论文本身没写</td>
+</tr>
+<tr>
+<td>表 1 三行：世界模型 视频+动作 逐帧；视频模型 视频+文本 视频级；Genie 只要视频 逐帧</td>
+<td><code>source/main.tex</code> 表 1</td>
+</tr>
+<tr>
+<td>「看电影 vs 打游戏」「分岔就是 what-if」</td>
+<td>我的比喻</td>
+</tr>
+<tr>
+<td>10 FPS，每按一下 0.1 秒；160×90；16 帧记忆</td>
+<td>§3；§5</td>
+</tr>
+<tr>
+<td>tokenizer：VQ-VAE，patch 4，码本 1024，每帧约 920 个 token（估算）</td>
+<td>§2.1、附录 C.2、表 7；920 由 160×90 / 4² 估算</td>
+</tr>
+<tr>
+<td>tokenizer 时间因果</td>
+<td>§2.1（ST-ViViT）</td>
+</tr>
+<tr>
+<td>动力学模型 MaskGIT，遮盖比例 U[0.5, 1]，推理 25 轮</td>
+<td>§2.1、§2.2</td>
+</tr>
+<tr>
+<td>隐动作作为加性嵌入加到 token 上，「可控性更好」没给数</td>
+<td>§2.1</td>
+</tr>
+<tr>
+<td>ST-transformer：空间层 + 因果时间层 + 一个 FFW，计算随帧数线性</td>
+<td>§2，图 4</td>
+</tr>
+<tr>
+<td>tokenizer 200M、LAM 300M、动力学 10.1B；标题 11B</td>
+<td>表 7、5、12；正文写总计 10.7B</td>
+</tr>
+<tr>
+<td>先训 tokenizer 再 co-train LAM + 动力学；stop-gradient</td>
+<td>§2.1</td>
+</tr>
+<tr>
+<td>LAM：编码器看 x_{1:t} 和 x_{t+1}，解码器只看 x_{1:t} 和 ã_t；码本 8 个码 × 32 维；VQ-VAE 目标</td>
+<td>§2.1，图 5</td>
+</tr>
+<tr>
+<td>「3 比特只装得下一个类别」「解码器缺什么编码器就只能传什么」「a_t 是两处接线夹出来的」</td>
+<td>我的解释；论文只说「信息瓶颈」</td>
+</tr>
+<tr>
+<td>「传话」的例子</td>
+<td>我的比喻</td>
+</tr>
+<tr>
+<td>LAM 吃像素 vs 吃 token：ΔPSNR 1.91 vs 1.33</td>
+<td>表 2</td>
+</tr>
+<tr>
+<td>码本 8 是为了「人能玩」</td>
+<td>附录 C.1</td>
+</tr>
+<tr>
+<td>推理时只留码本，用户给 0–7 的整数</td>
+<td>§2.2</td>
+</tr>
+<tr>
+<td>scaling 41M → 2.7B 损失单调下降；最终 10.1B</td>
+<td>§3.1，图 9，表 10 / 12</td>
+</tr>
+<tr>
+<td>CoinRun：200 条带动作样本追平 oracle BC</td>
+<td>§3.3，图 15（估读）</td>
+</tr>
+<tr>
+<td>机器人：RT-1 + QT-Opt 视频，动作丢掉，2.5B 模型；down / up / left</td>
+<td>§3、§3.2，图 13</td>
+</tr>
+<tr>
+<td>推理约 1 FPS；权重、数据不放</td>
+<td>§5；Broader Impact</td>
+</tr>
+<tr>
+<td>LAPA 2024-10，真机比 OpenVLA 高 6.2 点</td>
+<td>我的论文索引（引 LAPA）</td>
+</tr>
+<tr>
+<td>DreamGen 用 LAPA 打伪动作；Motus 光流隐动作；DreamDojo 4.4 万小时 + 连续隐动作、约 10 FPS</td>
+<td>README 索引；<code>arXiv:2505.12705</code>、<code>arXiv:2512.13030</code>、<code>dreamdojo</code> 笔记</td>
+</tr>
+<tr>
+<td>Genie 2 2024-12-04；Genie 3 2025-08-05，720p / 24 fps；Project Genie 2026-01-29</td>
+<td>我的世界模型调研总览 时间线；网页 / 博客，非论文</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cosmos-1nvidiaarxiv-2501035752025-01">Cosmos 1（NVIDIA，arXiv 2501.03575，2025-01）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台五样：数据管线、tokenizer、预训练 WFM、后训练样例、护栏；开源</td>
+<td>§1，图 2（platform）</td>
+</tr>
+<tr>
+<td>动机：观测-动作交错数据危险又贵</td>
+<td>§1</td>
+</tr>
+<tr>
+<td>定义 W(x_{0:t}, c_t) → x̂_{t+1}，扰动泛化</td>
+<td>§2，图 3</td>
+</tr>
+<tr>
+<td>五种用途，本文一个实验没做</td>
+<td>§2.1</td>
+</tr>
+<tr>
+<td>约 2000 万小时原始视频；约 1 亿段预训练片段</td>
+<td>§3</td>
+</tr>
+<tr>
+<td>1 万张 H100 三个月</td>
+<td>§5</td>
+</tr>
+<tr>
+<td>tokenizer：连续版普通 AE 无 KL；离散版 FSQ 词表 64,000；因果；首帧独占，121 帧 → 16 个 latent 帧</td>
+<td>§4</td>
+</tr>
+<tr>
+<td>3D patchify (1, 2, 2)；720p × 121 帧 = 56,320 token；DiT 块 = 自注意力 → 交叉注意力 → 前馈；T5-XXL；AdaLN-LoRA</td>
+<td>§5.1，表 11 / 12</td>
+</tr>
+<tr>
+<td>7B / 14B；EDM 去噪损失</td>
+<td>§5.1，式 5–8</td>
+</tr>
+<tr>
+<td>自回归版 Llama 式，4B–13B；扩散版画质 / 3D 一致性更好，自回归版价值在实时</td>
+<td>§5.2；§8</td>
+</tr>
+<tr>
+<td>Video2World：条件帧沿时间维拼接 + mask 通道，损失只算生成帧</td>
+<td>§5.1.4</td>
+</tr>
+<tr>
+<td>「Cosmos 的 latent 是压缩包，JEPA 的表征是摘要；分界线是隐空间为了还原像素还是摆脱像素」</td>
+<td>我的解释（依据 §4 的重建损失和 JEPA 无解码器）</td>
+</tr>
+<tr>
+<td>预训练只认文本、过去帧、帧率</td>
+<td>§5</td>
+</tr>
+<tr>
+<td>Bridge：约 2 万段，320×256，5 FPS，7 维末端增量；MLP → 时间步嵌入（扩散）/ 交叉注意力（自回归）</td>
+<td>§6，表 21</td>
+</tr>
+<tr>
+<td>Bridge PSNR 21.14 / FVD 190 vs IRASim 19.13 / 593</td>
+<td>表 23</td>
+</tr>
+<tr>
+<td>3D 一致性：7B Text2World 位姿估计成功率 62.6%，真实视频 56.4%</td>
+<td>表 19</td>
+</tr>
+<tr>
+<td>物理对齐：IoU 7B 0.592、14B 0.598；「所有 WFM 在物理遵循上同样吃力」</td>
+<td>表 20；§5.3.2</td>
+</tr>
+<tr>
+<td>没有一台机器人按输出动过</td>
+<td>§6，我的核对</td>
+</tr>
+<tr>
+<td>「数据决定模型的上限」</td>
+<td>§1 原话 "Data determines the ceiling of an AI model"</td>
+</tr>
+<tr>
+<td>720p–4K；专有 + 公开互联网，具体来源没写</td>
+<td>§3.1</td>
+</tr>
+<tr>
+<td>九类配比：驾驶 11、手部与物体操作 16、人体运动 10、空间感知与导航 16、第一人称 8、自然动态 20、动态相机 8、合成渲染 4、其他 7</td>
+<td>§3.1</td>
+</tr>
+<tr>
+<td>约 10⁸ 段预训练、约 10⁷ 段微调</td>
+<td>§3.1</td>
+</tr>
+<tr>
+<td>切分：TransNetV2；短于 2 s 丢、长于 60 s 再切；ShotBench；神经网络方法优于 PySceneDetect</td>
+<td>§3.2.1，表（splitting metrics）</td>
+</tr>
+<tr>
+<td>转码 h264_nvenc，PyNvideoCodec 替代 ffmpeg，总吞吐约 6.5×</td>
+<td>§3.2.2</td>
+</tr>
+<tr>
+<td>运动过滤：光流 + ViT 分类器，去静止和手持乱晃，标相机运动类型</td>
+<td>§3.3.1</td>
+</tr>
+<tr>
+<td>画质：DOVER 去掉最差 15%；美学阈值 3.5，「美学对 Physical AI 不重要」</td>
+<td>§3.3.2</td>
+</tr>
+<tr>
+<td>字幕过滤：InternVideo2 嵌入 + MLP；场景原生文字不算</td>
+<td>§3.3.3</td>
+</tr>
+<tr>
+<td>类型过滤：排除抽象图案 / 游戏 / 动画；人和物体交互上采样、风景下采样</td>
+<td>§3.3.4</td>
+</tr>
+<tr>
+<td>标注：内部 VILA-13B，8 帧，平均 559 字符 / 97 词；不用 alt 文本</td>
+<td>§3.4</td>
+</tr>
+<tr>
+<td>去重：InternVideo2 嵌入，k-means k = 10,000，保留最高分辨率，去掉约 30%</td>
+<td>§3.5</td>
+</tr>
+<tr>
+<td>分片按分辨率 / 宽高比 / 长度；Ray 流式管线</td>
+<td>§3.6、§3.7</td>
+</tr>
+<tr>
+<td>「16% 的操作主要是人手，机器人数据只在后训练」</td>
+<td>我的解读（§3.1 的类别名是 hand motion and object manipulation；机器人数据见 §6）</td>
+</tr>
+<tr>
+<td>Genie 质量过滤后只剩约 12%，FVD 61.4 → 54.8</td>
+<td>Genie §3、表 4；12% 是 6.8M / 55M 段（笔记估算）</td>
+</tr>
+<tr>
+<td>数据不公开；公开 ShotBench、TokenBench</td>
+<td>§3.2.1 脚注；调研笔记 §6</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cosmos-predict-25nvidiaarxiv-2511000622025-10">Cosmos-Predict 2.5（NVIDIA，arXiv 2511.00062，2025-10）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predict2（2025 年中）只留扩散、2B / 14B</td>
+<td>网页（GitHub cosmos-predict2）</td>
+</tr>
+<tr>
+<td>flow matching 预测速度</td>
+<td>§3.1</td>
+</tr>
+<tr>
+<td>Wan2.1 VAE，4×8×8</td>
+<td>§3（预测空间）</td>
+</tr>
+<tr>
+<td>Cosmos-Reason1 当文本编码器</td>
+<td>§3.2</td>
+</tr>
+<tr>
+<td>三种模式合一，条件帧 0 / 1 / 2 帧按 0.5 / 0.25 / 0.25</td>
+<td>§3.2</td>
+</tr>
+<tr>
+<td>后训练：领域 SFT → 模型合并 → GRPO 式 RL → rCM 蒸馏 4 步</td>
+<td>§4.2</td>
+</tr>
+<tr>
+<td>Bridge PSNR 24.95 vs Cosmos 1 7B 21.14（同一 100 段）</td>
+<td>表 14</td>
+</tr>
+<tr>
+<td>93 帧、16 FPS、约 5.8 秒、24 个 latent 帧</td>
+<td>§3</td>
+</tr>
+<tr>
+<td>数据 3500 万小时，过滤后约 2 亿段；「和 Cosmos 1 同一套过滤器，更严」</td>
+<td>§2；调研笔记 §1</td>
+</tr>
+<tr>
+<td>仍不出动作；动作条件版只在 Bridge 验证</td>
+<td>§6.6；调研笔记 §4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cosmos-policykim-等arxiv-2601161632026-01iclr-2026">Cosmos Policy（Kim 等，arXiv 2601.16163，2026-01，ICLR 2026）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一作 Moo Jin Kim（OpenVLA-OFT 一作），NVIDIA / Stanford；ICLR 2026</td>
+<td>论文作者行；项目页</td>
+</tr>
+<tr>
+<td>动机：VLA 缺时间因果和物理先验；UniPi 多阶段；UVA / UWM 用不上预训练视频模型；Dreamer / TD-MPC 三个模块分开</td>
+<td>§1</td>
+</tr>
+<tr>
+<td>底座 Cosmos-Predict2-2B-Video2World，不加任何头</td>
+<td>§3、§4.1</td>
+</tr>
+<tr>
+<td>预训练 = Predict2 的普通视频扩散（文本 / 首帧条件，序列里只有画面帧，无动作、无 mask）；三种 mask 只在后训练；损失不变</td>
+<td>§3（基座与 EDM 目标）、§4.1；Predict2 本身无论文，配方按 Cosmos 1 → 2.5 的过渡版理解（扩散、EDM、Wan2.1 VAE、T5）</td>
+</tr>
+<tr>
+<td>底座是 Predict2 不是 Predict 2.5（2.5 于 2025-10 才改 flow matching）</td>
+<td>Cosmos Policy §3；Predict 2.5 §3.1</td>
+</tr>
+<tr>
+<td>Wan VAE H/8 × W/8 × 16；ALOHA 序列 11 个 latent 帧；顺序 (s, a, s′, V)</td>
+<td>§4.1，附录 A.1，图 2 / 8</td>
+</tr>
+<tr>
+<td>损失 = 原 EDM 去噪损失</td>
+<td>§4.1</td>
+</tr>
+<tr>
+<td>文本走 T5-XXL 交叉注意力</td>
+<td>§3</td>
+</tr>
+<tr>
+<td>只用 t 和 t+K，无历史，不预测中间帧</td>
+<td>§4.1</td>
+</tr>
+<tr>
+<td>「几千万小时视频上预训练」</td>
+<td>Predict2 的预训练数据量论文没给；Cosmos 1 是 2000 万小时、Predict 2.5 是 3500 万小时</td>
+</tr>
+<tr>
+<td>归一化到 [−1, 1]、展平、复制 (H′W′C′)/(K·d_act) 份、读出取平均</td>
+<td>附录 A.1</td>
+</tr>
+<tr>
+<td>LIBERO K = 16，7 维末端增量，20 Hz；256×256 → 32×32 latent；16,384 格；≈ 146 份</td>
+<td>K、分辨率：附录 A.2；20 Hz 和 OSC 控制是 LIBERO 基准设定；146 = 16384 / 112（计算）</td>
+</tr>
+<tr>
+<td>占位帧、每张图复制 4 份</td>
+<td>图 8，附录 A.1</td>
+</tr>
+<tr>
+<td>「抓苹果的动作块」「Δx ±2 cm → 0.6」</td>
+<td>我编的例子</td>
+</tr>
+<tr>
+<td>batch 50 / 25 / 25；策略联合预测 (a, s′, V)</td>
+<td>§4.1，图 12</td>
+</tr>
+<tr>
+<td>value = γ^{H−t} R 蒙特卡洛回报，不做 TD；ALOHA 完成度打分</td>
+<td>§3、§4.1；§5</td>
+</tr>
+<tr>
+<td>「60 步轨迹、0.99 的 20 次方 ≈ 0.82」</td>
+<td>我编的例子（0.99²⁰ = 0.818）</td>
+</tr>
+<tr>
+<td>rollout 集 = 演示 + 回放失败的演示，仿真 10–20% 回放失败；ALOHA 两个集合相同</td>
+<td>附录 A.2（已核对）</td>
+</tr>
+<tr>
+<td>规划微调：648 段（505 + 143），batch 90 / 10；双模型部署</td>
+<td>§4.3，附录</td>
+</tr>
+<tr>
+<td>噪声分布 0.7 对数正态 + 0.3 U[1, 85]；σ_min 0.002 → 4，σ_max 80</td>
+<td>附录 A.2.1，图 9</td>
+</tr>
+<tr>
+<td>直接策略 5 步 / ALOHA 10 步；0.61 s / 0.95 s；1 步 0.16 s</td>
+<td>附录 A.4.2</td>
+</tr>
+<tr>
+<td>规划：N = 8，每块 3 次世界模型，每个 s′ 5 次 value，majority mean；8 × H100 4.9 s</td>
+<td>§4.3，附录 A.4.2</td>
+</tr>
+<tr>
+<td>Q(s, a) 靠 mask 掉 s′</td>
+<td>§4.3，图 12 说明</td>
+</tr>
+<tr>
+<td>训练规模表：LIBERO 64 × H100 / 1920 / 40K；RoboCasa 32 / 800 / 45K；ALOHA 8 / 200 / 50K；均 48 h；动作块 16 / 32→16 / 50</td>
+<td>附录 A.2</td>
+</tr>
+<tr>
+<td>演示：LIBERO 每套件 500；RoboCasa 每任务 50；ALOHA 80 + 15 + 45 + 45 = 185</td>
+<td>表 1 / 2 说明；图 4</td>
+</tr>
+<tr>
+<td>ALOHA：两条 ViperX 300 S、三路相机、25 Hz、14 维关节角</td>
+<td>§5 / 附录（已核对）</td>
+</tr>
+<tr>
+<td>测试协议：LIBERO 每任务 50 次随机初始；RoboCasa 未见物体实例、部分未见场景风格；ALOHA 101 次共用初始状态，分布内 / 外</td>
+<td>表 1 / 2 说明；§5</td>
+</tr>
+<tr>
+<td>「十几万个样本、每个看几十遍」</td>
+<td>我的估算</td>
+</tr>
+<tr>
+<td>LIBERO：π0 94.2、π0.5 96.9、OpenVLA-OFT 97.1、CogVLA 97.4、Cosmos Policy 98.5；Long 97.6 / 95.4 / 92.4</td>
+<td>表 1</td>
+</tr>
+<tr>
+<td>RoboCasa：57.6 / 62.5 / 64.1 / 66.0 / 66.4 / 67.1；演示数 300 vs 50</td>
+<td>表 2</td>
+</tr>
+<tr>
+<td>ALOHA 图 4 全部数字；分布内 96.3 vs 87.8，分布外 89.3 vs 92.5</td>
+<td>图 4；附录表（分布内 / 外）</td>
+</tr>
+<tr>
+<td>密封袋五阶段各 20 分</td>
+<td>附录评分规则（已核对）</td>
+</tr>
+<tr>
+<td>π0.5 抓空滑块、OpenVLA-OFT+ 在两颗糖之间伸手、L1 回归</td>
+<td>图 5 说明</td>
+</tr>
+<tr>
+<td>π0.5 由作者自己微调（40 万步、batch 256）；π0.5 发布 2025-04</td>
+<td>附录 A.2.4；π0.5 论文（arXiv:2504.16054）</td>
+</tr>
+<tr>
+<td>「不能说 Cosmos Policy 比 π0.5 强」</td>
+<td>我的判断</td>
+</tr>
+<tr>
+<td>消融 RoboCasa 67.1 → 66.6 → 64.0 → 62.5 → 44.4；1 步 66.4</td>
+<td>表 5（<code>main_conference.tex</code>）</td>
+</tr>
+<tr>
+<td>消融 LIBERO 98.5 → 97.0（去辅助目标）→ 94.6（从头训）；叠衣服从头训 80.8，低 18.7，动作抖</td>
+<td>表 4；§5.2</td>
+</tr>
+<tr>
+<td>规划 49.0 / 70.0 / 59.5；52.0 / 70.7 / 61.3；60.0 / 84.0 / 72.0</td>
+<td>图 7</td>
+</tr>
+<tr>
+<td>Q 过拟合、世界模型样本效率高的解释</td>
+<td>§5.3 作者的话</td>
+</tr>
+<tr>
+<td>局限：约 5 s / 块、需几百段 rollout、只一层 best-of-N</td>
+<td>§6，附录 A.4.2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cosmos-3nvidiaarxiv-2606028002026-06">Cosmos 3（NVIDIA，arXiv 2606.02800，2026-06）</h2>
+<table>
+<thead>
+<tr>
+<th>口播里的数 / 说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nano 16B / Super 64B 开放权重；Edge 4B 未放；OpenMDW-1.1</td>
+<td>首页；§2.5，表 2</td>
+</tr>
+<tr>
+<td>六种用法</td>
+<td>图 1</td>
+</tr>
+<tr>
+<td>动机：理解 + 生成两种耦合能力；三套模型各管一段；收拾餐桌的例子；「分离是根本限制」</td>
+<td>§1（例子和断言都是引言原文）</td>
+</tr>
+<tr>
+<td>「只给了两处间接证据」</td>
+<td>我的判断（表 28 换塔消融；MT-init vs PT-init）</td>
+</tr>
+<tr>
+<td>AR / DM、ViT / VAE 的科普</td>
+<td>我的解释</td>
+</tr>
+<tr>
+<td>Wan2.2 VAE，一个 token 对应 32×32 像素；理解用 ViT</td>
+<td>§2.1</td>
+</tr>
+<tr>
+<td>MoT 两塔、共享注意力、AR 因果只看自己、DM 双向看全部</td>
+<td>§2.3，式 7 / 8，图 5</td>
+</tr>
+<tr>
+<td>两塔从 Qwen3-VL 8B / 32B 初始化</td>
+<td>§2.5</td>
+</tr>
+<tr>
+<td>训生成塔时语言塔冻结</td>
+<td>§4.2.1</td>
+</tr>
+<tr>
+<td>「K / V 可以缓存复用」</td>
+<td>从 mask 性质推的，论文没明说</td>
+</tr>
+<tr>
+<td>表 28：换回原版 Qwen3-VL，T2V 域分 75.7 → 73.7，Robot 71.3 → 66.5</td>
+<td>表 28</td>
+</tr>
+<tr>
+<td>reasoner 的其他用法：VQA、物理合理性判断、提示扩写、Action-CoT</td>
+<td>§3.1.2，§6.3.2</td>
+</tr>
+<tr>
+<td>序列模板 [文本, EOS, BOG, 干净条件, 加噪目标]；视觉 → 音频 → 动作</td>
+<td>§2.2，式 3–6</td>
+</tr>
+<tr>
+<td>生成模式的 AR 前缀只有语言 token + EOS + BOG；ViT 图像 token 只在 Language（VLM）模式进 AR 段，且该模式没有扩散段；条件画面走 VAE 进扩散段</td>
+<td>§2.2（Language 与 Text-to-Image 两条，「AR prefix shared by all modes below」）；§2.1 两套视觉编码器</td>
+</tr>
+<tr>
+<td>同一模板用于训练和推理；训练时目标 token 加噪算损失，推理时从噪声去噪</td>
+<td>§2.2、§2.3（"During both training and inference…"）</td>
+</tr>
+<tr>
+<td>三种动作模式靠干净 / 加噪切换</td>
+<td>§2.2.2，图 4</td>
+</tr>
+<tr>
+<td>模态嵌入</td>
+<td>§2.1</td>
+</tr>
+<tr>
+<td>3D MRoPE 按真实秒数；TPS_base = 6；音频 25 TPS；AR / DM 之间 15000 位置间隔，否则首帧过饱和</td>
+<td>§2.4</td>
+</tr>
+<tr>
+<td>动作表示：ego 9 + 末端 9 + 抓取 1 / 15；6D 旋转 + SVD；ΔT = T_{t−1}⁻¹ T_t；各本体 9 / 9 / 57 / 10 / 20 / 29</td>
+<td>§2.1.3，图 3</td>
+</tr>
+<tr>
+<td>每本体一对投影，主干共享</td>
+<td>§2.1.3（引 X-VLA）</td>
+</tr>
+<tr>
+<td>补零到 64 维；块长 4 的倍数；16 步 ↔ 17 帧</td>
+<td>代码（cookbook，github.com/nvidia/cosmos）</td>
+</tr>
+<tr>
+<td>Nano-Policy-DROID 输出 8 维绝对关节位置</td>
+<td>代码（cookbook）；§4.2.5 写 32 步绝对关节位置</td>
+</tr>
+<tr>
+<td>「人拿杯子 57 维」「直行的 ego」</td>
+<td>我编的例子（直行数字来自 cookbook 自动驾驶示例：每 0.1 秒前进 4.2 cm）</td>
+</tr>
+<tr>
+<td>reasoner：2200 万样本 2 epoch；SFT 220 万，1 : 4 混回；无 RL</td>
+<td>§3.1，§4.1</td>
+</tr>
+<tr>
+<td>generator 预训练：7.67 亿图、3.477 亿段视频、1.39 亿段带音频；20 / 56 / 16 / 8</td>
+<td>§3.2，§4.2.1</td>
+</tr>
+<tr>
+<td>Nano 预训练 31.05 万亿 token、1024 GB200；mid-training 2.4 万亿</td>
+<td>§4.2.1、§4.2.2</td>
+</tr>
+<tr>
+<td>mid-training 配比：图 10 / 视频 32 / 视频+音频 8 / 动作 25 / transfer 20 + 5</td>
+<td>表 6</td>
+</tr>
+<tr>
+<td>动作损失 × 10</td>
+<td>§4.2</td>
+</tr>
+<tr>
+<td>策略后训练：DROID 7.6 万条轨迹、540×640 画布、32 步绝对关节 15 Hz ≈ 2.1 s、动作层 lr × 5</td>
+<td>§4.2.5</td>
+</tr>
+<tr>
+<td>rectified flow：x_σ = σε + (1−σ)x₀，预测 v = ε − x₀，只算加噪目标</td>
+<td>§4.2</td>
+</tr>
+<tr>
+<td>图 8 各阶段样本数（767M / 16M / 8M；348M / 75M / 20K；139M / 19M；8M / 58K；4M）</td>
+<td>图 8（data curriculum）</td>
+</tr>
+<tr>
+<td>动作 6.13 万小时：人手 41.3K（67.4%）、驾驶 10.0K（16.3%）、机器人 5.4K（8.7%）、相机 4.6K（7.5%）</td>
+<td>图 9，表 4</td>
+</tr>
+<tr>
+<td>AgiBot 4370 h、Franka / DROID 442 h；失败 episode 保留；21 点手部关键点；相机运动用 ViPE / DepthAnything3 估</td>
+<td>§3.2.3，表 4</td>
+</tr>
+<tr>
+<td>Cosmos 1 约 1 亿段、Predict 2.5 约 2 亿段</td>
+<td>各自笔记</td>
+</tr>
+<tr>
+<td>PAIBench-G T2V：Super 80.0、Veo-3.1 79.1、Wan2.2-A14B 78.0、Predict2.5-2B 76.5；I2V 82.8 / 82.6 / 81.3 / 81.1</td>
+<td>表 12（<code>tables/results/paibench_combined.tex</code>）</td>
+</tr>
+<tr>
+<td>Physics-IQ I2V：43.8 / Sora2 42.3 / Wan2.2 38.3</td>
+<td>表 13</td>
+</tr>
+<tr>
+<td>HUE T2V：89.3 / Veo 91.3 / 真视频 93.6 / Predict2.5-14B 82.1；HWB：71.9 / 67.8 / 60.7 / 38.7</td>
+<td>表 14</td>
+</tr>
+<tr>
+<td>四个榜都是 Physical AI 向：PAIBench-G 是 Physical AI Benchmark（Zhou 2025）的视频生成赛道，1044 条提示、六领域（人 299 / 自动驾驶 239 / 常识 174 / 机器人 107 / 物理 107 / 工业 107），总分 = 0.5 画质分 + 0.5 领域分，裁判 Qwen2.5-VL-72B；Physics-IQ（Motamed 2025，第三方）396 个真实场景、五类物理，只评物理；Cosmos-HUE 是本文提出的人评协议，100 条 PAIBench-G 提示 × 5 seed，原子二值问题；HWB 本文提出，180 段 EgoVerse 第一人称操作 I2V；提示统一用 Claude Opus 4.6 改写</td>
+<td>§6.2.2（generator/video.tex）各段</td>
+</tr>
+<tr>
+<td>PAIBench-G T2V 拆分：Super 领域分 86.8 vs Veo 85.2；画质分 73.1 vs Predict2.5-2B 73.2</td>
+<td>表 12</td>
+</tr>
+<tr>
+<td>「自动指标区分度只有人评一半不到」</td>
+<td>§6.2.2</td>
+</tr>
+<tr>
+<td>理解塔 48 基准：通用 73.7 vs Gemini 3.1 Pro 77.5</td>
+<td>表 1 / 10</td>
+</tr>
+<tr>
+<td>FD DROID PSNR：Super-MT 26.04、Nano-MT 25.52、Super-PT 22.69、Nano-PT 23.24、Ctrl-World 22.99</td>
+<td>表 18（<code>action_posttraining_summary_wide.tex</code>）</td>
+</tr>
+<tr>
+<td>图 24 叠布</td>
+<td>图 24</td>
+</tr>
+<tr>
+<td>PushT 联合训练：ID 误差 1.11e-3 → 3.09e-4（−72%）、policy 74.1 → 77.3、FD 27.13 → 26.22</td>
+<td>表 31</td>
+</tr>
+<tr>
+<td>RoboLab-120 全部数字</td>
+<td>表 19（<code>action_posttraining_policy.tex</code>）</td>
+</tr>
+<tr>
+<td>LIBERO-10：MT 24.6 / 91.4 / 95.8 / 97.4；PT 0.0 / 73.8 / 93.4 / 95.2；第三人称 + 腕视角</td>
+<td>表 20</td>
+</tr>
+<tr>
+<td>RoboArena 2026-05-30：Cosmos3-Nano-Policy 1870（SD 122.1，20 次）、Spirit v1.6 1785、DreamZero 1732、WALL-OSS 1657、pi05_droid 1555（799 次）</td>
+<td>图 26 截图；网页榜单</td>
+</tr>
+<tr>
+<td>MolmoSpaces 2026-06-20 第一</td>
+<td>图 27</td>
+</tr>
+<tr>
+<td>部署：4 步去噪 + CFG 3，跳过视频解码，2 × RTX Pro 6000；时延未报</td>
+<td>§4.2.5，表 21</td>
+</tr>
+<tr>
+<td>推理五步（语言塔只算一次留 K/V → 拼扩散段 → 去噪 → 读出 → 开环执行 2.1 s 再来）；FD / ID 50 步、CFG 1；视频生成带 CFG（文本 dropout 10% 为此准备）；720p T2V 单卡 H100 NVL 297 s、B200 115 s；189 帧占满 74K 上下文 batch 1；两次调用（VLM 模式改写提示 → 生成模式）</td>
+<td>§2.3、§4.2.1、§4.2.5、§5.3 / 图 16、表 9、表 21、§6.2.2；「K/V 复用」是从 mask 推的，论文没明说</td>
+</tr>
+<tr>
+<td>「试点研究」</td>
+<td>§4.2.5 作者原话</td>
+</tr>
+<tr>
+<td>720p T2V 单卡 H100 NVL 297 s；50 步</td>
+<td>§5.3 / 图 16；表 21</td>
+</tr>
+<tr>
+<td>Cosmos 3 没有引用 Cosmos Policy</td>
+<td>参考文献核对（调研笔记 §7）</td>
+</tr>
+<tr>
+<td>「Cosmos Policy 的动作只在后训练进；Cosmos 3 在 mid-training 就有」等七处对比</td>
+<td>两篇笔记；我的对比表</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第-4042-页的判断">第 40–42 页的判断</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第二期「16 秒 vs 4 分钟」</td>
+<td>V-JEPA 2 表 3（第 2 期核查文件）</td>
+</tr>
+<tr>
+<td>「像素路线的代价一直在」「世界模型只走一步」「泛化没被真正测」「数据专有」</td>
+<td>我的判断，依据各篇局限</td>
+</tr>
+<tr>
+<td>「看得见」是这条线和前两期最大的不同</td>
+<td>我的判断</td>
+</tr>
+<tr>
+<td>Cosmos Policy ALOHA 那档 8 × H100 可训；Cosmos 3 Nano 单卡 H100 可推理</td>
+<td>附录 A.2；§5.3 图 16</td>
+</tr>
+<tr>
+<td>下期候选：DreamZero / LingBot-VA / Fast-WAM；Ctrl-World / Veo 评测</td>
+<td>我的世界模型调研总览 A15 / A16 / A18</td>
+</tr>
+</tbody>
+</table></main></body></html>

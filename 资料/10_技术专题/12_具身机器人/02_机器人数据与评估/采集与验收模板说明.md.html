@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>采集与验收模板说明</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="可修改的采集与验收模板">可修改的采集与验收模板</h1>
+<p>这些文件是本报告设计的项目参考，不是任何企业内规或标准官方表单。example均为合成示例，null表示未确定；不得当成已标定、已采集或已验收的实测值。</p>
+<ol>
+<li>填task_card和collection_plan，冻结目标、起点分布、用途和角色。</li>
+<li>按真实台架完成schema/动作/钟域/校准映射，设置quality_policy的项目阈值。</li>
+<li>为每条episode生成manifest和来源谱系，维护split_registry。</li>
+<li>用acceptance_protocol记录数据、训练、独立任务与工艺验证；failure_taxonomy支持明确返工。</li>
+<li>dataset_card保留实际检查范围、未知项与版本限制。</li>
+</ol>
+<h2 id="运行有限的清单检查">运行有限的清单检查</h2>
+<p>在同级的「采集与验收模板」目录中安装依赖并运行：</p>
+<pre><code class="language-powershell">python -m pip install -r requirements.txt
+python validate_episode_manifest.py episode_manifest.example.json --base-dir . --split-registry split_registry.example.json
+</code></pre>
+<p>该合成例子应通过有限结构/哈希/时间范围检查，但release_ready为false；这正是预期结果。加--require-release-ready时应因示例/待审/阈值未冻结而返回不通过。真实项目须替换示例值和真实工件，不能删除检查来获得“放行”。</p>
+<p>范围：JSON Schema、清单时间区间、引用文件路径/字节/SHA-256和显式split组冲突。它不解析LeRobot/RLDS/媒体、不查内容近重复、不验证真实动作/标定/时钟、不代替人审/任务测试或权利审阅；不是官方数据集validator。</p>
+<h2 id="库内模板">库内模板</h2>
+<ul>
+<li><a href="%E9%87%87%E9%9B%86%E4%B8%8E%E9%AA%8C%E6%94%B6%E6%A8%A1%E6%9D%BF/%E9%A1%B9%E7%9B%AE%E6%95%B0%E6%8D%AE%E5%8D%A1%E6%A8%A1%E6%9D%BF.md.html">项目数据卡模板</a></li>
+<li><a href="%E9%87%87%E9%9B%86%E4%B8%8E%E9%AA%8C%E6%94%B6%E6%A8%A1%E6%9D%BF/task_card.example.json">任务卡示例</a>、<a href="%E9%87%87%E9%9B%86%E4%B8%8E%E9%AA%8C%E6%94%B6%E6%A8%A1%E6%9D%BF/collection_plan.example.json">采集计划示例</a></li>
+<li><a href="%E9%87%87%E9%9B%86%E4%B8%8E%E9%AA%8C%E6%94%B6%E6%A8%A1%E6%9D%BF/episode_manifest.example.json">Episode 清单示例</a>、<a href="%E9%87%87%E9%9B%86%E4%B8%8E%E9%AA%8C%E6%94%B6%E6%A8%A1%E6%9D%BF/acceptance_protocol.example.json">验收协议示例</a></li>
+</ul></main></body></html>

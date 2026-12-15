@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1011.0686</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="dagger">DAgger</h1>
+<p>A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning</p>
+<p>首发：2010/11/02；版本：v3。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/1011.0686">arXiv</a> · <a href="https://arxiv.org/pdf/1011.0686">在线PDF</a> · <a href="https://arxiv.org/abs/1011.0686v3">原文（联网）</a></p>
+<h2 id="1-为什么读">1. 为什么读</h2>
+<p>BC专家分布与策略访问状态偏移</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>离线BC学习专家分布下的动作。部署时一次小偏差，把机器人带到专家从未访问的状态，后续预测继续放大偏差。DAgger让当前策略访问状态、请专家在这些状态提供动作标签，再把数据并入训练集。它的online指数据按当前策略交互收集，不意味着奖励优化，也不意味着必须在线秒级更新权重。理论保证依赖假设，不能简化为真机上永不失败。<a href="https://arxiv.org/html/1011.0686v3">DAgger §3–4</a>。</p>
+<p>专家动作是监督信号，奖励或价值不是DAgger必要要素，所以<strong>DAgger是交互模仿学习，不是RL</strong>。与RL结合当然可行，但必须另讲奖励、探索和优化目标。失败轨迹也不等于坏数据：错误动作不应冒充专家标签，但失败访问到的图像和状态，恰好可用于请求专家纠正。</p>
+<h2 id="3-训练和工程代价">3. 训练和工程代价</h2>
+<p>专家查询与监督数据聚合</p>
+<h2 id="4-结果与条件">4. 结果与条件</h2>
+<p>原理论与任务设定需单独阅读</p>
+<h2 id="5-不能外推什么">5. 不能外推什么</h2>
+<p>在线采数据不自动等于RL</p>
+<h2 id="6-你的最小实验">6. 你的最小实验</h2>
+<p>先在仿真复现BC与数据聚合，明确专家在策略访问状态上给出什么动作、何时查询以及标签费用。每轮用同一独立测试集评估，报告新增专家时间、恢复能力与累计交互；无需先引入奖励学习或RL优化器。这是本报告建议，不是已完成实验。</p>
+<h2 id="7-精读定位">7. 精读定位</h2>
+<p>对应下集讲解章节：5.1 DAgger；具体原文节/表与链接见方法段。未运行代码或模型。</p></main></body></html>

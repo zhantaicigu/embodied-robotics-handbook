@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2607.07534</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="lingbot-world-20流式世界与directorpilot-harness">LingBot-World 2.0：流式世界与Director–Pilot harness</h1>
+<p>Infinite Worlds with Versatile Interactions</p>
+<p><a href="https://arxiv.org/abs/2607.07534v1">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>使交互视频环境支持更长时间稳定生成、多种用户控制与实时反馈；并用高层语义编排扩展单个生成器的交互能力。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>按chunk自回归生成世界画面；相机姿态与文本事件决定视角和局部语义变化。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>论文核心入口为相机Plücker rays/pose及chunk-wise prompt。游戏式射击/施法等语义控制，不等于可直接执行的机器人关节/力矩空间。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>MoBA将bidirectional与AR注意力混合以兼顾视觉先验和历史条件；再蒸馏少步实时模型，并在生成历史下训练缓解漂移。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>14B主模型与1.3B轻量模型；Director VLM产生高层事件/逻辑，Pilot视频生成器实现画面演化。推理运行时将latent生成、VAE解码和流式传输并行/重叠。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>视频与交互/相机控制数据；具体训练集与模型配置见原文。长序列稳定性不能仅由训练视频数量证明。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>用户或外部agent给控制，生成环境反馈画面。Director–Pilot的目标导向编排是环境harness，不是实机闭环VLA控制成功的证明。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>论文报告720p/60fps实时路径与长序列展示；其局限明确承认离开context后再访问可能重新生成区域，视觉稳定不等于世界身份持久。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>实时路径依赖模型、蒸馏、并行与解码流水线；1.3B可单GPU部署不代表14B 720p60也只需单消费卡。未复现硬件延迟，不补造该承诺。</p>
+<h2 id="局限">局限</h2>
+<p>长时记忆、人物身份/风格漂移与碰撞物理仍不完善。作者自身区分appearance persistence与identity persistence；“无限”表示可继续生成，不是无限正确记忆。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>Robbyant官方模型、harness、checkpoint入口可查；本轮保留论文与原始链接，没有下载模型权重或运行交互服务。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>与Genie4同属可交互环境热点；与LingBot-VA/VA2不同，后者面向机器人视频—动作联合policy。名称相似不能共用动作接口和实验结论。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>建议固定数据划分、控制接口、训练预算和评估种子，再比较机制消融及成功率—端到端延迟；本轮未运行模型实验。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>v1 §3 MoBA/动作表示、§4 runtime/harness、结尾limitations（PDF p15—16）。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>arXiv2607.07534v1，2026-07-08；期外热点补充，非最近三月首发。</p>
+<p><a href="https://arxiv.org/abs/2607.07534v1">来源1</a> · <a href="https://technology.robbyant.com/lingbot-world-v2">来源2</a> · <a href="https://github.com/robbyant/lingbot-world-v2">来源3</a></p></main></body></html>

@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>README</title><link rel="stylesheet" href="../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-31-期-世界模型四">第 31 期 · 世界模型（四）</h1>
+<p><strong>视频标题</strong>：世界模型第4期 · World Action Model：视频预测到底怎么帮到动作｜从 UniPi、GR-1、VPP、UWM 到 NVIDIA DreamZero 和蚂蚁 LingBot-VA</p>
+<p>世界模型系列第四期，讲 2026 年被叫做 World Action Model（WAM）的这一类模型——一个模型同时吐未来画面和动作。开头先用三行把世界模型、VLA、WAM 的区别说清楚（真正的差别是「预测→选动作」这笔账算在训练时还是测试时）；然后 UniPi、GR-1、VPP、UWM 四篇铺垫各一页，它们对「视频预测怎么帮到动作」给了四种完全不同的答案。重点是 NVIDIA GEAR 的 <strong>DreamZero</strong>（14B 的 Wan2.1 联合去噪视频和动作，执行完把真实画面写回 KV cache 治好自回归的误差累积，真机零样本做训练里没有的动作，38× 工程优化压到 150 毫秒）和蚂蚁 Robbyant 的 <strong>LingBot-VA</strong>（视频一帧配四个动作的交错序列、双流 MoT、KV cache 存整条历史，朴素异步会让长程任务从 85.6 崩到 32.9）；最后是今年 7 月的 VA 2.0（语义 tokenizer + latent action + 稀疏 MoE + 多 chunk 预测 + 分层 planner）和反方 Fast-WAM（受控消融说推理时想不想象几乎不加分）。全期挂在一张总图上：动作从模型外面，一步一步走进了模型里面。</p>
+<h2 id="这期讲了哪些论文">这期讲了哪些论文</h2>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>论文</th>
+<th>原文</th>
+<th>我的笔记</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本期主讲</td>
+<td>World Action Models are Zero-shot Policies（DreamZero）</td>
+<td><a href="https://arxiv.org/abs/2602.15922">arXiv:2602.15922</a></td>
+<td><a href="notes/DreamZero-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/DreamZero-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>本期主讲</td>
+<td>Causal World Modeling for Robot Control（LingBot-VA）</td>
+<td><a href="https://arxiv.org/abs/2601.21998">arXiv:2601.21998</a></td>
+<td><a href="notes/LingBot-VA-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/LingBot-VA-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>本期铺垫（各一页讲想法和它留下的问题）</td>
+<td>Learning Universal Policies via Text-Guided Video Generation（UniPi）</td>
+<td><a href="https://arxiv.org/abs/2302.00111">arXiv:2302.00111</a></td>
+<td><a href="notes/UniPi-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/UniPi-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>本期铺垫（各一页讲想法和它留下的问题）</td>
+<td>Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation（GR-1）</td>
+<td><a href="https://arxiv.org/abs/2312.13139">arXiv:2312.13139</a></td>
+<td><a href="notes/GR-1-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/GR-1-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>本期铺垫（各一页讲想法和它留下的问题）</td>
+<td>Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations（VPP）</td>
+<td><a href="https://arxiv.org/abs/2412.14803">arXiv:2412.14803</a></td>
+<td><a href="notes/VPP-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/VPP-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>本期铺垫（各一页讲想法和它留下的问题）</td>
+<td>Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets（UWM）</td>
+<td><a href="https://arxiv.org/abs/2504.02792">arXiv:2504.02792</a></td>
+<td><a href="notes/UWM-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/UWM-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>本期重点之一（无笔记）</td>
+<td>Native Video-Action Pretraining for Generalizable Robot Control（LingBot-VA 2.0）</td>
+<td><a href="https://arxiv.org/abs/2607.08639">arXiv:2607.08639</a></td>
+<td>—（没有单独笔记）</td>
+</tr>
+<tr>
+<td>前置 / 背景</td>
+<td>Fast-WAM: Is Test-Time Imagination Necessary for World Action Models?</td>
+<td><a href="https://arxiv.org/abs/2603.16666">arXiv:2603.16666</a></td>
+<td><a href="notes/Fast-WAM-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/Fast-WAM-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>前置 / 背景</td>
+<td>From World Models to World Action Models: A Concise Tutorial for Robotics</td>
+<td><a href="https://arxiv.org/abs/2607.00836">arXiv:2607.00836</a></td>
+<td><a href="notes/WM-to-WAM-%E6%95%99%E7%A8%8B-%E8%B0%83%E7%A0%94%E7%AC%94%E8%AE%B0.md.html"><code>notes/WM-to-WAM-教程-调研笔记.md</code></a></td>
+</tr>
+<tr>
+<td>补充</td>
+<td>口播里每个数字的出处（哪些是论文原数、哪些是从曲线估读、哪些是我的判断）</td>
+<td>—</td>
+<td><a href="notes/%E6%8A%80%E6%9C%AF%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5.md.html"><code>notes/技术事实核查.md</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>DreamZero 和 LingBot-VA 是这期按公式 → 架构 → 推理 → 加速 → 数据 → 实验展开的两篇；UniPi、GR-1、VPP、UWM 各一页，只讲它们的想法和留下的问题（UWM 给了两页，因为它是 DreamZero 的语法）。LingBot-VA 2.0 按架构 → tokenizer → 训练 → planner → 数据 → 实验也走了一遍，但它至今没放代码和权重，研究仓库里也没有单独的笔记。Fast-WAM 是这期的反方（第 49 页），WM→WAM 教程是全期分类口径的来源，两篇笔记放这里备查。</p>
+<h2 id="slides">Slides</h2>
+<ul>
+<li><a href="slides/deck.html"><code>slides/deck.html</code></a>：视频里用的 PPT，HTML 格式，下载后用 Chrome 打开即可，方向键翻页（快捷键见 <a href="slides/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md.html"><code>slides/使用说明.md</code></a>，那里还有每一页对应讲什么的表）</li>
+<li><a href="slides/%E9%A2%84%E8%A7%88-%E5%85%A8%E9%83%A8%E9%A1%B5%E9%9D%A2.png"><code>slides/预览-全部页面.png</code></a>：全部页面缩略图，不想下载时先看这张</li>
+</ul>
+<blockquote>
+<p>这期没有动画页。第 6 页和第 53 页是同一张自绘总图「动作从模型外面走进模型里面」，五拨工作各一行，蓝框是动作，全期都挂在这张图上；另外第 17、20、21、22、26、35、46 页也是自绘图（DreamZero 的式 1、误差累积 vs 被现实校正、「把马克笔放进杯子」走一遍推理的上下两页、500 小时数据的采集机制、LingBot-VA 的双流 MoT、VA 2.0 的数据配方）。</p>
+</blockquote></main></body></html>

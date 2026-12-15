@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2611.22388</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="hidden-variables数据质量">Hidden Variables数据质量</h1>
+<p>Hidden Variables Behind Real-Robot Data Quality: Lessons from Hundreds of Thousands of Hours</p>
+<p>首发：2026/11/17；版本：v1。覆盖：核心方法/结果核验。</p>
+<p><a href="https://arxiv.org/abs/2611.22388">arXiv</a> · <a href="https://arxiv.org/pdf/2611.22388">在线PDF</a> · <a href="https://arxiv.org/abs/2611.22388v1">原文（联网）</a></p>
+<h2 id="1-为什么读">1. 为什么读</h2>
+<p>示范表面成功掩盖观察/标定问题</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>一条成功轨迹仍可能包含操作设备导致的绕路，或者依赖采集者肉眼看到、机器人相机却没录到的信息。智元数据质量报告提供两个易误传的数字：主动搜索使选手准确率约50%→100%，但后续抓放只有60%，不是整任务100%；推理机器人的关节零位失配导致30次全败，但在测试配置中，混合标定训练数据只要保留推理对齐子集仍可能有用。因此“所有历史数据必须标定完全一样，否则全废”也过度推断。<a href="https://arxiv.org/html/2611.22388v1">Hidden Variables §4.1–4.3、表6–7</a>。</p>
+<p>这提示采集规程应记录操作依据、标定版本和恢复段，而不只保存最终成功标志。增加物体与环境覆盖，和混入相互冲突的处理策略也不是同一种“多样性”。本地第20页的八条准则来自多篇实验与经验汇合，其中RINSE、GO-1-Pro、robomimic和ALOHA Unleashed的具体数，本轮未全部独立复核，不能在本报告改写成统一量化规律。</p>
+<h2 id="3-训练和工程代价">3. 训练和工程代价</h2>
+<p>采集规程与数据条件研究</p>
+<h2 id="4-结果与条件">4. 结果与条件</h2>
+<p>主动搜索选手准确率与最终抓放成功分开</p>
+<h2 id="5-不能外推什么">5. 不能外推什么</h2>
+<p>不是所有混标定历史数据都必须丢弃</p>
+<h2 id="6-你的最小实验">6. 你的最小实验</h2>
+<p>先审计相机标定、可见范围、物体位置和示范过程，再一次只改变一个采集规程。将主动搜索/选物准确率与最终抓放成功分别记账，隔离训练和测试场景；数据条数相同不代表质量或覆盖相同。这是本报告建议，不是已完成实验。</p>
+<h2 id="7-精读定位">7. 精读定位</h2>
+<p>对应下集讲解章节：4.3 高质量；具体原文节/表与链接见方法段。未运行代码或模型。</p></main></body></html>

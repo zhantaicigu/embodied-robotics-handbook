@@ -1,0 +1,786 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VLA+RL+仿真</title><link rel="stylesheet" href="../../../../assets/site.css"></head><body><nav><a href="../../../../index.html">具身机器人学习资料</a><a href="../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="1-两个核心难点"><strong>1. 两个核心难点</strong></h1>
+<table>
+<thead>
+<tr>
+<th>难点</th>
+<th>图片中的描述</th>
+<th>技术含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>难点一：大</td>
+<td>几十亿参数，更新一次就贵；在线 RL 要试成千上万局；在云上训、在机器人上跑，一轮实验来回很久</td>
+<td>模型训练成本高、环境交互成本高、真实机器人实验周期长</td>
+</tr>
+<tr>
+<td>难点二：只会模仿</td>
+<td>没有现成的价值网络；Flow、扩散动作头算不出概率，去噪还是确定的；一次出一整块动作</td>
+<td>模仿学习模型缺少直接用于策略优化的价值评价与标准策略概率接口</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-图片中列举的四种技术路线"><strong>2. 图片中列举的四种技术路线</strong></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>解决的问题</th>
+<th>图片中的技术方案</th>
+<th>关键思想</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nRL</td>
+<td>大模型训练成本高</td>
+<td>几百个环境一起跑，一次开 320 个环境</td>
+<td>利用大规模并行仿真提高数据采集效率</td>
+</tr>
+<tr>
+<td>SimpleVLA-RL（GRPO）</td>
+<td>大规模在线 RL 成本高</td>
+<td>一批 64 个起点，每个跑 8 局，共 512 局</td>
+<td>利用批量起点和多次试验组织训练</td>
+</tr>
+<tr>
+<td>RL4VLA</td>
+<td>全参数更新成本高</td>
+<td>只训练 LoRA，外加一个小价值头</td>
+<td>冻结主体模型，降低策略更新成本</td>
+</tr>
+<tr>
+<td>nRL</td>
+<td>全模型更新成本高</td>
+<td>冻结 VLM，只训练约 3 亿参数的动作专家</td>
+<td>将训练集中在动作生成模块</td>
+</tr>
+<tr>
+<td>DSRL</td>
+<td>需要探索，但不能破坏 VLA 原有能力</td>
+<td>VLA 当黑盒，只训练一个挑起点噪声的小策略</td>
+<td>尽量保留预训练策略，仅学习探索行为</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-三种关键技术问题"><strong>3. 三种关键技术问题</strong></h3>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>图片中的方案</th>
+<th>技术解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>没有价值网络</td>
+<td>SimpleVLA-RL：干脆不要，同一个起点跑一组，组里比</td>
+<td>使用组内相对奖励评价，不一定需要 Critic</td>
+</tr>
+<tr>
+<td>没有价值网络</td>
+<td>RL4VLA、nRL：现练一个小价值头，接在 VLA 特征上</td>
+<td>使用额外的 Value Head 估计状态价值</td>
+</tr>
+<tr>
+<td>算不出概率、没法试</td>
+<td>SimpleVLA-RL：动作头改回 Token</td>
+<td>把动作转成离散 Token，利用自回归策略的概率计算能力</td>
+</tr>
+<tr>
+<td>算不出概率、没法试</td>
+<td>nRL：去噪里加噪声，能算概率</td>
+<td>对生成过程引入随机性，建立可用于策略优化的概率机制</td>
+</tr>
+<tr>
+<td>算不出概率、没法试</td>
+<td>DSRL：只挑起点的噪声</td>
+<td>不直接改变 VLA 动作生成器，而是学习如何扰动初始条件</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-训练成本优化"><strong>4. 训练成本优化</strong></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>图片中的描述</th>
+<th>技术意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nRL</td>
+<td>几百个环境一起跑，一次开 320 个环境</td>
+<td>并行仿真</td>
+</tr>
+<tr>
+<td>SimpleVLA-RL</td>
+<td>64 个起点，每个跑 8 局，共 512 局</td>
+<td>批量采样和组内比较</td>
+</tr>
+<tr>
+<td>RL4VLA</td>
+<td>只训 LoRA，增加小价值头</td>
+<td>参数高效微调</td>
+</tr>
+<tr>
+<td>nRL</td>
+<td>冻结 VLM，只训练约 3 亿参数动作专家</td>
+<td>减少反向传播计算</td>
+</tr>
+<tr>
+<td>DSRL</td>
+<td>VLA 当黑盒</td>
+<td>减少对基础模型的干预</td>
+</tr>
+</tbody>
+</table>
+<p>说明：以上是对图片可辨识文字的整理。320 个环境、64 个起点、8 局、约 3 亿参数和显存数字均为图片中的案例参数，不应直接视为所有方法的通用配置。</p>
+<h2 id="二深入理解为什么-vla-做强化学习比较困难"><strong>二、深入理解：为什么 VLA 做强化学习比较困难？</strong></h2>
+<p>要理解图片中的技术路线，首先需要理解传统强化学习和 VLA 的差异。</p>
+<h3 id="1-传统强化学习的基本结构"><strong>1. 传统强化学习的基本结构</strong></h3>
+<p>传统强化学习通常有一个策略网络（Actor）和一个价值网络（Critic）。</p>
+<p><strong>机器人状态</strong> (s_t)</p>
+<p>关节位置、速度、目标位置、环境状态</p>
+<p><strong>Actor</strong></p>
+<p>输出动作策略</p>
+<p>(\pi_\theta(a|s))</p>
+<p><strong>Critic</strong></p>
+<p>估计价值</p>
+<p>(V_\phi(s))</p>
+<p><strong>机器人执行动作</strong></p>
+<p>获得新状态和奖励</p>
+<p><strong>更新 Actor 和 Critic</strong></p>
+<p>让未来获得更高累计奖励</p>
+<p>例如 SO-101 执行抓取任务：</p>
+<ul>
+<li>
+<p>抓取成功：奖励 +1。</p>
+</li>
+<li>
+<p>抓取失败：奖励 0 或 -1。</p>
+</li>
+<li>
+<p>物体掉落：额外惩罚。</p>
+</li>
+<li>
+<p>动作时间过长：时间惩罚。</p>
+</li>
+<li>
+<p>机械臂碰撞：安全惩罚。</p>
+</li>
+</ul>
+<p>策略网络逐渐学会哪些动作能够带来更高的累计奖励。</p>
+<h3 id="2-vla-与传统-rl-的区别"><strong>2. VLA 与传统 RL 的区别</strong></h3>
+<p>VLA 不仅输入机器人状态，还需要理解图像和语言。</p>
+<p>[ (o_t,l,s_t)\longrightarrow \pi_\theta(a_{t:t+H}) ]</p>
+<p>其中：</p>
+<ul>
+<li>
+<p>(o_t)：相机图像。</p>
+</li>
+<li>
+<p>(l)：语言任务指令。</p>
+</li>
+<li>
+<p>(s_t)：机器人本体状态。</p>
+</li>
+<li>
+<p>(a_{t:t+H})：未来一段时间的动作序列。</p>
+</li>
+</ul>
+<p>这里的关键是：VLA 往往不是每次只输出一个动作，而是一次生成一个动作块（Action Chunk）。</p>
+<p>这有两个好处：</p>
+<ul>
+<li>
+<p>减少推理频率。</p>
+</li>
+<li>
+<p>让连续动作更加协调。</p>
+</li>
+</ul>
+<p>但也引入一个问题：传统 RL 需要知道策略生成某个动作的概率，才能计算策略梯度，而一些连续动作生成模型没有直接提供这样的概率接口。</p>
+<p>这就是图片中第二个难点的核心。</p>
+<h2 id="三四种方法的核心原理与区别"><strong>三、四种方法的核心原理与区别</strong></h2>
+<p>这里需要先纠正一个图片识别细节：图片中的 <code>nRL</code> 实际上更可能是 <strong>πRL（Pi-RL）</strong>，即针对 Flow-based VLA 的在线强化学习方法。它和 SimpleVLA-RL 是两条不同的技术路线。</p>
+<h3 id="1-πrl让-flow-matching-动作头也能做强化学习"><strong>1. πRL：让 Flow Matching 动作头也能做强化学习</strong></h3>
+<p>适合 Flow-based VLA</p>
+<p>论文：πRL: Online RL Fine-tuning for Flow-based Vision-Language-Action Models</p>
+<p>论文：<a href="https://arxiv.org/abs/2510.25889?utm_source=chatgpt.com">arXiv:2510.25889</a>。</p>
+<p>这是图片中非常值得关注的一种方案。
+<img alt="Pasted image 20261119150814" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261119150814.png"/>
+<strong>它解决的问题：</strong></p>
+<p>π0、π0.5 等 Flow-based VLA 使用迭代去噪生成动作。模型从噪声开始，逐渐生成连续动作：</p>
+<p>[ x_T\rightarrow x_{T-1}\rightarrow \cdots \rightarrow x_0 ]</p>
+<p>最终得到一段动作序列。</p>
+<p>问题在于，传统的确定性 Flow Matching 生成过程并不直接提供 PPO 所需要的动作概率。</p>
+<p>πRL 提出了两种方案。</p>
+<p><strong>Flow-Noise</strong></p>
+<p><a href="https://images.openai.com/static-rsc-4/kK7bkgAraU4N7ZCsau720KUDoIS8ugOO637YNs7r9p_aGXvVmYzBvJeb5OBkSd3PFPK5SPR7vomvhHnGn4IFDMSQstK1LXXxHxZfMEOg2bfKwoQWLkNIJTRQukgRk0lRIs62ppgYLFiCfkm8x1YgoyHAUHbWchcDy-qAaI5_DWk?purpose=inline">VLA 的强化学习后训练框架π_RL详解 - 技术栈</a></p>
+<p><a href="https://jishuzhan.net/article/1998975900726132737?utm_source=chatgpt.com">jishuzhan.net</a></p>
+<ul>
+<li>
+<p>将去噪过程建模为离散时间 MDP。</p>
+</li>
+<li>
+<p>引入可学习的噪声网络。</p>
+</li>
+<li>
+<p>通过随机转移计算对数概率。</p>
+</li>
+<li>
+<p>可以进一步使用策略梯度优化动作专家。</p>
+</li>
+</ul>
+<p><strong>Flow-SDE</strong></p>
+<ul>
+<li>
+<p>将原本的确定性 ODE 生成过程转化为随机微分方程 SDE。</p>
+</li>
+<li>
+<p>在动作生成过程中引入随机探索。</p>
+</li>
+<li>
+<p>将去噪和机器人环境交互联系起来。</p>
+</li>
+<li>
+<p>为在线 RL 提供可优化的随机策略。</p>
+</li>
+</ul>
+<p><strong>为什么重要？</strong></p>
+<p>它没有要求放弃 Flow Matching，而是改造动作生成过程，使原本擅长连续动作生成的模型能够接受 RL 优化。</p>
+<p>论文还展示了 320 个并行环境的训练实验，涉及 ManiSkill 中大量抓取任务。</p>
+<p>alphaXiv+1</p>
+<p>这也是图片中：</p>
+<ul>
+<li>
+<p>320 个环境同时运行。</p>
+</li>
+<li>
+<p>冻结 VLM。</p>
+</li>
+<li>
+<p>只训练约 3 亿参数的动作专家。</p>
+</li>
+</ul>
+<p>这些信息的技术背景。</p>
+<h3 id="2-simplevla-rl不需要-critic-的组内相对奖励"><strong>2. SimpleVLA-RL：不需要 Critic 的组内相对奖励</strong></h3>
+<p>值得重点学习</p>
+<p>论文：SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning</p>
+<p>论文：<a href="https://arxiv.org/abs/2509.09674?utm_source=chatgpt.com">arXiv:2509.09674</a>。</p>
+<p>它采用的思路与传统 Actor-Critic 不一样。</p>
+<p>传统 PPO：</p>
+<ul>
+<li>
+<p>Actor 产生动作。</p>
+</li>
+<li>
+<p>Critic 估计状态价值。</p>
+</li>
+<li>
+<p>利用优势函数更新 Actor。</p>
+</li>
+</ul>
+<p>SimpleVLA-RL <strong>采用 GRPO 思路</strong>，可以不额外训练一个 Critic。</p>
+<p>它的核心方法是：</p>
+<p><strong>同一个任务初始条件下，让模型尝试多次，然后比较不同轨迹的结果。</strong></p>
+<p><strong>组内相对评价</strong></p>
+<p>成功轨迹获得较高优势，失败轨迹获得较低优势，进而更新模型策略。</p>
+<p>图片中的 64 × 8 = 512 就是这种采样组织方式：</p>
+<p>$64\text{ 个初始场景}\times8\text{ 条轨迹} =512\text{ 次 Rollout}$</p>
+<p>注意：这不是说每次训练只需要 512 个动作，而是一次采样批次中生成 512 条完整任务轨迹。</p>
+<p>另一个重要改进是把动作输出改为离散 Token。</p>
+<p>这样就能够利用自回归模型的概率分布：</p>
+<p>$\log \pi_\theta(a|s) = \sum_{i=1}^{N} \log \pi_\theta(a_i|s,a_{&lt;i})$</p>
+<p>因此可以使用 PPO/GRPO 一类方法优化策略。</p>
+<p>该论文使用 OpenVLA-OFT 进行实验，并报告了 LIBERO、RoboTwin 等基准上的提升。</p>
+<h3 id="3-rl4vla增加一个小价值头"><strong>3. RL4VLA：增加一个小价值头</strong></h3>
+<p>Actor-Critic 路线<img alt="Pasted image 20261119150253" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261119150253.png"/></p>
+<p>相关论文：What Can RL Bring to VLA Generalization? An Empirical Study，NeurIPS 2025</p>
+<p>论文：<a href="https://rlvla.github.io/?utm_source=chatgpt.com">项目主页</a>。</p>
+<p>这一类方法的核心是保留原始 VLA 的大部分网络结构，只增加一个轻量级价值估计模块。</p>
+<p>结构可以理解为：</p>
+<p><strong>预训练 VLA Backbone</strong></p>
+<p>视觉、语言与任务特征提取</p>
+<p><strong>共享 Transformer 特征</strong></p>
+<p><strong>Actor</strong></p>
+<p>动作 Token 概率</p>
+<p><strong>Value Head</strong></p>
+<p>状态价值 V(s)</p>
+<p>它的优点：</p>
+<ul>
+<li>
+<p>不需要从零训练 VLA。</p>
+</li>
+<li>
+<p>Backbone 可以共享。</p>
+</li>
+<li>
+<p>价值头参数量较小。</p>
+</li>
+<li>
+<p>可以结合 LoRA 降低训练开销。</p>
+</li>
+</ul>
+<p>值得注意的是，相关 NeurIPS 2025 研究发现，PPO 在其测试条件下比 GRPO、DPO 更适合改善 VLA 的语义和执行泛化能力。研究还通过共享 Actor-Critic Backbone 减少了显存开销。</p>
+<p>proceedings.neurips.cc+2</p>
+<h3 id="4-dsrl不修改基础模型只优化噪声"><strong>4. DSRL：不修改基础模型，只优化噪声</strong></h3>
+<p>很有启发性</p>
+<p>论文：Steering Your Diffusion Policy with Latent Space Reinforcement Learning</p>
+<p>论文：<a href="https://proceedings.mlr.press/v305/wagenmaker25a.html?utm_source=chatgpt.com">CoRL 2025 论文</a>。</p>
+<p>这是四种方案中思路比较特别的一种。
+<img alt="Pasted image 20261119151313" src="../../../%E5%9B%BE%E7%89%87/Pasted%20image%2020261119151313.png"/>
+传统方法：</p>
+<ul>
+<li>
+<p>直接更新 VLA 参数。</p>
+</li>
+<li>
+<p>或者增加一个价值网络。</p>
+</li>
+<li>
+<p>或者改变动作生成策略。</p>
+</li>
+</ul>
+<p>DSRL 则把预训练扩散策略看成一个黑盒。</p>
+<p>它不改变原始模型权重，而是研究：</p>
+<p><strong>怎样改变生成动作时输入的初始噪声，让模型更容易生成成功的动作？</strong></p>
+<p><a href="https://images.openai.com/static-rsc-4/prqXd4Qwt6AW1QNqe1i8iPj0buFGCU6oneH1Ela5-I4hdLWjltx0n6wlVmqVWpfzWA2GiIwHZd2MCLYuzm73EKZqyHeSxJcUkn3mpUUA6zX_NZmglZ6GV2UBdII1mQ3bMOilkFJnPrAhE0McaEfmLX7TmjCXi9xdIBTNXjmdGXo?purpose=inline">[Paper Introduction] Steering Your Diffusion Policy with Latent Space Reinforcement Learning - Speaker Deck</a></p>
+<p><a href="https://speakerdeck.com/reichan1859/paper-introduction-steering-your-diffusion-policy-with-latent-space-reinforcement-learning?utm_source=chatgpt.com">speakerdeck.com</a></p>
+<p>假设模型生成动作的过程为：</p>
+<p>[ a=f_\theta(s,z) ]</p>
+<p>其中：</p>
+<ul>
+<li>
+<p>(s)：机器人状态和视觉信息。</p>
+</li>
+<li>
+<p>(z)：初始噪声。</p>
+</li>
+<li>
+<p>(f_\theta)：冻结的预训练模型。</p>
+</li>
+<li>
+<p>(a)：生成的动作。</p>
+</li>
+</ul>
+<p>DSRL 不优化 (\theta)，而是学习噪声的选择策略：</p>
+<p>[ z\sim q_\phi(z|s) ]</p>
+<p>最终通过环境奖励改善动作生成效果。</p>
+<p>例如 SO-101 抓取一个杯子：</p>
+<ul>
+<li>
+<p>初始噪声 A：生成的动作偏左。</p>
+</li>
+<li>
+<p>初始噪声 B：生成的动作偏右。</p>
+</li>
+<li>
+<p>初始噪声 C：生成的动作更接近杯子。</p>
+</li>
+</ul>
+<p>强化学习逐渐学会选择更有利的噪声。</p>
+<p>这类方法的优势是：</p>
+<ul>
+<li>
+<p>不需要重新训练大型模型。</p>
+</li>
+<li>
+<p>可以保留原始模型的行为能力。</p>
+</li>
+<li>
+<p>只需要黑盒访问预训练策略。</p>
+</li>
+<li>
+<p>对扩散策略的在线适应比较有吸引力。</p>
+</li>
+</ul>
+<p>但需要注意，它不是完全不需要训练：需要训练噪声空间中的策略，而且基础动作生成器本身必须有足够好的能力。</p>
+<p>Proceedings of Machine Learning Research</p>
+<h2 id="四四种方法横向对比"><strong>四、四种方法横向对比</strong></h2>
+<p>这是最值得保存的一张技术对照表。</p>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>πRL</th>
+<th>SimpleVLA-RL</th>
+<th>RL4VLA</th>
+<th>DSRL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心对象</td>
+<td>Flow-based VLA</td>
+<td>Token-based VLA</td>
+<td>自回归 VLA</td>
+<td>Diffusion Policy</td>
+</tr>
+<tr>
+<td>基础模型</td>
+<td>π0、π0.5</td>
+<td>OpenVLA-OFT</td>
+<td>OpenVLA</td>
+<td>预训练扩散策略</td>
+</tr>
+<tr>
+<td>是否更新主模型</td>
+<td>可冻结 VLM、训练动作专家</td>
+<td>更新策略参数</td>
+<td>LoRA 等参数高效更新</td>
+<td>不更新基础策略</td>
+</tr>
+<tr>
+<td>价值网络</td>
+<td>可结合 Actor-Critic</td>
+<td>不需要 Critic</td>
+<td>需要 Value Head</td>
+<td>不需要传统 VLA Critic</td>
+</tr>
+<tr>
+<td>探索方法</td>
+<td>Flow-Noise、Flow-SDE</td>
+<td>多轨迹采样</td>
+<td>PPO 随机策略</td>
+<td>初始噪声空间探索</td>
+</tr>
+<tr>
+<td>动作概率</td>
+<td>建模去噪转移概率</td>
+<td>Token 概率</td>
+<td>Token 概率</td>
+<td>不要求直接访问基础策略概率</td>
+</tr>
+<tr>
+<td>环境需求</td>
+<td>大规模并行仿真</td>
+<td>并行 Rollout</td>
+<td>并行交互</td>
+<td>可在真实机器人上探索</td>
+</tr>
+<tr>
+<td>主要优势</td>
+<td>适合连续动作生成模型</td>
+<td>不需要 Critic，扩展性较好</td>
+<td>有成熟的 PPO 优化框架</td>
+<td>不破坏基础模型权重</td>
+</tr>
+<tr>
+<td>主要限制</td>
+<td>去噪过程和 RL 计算复杂</td>
+<td>离散动作表达与采样成本</td>
+<td>仍需策略概率和价值估计</td>
+<td>依赖基础策略已有能力</td>
+</tr>
+</tbody>
+</table>
+<p>注意：这张表比较的是方法的典型实现，不代表每篇论文都只允许使用表中所列的训练配置。</p>
+<h2 id="五从科研角度进一步扩展vla-强化学习还有哪些方向"><strong>五、从科研角度进一步扩展：VLA 强化学习还有哪些方向？</strong></h2>
+<p>图片主要讨论了四种方法，但我认为还可以增加三个值得研究的方向。</p>
+<h3 id="1-offline-rl利用已有数据进行强化学习"><strong>1. Offline RL：利用已有数据进行强化学习</strong></h3>
+<p>传统在线 RL 必须让机器人不断尝试。</p>
+<p>但是你现在已经拥有公开数据集：</p>
+<ul>
+<li>
+<p>1,550 Episodes 的七组已核实数据。</p>
+</li>
+<li>
+<p>其他已确认的数据集。</p>
+</li>
+<li>
+<p>后续可以通过 SO-101 Leader 采集自己的示教数据。</p>
+</li>
+</ul>
+<p>那么能否先利用这些数据进行离线强化学习？</p>
+<p>可以考虑：</p>
+<ul>
+<li>
+<p>IQL（Implicit Q-Learning）。</p>
+</li>
+<li>
+<p>CQL（Conservative Q-Learning）。</p>
+</li>
+<li>
+<p>AWAC（Advantage Weighted Actor Critic）。</p>
+</li>
+</ul>
+<p>基本流程：</p>
+<p>[ D_{\text{demo}} \rightarrow Q(s,a) \rightarrow \pi(a|s) \rightarrow \text{Policy Improvement} ]</p>
+<p>优点是不需要一开始就让真机大量试错。</p>
+<p>但要注意，传统 Offline RL 方法并不能直接套到大型 VLA 上，需要设计合适的视觉特征、动作表示、价值函数和训练接口。</p>
+<h3 id="2-hil-serl人机协作强化学习"><strong>2. HIL-SERL：人机协作强化学习</strong></h3>
+<p><a href="https://images.openai.com/static-rsc-4/fCi4WtL-CuK7apVV_8Wktou21_VfTF7fq-xBkgYDQ4geIWkfZkf0etJ7-PdAYRCMdQmawT-Lu5JPG7G9UIpGzlMJCMRwJo6Ew1hd84_1GsDFWmeLmbanG_QZq8gaCWMZuaV3VrvPR0D1y01CxNMPhNqc2qt785jq5Tnc-aj0B_Y?purpose=inline">机器人也能心灵手巧？揭秘人机协作的强化学习新范式——HIL-SERL_hil serl-CSDN博客</a></p>
+<p><a href="https://blog.csdn.net/jiaquan3011/article/details/148738324?utm_source=chatgpt.com">blog.csdn.net</a></p>
+<p>这是我认为 SO-101 很值得尝试的一条路线。</p>
+<p>HIL-SERL 的核心思想是：</p>
+<ul>
+<li>
+<p>机器人自主执行。</p>
+</li>
+<li>
+<p>成功时获得奖励。</p>
+</li>
+<li>
+<p>失败时由人类介入。</p>
+</li>
+<li>
+<p>人类纠正机器人动作。</p>
+</li>
+<li>
+<p>将成功轨迹和失败经验用于后续策略改善。</p>
+</li>
+</ul>
+<p>例如：</p>
+<p>SO-101 自主抓取杯子失败。</p>
+<p>人类可以：</p>
+<ol>
+<li>
+<p>接管机械臂。</p>
+</li>
+<li>
+<p>修正接近角度。</p>
+</li>
+<li>
+<p>调整夹爪位置。</p>
+</li>
+<li>
+<p>完成抓取。</p>
+</li>
+<li>
+<p>把纠正后的轨迹加入训练。</p>
+</li>
+</ol>
+<p>这样就不需要完全依赖机器人自己探索。</p>
+<p>相关项目：<a href="https://github.com/rail-berkeley/hil-serl?utm_source=chatgpt.com">HIL-SERL GitHub</a>。</p>
+<h3 id="3-奖励模型与任务分解"><strong>3. 奖励模型与任务分解</strong></h3>
+<p>VLA 的另一个问题是复杂任务的奖励设计。</p>
+<p>例如：</p>
+<p>语言指令：</p>
+<blockquote>
+<p>把桌面上的红色积木拿起来，放到蓝色积木上面。</p>
+</blockquote>
+<p>如果只用最终成功或失败作为奖励，模型可能需要大量尝试。</p>
+<p>可以设计分阶段奖励：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>奖励</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>找到红色积木</td>
+<td>感知奖励</td>
+</tr>
+<tr>
+<td>接近积木</td>
+<td>距离奖励</td>
+</tr>
+<tr>
+<td>夹爪对准</td>
+<td>姿态奖励</td>
+</tr>
+<tr>
+<td>成功抓取</td>
+<td>抓取奖励</td>
+</tr>
+<tr>
+<td>移动到蓝色积木上方</td>
+<td>位置奖励</td>
+</tr>
+<tr>
+<td>成功放置</td>
+<td>任务完成奖励</td>
+</tr>
+</tbody>
+</table>
+<p>可以进一步构建：</p>
+<p>[ R = w_1R_{\text{perception}}+ w_2R_{\text{approach}}+ w_3R_{\text{grasp}}+ w_4R_{\text{placement}} ]</p>
+<p>不过奖励权重必须经过实验验证，不能简单认为奖励项越多越好。</p>
+<h2 id="六结合你的-lingbot-vla-20-so-101应该怎么做"><strong>六、结合你的 LingBot-VLA 2.0 + SO-101，应该怎么做？</strong></h2>
+<p>这里是我认为最重要的部分。</p>
+<p>你现在已经完成了 LingBot-VLA 2.0 的部署，准备了公开数据集，并正在进行 20,000 轮正式后训练。</p>
+<p><strong>我不建议你现在中断正式后训练，直接转入 RL。</strong></p>
+<p>因为当前首先需要建立一个可靠的后训练模型基线。</p>
+<h3 id="第一阶段完成当前-20000-轮后训练"><strong>第一阶段：完成当前 20,000 轮后训练</strong></h3>
+<p>当前优先级最高</p>
+<p>需要获得：</p>
+<ul>
+<li>
+<p>Base Model。</p>
+</li>
+<li>
+<p>20,000 轮后训练模型。</p>
+</li>
+<li>
+<p>不同阶段 Checkpoint。</p>
+</li>
+<li>
+<p>Loss 曲线。</p>
+</li>
+<li>
+<p>动作预测结果。</p>
+</li>
+<li>
+<p>测试任务成功率。</p>
+</li>
+</ul>
+<p>这一步解决的是：公开数据能否让 LingBot-VLA 更好地掌握 SO-101 的动作分布。</p>
+<h3 id="第二阶段建立-so-101-仿真强化学习环境"><strong>第二阶段：建立 SO-101 仿真强化学习环境</strong></h3>
+<p><a href="https://images.openai.com/static-rsc-4/qF7x_ImqTuI5yHL1MPQq36PyCi8bD3Ni9IzPimNFrjtn7tF40oHOKFdMrAyqrHSUJNwwtHLCij9wZmf_hQqIhDMgJgeQB8yb3KMPYSlV-RFtCoOvmzAzorJcz4CstvWelCo_-Uf9TI6Z63KA6AzDXUzr-vEtZfX5R9fUhuI3iao?purpose=inline">15分で作るSO-ARMシミュレーション環境（MuJoCo)　 - ABEJA Tech Blog</a></p>
+<p><a href="https://tech-blog.abeja.asia/entry/mujoco-soarm-202506?utm_source=chatgpt.com">tech-blog.abeja.asia</a></p>
+<p>建议使用 MuJoCo，建立以下环境：</p>
+<table>
+<thead>
+<tr>
+<th>环境</th>
+<th>任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENV-01</td>
+<td>抓取方块</td>
+</tr>
+<tr>
+<td>ENV-02</td>
+<td>抓取杯子</td>
+</tr>
+<tr>
+<td>ENV-03</td>
+<td>移动物体</td>
+</tr>
+<tr>
+<td>ENV-04</td>
+<td>将物体放入容器</td>
+</tr>
+<tr>
+<td>ENV-05</td>
+<td>多物体区分与抓取</td>
+</tr>
+</tbody>
+</table>
+<p>然后实现：</p>
+<ul>
+<li>
+<p>环境自动复位。</p>
+</li>
+<li>
+<p>相机图像渲染。</p>
+</li>
+<li>
+<p>机械臂状态同步。</p>
+</li>
+<li>
+<p>任务成功判断。</p>
+</li>
+<li>
+<p>奖励函数。</p>
+</li>
+<li>
+<p>失败原因记录。</p>
+</li>
+</ul>
+<p>这里最重要的是让每次 Rollout 可以自动执行、自动判定、自动记录。</p>
+<h3 id="第三阶段选择-rl-方法"><strong>第三阶段：选择 RL 方法</strong></h3>
+<p>我建议按照以下优先顺序研究：</p>
+<p><strong>第一优先：DSRL 思路</strong></p>
+<p>建议先研究</p>
+<p>不修改原始模型权重，先研究动作生成噪声空间的探索。</p>
+<p>原因：能够尽量保留当前 20,000 轮模型的能力，适合先建立低风险 RL 实验。</p>
+<p><strong>第二优先：πRL / Flow-SDE</strong></p>
+<p>如果确认当前 LingBot-VLA 2.0 的动作专家和采样过程可以适配对应的随机化概率建模，可以进一步尝试。</p>
+<p>这是与你的 Flow Matching 动作生成路线更接近的方向。</p>
+<p><strong>第三优先：Actor-Critic / PPO</strong></p>
+<p>增加价值网络，使用环境反馈优化策略。</p>
+<p>适合在已有可靠仿真环境和奖励函数之后进行。</p>
+<p><strong>第四优先：HIL-SERL</strong></p>
+<p>在仿真和真机基础能力稳定后，引入人类接管和纠正。</p>
+<p>这里有一个重要限制：DSRL 不能因为不改模型权重就直接认定能够用于 LingBot。需要先验证其动作生成器是否具有可探索的噪声输入，以及动作块噪声是否能够有效影响最终动作。</p>
+<p>SimpleVLA-RL 的 Token 化方案也不能直接套用到 LingBot 的连续 Flow Matching 动作头上。它更适合作为另一种架构路线进行研究。</p>
+<h3 id="第四阶段从仿真迁移到真机"><strong>第四阶段：从仿真迁移到真机</strong></h3>
+<p>建议逐步推进：</p>
+<ol>
+<li>
+<p>仿真完成 100 次测试。</p>
+</li>
+<li>
+<p>测试成功率达到预设标准。</p>
+</li>
+<li>
+<p>检查动作速度、位置边界和异常停止。</p>
+</li>
+<li>
+<p>真机先进行小范围低速测试。</p>
+</li>
+<li>
+<p>再进行连续自主抓取。</p>
+</li>
+<li>
+<p>最后尝试真机在线 RL。</p>
+</li>
+</ol>
+<p>真机 RL 必须有独立的安全监控、人工急停、工作空间限制和失败恢复机制。不能直接将仿真中的探索噪声无约束地施加到真实机械臂。</p>
+<h2 id="九推荐重点阅读的论文与代码"><strong>九、推荐重点阅读的论文与代码</strong></h2>
+<table>
+<thead>
+<tr>
+<th>研究方向</th>
+<th>论文 / 项目</th>
+<th>推荐程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flow VLA 强化学习</td>
+<td><a href="https://arxiv.org/abs/2510.25889?utm_source=chatgpt.com">πRL</a></td>
+<td>很高</td>
+</tr>
+<tr>
+<td>Token VLA 强化学习</td>
+<td><a href="https://arxiv.org/abs/2509.09674?utm_source=chatgpt.com">SimpleVLA-RL</a></td>
+<td>很高</td>
+</tr>
+<tr>
+<td>PPO 与 VLA 泛化</td>
+<td><a href="https://rlvla.github.io/?utm_source=chatgpt.com">RL4VLA 相关研究</a></td>
+<td>很高</td>
+</tr>
+<tr>
+<td>扩散策略噪声探索</td>
+<td><a href="https://proceedings.mlr.press/v305/wagenmaker25a.html?utm_source=chatgpt.com">DSRL</a></td>
+<td>很高</td>
+</tr>
+<tr>
+<td>人机协作 RL</td>
+<td><a href="https://github.com/rail-berkeley/hil-serl?utm_source=chatgpt.com">HIL-SERL</a></td>
+<td>高</td>
+</tr>
+<tr>
+<td>Flow Matching RL 工程</td>
+<td><a href="https://github.com/ReinFlow/ReinFlow?utm_source=chatgpt.com">ReinFlow</a></td>
+<td>高</td>
+</tr>
+</tbody>
+</table>
+<p><strong>我的最终判断：</strong></p>
+<p>你现在的研究可以分为三个层次：</p>
+<ul>
+<li>
+<p>第一层：通过公开数据和后训练，让 VLA 学会 SO-101 的操作。</p>
+</li>
+<li>
+<p>第二层：通过强化学习，让模型利用环境反馈改善动作，而不只是模仿数据。</p>
+</li>
+<li>
+<p>第三层：将这些方法进一步迁移到 G1，解决双臂、灵巧手、全身协调和多接触任务。</p>
+</li>
+</ul>
+<p>我尤其建议你把一个问题作为后续研究重点：</p>
+<p><strong>如何在不破坏 VLA 预训练知识的前提下，通过少量机器人交互，让模型自主改善操作能力？</strong></p>
+<p>这正好连接了 DSRL、πRL、HIL-SERL 和你目前的 LingBot-VLA 后训练工作。</p>
+<p>而且这比单纯追求更低的训练 Loss 更有研究价值。</p></main></body></html>

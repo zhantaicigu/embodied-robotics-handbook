@@ -1,0 +1,1283 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>论文对比矩阵</title><link rel="stylesheet" href="../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="论文对比矩阵">论文对比矩阵</h1>
+<p>截止2026-12-09。29篇主窗口工作、7篇前置论文。A=优先精读；B=扩展方法；C=背景/评测。优先级是阅读建议，不是质量排名。PDF下载以清单为准；所有代码未在本机复现。</p>
+<table>
+<thead>
+<tr>
+<th>首发 / 版本</th>
+<th>工作</th>
+<th>路线 / 训练</th>
+<th>证据与主要结果</th>
+<th>关键边界</th>
+<th>阅读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022-04-04 / v2<br/>前置_方法起源</td>
+<td><a href="notes/2204.01691_SayCan.md.html">SayCan</a></td>
+<td>语言计划＋技能可行性<br/>LLM规划；低层技能已有训练</td>
+<td>移动机械臂长时序真机任务；历史前置<br/>为语言计划加入当前机器人/环境下的技能可行性约束</td>
+<td>首发2022，不能计入近三个月；不是任意新技能零成本生成</td>
+<td>C</td>
+</tr>
+<tr>
+<td>2022-09-16 / v4<br/>前置_方法起源</td>
+<td><a href="notes/2209.07753_CodeAsPolicies.md.html">Code as Policies</a></td>
+<td>语言模型生成反应式程序<br/>few-shot程序提示；非新机器人权重训练</td>
+<td>仿真与多真机平台；历史前置<br/>程序可以包含感知反馈回路，而不只固定路点序列</td>
+<td>首发2022；代码不天然开环；模型不持续在线也不代表程序不读传感器</td>
+<td>C</td>
+</tr>
+<tr>
+<td>2025-10-02 / v3<br/>前置_方法起源</td>
+<td><a href="notes/2510.03342_GeminiRobotics15.md.html">Gemini Robotics 1.5</a></td>
+<td>具身推理模型＋VLA执行<br/>专门训练的具身模型/动作模型</td>
+<td>作者技术报告；窗口外架构前置<br/>展示embodied reasoning与动作执行模型分工</td>
+<td>首发2025-10；不是通用模型不经机器人训练就具备同等能力的证据；不随当前产品版本更新本报告</td>
+<td>C</td>
+</tr>
+<tr>
+<td>2026-03-23 / v2<br/>前置_方法起源</td>
+<td><a href="notes/2603.22435_CaPX.md.html">CaP-X</a></td>
+<td>代码策略基准与训练<br/>Agent0免训练；CaP-RL用GRPO更新权重</td>
+<td>仿真；Agent0实机演示；CaP-RL真机每项25次<br/>Agent0 Robosuite7任务均值68.29%，插销0%；CaP-RL真机举块24→84%、叠块12→76%</td>
+<td>首发3/23，窗口外；不能用Agent0免训练概括CaP-RL；高层函数会改变任务难度</td>
+<td>B</td>
+</tr>
+<tr>
+<td>2026-06-30 / v2<br/>前置_窗口内修订</td>
+<td><a href="notes/2607.00272_ASPIRE.md.html">ASPIRE</a></td>
+<td>代码与技能积累<br/>代码搜索与技能知识积累；不等于 VLA 权重更新</td>
+<td>仿真及真机案例<br/>LIBERO-Pro Long零样本31%，所列prior为4%</td>
+<td>首发6/30在窗口外，10/20修订；11月workshop材料不是首发；不能由案例推长期自主学习已解决</td>
+<td>B</td>
+</tr>
+<tr>
+<td>2026-07-09 / v5<br/>前置_窗口内修订</td>
+<td><a href="notes/2607.08448_HarnessVLA.md.html">Harness VLA</a></td>
+<td>Agent 调用 VLA<br/>执行阶段冻结 VLA；评测前有 reference-seed 探索及任务记忆</td>
+<td>仿真量化，另有真机演示<br/>v5 Appendix H：LIBERO-Pro 741/800=92.63%；RoboCasa365 148/250=59.20%</td>
+<td>首发7/9在窗口外；后端不限π0.5；旧主文、表格、摘要存在数字差异；不是统一严格零样本</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-07-13 / v2<br/>前置_窗口内修订</td>
+<td><a href="notes/2607.11119_VIA.md.html">VIA</a></td>
+<td>模型通过视觉界面定动作<br/>冻结模型；无跨局记忆</td>
+<td>robosuite6任务×10种子；Stretch4五任务25次<br/>Fable5从23.3%到85.0%；Astra93.3%到100%；真机24/25</td>
+<td>首发7/13，v2 10/7；不同模型收益不同；普通任务墙钟上限1小时；视频删等待</td>
+<td>B</td>
+</tr>
+<tr>
+<td>2026-09-09 / v1<br/>主窗口</td>
+<td><a href="notes/2609.10522_ShowHarness.md.html">Show-Harness</a></td>
+<td>语义动作接口<br/>前沿模型可零样本；小模型分支需少量 LoRA 微调</td>
+<td>跨机器人、环境的仿真及实机实验<br/>展示统一语义动作接口支持前沿零样本与轻量模型适配</td>
+<td>不能把有微调的小模型分支称作零训练；接口含本体特定解释器</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-09-21 / v2<br/>主窗口</td>
+<td><a href="notes/2609.24170_UnexpectedRobotPolicy.md.html">An Unexpected Robot Policy</a></td>
+<td>通用模型直接输出动作<br/>无目标任务微调</td>
+<td>RoboDojo仿真全42任务<br/>Astra：2100次，SR22.48%，Score28.97；其余两模型SR0.88%／1.92%</td>
+<td>Score不等于SR；DeepSeek每任务10次，另两者50次；语义优势不代表精细/动态控制可靠</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-09-23 / v2<br/>主窗口</td>
+<td><a href="notes/2609.27308_EmbodiedSWE.md.html">EmbodiedSWE</a></td>
+<td>代码生成与 VLA 数据<br/>迭代求解程序，再扩增轨迹训练 VLA</td>
+<td>长时序仿真基准；生成数据微调 VLA 的真机案例<br/>涵盖最长半小时连续交互任务；数据扩增支持 VLA 泛化研究</td>
+<td>Agent求解常需大量迭代且面向具体实例；真机证据不能理解成Agent在线闭环全自动完成</td>
+<td>B</td>
+</tr>
+<tr>
+<td>2026-09-24 / v1<br/>主窗口</td>
+<td><a href="notes/2609.31770_BodyKnowledgeSim2Real.md.html">Body Knowledge / Sim2Real</a></td>
+<td>机器人知识、经验、程序技能<br/>冻结模型；外部几何与同步经验；研究者重构技能</td>
+<td>仿真；12次真机电梯按钮接触试验<br/>固定起点仿真：几何使均时减少57.4%，同步经验68.6%；真机仿真资产/经验减少53.0%/49.9%</td>
+<td>真机成功为操作者确认接触；不是验证按钮实际激活；技能经过人工重构；时间下降非成功率增益</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-09-29 / v1<br/>主窗口</td>
+<td><a href="notes/2609.38537_GalbotHybrid.md.html">Galbot Hybrid</a></td>
+<td>学习策略提案＋Agent审查<br/>Agent不微调；底层策略已有训练，部分为任务微调</td>
+<td>六域仿真评估<br/>RoboDojo10任务×5：Hybrid24/50=48%，Direct13/50=26%；Astra介入14.4%执行步</td>
+<td>只是论文中的控制条件；另一RoboLab10任务子集Direct98%优于Hybrid92%；推理时暂停物理</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-09-30 / v1<br/>主窗口</td>
+<td><a href="notes/2609.39018_URAI.md.html">URAI</a></td>
+<td>生成工具＋逐次闭环调用<br/>工具代码跨回合演化；不更新模型权重</td>
+<td>RoboDojo5任务×5 seeds×4模型；7实机任务<br/>同工具Astra固定程序24%→逐次决策52%；Opus5.5为24%→60%</td>
+<td>非RoboDojo全集；开发用了反馈和人工指导；公开仓库为PiPER-X实机实现，不含论文仿真工具集</td>
+<td>B</td>
+</tr>
+<tr>
+<td>2026-10-01 / v1<br/>主窗口</td>
+<td><a href="notes/2610.02459_OpenRUA.md.html">OpenRUA</a></td>
+<td>在线写程序与调试<br/>冻结模型；每episode新session，不继承任务经验</td>
+<td>主实验2000仿真episodes；工程另支持实机<br/>CaP-Bench99.0%；LIBERO-PRO87.0%；RoboCasa组合未见28.1%</td>
+<td>推理时暂停仿真；工程支持实机不等于论文高分来自实机；勿混同Open-RUA/uni-robot-agent</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-10-08 / v1<br/>主窗口</td>
+<td><a href="notes/2610.12369_COAP.md.html">COAP / Embodied Turing Machines</a></td>
+<td>离线改代码，在线冻结运行<br/>离线迭代共享状态程序；测试冻结代码</td>
+<td>RoboDojo42任务仿真<br/>成功率70.24%；测试时无模型调用</td>
+<td>不是简单固定一次生成的脚本；跨episode共享代码；无在线模型不代表无离线开发成本或真机泛化已解决</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-10-08 / v2<br/>主窗口</td>
+<td><a href="notes/2610.12457_SpatialHarness.md.html">SpatialHarness</a></td>
+<td>增强空间可观测性<br/>测试时增强，无策略微调</td>
+<td>四项真机操作任务<br/>Direct18.3%→83.3%；接入Harness VLA73.3%→96.7%</td>
+<td>依赖重建和在线同步质量；不是仅把同一张图放大；两组模型/设置不同，不可直接互比增量</td>
+<td>B</td>
+</tr>
+<tr>
+<td>2026-10-09 / v2<br/>主窗口</td>
+<td><a href="notes/2610.14117_PICA.md.html">PICA</a></td>
+<td>VLA主动呼叫Agent<br/>训练CALL；真机使用60条离线VLA轨迹；经验检索恢复</td>
+<td>LIBERO仿真；SO101真机3任务各10次/方法<br/>仿真四套95.5%→99.0%；真机21/30→28/30，Astra控制13.6%动作，12.60Hz</td>
+<td>小样本；不是免训练；直接Astra26/30、0.35Hz；仿真与真机Hz勿混用</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-10-13 / v2<br/>主窗口</td>
+<td><a href="notes/2610.18792_SEAR.md.html">SEAR</a></td>
+<td>代码／在线Agent／VLA训练混合<br/>代码演化、在线交互或训练VLA三种载体</td>
+<td>330仿真＋5真机任务；真机每模式每任务一次练习<br/>真机归一化分：Astra在线88.0/代码41.4；Fable在线66.4/代码70.2</td>
+<td>上述为含部分完成的归一化任务分，不是SR；场景数和练习次数有限；在线Agent大量自行运行脚本</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-10-20 / v1<br/>主窗口</td>
+<td><a href="notes/2610.27865_Agent2Act.md.html">Agent2Act / Cross-Model Evaluation</a></td>
+<td>统一harness跨模型评测<br/>统一观察、动作校验、执行反馈接口</td>
+<td>仿真；每case一次<br/>Overall76.28／75.99／70.91／66.86；普通操作SR仅38.79–46.70%</td>
+<td>Overall是综合分不是SR；reasoning effort不全相同；专用策略训练条件不同</td>
+<td>B</td>
+</tr>
+<tr>
+<td>2026-10-26 / v3<br/>主窗口</td>
+<td><a href="notes/2610.35817_ZAP.md.html">ZAP</a></td>
+<td>仿真后训练原生动作能力<br/>40个简单仿真任务；成功轨迹挖掘→SFT→GRPO；无真实训练数据或前沿教师</td>
+<td>双臂改版RoboLab-120；真机10任务×3<br/>仿真74.0%，同harness Astra72.2%；真机均29/30；146秒vs397秒</td>
+<td>无grasp macro或motion primitive库；非复杂技能拼接；改版benchmark不可对原版排榜；费用取决于估价</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-10-31 / v1<br/>主窗口</td>
+<td><a href="notes/2611.01112_Auriga.md.html">Auriga</a></td>
+<td>测量、执行校验与恢复<br/>冻结harness评测；跨任务开发迭代</td>
+<td>RoboDojo6300次及RoboCasa250次，均仿真<br/>正式RoboDojo SR57.7%、Score64.0；RoboCasa Target50 SR73.2%</td>
+<td>76.2%来自绕过机械臂的特权诊断；同组59.2%非正式57.7%；reasoning effort亦不同；未证明规划总正确</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-11-04 / v1<br/>主窗口</td>
+<td><a href="notes/2611.06768_PyRUAReal.md.html">PyRUA-REAL</a></td>
+<td>真机探索与递归代码改进<br/>真实物理交互开发，不是纯仿真或免开发</td>
+<td>8项真实机器人任务的开发流程<br/>7任务获得无需在线模型的程序；首次完整成功近似1.5–45小时；Ethernet另需在线协助</td>
+<td>91.67%–100%来自跨程序修订的开发汇总，非单个冻结版独立测试；到首次成功用时非总开发成本</td>
+<td>C</td>
+</tr>
+<tr>
+<td>2026-11-05 / v1<br/>主窗口</td>
+<td><a href="notes/2611.08318_CriteriaExposure.md.html">Criteria Exposure</a></td>
+<td>验证器暴露与评测有效性<br/>对比公开/不公开success criteria的代码改进</td>
+<td>控制仿真实验；非通用性能新模型<br/>暴露判据可抬高原验证器分数，但优势在指令不变的判据微调后消失，跨任务迁移较差</td>
+<td>不是所有使用反馈都违规；需区分任务语义、公开规格和隐藏计分实现</td>
+<td>B</td>
+</tr>
+<tr>
+<td>2026-11-06 / v1<br/>主窗口</td>
+<td><a href="notes/2611.09030_ControlledStudy.md.html">Controlled Study</a></td>
+<td>Agent学习机制控制实验<br/>系统改变模型、技能先验、反馈结构与课程</td>
+<td>9仿真任务、631配置、28K rollouts<br/>瓶颈常在将反馈解释成正确策略更新，而非只缺信息</td>
+<td>不是实际长期自主学习的部署证明；任务覆盖与预算限定结论</td>
+<td>B</td>
+</tr>
+<tr>
+<td>2026-11-06 / v4<br/>主窗口</td>
+<td><a href="notes/2611.09892_AMP1.md.html">AMP1</a></td>
+<td>通过在线Python作动作决策<br/>冻结模型；持久Python内核与场景工具</td>
+<td>RoboLab1200局；12任务×3台同型FR3×3次<br/>Argon1027/1200=85.6%；真机含RfE104/108，不含94/108</td>
+<td>三台同型平台非三种机型；仿真无噪深度/精确标定、思考时暂停；5分钟执行预算排除思考</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-11-10 / v1<br/>主窗口</td>
+<td><a href="notes/2611.14115_LEASH.md.html">LEASH</a></td>
+<td>执行约束与风险评测<br/>共享约束策略；任务／动作／不可逆步骤gate</td>
+<td>92仿真＋13真机任务<br/>Astra仿真伤害率11.23%→0%，安全成功率78.99%→80.80%</td>
+<td>真机每任务一次，13次/配置；未观察到伤害不等于安全保证</td>
+<td>C</td>
+</tr>
+<tr>
+<td>2026-11-11 / v1<br/>主窗口</td>
+<td><a href="notes/2611.16009_JustRUA.md.html">JustRUA</a></td>
+<td>直接动作＋几何代码<br/>固定模型；逐项控制harness条件</td>
+<td>RoboDojo111局、42任务；分层加权<br/>同子集Score29.7→50.3；最终SR43.3%</td>
+<td>官方行SR22.5%来自全2100局，不能与43.3%做同集对比；20步是只执行计划前段，非重采样整轨迹</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-11-13 / v3<br/>主窗口</td>
+<td><a href="notes/2611.18359_AgenticRoboticsSurvey.md.html">Envisioning Agentic Robotics</a></td>
+<td>观点与路线图<br/>不适用</td>
+<td>观点/综述，不是新策略性能实验<br/>提出同时衡量模型能力与闭环系统表现</td>
+<td>研究愿景与已验证系统能力必须分开</td>
+<td>C</td>
+</tr>
+<tr>
+<td>2026-11-13 / v2<br/>主窗口</td>
+<td><a href="notes/2611.18562_PEAR.md.html">PEAR</a></td>
+<td>仿真RL训练robot-use模型<br/>异步GRPO；无示范/SFT；LIBERO后加2个RoboDojo任务</td>
+<td>仿真；YAM真机两类任务30次<br/>LIBERO1.6%→74.4%；真机0/30→18/30；LIBERO-Pro新任务57.4%</td>
+<td>不是无执行接口；与π0.5的0.75%只对应新任务子项；不能泛化到所有指标</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-11-16 / v1<br/>主窗口</td>
+<td><a href="notes/2611.21099_ForceHarness.md.html">ForceHarness</a></td>
+<td>力觉工具与物理反馈<br/>无演示/微调；12类自终止力原语</td>
+<td>FR3真机60试验；HiddenPhys/ForceBench仿真<br/>Astra真机2/60→54/60；HiddenPhys87/140→135/140</td>
+<td>FR3有关节力矩传感；非无力觉硬件；ForceBench开发+17.5pp与held-out+20pp不同批次</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-11-23 / v1<br/>主窗口</td>
+<td><a href="notes/2611.31201_EmboHarness.md.html">Embo-Harness</a></td>
+<td>动作接口及VLA协作消融<br/>冻结模型；接口配方比较</td>
+<td>RoboLab全120任务；20任务×3次消融；FR3真机20次<br/>全量SR83.3%/Score89.2；子集pure90%、selection58.3%、refinement96.7%；真机15/20</td>
+<td>默认chunk8是8个控制帧，不是8个独立keyposes；全量VLA开关未独立厘清；当前代码默认模型已更新</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-11-24 / v3<br/>主窗口</td>
+<td><a href="notes/2611.31894_RESET.md.html">RESET</a></td>
+<td>示范重建世界＋离线代码改进<br/>一条RGB-D示范＋URDF；仿真探索与任务图/技能代码改进</td>
+<td>8仿真任务；4真机平台共280次<br/>真机223/280=79.64%；三固定基座210/240=87.5%；仿真未见布局97%</td>
+<td>G1仅4任务；跨平台复用世界/任务信息，不是全平台同一代码；人工确认隐藏判据；几何验证不保证物理参数准确</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-11-25 / v1<br/>主窗口</td>
+<td><a href="notes/2611.34750_SOLVE.md.html">SOLVE</a></td>
+<td>稀疏关键位姿闭环<br/>不更新模型；部分仿真高分用了离线经验/guides</td>
+<td>仿真及UR12e真机16任务85次<br/>RoboDojo74.5%；RoboLab84.5%；真机75/85=88%，均时6.6分钟</td>
+<td>8对应经验规则数非默认步数；绘画上限30；仿真高分不全是无任务经验零样本；代码仓库入口未确认</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-11-25 / v2<br/>主窗口</td>
+<td><a href="notes/2611.34778_XHarness.md.html">X-Harness</a></td>
+<td>代码＋VLA＋触发式救援<br/>训练种子上演化程序，回归检查后保留</td>
+<td>8仿真基准、489380记录rollouts；真机回放与部分实际执行<br/>RoboCasa50任务/Awomo0.5I/三VLM pool/1000测试：offline65.6%、selective75.8%、all-task77.3%</td>
+<td>不是跨基准总成功率；470000+为保守规模表述；真机回放正确率不能等同操作SR</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2026-11-29 / v2<br/>主窗口</td>
+<td><a href="notes/2611.39809_SelfImprovingSurvey.md.html">Self-Improving Embodied Agents</a></td>
+<td>自改进综述与概念<br/>设想递归改进、增加环境复杂度和真实性</td>
+<td>early-stage concept与文献综合<br/>整理现有技术连接和未解决问题</td>
+<td>不是已完成持续自主自改进系统的实证报告</td>
+<td>C</td>
+</tr>
+<tr>
+<td>2026-12-07 / v1<br/>主窗口</td>
+<td><a href="notes/2612.10533_ToaSt.md.html">ToaSt</a></td>
+<td>触觉状态驱动程序闭环<br/>约3K仿真episodes／767K触觉帧，标签来自仿真状态</td>
+<td>16仿真操作任务；无真机验证<br/>CaP+Astra73.6%→85.3%；Fable78.9%→96.7%</td>
+<td>不是零训练传感器；持续仿真反应实验不能当真机触觉能力</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+<h2 id="官方网页报告astranomy">官方网页报告：Astranomy</h2>
+<p><a href="https://research.nvidia.com/labs/srl/projects/astranomy/">NVIDIA原文</a>。RoboLab-120，120任务×5。Direct EEF66.3%，Agentic74.8%，Orchestrated66.5%；仿真推理期间暂停。Direct每调用18.56秒；Agentic每成功episode估计30.9M tokens/$36.40（原报告口径，非当前报价）。官方bib记为2026年10月网页报告；本次未核实独立arXiv/PDF/代码入口。网页快照见sources/，不是PDF论文。</p>
+<h2 id="a-架构与运行时动作由谁决定模型何时介入">A. 架构与运行时：动作由谁决定，模型何时介入</h2>
+<p>这张表对齐决策组织；Python、JSON只是接口形式，不能单独决定路线。</p>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>模型与动作接口</th>
+<th>调用时机 / 执行责任</th>
+<th>机制流程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="notes/2204.01691_SayCan.md.html">SayCan</a></td>
+<td>LLM＋预训练机器人技能/价值函数<br/>语言相关性与技能价值联合选择可执行动作</td>
+<td>技能边界高层决策，低层技能自行执行。</td>
+<td>语言模型估计某技能对完成指令的帮助。 → 技能价值估计当前状态的可行性。 → 结合两者选择技能，执行后继续规划。</td>
+</tr>
+<tr>
+<td><a href="notes/2209.07753_CodeAsPolicies.md.html">Code as Policies</a></td>
+<td>code-davinci-002；感知由函数提供<br/>递归补定义函数，组合感知、控制API和循环分支</td>
+<td>模型生成程序；代码可以在本地持续闭环。</td>
+<td>根据指令和程序示例生成控制代码。 → 递归补全未定义函数，组合感知和控制API。 → 运行代码中的反馈循环与条件分支。</td>
+</tr>
+<tr>
+<td><a href="notes/2510.03342_GeminiRobotics15.md.html">Gemini Robotics 1.5</a></td>
+<td>Gemini Robotics-ER1.5＋Robotics1.5<br/>ER推理任务进度并生成子指令，VLA输出动作</td>
+<td>推理层与动作模型分层运行。</td>
+<td>具身推理模型理解场景、指令和任务进度。 → 生成子指令交给动作模型。 → 依据执行结果继续进行任务级推理。</td>
+</tr>
+<tr>
+<td><a href="notes/2603.22435_CaPX.md.html">CaP-X</a></td>
+<td>多coding agents；CaP-RL为Qwen2.5-Coder-7B<br/>CaP-Gym/Bench；按技能、感知、示例等支撑分级</td>
+<td>基准含多种交互组织，不能用单一时序概括所有分支。</td>
+<td>用共同环境和分级工具配置定义基准。 → 比较无参数训练的Agent0编码方案。 → 另用GRPO训练代码模型，评估CaP-RL的策略生成。</td>
+</tr>
+<tr>
+<td><a href="notes/2607.00272_ASPIRE.md.html">ASPIRE</a></td>
+<td>Coding agent；多配置<br/>固定 primitive API＋执行轨迹＋修复技能库</td>
+<td>开发/搜索阶段持续调用模型；技能执行与知识积累相互配合。</td>
+<td>执行候选程序，保留细粒度运行轨迹。 → 依据失败证据修改程序，并验证修复是否有效。 → 把修复与适用知识存入技能库，供后续程序搜索调用。</td>
+</tr>
+<tr>
+<td><a href="notes/2607.08448_HarnessVLA.md.html">Harness VLA</a></td>
+<td>多种 planner；v5含 GPT-6 Astra low<br/>vla_act 局部接触原语＋解析运动＋记忆</td>
+<td>任务/原语边界由Agent决策；VLA内部执行局部动作。</td>
+<td>Agent用当前观察重新确定目标，并选择解析运动或VLA。 → 先移动、转向、调整夹爪，把局部接触条件准备到执行器适用范围。 → 调用冻结VLA；检查回执，失败则重定位或重试，并利用任务记忆。</td>
+</tr>
+<tr>
+<td><a href="notes/2607.11119_VIA.md.html">VIA</a></td>
+<td>Claude Code / Codex等；实机Astra<br/>摆虚拟夹爪、换视角预览，execute_waypoint后才真实运动</td>
+<td>预览操作与真实执行分开，模型持续在线。</td>
+<td>显示虚拟目标夹爪，允许调整位置和朝向。 → 换视角检查虚拟目标与场景关系。 → 确认后execute_waypoint执行，观察真实结果继续调整。</td>
+</tr>
+<tr>
+<td><a href="notes/2609.10522_ShowHarness.md.html">Show-Harness</a></td>
+<td>闭源前沿 VLM／轻量开源 VLM<br/>离散增量动作→本体解释器确定性落地；GUMI采集</td>
+<td>模型按语义动作步决策；实际伺服由解释器和控制器执行。</td>
+<td>把场景与机器人状态组织为模型输入。 → 模型选择离散语义增量动作。 → 本体解释器把动作确定性转换为局部运动，执行后重新观察。</td>
+</tr>
+<tr>
+<td><a href="notes/2609.24170_UnexpectedRobotPolicy.md.html">An Unexpected Robot Policy</a></td>
+<td>GPT-6 Astra；GPT-5.5；DeepSeek-Flash<br/>视觉与状态→末端动作／夹爪，由执行接口落地</td>
+<td>逐轮观察与直接动作生成。</td>
+<td>给模型图像、状态与任务，不提供pick/place等高级技能。 → 模型输出末端与夹爪动作。 → 通过共同后处理执行，按全任务协议评估不同模型。</td>
+</tr>
+<tr>
+<td><a href="notes/2609.27308_EmbodiedSWE.md.html">EmbodiedSWE</a></td>
+<td>前沿 coding agents<br/>仿真工具→代码策略→验证→轨迹多样化</td>
+<td>模型主要在程序开发与数据生成阶段；部署可由学到的VLA执行。</td>
+<td>在长时序仿真中迭代求解并验证程序。 → 从一个解扩增多样轨迹和任务变化。 → 用生成的监督微调VLA，检查未见变化和真机迁移。</td>
+</tr>
+<tr>
+<td><a href="notes/2609.31770_BodyKnowledgeSim2Real.md.html">Body Knowledge / Sim2Real</a></td>
+<td>GPT-6 Astra＋XLeRobot<br/>低层控制API＋当前图像＋机器可读身体描述</td>
+<td>模型在线适应；局部程序可减少模型介入次数。</td>
+<td>分别提供几何、相机描述或图像—动作—状态同步经验。 → 模型读当前图像，编写并执行控制程序。 → 比较固定起点、偏移起点及仿真经验迁移；另测重构局部技能。</td>
+</tr>
+<tr>
+<td><a href="notes/2609.38537_GalbotHybrid.md.html">Galbot Hybrid</a></td>
+<td>GPT-6 Astra＋π0.5／其他预训练控制器<br/>Direct／Hybrid：审查、修正、接管动作</td>
+<td>策略提案与Agent审查交替；不是只在任务开始分解一次。</td>
+<td>分别构建直接模型动作和策略辅助Hybrid条件。 → Hybrid读取子策略动作并决定采用、修正或接管。 → 用配对任务比较成功、部分分、介入比例与推理成本。</td>
+</tr>
+<tr>
+<td><a href="notes/2609.39018_URAI.md.html">URAI</a></td>
+<td>多个frontier agents；双agent分工<br/>编程Agent写工具；执行Agent调用后重新看图决策</td>
+<td>工具内部本地执行；调用边界模型重规划。</td>
+<td>编程Agent开发可复用机器人工具。 → 执行Agent每次调用工具后读取当前观察再决策。 → 根据反馈演化工具，跨回合保留修订。</td>
+</tr>
+<tr>
+<td><a href="notes/2610.02459_OpenRUA.md.html">OpenRUA</a></td>
+<td>主配置Claude Code＋Claude Opus 5 high<br/>ROS 2终端／rclpy读取原始传感器、编程、执行检查</td>
+<td>任务内在线编程/调试；主评测每episode新会话。</td>
+<td>通过终端、ROS2文档和示例了解可用传感器与控制接口。 → 在线写代码读取观测、计算目标并执行。 → 检查输出、图像和错误，修改程序继续完成当前episode。</td>
+</tr>
+<tr>
+<td><a href="notes/2610.12369_COAP.md.html">COAP / Embodied Turing Machines</a></td>
+<td>离线Opus5.5 Max；在线无VLM/VLA调用<br/>三视角RGB＋机器人状态→有状态程序→动作</td>
+<td>模型介入离线开发；测试时无VLM/VLA调用。</td>
+<td>离线运行当前程序，记录状态与失败。 → 提出分支改动，经检查和验证后保留有效修改。 → 冻结共享代码库；测试时由程序读取观察、维护状态并执行。</td>
+</tr>
+<tr>
+<td><a href="notes/2610.12457_SpatialHarness.md.html">SpatialHarness</a></td>
+<td>冻结GPT-6 Astra；Agentic另用Sol planner<br/>同步场景重建＋虚拟视角＋几何查询</td>
+<td>测试时更新空间证据，策略参数不更新。</td>
+<td>建立并维护与真实执行同步的场景。 → 生成补充虚拟视角与显式几何查询结果。 → 冻结策略结合真实/虚拟证据决策，并在交互后校正场景。</td>
+</tr>
+<tr>
+<td><a href="notes/2610.14117_PICA.md.html">PICA</a></td>
+<td>冻结π0.5＋GPT-6 Astra＋轻量CALL<br/>VLA常态执行→风险触发Astra→恢复→交回VLA</td>
+<td>风险触发的选择性介入与交回。</td>
+<td>VLA执行任务，轻量CALL估计是否需要帮助。 → 触发后由Astra结合当前情况和经验进行恢复。 → 满足交回条件后继续使用VLA，减少持续大模型接管。</td>
+</tr>
+<tr>
+<td><a href="notes/2610.18792_SEAR.md.html">SEAR</a></td>
+<td>Astra、Fable5.1等；auto-research分支π0.5<br/>Code-as-policy、Agent-as-policy、Auto-research</td>
+<td>代码冻结与在线交互两种运行方式，并有训练分支。</td>
+<td>在共同任务里组织代码与在线Agent模式。 → 比较开发实践、执行反馈和技能复用。 → 另研究自动训练VLA，并用真机检查模式与模型交互。</td>
+</tr>
+<tr>
+<td><a href="notes/2610.27865_Agent2Act.md.html">Agent2Act / Cross-Model Evaluation</a></td>
+<td>Astra／Sol／Opus5.5／Gemini4 Argon<br/>RoboColiseum／Genie Sim框架</td>
+<td>由共同评测接口决定；比较不应隐含不同工具权限。</td>
+<td>为多个模型提供共同观察和动作反馈接口。 → 在同一评测框架运行并分项记录。 → 分别读综合指标和操作子项，检查推理预算差异。</td>
+</tr>
+<tr>
+<td><a href="notes/2610.35817_ZAP.md.html">ZAP</a></td>
+<td>Qwen3.6-27B<br/>SAM3.1/深度3D读数＋绝对末端位姿＋夹爪开度</td>
+<td>训练期补动作能力；部署期仍逐轮观察和行动。</td>
+<td>在简单仿真任务挖掘模型自身成功轨迹。 → 先SFT，再用GRPO改善动作能力。 → 以3D感知读数与绝对末端动作接口测试组合泛化及真机。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.01112_Auriga.md.html">Auriga</a></td>
+<td>GPT-6 Astra；显式task belief<br/>3D测量、轨迹预览、阶段容差、偏差回执、原地恢复</td>
+<td>多阶段执行检查与事件触发恢复。</td>
+<td>通过测量和显式task belief建立可检查目标。 → 执行前检查轨迹预览，执行中检查阶段容差和抓取范围。 → 偏离时停止并返回实测差异，供模型原地修复。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.06768_PyRUAReal.md.html">PyRUA-REAL</a></td>
+<td>coding agents；按任务配置后端<br/>机器人反馈→改策略代码→再次试验</td>
+<td>开发期多轮实机探索；部分任务部署不再用在线模型。</td>
+<td>在真机运行候选策略并记录失败。 → 根据反馈反复修改程序或利用在线协助。 → 统计首次成功和不同开发阶段的表现。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.08318_CriteriaExposure.md.html">Criteria Exposure</a></td>
+<td>自改进coding agents对照<br/>原判据、指令一致判据及轻微变化的判据</td>
+<td>研究开发反馈与独立评估，不是实时控制方法。</td>
+<td>对比暴露/不暴露判据的自改进条件。 → 用原checker和指令一致的替代checker评估同批轨迹。 → 检查判据小改动和跨任务迁移时增益是否保持。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.09030_ControlledStudy.md.html">Controlled Study</a></td>
+<td>多coding agent配置<br/>执行→归因→程序更新</td>
+<td>研究开发/自改进回路，不是单一部署控制器。</td>
+<td>系统改变模型、技能先验、反馈结构和课程。 → 收集执行与程序更新结果。 → 分析失败归因、空间推理和代码重构与最终表现的联系。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.09892_AMP1.md.html">AMP1</a></td>
+<td>仿真最优Gemini4 Argon；真机Opus5.5<br/>RGB-D融合、可编辑场景、TCP路点和夹爪；可当局编写技能</td>
+<td>在线模型决策与局部代码执行交替。</td>
+<td>融合RGB-D并维护可编辑场景。 → 模型在持久Python内核调用感知和TCP路点接口。 → 运行、看输出与图像，再决定下一动作；可在当局编写技能。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.14115_LEASH.md.html">LEASH</a></td>
+<td>多个前沿planner<br/>RoboRisk：拒绝、修复、运行时检查、记忆</td>
+<td>任务前与执行过程多层检查。</td>
+<td>建立覆盖多类风险的任务与检查接口。 → 在任务、动作及不可逆步骤加入约束检查。 → 同时报告安全任务完成与伤害/违反情况。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.16009_JustRUA.md.html">JustRUA</a></td>
+<td>GPT-6 Astra<br/>完整图像历史、20控制步截断、机器人读数、预测深度、代码三角测量</td>
+<td>只执行计划前段再观察；20控制步非整轨迹重采样。</td>
+<td>逐步增加完整历史、机器人读数与深度信息。 → 限制一次计划真正执行的前段长度，尽早重新观察。 → 用代码完成三角测量等几何计算，在匹配子集比较Score。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.18359_AgenticRoboticsSurvey.md.html">Envisioning Agentic Robotics</a></td>
+<td>概念框架<br/>foundation model＋embodied harness</td>
+<td>概念分类；不对应一个可测控制周期。</td>
+<td>整理基础模型与embodied harness的角色。 → 划分直接动作、分层调度和代码等组织方式。 → 提出能力、执行、反应时延与验证的研究议题。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.18562_PEAR.md.html">PEAR</a></td>
+<td>Qwen3.8-27B<br/>图像/状态→JSON末端增量→IK/控制器；无额外感知工具或技能库</td>
+<td>部署期逐轮模型决策；IK与控制器在外部执行。</td>
+<td>图像和机器人状态输入，输出末端增量JSON。 → 通过异步GRPO在仿真任务中训练，无示范/SFT。 → 测试新任务、本体迁移、真机以及一般能力是否退化。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.21099_ForceHarness.md.html">ForceHarness</a></td>
+<td>冻结Astra／Sol等前沿模型<br/>下层力闭环→物理量/不确定度→Agent决策</td>
+<td>力闭环本地快速运行；模型在原语边界介入。</td>
+<td>Agent选择自终止力原语及参数。 → 原语在本地读力、调整运动并按条件停止。 → 把物理量与不确定度返回Agent，决定下一步。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.31201_EmboHarness.md.html">Embo-Harness</a></td>
+<td>GPT-6 Astra；π0.5 DROID<br/>目标位姿→IK/插值；chunk8、短多动作、VLA选择/修正分开设计</td>
+<td>有控制帧、模型轮次和VLA提案等多个时间尺度。</td>
+<td>比较视觉与动作接口设计。 → 区分目标执行帧数、逐帧动作生成和短多动作序列。 → 比较纯模型、VLA选择与VLA动作修正，并测试完整配方。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.31894_RESET.md.html">RESET</a></td>
+<td>Claude Code＋Opus5.5<br/>Rebuild→Examine→Self-improve→Execute→Transfer；测试零LLM调用</td>
+<td>开发期模型反复修改；部署期零LLM调用。</td>
+<td>用RGB-D示范和URDF重建世界并回放检查。 → 人工确认并冻结隐藏成功判据，改进任务图和技能代码。 → 冻结程序到真机，迁移世界/任务信息到其他本体。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.34750_SOLVE.md.html">SOLVE</a></td>
+<td>GPT-6 Astra／GPT-6.1 Sol<br/>常规每轮≤5个6DoF keyposes→运动规划插值→再观察；深度查询</td>
+<td>每轮规划一小段轨迹，再获取视觉反馈。</td>
+<td>根据观察和点查询确定少量有序6DoF关键位姿。 → 由规划/执行器在位姿之间插值。 → 重新观察并修正，部分实验再利用经验规则或guides。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.34778_XHarness.md.html">X-Harness</a></td>
+<td>6VLM；15VLA/WAM checkpoints<br/>代码调用感知/冻结VLA；离线执行或semi-online救援</td>
+<td>部署可纯程序，也可在失败时重新调用模型。</td>
+<td>在训练种子上演化程序，组合感知工具和冻结VLA。 → 经回归检查保留改动。 → 比较离线、选择性救援与更全面在线介入。</td>
+</tr>
+<tr>
+<td><a href="notes/2611.39809_SelfImprovingSurvey.md.html">Self-Improving Embodied Agents</a></td>
+<td>EVA概念框架<br/>虚拟到真实的研究路线</td>
+<td>概念路线，不提供统一部署时序。</td>
+<td>梳理现有Agent、仿真与自改进技术。 → 提出递归改进并逐步增加环境复杂度/真实性的EVA构想。 → 讨论迁移、验证与长期自主学习的缺口。</td>
+</tr>
+<tr>
+<td><a href="notes/2612.10533_ToaSt.md.html">ToaSt</a></td>
+<td>Astra／Fable5.2；冻结触觉编码器＋6训练MLP头<br/>模拟GelSight图像→可查询物理状态→代码分支/实时终止</td>
+<td>程序使用状态本地反馈；不必每个接触周期等待大模型。</td>
+<td>在仿真触觉数据上训练状态解释头。 → 将传感器图像映射为物理状态。 → 代码使用这些状态实现接触判断、反应和动作终止。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b-训练与经验有没有更新权重改进保存在哪">B. 训练与经验：有没有更新权重，改进保存在哪</h2>
+<p>“无微调”“无示范”“无真实训练数据”“无目标任务经验”不是同一个条件。按明确事实读，不把没有报告的字段补成“无”。</p>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>训练 / 示范 / 经验</th>
+<th>持久改进载体</th>
+<th>要控制的混杂因素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="notes/2204.01691_SayCan.md.html">SayCan</a></td>
+<td>LLM规划；低层技能已有训练</td>
+<td>语言规划与已训练技能/价值函数的连接。</td>
+<td>语言上最合适的技能，此时是否真的可执行？</td>
+</tr>
+<tr>
+<td><a href="notes/2209.07753_CodeAsPolicies.md.html">Code as Policies</a></td>
+<td>few-shot程序提示；非新机器人权重训练</td>
+<td>层次化函数和程序策略。</td>
+<td>程序语言增加的表达能力，是否伴随更难验证的运行行为？</td>
+</tr>
+<tr>
+<td><a href="notes/2510.03342_GeminiRobotics15.md.html">Gemini Robotics 1.5</a></td>
+<td>专门训练的具身模型/动作模型</td>
+<td>专门训练的推理/动作模型及分层架构。</td>
+<td>分层成功依赖专门训练，还是可用通用Agent在接口层补齐？</td>
+</tr>
+<tr>
+<td><a href="notes/2603.22435_CaPX.md.html">CaP-X</a></td>
+<td>Agent0免训练；CaP-RL用GRPO更新权重</td>
+<td>环境/基准、编码方案及CaP-RL权重。</td>
+<td>抽象程度改变后，测到的是语言编程能力还是实际感知控制能力？</td>
+</tr>
+<tr>
+<td><a href="notes/2607.00272_ASPIRE.md.html">ASPIRE</a></td>
+<td>代码搜索与技能知识积累；不等于 VLA 权重更新</td>
+<td>程序、执行轨迹与可检索技能知识。</td>
+<td>技能检索是否识别适用条件，还是把历史成功程序机械复制到新场景？</td>
+</tr>
+<tr>
+<td><a href="notes/2607.08448_HarnessVLA.md.html">Harness VLA</a></td>
+<td>执行阶段冻结 VLA；评测前有 reference-seed 探索及任务记忆</td>
+<td>任务轨迹、规则与失败记忆；执行VLA权重冻结。</td>
+<td>增益主要来自语义重定位、VLA起始状态调整，还是已有任务经验？</td>
+</tr>
+<tr>
+<td><a href="notes/2607.11119_VIA.md.html">VIA</a></td>
+<td>冻结模型；无跨局记忆</td>
+<td>视觉控制界面与目标预览工具。</td>
+<td>界面减少的是坐标计算难度，还是增加了额外视觉检查机会？</td>
+</tr>
+<tr>
+<td><a href="notes/2609.10522_ShowHarness.md.html">Show-Harness</a></td>
+<td>前沿模型可零样本；小模型分支需少量 LoRA 微调</td>
+<td>动作词汇与本体解释器；小模型分支另有LoRA参数。</td>
+<td>接口泛化来自共享语义，还是来自本体解释器中已编码的控制先验？</td>
+</tr>
+<tr>
+<td><a href="notes/2609.24170_UnexpectedRobotPolicy.md.html">An Unexpected Robot Policy</a></td>
+<td>无目标任务微调</td>
+<td>本轮主要是能力评估，不是提出新的机器人后训练权重。</td>
+<td>语义任务优势和精细接触劣势，分别由哪些能力维度支撑？</td>
+</tr>
+<tr>
+<td><a href="notes/2609.27308_EmbodiedSWE.md.html">EmbodiedSWE</a></td>
+<td>迭代求解程序，再扩增轨迹训练 VLA</td>
+<td>验证后的程序、扩增轨迹与VLA权重。</td>
+<td>性能增长来自数据量，还是轨迹多样性和验证质量？</td>
+</tr>
+<tr>
+<td><a href="notes/2609.31770_BodyKnowledgeSim2Real.md.html">Body Knowledge / Sim2Real</a></td>
+<td>冻结模型；外部几何与同步经验；研究者重构技能</td>
+<td>机器可读身体描述、同步经验及研究者重构技能。</td>
+<td>经验帮助的是快速找到动作，还是改善了空间定位与身体模型？</td>
+</tr>
+<tr>
+<td><a href="notes/2609.38537_GalbotHybrid.md.html">Galbot Hybrid</a></td>
+<td>Agent不微调；底层策略已有训练，部分为任务微调</td>
+<td>既有学习策略；Agent侧不做该研究中的参数后训练。</td>
+<td>审查纠正了多少失败，又破坏了多少原本可成功的执行？</td>
+</tr>
+<tr>
+<td><a href="notes/2609.39018_URAI.md.html">URAI</a></td>
+<td>工具代码跨回合演化；不更新模型权重</td>
+<td>可演化工具代码，而非新模型参数。</td>
+<td>重新观察的增益是否超过模型等待与重复决策成本？</td>
+</tr>
+<tr>
+<td><a href="notes/2610.02459_OpenRUA.md.html">OpenRUA</a></td>
+<td>冻结模型；每episode新session，不继承任务经验</td>
+<td>当前会话中的感知与控制程序，不继承前次任务经验。</td>
+<td>失败主要来自API使用、几何计算、执行时机，还是自我验证？</td>
+</tr>
+<tr>
+<td><a href="notes/2610.12369_COAP.md.html">COAP / Embodied Turing Machines</a></td>
+<td>离线迭代共享状态程序；测试冻结代码</td>
+<td>分层共享代码、任务程序和显式状态变量。</td>
+<td>跨任务共享代码真的学到可复用规则，还是主要积累任务专用分支？</td>
+</tr>
+<tr>
+<td><a href="notes/2610.12457_SpatialHarness.md.html">SpatialHarness</a></td>
+<td>测试时增强，无策略微调</td>
+<td>场景资产、同步状态与观察接口。</td>
+<td>渲染与真实不一致时，策略是否能识别并降低对虚拟信息的依赖？</td>
+</tr>
+<tr>
+<td><a href="notes/2610.14117_PICA.md.html">PICA</a></td>
+<td>训练CALL；真机使用60条离线VLA轨迹；经验检索恢复</td>
+<td>CALL策略、恢复经验；π0.5冻结。</td>
+<td>何时求助与何时交回，哪一个决定了效率和可靠性的主要差异？</td>
+</tr>
+<tr>
+<td><a href="notes/2610.18792_SEAR.md.html">SEAR</a></td>
+<td>代码演化、在线交互或训练VLA三种载体</td>
+<td>程序、工具、经验或VLA权重，按分支区分。</td>
+<td>某模型更适合在线适应，另一模型更适合预写程序，原因是否可预测？</td>
+</tr>
+<tr>
+<td><a href="notes/2610.27865_Agent2Act.md.html">Agent2Act / Cross-Model Evaluation</a></td>
+<td>统一观察、动作校验、执行反馈接口</td>
+<td>统一接口与跨模型结果，非新的训练策略。</td>
+<td>模型排名是否会随能力子项与预算改变？</td>
+</tr>
+<tr>
+<td><a href="notes/2610.35817_ZAP.md.html">ZAP</a></td>
+<td>40个简单仿真任务；成功轨迹挖掘→SFT→GRPO；无真实训练数据或前沿教师</td>
+<td>后训练Qwen参数；不是预制复杂技能菜单。</td>
+<td>语义组合泛化来自底座，运动能力来自仿真，两者如何分开验证？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.01112_Auriga.md.html">Auriga</a></td>
+<td>冻结harness评测；跨任务开发迭代</td>
+<td>测量、预览、执行网关和证据记录；非新VLA权重。</td>
+<td>特权对象移动诊断支持执行瓶颈，但能否排除推理强度变化的影响？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.06768_PyRUAReal.md.html">PyRUA-REAL</a></td>
+<td>真实物理交互开发，不是纯仿真或免开发</td>
+<td>任务程序与开发经验；需区分多个修订版本。</td>
+<td>开发期高成功记录能否在独立布局、单个冻结版本上重现？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.08318_CriteriaExposure.md.html">Criteria Exposure</a></td>
+<td>对比公开/不公开success criteria的代码改进</td>
+<td>评测方法与对判据暴露影响的证据。</td>
+<td>替代checker本身是否充分表达指令，且结论对其他框架是否成立？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.09030_ControlledStudy.md.html">Controlled Study</a></td>
+<td>系统改变模型、技能先验、反馈结构与课程</td>
+<td>控制实验结果及对更新机制的分析。</td>
+<td>更多反馈改善的是归因，还是仅让Agent更擅长优化当前评分器？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.09892_AMP1.md.html">AMP1</a></td>
+<td>冻结模型；持久Python内核与场景工具</td>
+<td>场景状态、当局程序和SDK支持；非固定离线策略。</td>
+<td>高分有多少来自模型，又有多少来自感知、辅助例程和恢复SDK？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.14115_LEASH.md.html">LEASH</a></td>
+<td>共享约束策略；任务／动作／不可逆步骤gate</td>
+<td>约束策略、gate与风险评测集。</td>
+<td>零观测伤害在有限样本下能支持多强的结论？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.16009_JustRUA.md.html">JustRUA</a></td>
+<td>固定模型；逐项控制harness条件</td>
+<td>观察组织、几何计算和执行时机。</td>
+<td>分数提升来自少走错路、估计更准，还是更有效地使用历史？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.18359_AgenticRoboticsSurvey.md.html">Envisioning Agentic Robotics</a></td>
+<td>不适用</td>
+<td>术语、框架与路线图。</td>
+<td>概念中的模块能否对应可消融、可量化的工程变量？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.18562_PEAR.md.html">PEAR</a></td>
+<td>异步GRPO；无示范/SFT；LIBERO后加2个RoboDojo任务</td>
+<td>开放27B推理模型后训练权重及训练基础设施。</td>
+<td>没有额外技能编排，是否把感知、动作尺度与反馈推理负担转移进了权重？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.21099_ForceHarness.md.html">ForceHarness</a></td>
+<td>无演示/微调；12类自终止力原语</td>
+<td>力控制原语、物理量翻译层及标定接口。</td>
+<td>增益来自反馈表示，还是额外力闭环本身？现有硬件能否提供同等测量？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.31201_EmboHarness.md.html">Embo-Harness</a></td>
+<td>冻结模型；接口配方比较</td>
+<td>接口组合配方；不应把当前仓库默认视为论文冻结配置。</td>
+<td>全量分数能否归因到某一项设计，还是只证明组合配方有效？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.31894_RESET.md.html">RESET</a></td>
+<td>一条RGB-D示范＋URDF；仿真探索与任务图/技能代码改进</td>
+<td>世界资产、任务图、程序与验证条件。</td>
+<td>跨本体迁移复用了哪些信息，又重新开发了哪些执行代码？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.34750_SOLVE.md.html">SOLVE</a></td>
+<td>不更新模型；部分仿真高分用了离线经验/guides</td>
+<td>动作表示、几何查询与外部规则；模型参数不更新。</td>
+<td>何时稀疏段足够，何时接触变化要求更早中止和重观察？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.34778_XHarness.md.html">X-Harness</a></td>
+<td>训练种子上演化程序，回归检查后保留</td>
+<td>编排程序、回归验证及混合执行配方。</td>
+<td>收益来自更好的程序，还是更多在线救援预算？</td>
+</tr>
+<tr>
+<td><a href="notes/2611.39809_SelfImprovingSurvey.md.html">Self-Improving Embodied Agents</a></td>
+<td>设想递归改进、增加环境复杂度和真实性</td>
+<td>研究框架与问题地图。</td>
+<td>自改进究竟改了什么，且在未参与开发的任务上是否仍有效？</td>
+</tr>
+<tr>
+<td><a href="notes/2612.10533_ToaSt.md.html">ToaSt</a></td>
+<td>约3K仿真episodes／767K触觉帧，标签来自仿真状态</td>
+<td>训练的触觉解释头与程序状态接口。</td>
+<td>仿真状态监督在真实传感器噪声与接触变化下是否仍可靠？</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c-评测条件结果和边界放在同一行">C. 评测条件：结果和边界放在同一行</h2>
+<p>SR是成功率；Score/归一化任务分允许部分完成；时间下降不等于成功率增益。图表里的不同任务子集、真实/仿真与历史/当前榜单口径不合并。</p>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>评测对象与样本范围</th>
+<th>原报告结果</th>
+<th>不能直接外推的原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="notes/2204.01691_SayCan.md.html">SayCan</a></td>
+<td>移动机械臂长时序真机任务；历史前置</td>
+<td>为语言计划加入当前机器人/环境下的技能可行性约束</td>
+<td>首发2022，不能计入近三个月；不是任意新技能零成本生成</td>
+</tr>
+<tr>
+<td><a href="notes/2209.07753_CodeAsPolicies.md.html">Code as Policies</a></td>
+<td>仿真与多真机平台；历史前置</td>
+<td>程序可以包含感知反馈回路，而不只固定路点序列</td>
+<td>首发2022；代码不天然开环；模型不持续在线也不代表程序不读传感器</td>
+</tr>
+<tr>
+<td><a href="notes/2510.03342_GeminiRobotics15.md.html">Gemini Robotics 1.5</a></td>
+<td>作者技术报告；窗口外架构前置</td>
+<td>展示embodied reasoning与动作执行模型分工</td>
+<td>首发2025-10；不是通用模型不经机器人训练就具备同等能力的证据；不随当前产品版本更新本报告</td>
+</tr>
+<tr>
+<td><a href="notes/2603.22435_CaPX.md.html">CaP-X</a></td>
+<td>仿真；Agent0实机演示；CaP-RL真机每项25次</td>
+<td>Agent0 Robosuite7任务均值68.29%，插销0%；CaP-RL真机举块24→84%、叠块12→76%</td>
+<td>首发3/23，窗口外；不能用Agent0免训练概括CaP-RL；高层函数会改变任务难度</td>
+</tr>
+<tr>
+<td><a href="notes/2607.00272_ASPIRE.md.html">ASPIRE</a></td>
+<td>仿真及真机案例</td>
+<td>LIBERO-Pro Long零样本31%，所列prior为4%</td>
+<td>首发6/30在窗口外，10/20修订；11月workshop材料不是首发；不能由案例推长期自主学习已解决</td>
+</tr>
+<tr>
+<td><a href="notes/2607.08448_HarnessVLA.md.html">Harness VLA</a></td>
+<td>仿真量化，另有真机演示</td>
+<td>v5 Appendix H：LIBERO-Pro 741/800=92.63%；RoboCasa365 148/250=59.20%</td>
+<td>首发7/9在窗口外；后端不限π0.5；旧主文、表格、摘要存在数字差异；不是统一严格零样本</td>
+</tr>
+<tr>
+<td><a href="notes/2607.11119_VIA.md.html">VIA</a></td>
+<td>robosuite6任务×10种子；Stretch4五任务25次</td>
+<td>Fable5从23.3%到85.0%；Astra93.3%到100%；真机24/25</td>
+<td>首发7/13，v2 10/7；不同模型收益不同；普通任务墙钟上限1小时；视频删等待</td>
+</tr>
+<tr>
+<td><a href="notes/2609.10522_ShowHarness.md.html">Show-Harness</a></td>
+<td>跨机器人、环境的仿真及实机实验</td>
+<td>展示统一语义动作接口支持前沿零样本与轻量模型适配</td>
+<td>不能把有微调的小模型分支称作零训练；接口含本体特定解释器</td>
+</tr>
+<tr>
+<td><a href="notes/2609.24170_UnexpectedRobotPolicy.md.html">An Unexpected Robot Policy</a></td>
+<td>RoboDojo仿真全42任务</td>
+<td>Astra：2100次，SR22.48%，Score28.97；其余两模型SR0.88%／1.92%</td>
+<td>Score不等于SR；DeepSeek每任务10次，另两者50次；语义优势不代表精细/动态控制可靠</td>
+</tr>
+<tr>
+<td><a href="notes/2609.27308_EmbodiedSWE.md.html">EmbodiedSWE</a></td>
+<td>长时序仿真基准；生成数据微调 VLA 的真机案例</td>
+<td>涵盖最长半小时连续交互任务；数据扩增支持 VLA 泛化研究</td>
+<td>Agent求解常需大量迭代且面向具体实例；真机证据不能理解成Agent在线闭环全自动完成</td>
+</tr>
+<tr>
+<td><a href="notes/2609.31770_BodyKnowledgeSim2Real.md.html">Body Knowledge / Sim2Real</a></td>
+<td>仿真；12次真机电梯按钮接触试验</td>
+<td>固定起点仿真：几何使均时减少57.4%，同步经验68.6%；真机仿真资产/经验减少53.0%/49.9%</td>
+<td>真机成功为操作者确认接触；不是验证按钮实际激活；技能经过人工重构；时间下降非成功率增益</td>
+</tr>
+<tr>
+<td><a href="notes/2609.38537_GalbotHybrid.md.html">Galbot Hybrid</a></td>
+<td>六域仿真评估</td>
+<td>RoboDojo10任务×5：Hybrid24/50=48%，Direct13/50=26%；Astra介入14.4%执行步</td>
+<td>只是论文中的控制条件；另一RoboLab10任务子集Direct98%优于Hybrid92%；推理时暂停物理</td>
+</tr>
+<tr>
+<td><a href="notes/2609.39018_URAI.md.html">URAI</a></td>
+<td>RoboDojo5任务×5 seeds×4模型；7实机任务</td>
+<td>同工具Astra固定程序24%→逐次决策52%；Opus5.5为24%→60%</td>
+<td>非RoboDojo全集；开发用了反馈和人工指导；公开仓库为PiPER-X实机实现，不含论文仿真工具集</td>
+</tr>
+<tr>
+<td><a href="notes/2610.02459_OpenRUA.md.html">OpenRUA</a></td>
+<td>主实验2000仿真episodes；工程另支持实机</td>
+<td>CaP-Bench99.0%；LIBERO-PRO87.0%；RoboCasa组合未见28.1%</td>
+<td>推理时暂停仿真；工程支持实机不等于论文高分来自实机；勿混同Open-RUA/uni-robot-agent</td>
+</tr>
+<tr>
+<td><a href="notes/2610.12369_COAP.md.html">COAP / Embodied Turing Machines</a></td>
+<td>RoboDojo42任务仿真</td>
+<td>成功率70.24%；测试时无模型调用</td>
+<td>不是简单固定一次生成的脚本；跨episode共享代码；无在线模型不代表无离线开发成本或真机泛化已解决</td>
+</tr>
+<tr>
+<td><a href="notes/2610.12457_SpatialHarness.md.html">SpatialHarness</a></td>
+<td>四项真机操作任务</td>
+<td>Direct18.3%→83.3%；接入Harness VLA73.3%→96.7%</td>
+<td>依赖重建和在线同步质量；不是仅把同一张图放大；两组模型/设置不同，不可直接互比增量</td>
+</tr>
+<tr>
+<td><a href="notes/2610.14117_PICA.md.html">PICA</a></td>
+<td>LIBERO仿真；SO101真机3任务各10次/方法</td>
+<td>仿真四套95.5%→99.0%；真机21/30→28/30，Astra控制13.6%动作，12.60Hz</td>
+<td>小样本；不是免训练；直接Astra26/30、0.35Hz；仿真与真机Hz勿混用</td>
+</tr>
+<tr>
+<td><a href="notes/2610.18792_SEAR.md.html">SEAR</a></td>
+<td>330仿真＋5真机任务；真机每模式每任务一次练习</td>
+<td>真机归一化分：Astra在线88.0/代码41.4；Fable在线66.4/代码70.2</td>
+<td>上述为含部分完成的归一化任务分，不是SR；场景数和练习次数有限；在线Agent大量自行运行脚本</td>
+</tr>
+<tr>
+<td><a href="notes/2610.27865_Agent2Act.md.html">Agent2Act / Cross-Model Evaluation</a></td>
+<td>仿真；每case一次</td>
+<td>Overall76.28／75.99／70.91／66.86；普通操作SR仅38.79–46.70%</td>
+<td>Overall是综合分不是SR；reasoning effort不全相同；专用策略训练条件不同</td>
+</tr>
+<tr>
+<td><a href="notes/2610.35817_ZAP.md.html">ZAP</a></td>
+<td>双臂改版RoboLab-120；真机10任务×3</td>
+<td>仿真74.0%，同harness Astra72.2%；真机均29/30；146秒vs397秒</td>
+<td>无grasp macro或motion primitive库；非复杂技能拼接；改版benchmark不可对原版排榜；费用取决于估价</td>
+</tr>
+<tr>
+<td><a href="notes/2611.01112_Auriga.md.html">Auriga</a></td>
+<td>RoboDojo6300次及RoboCasa250次，均仿真</td>
+<td>正式RoboDojo SR57.7%、Score64.0；RoboCasa Target50 SR73.2%</td>
+<td>76.2%来自绕过机械臂的特权诊断；同组59.2%非正式57.7%；reasoning effort亦不同；未证明规划总正确</td>
+</tr>
+<tr>
+<td><a href="notes/2611.06768_PyRUAReal.md.html">PyRUA-REAL</a></td>
+<td>8项真实机器人任务的开发流程</td>
+<td>7任务获得无需在线模型的程序；首次完整成功近似1.5–45小时；Ethernet另需在线协助</td>
+<td>91.67%–100%来自跨程序修订的开发汇总，非单个冻结版独立测试；到首次成功用时非总开发成本</td>
+</tr>
+<tr>
+<td><a href="notes/2611.08318_CriteriaExposure.md.html">Criteria Exposure</a></td>
+<td>控制仿真实验；非通用性能新模型</td>
+<td>暴露判据可抬高原验证器分数，但优势在指令不变的判据微调后消失，跨任务迁移较差</td>
+<td>不是所有使用反馈都违规；需区分任务语义、公开规格和隐藏计分实现</td>
+</tr>
+<tr>
+<td><a href="notes/2611.09030_ControlledStudy.md.html">Controlled Study</a></td>
+<td>9仿真任务、631配置、28K rollouts</td>
+<td>瓶颈常在将反馈解释成正确策略更新，而非只缺信息</td>
+<td>不是实际长期自主学习的部署证明；任务覆盖与预算限定结论</td>
+</tr>
+<tr>
+<td><a href="notes/2611.09892_AMP1.md.html">AMP1</a></td>
+<td>RoboLab1200局；12任务×3台同型FR3×3次</td>
+<td>Argon1027/1200=85.6%；真机含RfE104/108，不含94/108</td>
+<td>三台同型平台非三种机型；仿真无噪深度/精确标定、思考时暂停；5分钟执行预算排除思考</td>
+</tr>
+<tr>
+<td><a href="notes/2611.14115_LEASH.md.html">LEASH</a></td>
+<td>92仿真＋13真机任务</td>
+<td>Astra仿真伤害率11.23%→0%，安全成功率78.99%→80.80%</td>
+<td>真机每任务一次，13次/配置；未观察到伤害不等于安全保证</td>
+</tr>
+<tr>
+<td><a href="notes/2611.16009_JustRUA.md.html">JustRUA</a></td>
+<td>RoboDojo111局、42任务；分层加权</td>
+<td>同子集Score29.7→50.3；最终SR43.3%</td>
+<td>官方行SR22.5%来自全2100局，不能与43.3%做同集对比；20步是只执行计划前段，非重采样整轨迹</td>
+</tr>
+<tr>
+<td><a href="notes/2611.18359_AgenticRoboticsSurvey.md.html">Envisioning Agentic Robotics</a></td>
+<td>观点/综述，不是新策略性能实验</td>
+<td>提出同时衡量模型能力与闭环系统表现</td>
+<td>研究愿景与已验证系统能力必须分开</td>
+</tr>
+<tr>
+<td><a href="notes/2611.18562_PEAR.md.html">PEAR</a></td>
+<td>仿真；YAM真机两类任务30次</td>
+<td>LIBERO1.6%→74.4%；真机0/30→18/30；LIBERO-Pro新任务57.4%</td>
+<td>不是无执行接口；与π0.5的0.75%只对应新任务子项；不能泛化到所有指标</td>
+</tr>
+<tr>
+<td><a href="notes/2611.21099_ForceHarness.md.html">ForceHarness</a></td>
+<td>FR3真机60试验；HiddenPhys/ForceBench仿真</td>
+<td>Astra真机2/60→54/60；HiddenPhys87/140→135/140</td>
+<td>FR3有关节力矩传感；非无力觉硬件；ForceBench开发+17.5pp与held-out+20pp不同批次</td>
+</tr>
+<tr>
+<td><a href="notes/2611.31201_EmboHarness.md.html">Embo-Harness</a></td>
+<td>RoboLab全120任务；20任务×3次消融；FR3真机20次</td>
+<td>全量SR83.3%/Score89.2；子集pure90%、selection58.3%、refinement96.7%；真机15/20</td>
+<td>默认chunk8是8个控制帧，不是8个独立keyposes；全量VLA开关未独立厘清；当前代码默认模型已更新</td>
+</tr>
+<tr>
+<td><a href="notes/2611.31894_RESET.md.html">RESET</a></td>
+<td>8仿真任务；4真机平台共280次</td>
+<td>真机223/280=79.64%；三固定基座210/240=87.5%；仿真未见布局97%</td>
+<td>G1仅4任务；跨平台复用世界/任务信息，不是全平台同一代码；人工确认隐藏判据；几何验证不保证物理参数准确</td>
+</tr>
+<tr>
+<td><a href="notes/2611.34750_SOLVE.md.html">SOLVE</a></td>
+<td>仿真及UR12e真机16任务85次</td>
+<td>RoboDojo74.5%；RoboLab84.5%；真机75/85=88%，均时6.6分钟</td>
+<td>8对应经验规则数非默认步数；绘画上限30；仿真高分不全是无任务经验零样本；代码仓库入口未确认</td>
+</tr>
+<tr>
+<td><a href="notes/2611.34778_XHarness.md.html">X-Harness</a></td>
+<td>8仿真基准、489380记录rollouts；真机回放与部分实际执行</td>
+<td>RoboCasa50任务/Awomo0.5I/三VLM pool/1000测试：offline65.6%、selective75.8%、all-task77.3%</td>
+<td>不是跨基准总成功率；470000+为保守规模表述；真机回放正确率不能等同操作SR</td>
+</tr>
+<tr>
+<td><a href="notes/2611.39809_SelfImprovingSurvey.md.html">Self-Improving Embodied Agents</a></td>
+<td>early-stage concept与文献综合</td>
+<td>整理现有技术连接和未解决问题</td>
+<td>不是已完成持续自主自改进系统的实证报告</td>
+</tr>
+<tr>
+<td><a href="notes/2612.10533_ToaSt.md.html">ToaSt</a></td>
+<td>16仿真操作任务；无真机验证</td>
+<td>CaP+Astra73.6%→85.3%；Fable78.9%→96.7%</td>
+<td>不是零训练传感器；持续仿真反应实验不能当真机触觉能力</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d-精读与复现把区别转成可检验的问题">D. 精读与复现：把区别转成可检验的问题</h2>
+<p>本表右列是本综述的实验建议；不是作者完成过的额外实验，也不是已确认的新颖贡献。</p>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>与相近路线的区别</th>
+<th>建议的最小对照</th>
+<th>原文定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="notes/2204.01691_SayCan.md.html">SayCan</a></td>
+<td>作为Harness VLA与Gemini分层架构的历史背景，关注可行性如何进入调度。</td>
+<td>阅读方法后画出语言相关性、技能价值与实际执行成功三者的区别。</td>
+<td>v2；方法与real-world evaluation（概念级阅读）</td>
+</tr>
+<tr>
+<td><a href="notes/2209.07753_CodeAsPolicies.md.html">Code as Policies</a></td>
+<td>与COAP比较后续离线共享改进，与OpenRUA比较在线调试和原生接口。</td>
+<td>从同一指令比较固定技能顺序与包含几何计算/循环的程序表达。</td>
+<td>v4 §3；概念/方法级阅读，不重述课件80%数字</td>
+</tr>
+<tr>
+<td><a href="notes/2510.03342_GeminiRobotics15.md.html">Gemini Robotics 1.5</a></td>
+<td>与Harness VLA比较专门训练架构和冻结执行器编排，不把训练条件混同。</td>
+<td>概念级先对齐子指令、状态反馈与终止条件，再与自己的VLA接口映射。</td>
+<td>v3；architecture（本轮概念级核验）</td>
+</tr>
+<tr>
+<td><a href="notes/2603.22435_CaPX.md.html">CaP-X</a></td>
+<td>与OpenRUA比较低层接口需求；与Code as Policies比较高层函数与示例支撑。</td>
+<td>先确定工具等级和感知真值可见性，再比较模型或训练方法。</td>
+<td>v2 Tables1/4/5；CaP-Agent0/CaP-RL</td>
+</tr>
+<tr>
+<td><a href="notes/2607.00272_ASPIRE.md.html">ASPIRE</a></td>
+<td>对比COAP的共享冻结程序和URAI的可演化工具；这里重点是发现并积累经过验证的修复技能。</td>
+<td>同预算比较不存技能、保存所有修复、只保存验证有效修复，并在未见任务验证。</td>
+<td>v2，evaluation及skill library</td>
+</tr>
+<tr>
+<td><a href="notes/2607.08448_HarnessVLA.md.html">Harness VLA</a></td>
+<td>对比PICA：这里由Agent主动调VLA；PICA由常态VLA请求Agent。与Galbot的动作提案审查也不同。</td>
+<td>固定VLA与任务，分别去掉重定位、姿态准备、任务记忆，统计局部接触和全任务成功率。</td>
+<td>v5 Appendix G/H、Tables 21–22</td>
+</tr>
+<tr>
+<td><a href="notes/2607.11119_VIA.md.html">VIA</a></td>
+<td>与SpatialHarness的场景同步、Show-Harness的语义词汇比较界面改变。</td>
+<td>同模型/观察/控制器比较报坐标与虚拟夹爪界面，并分模型强弱报告收益。</td>
+<td>v2 Tables1/3/8；§3.1–3.2</td>
+</tr>
+<tr>
+<td><a href="notes/2609.10522_ShowHarness.md.html">Show-Harness</a></td>
+<td>对比SOLVE的稀疏连续位姿和VIA的虚拟夹爪界面：三者分别改词汇、轨迹粒度和交互可视化。</td>
+<td>保持底座与观察相同，对比数值位姿、离散增量及不同步长。</td>
+<td>§方法：semantic action units／GUMI</td>
+</tr>
+<tr>
+<td><a href="notes/2609.24170_UnexpectedRobotPolicy.md.html">An Unexpected Robot Policy</a></td>
+<td>适合作为Auriga和JustRUA的接口基线，但必须保持任务集合与指标一致。</td>
+<td>先复核官方全42任务协议与采样量，再选小规模匹配子集做接口消融。</td>
+<td>v2 §3–4</td>
+</tr>
+<tr>
+<td><a href="notes/2609.27308_EmbodiedSWE.md.html">EmbodiedSWE</a></td>
+<td>对比SEAR的auto-research分支：共同点是Agent帮助训练执行模型，而不是所有任务都在线推理。</td>
+<td>保持生成轨迹数量相同，比较单一解复制与Agent辅助多样化，检查数据质量和覆盖。</td>
+<td>v2 EMBODIEDSWE-BENCH／GEN</td>
+</tr>
+<tr>
+<td><a href="notes/2609.31770_BodyKnowledgeSim2Real.md.html">Body Knowledge / Sim2Real</a></td>
+<td>与Harness VLA的任务记忆相比，它更直接控制知识/经验输入，并以完成时间分析收益。</td>
+<td>在同一任务上比较无先验、仅URDF/相机、仅同步经验、两者组合；记录墙钟时间分解。</td>
+<td>Methods；fixed-start／sim2real trials</td>
+</tr>
+<tr>
+<td><a href="notes/2609.38537_GalbotHybrid.md.html">Galbot Hybrid</a></td>
+<td>与PICA的风险触发调用比较介入频率；与Embo-Harness比较整段委托与逐动作修正。</td>
+<td>配对记录Hybrid独有成功、Direct独有成功及双方失败，不只比较平均值。</td>
+<td>§gripper manipulation；Tables 2／6</td>
+</tr>
+<tr>
+<td><a href="notes/2609.39018_URAI.md.html">URAI</a></td>
+<td>对比ASPIRE技能积累与COAP完整程序冻结；关注工具返回多少执行证据。</td>
+<td>同工具对比固定编排与逐次观察，保持开发预算和工具版本一致。</td>
+<td>v1 Table1、Appendix C</td>
+</tr>
+<tr>
+<td><a href="notes/2610.02459_OpenRUA.md.html">OpenRUA</a></td>
+<td>与COAP最重要的区别是任务内开发还是测试前冻结；与CaP-X比较人工工具抽象程度。</td>
+<td>先复现原生接口与工具权限，再比较提供抓放函数和不提供抓放函数时的开发成本。</td>
+<td>§4、Appendix C.1/C.2</td>
+</tr>
+<tr>
+<td><a href="notes/2610.12369_COAP.md.html">COAP / Embodied Turing Machines</a></td>
+<td>与RESET比较开发世界从何而来；与URAI比较执行期是否允许模型重新决策。</td>
+<td>冻结版本后改变相机或布局，测几何依赖；分别记录开发成本和单次执行时间。</td>
+<td>§3–5；COAP=Code-Only-as-Policy</td>
+</tr>
+<tr>
+<td><a href="notes/2610.12457_SpatialHarness.md.html">SpatialHarness</a></td>
+<td>VIA主要让模型操作虚拟目标夹爪；SpatialHarness主要增强可观测性。</td>
+<td>固定策略，分别去掉额外视角、几何查询和交互同步，检查接触时的场景误差。</td>
+<td>v2（12/3）；scene synchronization／real experiments</td>
+</tr>
+<tr>
+<td><a href="notes/2610.14117_PICA.md.html">PICA</a></td>
+<td>对比Harness VLA的Agent主导技能调度和Galbot较密集的动作审查。</td>
+<td>比较固定周期、超时规则与学习CALL；单独统计漏报、误报、恢复与交回后失败。</td>
+<td>v2 §4.4、Appendix A.2</td>
+</tr>
+<tr>
+<td><a href="notes/2610.18792_SEAR.md.html">SEAR</a></td>
+<td>与X-Harness比较何时在线救援；与EmbodiedSWE比较Agent生成监督。</td>
+<td>匹配场景与预算，按底座分别比较代码/在线模式，不将含部分分指标写成SR。</td>
+<td>v2 Table4、§5.3、Appendix J</td>
+</tr>
+<tr>
+<td><a href="notes/2610.27865_Agent2Act.md.html">Agent2Act / Cross-Model Evaluation</a></td>
+<td>与Unexpected Robot Policy共同用于控制变量；与各种新harness的高分应分开解释。</td>
+<td>对齐reasoning effort、重试预算和任务种子，保留分项而非只看Overall。</td>
+<td>Tables I／III、evaluation protocol</td>
+</tr>
+<tr>
+<td><a href="notes/2610.35817_ZAP.md.html">ZAP</a></td>
+<td>与PEAR比较SFT先热启动还是纯RL，以及额外3D感知工具带来的条件差异。</td>
+<td>固定接口与感知工具，比较底座、SFT后、RL后；在未见指令/布局分别测试。</td>
+<td>v3 方法与real-world evaluation</td>
+</tr>
+<tr>
+<td><a href="notes/2611.01112_Auriga.md.html">Auriga</a></td>
+<td>与SOLVE比较动作表示/成本；与SpatialHarness比较空间证据和执行检查各自贡献。</td>
+<td>将测量、预览、阶段停止、结构化误差逐项消融；保持推理预算一致。</td>
+<td>Table2；§2.2、§6.1</td>
+</tr>
+<tr>
+<td><a href="notes/2611.06768_PyRUAReal.md.html">PyRUA-REAL</a></td>
+<td>与RESET比较真机开发和仿真开发，与COAP比较冻结测试和开发汇总。</td>
+<td>严格区分首次成功、完整开发总时长、最终冻结版盲测与跨版本尝试汇总。</td>
+<td>v1 §4.3.1/Fig5；本轮正文核验</td>
+</tr>
+<tr>
+<td><a href="notes/2611.08318_CriteriaExposure.md.html">Criteria Exposure</a></td>
+<td>与Controlled Study一起分析反馈有效性；也用于审计各代码自改进方法。</td>
+<td>固定语言目标，对开发可见规则和盲测判据做清晰分离，保存同批轨迹复评分。</td>
+<td>v1 controlled experiments；本轮摘要/方法结论核验</td>
+</tr>
+<tr>
+<td><a href="notes/2611.09030_ControlledStudy.md.html">Controlled Study</a></td>
+<td>与Criteria Exposure一起看：前者问如何使用反馈，后者问反馈是否忠于真正任务。</td>
+<td>对同一失败提供原始日志、结构化误差与错误解释，比较实际修复及回归。</td>
+<td>Abstract及controlled experiments</td>
+</tr>
+<tr>
+<td><a href="notes/2611.09892_AMP1.md.html">AMP1</a></td>
+<td>与OpenRUA的终端开发比较工具抽象，与COAP比较在线/冻结运行。</td>
+<td>固定底座对比basic/assistive接口、是否RfE，并报告含思考的墙钟。</td>
+<td>v4 §2A、2D.2、4A.3、4F</td>
+</tr>
+<tr>
+<td><a href="notes/2611.14115_LEASH.md.html">LEASH</a></td>
+<td>与Auriga的执行偏差校验不同，这里重点是行为约束和风险评测。</td>
+<td>保持任务分布，对比无gate、任务gate与动作gate，统计误阻止和漏放行。</td>
+<td>§RoboRisk／evaluation</td>
+</tr>
+<tr>
+<td><a href="notes/2611.16009_JustRUA.md.html">JustRUA</a></td>
+<td>与SOLVE比较模型规划粒度，与Embo比较实际控制帧长度。</td>
+<td>分开控制历史长度与动作执行长度，避免同时改输入和反馈频率。</td>
+<td>v1 Table1、§2.4/3.2、Table8</td>
+</tr>
+<tr>
+<td><a href="notes/2611.18359_AgenticRoboticsSurvey.md.html">Envisioning Agentic Robotics</a></td>
+<td>适合搭配SEAR和X-Harness的实证结果阅读，不将愿景当性能证据。</td>
+<td>把框架转成自己的接口审计表：每一模块的输入、输出、执行责任和证据。</td>
+<td>v3（12/6）</td>
+</tr>
+<tr>
+<td><a href="notes/2611.18562_PEAR.md.html">PEAR</a></td>
+<td>对比ZAP的SFT+RL和额外感知；对比PICA只训练调度器的成本。</td>
+<td>先检查部署接口，再分训练任务/新指令/新本体测迁移；不要仅用LIBERO平均值。</td>
+<td>v2 §3–4、Appendix G</td>
+</tr>
+<tr>
+<td><a href="notes/2611.21099_ForceHarness.md.html">ForceHarness</a></td>
+<td>与ToaSt比较力原语回执与触觉状态解释器；与普通VLA技能比较反馈是否可解释。</td>
+<td>分别比较事件词、原始值、派生量、物理量和不确定度，保持原语执行相同。</td>
+<td>§force interface／ablations／real-robot</td>
+</tr>
+<tr>
+<td><a href="notes/2611.31201_EmboHarness.md.html">Embo-Harness</a></td>
+<td>与Galbot共同检验审查/修正，与PICA比较持续审查与风险触发。</td>
+<td>先锁定论文模型与开关，再分别修改chunk、multiact和VLA模式。</td>
+<td>v1 Tables1–4；公开robolab.yaml</td>
+</tr>
+<tr>
+<td><a href="notes/2611.31894_RESET.md.html">RESET</a></td>
+<td>与COAP比较世界是否已给定；与EmbodiedSWE比较最终部署为代码还是VLA。</td>
+<td>分别改变几何和接触参数，区分重建外观正确与控制物理正确。</td>
+<td>v3 §3.3–3.6、4.6；原课件仅摘要，本轮正文核验</td>
+</tr>
+<tr>
+<td><a href="notes/2611.34750_SOLVE.md.html">SOLVE</a></td>
+<td>与JustRUA的短执行段和Embo的控制帧数比较；三者不能仅按“几步”对齐。</td>
+<td>固定任务与工具，扫描关键位姿数量/重观察间隔，联报SR、墙钟和成本。</td>
+<td>§4、Appendix E</td>
+</tr>
+<tr>
+<td><a href="notes/2611.34778_XHarness.md.html">X-Harness</a></td>
+<td>与PICA共同研究触发条件；与SEAR共同研究程序/在线模式的收益边界。</td>
+<td>在同一VLA与VLM pool下对比三种模式，联报接管频次、延迟与恢复质量。</td>
+<td>v2 Table2、Appendix F.7/J；原课件汇总口径已修正</td>
+</tr>
+<tr>
+<td><a href="notes/2611.39809_SelfImprovingSurvey.md.html">Self-Improving Embodied Agents</a></td>
+<td>与RESET的具体世界重建、SEAR的训练载体对照，区分愿景与已有实验。</td>
+<td>只选一个可验证环节，如新布局恢复或技能复用，形成有边界的对照实验。</td>
+<td>v2（12/2）</td>
+</tr>
+<tr>
+<td><a href="notes/2612.10533_ToaSt.md.html">ToaSt</a></td>
+<td>与ForceHarness共同分析感知到控制的翻译，但训练条件与真机证据不同。</td>
+<td>固定代码策略，比较视觉、原始触觉图像与解释状态；检查状态误报影响。</td>
+<td>§tactile interpreter／evaluation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="e-最值得成组对照的阅读组合">E. 最值得成组对照的阅读组合</h2>
+<table>
+<thead>
+<tr>
+<th>组合</th>
+<th>必须对齐的条件</th>
+<th>要回答的核心问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Harness VLA / Galbot / PICA</td>
+<td>同VLA、任务、观测、恢复预算</td>
+<td>Agent主导、逐动作审查、风险触发接管分别何时更划算？</td>
+</tr>
+<tr>
+<td>SOLVE / JustRUA / Embo-Harness</td>
+<td>模型、动作定义、实际执行时长</td>
+<td>关键位姿个数、执行帧数和重新观察频率分别影响什么？</td>
+</tr>
+<tr>
+<td>ZAP / PEAR</td>
+<td>底座版本、感知工具、训练任务与奖励</td>
+<td>SFT热启动和纯RL各承担什么；训练进了何种动作能力？</td>
+</tr>
+<tr>
+<td>VIA / SpatialHarness</td>
+<td>输入信息与几何工具权限</td>
+<td>可视化目标操作与补充空间观察是否解决同一种误差？</td>
+</tr>
+<tr>
+<td>OpenRUA / AMP1 / COAP</td>
+<td>工具抽象、持久状态、开发预算</td>
+<td>在线写代码与离线冻结程序的收益/成本如何分解？</td>
+</tr>
+<tr>
+<td>COAP / RESET / PyRUA-REAL</td>
+<td>开发世界、人工输入、冻结测试协议</td>
+<td>仿真开发、示范重建和真机开发分别花了多少成本？</td>
+</tr>
+<tr>
+<td>ForceHarness / ToaSt</td>
+<td>硬件、训练、底层闭环及传感器条件</td>
+<td>回执物理量和触觉状态如何让上层决策获益？</td>
+</tr>
+<tr>
+<td>SEAR / X-Harness / EmbodiedSWE</td>
+<td>改进载体、在线预算、任务划分</td>
+<td>经验应存为代码、工具、VLA权重，还是部署时救援？</td>
+</tr>
+<tr>
+<td>Controlled Study / Criteria Exposure</td>
+<td>反馈内容、判据可见性、独立测试</td>
+<td>修复是否忠于任务，且是否能迁移到未参与开发的条件？</td>
+</tr>
+</tbody>
+</table></main></body></html>

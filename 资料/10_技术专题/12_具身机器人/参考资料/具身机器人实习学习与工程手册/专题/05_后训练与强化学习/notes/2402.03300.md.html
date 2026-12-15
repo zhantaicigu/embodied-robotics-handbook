@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2402.03300</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="grpo-deepseekmath">GRPO / DeepSeekMath</h1>
+<p>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</p>
+<p>首发：2024/02/05；主PDF：v3；覆盖：核心方法与关键结果核验。</p>
+<p><a href="https://arxiv.org/abs/2402.03300">arXiv来源</a> · <a href="https://arxiv.org/abs/2402.03300v3">本地主PDF</a></p>
+<h2 id="1-要解决什么">1. 要解决什么</h2>
+<p>VLA大模型RL如何减少价值网络负担，利用同一起点多条轨迹的成败比较。</p>
+<h2 id="2-方法与运行机制">2. 方法与运行机制</h2>
+<p>GRPO用同一条件下多条输出的组均值作为基线；结果监督时，轨迹奖励减组均值、除以组标准差，得到一个轨迹级优势，再广播给有效输出位置。不需要学习V(s)，但仍要旧策略概率、采样、判分与裁剪更新。原始目标还包含参考模型KL，SimpleVLA-RL的变体不能直接等同全部原配方。</p>
+<p>数学背景来自语言任务，迁移到机器人时要定义什么叫同一条件、输出位置和轨迹长度。全成/全败组没有组内比较信号；动态采样提高有效组比例却花费额外交互。规则成败奖励也可能有定义漏洞，不能保证不会钻空子。<a href="https://arxiv.org/html/2402.03300v2">DeepSeekMath v2 §4.1.1—4.1.2与式3</a></p>
+<h2 id="3-数据观察与动作">3. 数据、观察与动作</h2>
+<p>原论文是数学问题/输出；VLA需从可比较初态采多条机器人轨迹，不能把语言benchmark算作机器人证据。</p>
+<h2 id="4-更新谁训练与工程成本">4. 更新谁、训练与工程成本</h2>
+<p>去掉学习型价值函数；保留策略更新、旧概率与可选参考模型正则。G增大直接增加采样成本。</p>
+<h2 id="5-结果与对照条件">5. 结果与对照条件</h2>
+<p>本卡核验算法机制，不把DeepSeekMath的MATH分数外推成机器人收益。教学8局3成功按样本std得到优势约+1.21/−0.72，不是实测训练日志。</p>
+<h2 id="6-结论边界与失败条件">6. 结论边界与失败条件</h2>
+<p>省掉critic不等于一定省总算力；组内归一化、轨迹长度归一化和稀疏成功率影响有效信号。PPO本身不要求同初态分组。</p>
+<h2 id="7-代码与当前入口">7. 代码与当前入口</h2>
+<p>原论文入口 https://github.com/deepseek-ai/DeepSeek-Math ；VLA组优势可读SimpleVLA-RL/core_algos.py的compute_grpo_outcome_advantage。本轮只读未运行。</p>
+<h2 id="8-针对你的最小实验">8. 针对你的最小实验</h2>
+<p>在固定token底座、奖励与总环境步下，比较critic优势和组内优势；报告全部采样、有效组比例、GPU小时与成功率。另扫组大小，不能只固定有效batch而忽略补采成本。</p>
+<h2 id="9-精读定位">9. 精读定位</h2>
+<p>DeepSeekMath v2 §4.1.1—4.1.2；本章§2。</p>
+<p>实验条目是本报告建议，不代表已经运行训练、代码或真机。</p></main></body></html>

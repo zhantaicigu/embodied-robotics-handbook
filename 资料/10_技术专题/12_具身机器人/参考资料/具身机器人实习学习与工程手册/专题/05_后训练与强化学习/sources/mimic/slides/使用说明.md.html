@@ -1,0 +1,313 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>使用说明</title><link rel="stylesheet" href="../../../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="第-41-期-deck-说明具身智能中的强化学习一下集supermimic">第 41 期 deck 说明｜具身智能中的强化学习（一）下集：SuperMimic</h1>
+<p>56 页：开场 5 页（上集 PPO 回顾、什么是 Mimic、放进 PPO 只改两样、本集四篇），照着人学 14 页（域随机化、DeepMimic 范式详讲：数据、四元数、状态和动作、奖励、两个技巧、七步流程），一个动作 9 页（BeyondMimic：和之前最大的不同、架构、核心贡献、奖励怎么设计、以躯干为锚），所有动作 4 页（GMT、TWIST、SONIC、用的时候参考动作从哪来），SuperMimic 详讲 20 页，现状与收尾 4 页。</p>
+<ul>
+<li>用 Chrome 打开 <code>deck.html</code>：<code>→</code> / 空格下一页，<code>←</code> 上一页，<code>F</code> 全屏，<code>G</code> 或左上角 <code>☰</code> 展开页面列表，<code>deck.html#10</code> 直接跳第 10 页。</li>
+<li><strong>分步页</strong>（第 11、19、39、42 页）：在这一页按 <code>G</code> 或 <code>J</code> 走一步、<code>K</code> 退一步（其他页 <code>G</code> 照旧打开页面列表）；<code>deck.html?step=3#11</code> 直接停在第 3 步。没讲到的部分先淡显。</li>
+<li>视频页（第 34、41、43、48、49 页）在仓库版里是片段的一帧（静图），原片是 SuperMimic 项目页上的官方片子：https://supermimic.github.io/</li>
+</ul>
+<h2 id="页码表">页码表</h2>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>段</th>
+<th>这页讲什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>00 开场</td>
+<td>封面：01 下 · SuperMimic</td>
+</tr>
+<tr>
+<td>2</td>
+<td>00 开场</td>
+<td>上集回顾：PPO 五步一轮</td>
+</tr>
+<tr>
+<td>3</td>
+<td>00 开场</td>
+<td>什么是 Mimic：给它一段人的动作，让它学着做出来</td>
+</tr>
+<tr>
+<td>4</td>
+<td>00 开场</td>
+<td>Mimic 放进 PPO：只改了两样</td>
+</tr>
+<tr>
+<td>5</td>
+<td>00 开场</td>
+<td>这一集：从 DeepMimic 到 SuperMimic</td>
+</tr>
+<tr>
+<td>6</td>
+<td>01 照着人学</td>
+<td>过渡：照着人学</td>
+</tr>
+<tr>
+<td>7</td>
+<td>01 照着人学</td>
+<td>域随机化：Dactyl，去掉随机化真机从 13 掉到 0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>01 照着人学</td>
+<td>跳舞的奖励写不出来：照着人学</td>
+</tr>
+<tr>
+<td>9</td>
+<td>01 照着人学</td>
+<td>过渡：DeepMimic 范式详讲</td>
+</tr>
+<tr>
+<td>10</td>
+<td>01 照着人学</td>
+<td>DeepMimic ①：基本情况</td>
+</tr>
+<tr>
+<td>11</td>
+<td>01 照着人学</td>
+<td>DeepMimic ②：Mimic 范式，六块（分步）</td>
+</tr>
+<tr>
+<td>12</td>
+<td>01 照着人学</td>
+<td>DeepMimic ③：人的数据从哪来、长什么样</td>
+</tr>
+<tr>
+<td>13</td>
+<td>01 照着人学</td>
+<td>四元数：4 个数记「绕哪根轴、转了多少度」</td>
+</tr>
+<tr>
+<td>14</td>
+<td>01 照着人学</td>
+<td>DeepMimic ④：状态看 13 块，动作管 12 个关节</td>
+</tr>
+<tr>
+<td>15</td>
+<td>01 照着人学</td>
+<td>DeepMimic ⑤：奖励 = 跟参考动作像不像</td>
+</tr>
+<tr>
+<td>16</td>
+<td>01 照着人学</td>
+<td>⑤ 奖励怎么算：每一帧比四样，加权平均</td>
+</tr>
+<tr>
+<td>17</td>
+<td>01 照着人学</td>
+<td>DeepMimic ⑥：两个技巧，从中间开始、摔了就结束</td>
+</tr>
+<tr>
+<td>18</td>
+<td>01 照着人学</td>
+<td>范式不变：后面三篇各改了哪一块</td>
+</tr>
+<tr>
+<td>19</td>
+<td>01 照着人学</td>
+<td>人形跳舞翻跟头：七步流程</td>
+</tr>
+<tr>
+<td>20</td>
+<td>02 一个动作</td>
+<td>过渡：BeyondMimic</td>
+</tr>
+<tr>
+<td>21</td>
+<td>02 一个动作</td>
+<td>和之前比，最大的不同：一套配方，不用逐个调</td>
+</tr>
+<tr>
+<td>22</td>
+<td>02 一个动作</td>
+<td>BeyondMimic ①：基本情况</td>
+</tr>
+<tr>
+<td>23</td>
+<td>02 一个动作</td>
+<td>BeyondMimic ②：架构，参考动作也喂给策略</td>
+</tr>
+<tr>
+<td>24</td>
+<td>02 一个动作</td>
+<td>BeyondMimic ③：核心贡献，不是新算法，是一套最简配方</td>
+</tr>
+<tr>
+<td>25</td>
+<td>02 一个动作</td>
+<td>BeyondMimic ④：少随机化，把仿真建准</td>
+</tr>
+<tr>
+<td>26</td>
+<td>02 一个动作</td>
+<td>BeyondMimic ⑤：奖励怎么设计，一组容忍度管所有动作</td>
+</tr>
+<tr>
+<td>27</td>
+<td>02 一个动作</td>
+<td>BeyondMimic ⑥：比位置，以躯干为锚</td>
+</tr>
+<tr>
+<td>28</td>
+<td>02 一个动作</td>
+<td>BeyondMimic ⑦：结果和影响</td>
+</tr>
+<tr>
+<td>29</td>
+<td>03 所有动作</td>
+<td>过渡：一个策略跟所有动作</td>
+</tr>
+<tr>
+<td>30</td>
+<td>03 所有动作</td>
+<td>一个策略跟所有动作：GMT、TWIST</td>
+</tr>
+<tr>
+<td>31</td>
+<td>03 所有动作</td>
+<td>做大：SONIC</td>
+</tr>
+<tr>
+<td>32</td>
+<td>03 所有动作</td>
+<td>用的时候：参考动作有四个来源</td>
+</tr>
+<tr>
+<td>33</td>
+<td>04 SuperMimic</td>
+<td>过渡：SuperMimic 详讲</td>
+</tr>
+<tr>
+<td>34</td>
+<td>04 SuperMimic</td>
+<td>先看官方视频：一个策略跟 12.9 万段动作</td>
+</tr>
+<tr>
+<td>35</td>
+<td>04 SuperMimic</td>
+<td>SuperMimic ①：基本情况</td>
+</tr>
+<tr>
+<td>36</td>
+<td>04 SuperMimic</td>
+<td>PPO 的问题：每段动作都在重新试，加卡也不怎么涨</td>
+</tr>
+<tr>
+<td>37</td>
+<td>04 SuperMimic</td>
+<td>为什么不更简单：三条现成的路各卡在哪</td>
+</tr>
+<tr>
+<td>38</td>
+<td>04 SuperMimic</td>
+<td>发明思路：动作千差万别，身体的物理只有一套</td>
+</tr>
+<tr>
+<td>39</td>
+<td>04 SuperMimic</td>
+<td>训练全景：采数据 → 学世界模型 → 在想象里练（分步）</td>
+</tr>
+<tr>
+<td>40</td>
+<td>04 SuperMimic</td>
+<td>① 采数据：仿真照常跑，每一步记进回放池</td>
+</tr>
+<tr>
+<td>41</td>
+<td>04 SuperMimic</td>
+<td>② 学世界模型：往前推 8 步，每步和仿真对答案</td>
+</tr>
+<tr>
+<td>42</td>
+<td>04 SuperMimic</td>
+<td>③ 在想象里练：往前想 32 步，总分直接求导（分步）</td>
+</tr>
+<tr>
+<td>43</td>
+<td>04 SuperMimic</td>
+<td>PPO 靠试出来估方向，SuperMimic 顺着模型算</td>
+</tr>
+<tr>
+<td>44</td>
+<td>04 SuperMimic</td>
+<td>价值网络怎么训：想象的 32 步，从后往前算答案</td>
+</tr>
+<tr>
+<td>45</td>
+<td>04 SuperMimic</td>
+<td>价值网络：管 32 步以外，被推一把才站得稳</td>
+</tr>
+<tr>
+<td>46</td>
+<td>04 SuperMimic</td>
+<td>和上集的 PPO 比：目标没变，变的是方向怎么来</td>
+</tr>
+<tr>
+<td>47</td>
+<td>04 SuperMimic</td>
+<td>为什么省 1000 倍：一个模型，想得快，方向准</td>
+</tr>
+<tr>
+<td>48</td>
+<td>04 SuperMimic</td>
+<td>结果：失败 179 → 25 → 0</td>
+</tr>
+<tr>
+<td>49</td>
+<td>04 SuperMimic</td>
+<td>上真机：一个策略零样本，侧滚、空翻都能做</td>
+</tr>
+<tr>
+<td>50</td>
+<td>04 SuperMimic</td>
+<td>还没解决的：只在平地，世界模型没见过真机</td>
+</tr>
+<tr>
+<td>51</td>
+<td>04 SuperMimic</td>
+<td>我的理解：世界模型只学身体的物理</td>
+</tr>
+<tr>
+<td>52</td>
+<td>04 SuperMimic</td>
+<td>我的理解：路线不新，选对了问题、做扎实了</td>
+</tr>
+<tr>
+<td>53</td>
+<td>05 现状与收尾</td>
+<td>过渡：现状与收尾</td>
+</tr>
+<tr>
+<td>54</td>
+<td>05 现状与收尾</td>
+<td>运动控制：RL 已经是工业标配</td>
+</tr>
+<tr>
+<td>55</td>
+<td>05 现状与收尾</td>
+<td>离「解决」还有多远</td>
+</tr>
+<tr>
+<td>56</td>
+<td>05 现状与收尾</td>
+<td>收尾：这一集一条线 · 下一期</td>
+</tr>
+</tbody>
+</table>
+<h2 id="图从哪来">图从哪来</h2>
+<p>论文图都是从论文 PDF / arXiv 源码里裁的，页面上的中文标注和 ①② 编号是我加的：</p>
+<ul>
+<li><code>sm_fig*.png</code>：SuperMimic 论文图（图 1、3(b)(c)、4(a)、4(b)(c)、5(a)、5(b)、6）</li>
+<li><code>sm_*.jpg</code>：SuperMimic 官方片子 6 段片段的一帧（视频本身不在仓库里）；<code>cover_grid.jpg</code>（封面图条）是同一部片子里的一帧</li>
+<li><code>dm_*</code>、<code>hm_dm_*</code>、<code>op_dm.png</code>：DeepMimic 论文图（四种角色、人形角色、后空翻、侧手翻、抱着球跑）；<code>dm_mocap.jpg</code> 裁自 TWIST 论文图 1（人脸论文里已打码）</li>
+<li><code>hm_bm_*</code>、<code>op_track.png</code>、<code>use_cartwheel.jpg</code>、<code>hm_s4_policies.png</code>：BeyondMimic 论文图（图 3 树林里的动作和以锚点为中心的跟踪误差、图 4、图 8 延迟消融、补充材料图 S1 架构）</li>
+<li><code>hm_asap_stars.jpg</code>、<code>hm_s1_video.png</code>、<code>hm_s2_retarget.png</code>、<code>hm_s3_simclean.png</code>、<code>hm_s6_delta.png</code>：ASAP 论文图 1–3</li>
+<li><code>hm_s5_teacher.png</code>：Radosavovic 2024 图 2（老师和学生）</li>
+<li><code>hm_gmt.jpg</code>：GMT 图 1；<code>hm_twist.jpg</code>、<code>use_twist.jpg</code>：TWIST 图 1（操作员的脸已经模糊）</li>
+<li><code>hm_sonic_*</code>、<code>hm_s7_sonic.jpg</code>、<code>use_text.jpg</code>、<code>use_vla.jpg</code>：SONIC 论文图</li>
+<li><code>dr_dactyl_hand.jpg</code>：Dactyl 图 1</li>
+</ul>
+<p>其余是自绘的（Mimic 范式六块、动捕数据的格式、四元数、状态和动作的小人、奖励怎么算、世界模型、训练全景、在想象里练、价值网络怎么训等），数字出处见 <code>../notes/技术事实核查.md</code>；标了「示意」的数是编的。</p></main></body></html>

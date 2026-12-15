@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1912.01603</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="dreamer-v1用可微想象训练长期actor-critic">Dreamer v1：用可微想象训练长期actor-critic</h1>
+<p>Dream to Control: Learning Behaviors by Latent Imagination</p>
+<p><a href="https://arxiv.org/abs/1912.01603v3">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>短时在线规划缺少远期价值且每次决策昂贵；希望利用已学动态的导数，把长时回报归因到一个可快速执行的策略。</p>
+<h2 id="预测对象">预测对象</h2>
+<p>沿用连续随机RSSM，联合图像重建/奖励预测与先验—后验KL；行为学习在latent中预测状态、奖励和价值，不需要每步图像解码。</p>
+<h2 id="动作接口">动作接口</h2>
+<p>主实验为DMC连续动作，actor给动作分布；动作进入固定动态模型。离散实验另有设置，不用主连续配置概括全部任务。</p>
+<h2 id="学习目标与梯度">学习目标与梯度</h2>
+<p>世界模型φ用真实replay的序列监督预测/重建并优化KL；criticψ在想象轨迹回归停止梯度的λ-return；actorθ提高含价值尾项的预测回报。三类loss对应不同参数与数据来源。<a href="https://arxiv.org/html/1912.01603v3">§2—3，式4—7</a></p>
+<p>行为更新冻结模型参数，但保留动态对动作/latent输入的导数，未来reward/value梯度经想象轨迹传回actor。冻结φ不等于从模型输出detach；也不能让actor loss更新φ，把物理模型改成更乐观。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>RSSM后验编码真实历史，并将replay状态用作想象起点；从该状态由当前actor选动作、先验推进高斯latent。actor/critic是latent上的网络，运行时只执行actor及观察状态更新。<a href="https://arxiv.org/html/1912.01603v3">Algorithm1、Fig.1</a></p>
+<p>短想象后用critic估计未展开的未来，λ-return组合不同长度目标；并非因为H15就只考虑15步，也不是无限长精确预测。价值bootstrap和模型误差是两种不同来源的偏差。</p>
+<h2 id="训练数据">训练数据</h2>
+<p>在线真实/模拟环境交互replay；世界模型可读旧策略数据，当前actor在模型中生成的新轨迹属于想象MDP内on-policy。主实验每任务单独从交互学习，不是跨20任务共享一个预训练checkpoint。</p>
+<h2 id="部署怎样做决策">部署怎样做决策</h2>
+<p>部署不做CEM动作搜索；将每步搜索成本摊销进actor训练。仍需根据新图像/动作历史更新RSSM的当前状态。</p>
+<h2 id="实验结果与评估条件">实验结果与评估条件</h2>
+<p>主实验20个视觉DMC任务，64×64图像、action repeat2、最大episode1000步；§4/附录结果支持数据效率、计算与回报优势。PlaNet以R2重跑，D4PG/A3C部分为他人报告值，信息和预算差异须保留。本卡未将汇总原分数外推到真机。</p>
+<h2 id="计算与时延">计算与时延</h2>
+<p>原文Implementation：每run单V100+10CPU cores，约3h/1M环境步；PlaNet约11h，D4PG到类似表现约24h。是当时训练系统墙钟，非actor推理ms；action repeat/渲染/训练比参与成本。逐任务seed统计本轮未独立重新计数。</p>
+<h2 id="局限">局限</h2>
+<p>actor可能利用动态与奖励误差，路径导数依赖局部模型质量；价值尾项不能根治长期漂移。复杂视觉与硬探索任务仍有限；原文Atari等探索性实验并非全面SOTA。</p>
+<h2 id="公开资源与复现范围">公开资源与复现范围</h2>
+<p>原始TF1实现google-research/dreamer；作者另发danijar/dreamer的更简TF2实现，其README明确链接原实现。两者可访问，均未安装/复现，历史依赖需隔离。</p>
+<h2 id="与相邻工作的差异">与相邻工作的差异</h2>
+<p>相对PlaNet主要变化在行为生成：用actor-critic及模型导数替代每步CEM；相对v2保留连续高斯latent、主连续控制以reparameterization/pathwise更新actor。</p>
+<h2 id="可检验的后续实验">可检验的后续实验</h2>
+<p>固定模型、任务和交互预算，对照直接短horizon奖励与带critic尾项；单独改变H并同时测真实环境回报与模型内回报。检查actor梯度确实经过模型输入而模型参数没有被actor optimizer更新。建议未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>Dreamer v1 v3 §3、式4—7、Fig.4、Algorithm1；Implementation与Baseline methods、附录A/C/G。</p>
+<h2 id="版本范围">版本范围</h2>
+<p>arXiv1912.01603v3，连续控制主实验与附录离散实验分开；代码TF1原始版与TF2简化版分开。</p>
+<p><a href="https://arxiv.org/abs/1912.01603v3">来源1</a> · <a href="https://arxiv.org/html/1912.01603v3">来源2</a> · <a href="https://github.com/google-research/dreamer">来源3</a> · <a href="https://raw.githubusercontent.com/danijar/dreamer/master/README.md">来源4</a></p></main></body></html>

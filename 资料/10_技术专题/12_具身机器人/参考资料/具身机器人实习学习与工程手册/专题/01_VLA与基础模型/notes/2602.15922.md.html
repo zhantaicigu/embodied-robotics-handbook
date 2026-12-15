@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2602.15922</title><link rel="stylesheet" href="../../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="dreamzero-world-action-models-are-zero-shot-policies">DreamZero · World Action Models are Zero-shot Policies</h1>
+<p>World Action Models are Zero-shot Policies</p>
+<p><a href="https://arxiv.org/abs/2602.15922">官方发布</a> · <a href="https://arxiv.org/abs/2602.15922v1">原文（联网）</a></p>
+<h2 id="研究问题">研究问题</h2>
+<p>视频生成底座有广泛动态先验，但难以直接成为具有真实闭环与低延迟的机器人策略；DreamZero研究联合世界—动作建模及部署工程怎样支持未见任务泛化。</p>
+<h2 id="模型结构">模型结构</h2>
+<p>Wan2.1-I2V-14B改chunk因果联合视频/动作网络，视觉缓存承载真实历史。状态、相机顺序和动作归一化是可执行接口。</p>
+<p>原文v1 §3.1—3.2与附录C/D解释联合建模和回写；KV cache只是存储机制，真实反馈来源才约束现实。回写不消除示范外状态、感知错误和时延导致的全部分布偏移。</p>
+<h2 id="输出与动作表示">输出与动作表示</h2>
+<p>联合生成未来视觉latent与动作块，chunk之间自回归，chunk内联合flow去噪。原主模型同时建模视觉与动作，不是纯视频生成器外接独立IDM；主控制流程也不是多候选价值搜索。</p>
+<h2 id="输入与控制接口">输入与控制接口</h2>
+<p>14B Wan2.1 I2V底座增加状态/动作编码解码，多视角图拼接；AgiBot动作30Hz、H=48，DROID动作15Hz、H=24，均约1.6秒块，视频5fps。动作点频率不等于生成块调用频率，实际执行前缀由部署调度决定。</p>
+<h2 id="训练目标与后训练">训练目标与后训练</h2>
+<p>机器人视频—动作联合flow matching。训练以真实历史chunk teacher forcing，测试执行后用对应真实观察更新视觉KV，避免一直将预测误差当事实累积。Flash再适配少步、部分去噪视频下的动作读出，不是常规模型随意截断采样。</p>
+<h2 id="训练数据与适配">训练数据与适配</h2>
+<p>AgiBot约500小时机器人数据与DROID分别预训练，借用大规模视频底座先验；两本体不是一份统一零样本checkpoint直接跨接。未见任务、环境或物体不再微调的协议，与新本体少量视频/play-data适配须区分。</p>
+<h2 id="推理与执行">推理与执行</h2>
+<p>一次采样联合未来与动作，执行动作前缀，写回真实视觉，再生成下一块。未来视频可解释策略预期，但不保证物理正确，也不是已校准置信度。</p>
+<h2 id="结果与评估协议">结果与评估协议</h2>
+<p>AgiBot未见任务平均任务进度39.5%，对比VLA约16.3%，不能称完整任务成功率39.5%。DROID另有22.5%任务成功等指标，不能与进度混用。Table3收桌对照四步83%、直接一步52%、Flash一步74%，存在速度/性能代价。</p>
+<h2 id="计算频率与延迟">计算、频率与延迟</h2>
+<p>Table1从约5.7s降到150ms/chunk、约38×，累积包含CFG并行、缓存、编译/CUDA Graph、内核调度、低精度和Flash，涉及GB200等硬件条件。当前仓README约0.6s GB200、3s H100，与论文Flash150ms不自动等价。基础预训练先验与后训练预算需分开；本轮未测速。</p>
+<h2 id="证据范围">证据范围</h2>
+<p>零样本是具体分布定义，不是任意机器人无示范即用。多项系统优化共同改变延迟，不能全部归因架构。预测错误会牵引动作，真实反馈缓解而非保证消除误差。基线匹配更新/批量仍无法抹平底座视频预训练差异。</p>
+<h2 id="代码权重与许可">代码、权重与许可</h2>
+<p>官方dreamzero0/dreamzero现已提供训练、DROID预处理、后训练及DROID/AgiBot检查点；2026-02-20与02-27更新补充这些入口。短步默认命令是sanity check，不是完整训练成本。部分评估资产仍标coming soon，不能泛称所有材料齐备。</p>
+<h2 id="与相邻模型的关系">与相邻模型的关系</h2>
+<p>与GR-1区别在未来进入联合采样链；与VPP区别在显式多步未来/动作生成；与LingBot-VA共同重视现实反馈，但并非相同采样和异步机制。Fast-WAM的受控重实现不能作为整套DreamZero的严格替代实验。</p>
+<h2 id="对照实验设计">对照实验设计</h2>
+<p>建议先用公开推理配置固定checkpoint与初态，比较真实KV回写、保留预测KV和延迟回写，统一执行长度。扰动物体并记录任务进度、成功、观察年龄和缓存来源；另外用原模型四步、原模型一步、Flash一步公平检验速度/成功折中。未执行。</p>
+<h2 id="原文定位">原文定位</h2>
+<p>v1 §3.1 WAM、§3.2推理与优化；Table1系统加速；Table3 Flash；§4—5未见任务/跨本体协议；附录C/D；README News、Inference、Training/Post-training。</p>
+<h2 id="版本和来源">版本和来源</h2>
+<p>主用arXiv v1（2026-02-17）；本轮确认该版本页，未虚设v2。代码与论文性能配置分开，开放状态核查截至2026-12-10。</p>
+<p><a href="https://arxiv.org/abs/2602.15922">来源 1</a> · <a href="https://arxiv.org/html/2602.15922v1">来源 2</a> · <a href="https://github.com/dreamzero0/dreamzero">来源 3</a></p></main></body></html>

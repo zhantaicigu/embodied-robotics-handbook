@@ -1,0 +1,1261 @@
+[
+  {
+    "sample_id": "pusht",
+    "repo_id": "lerobot/pusht",
+    "revision": "7628202a2180972f291ba1bc6723834921e72c19",
+    "verified_date": "2026-12-09",
+    "source_url": "[本地路径已移除]",
+    "local_file": "tooling_snapshots/pusht_info.json",
+    "sha256": "0b46becc21ad92b117da1e95daf44110bb21d0bde75638b4ad167c8ccd959d38",
+    "bytes": 2261,
+    "root_keys": [
+      "codebase_version",
+      "robot_type",
+      "total_episodes",
+      "total_frames",
+      "total_tasks",
+      "chunks_size",
+      "fps",
+      "splits",
+      "data_path",
+      "video_path",
+      "features",
+      "data_files_size_in_mb",
+      "video_files_size_in_mb"
+    ],
+    "codebase_version": "v3.0",
+    "robot_type": "unknown",
+    "fps": 10,
+    "total_episodes": 206,
+    "total_frames": 25650,
+    "features": {
+      "observation.image": {
+        "dtype": "video",
+        "shape": [
+          96,
+          96,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "channel"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "video_info"
+        ]
+      },
+      "observation.state": {
+        "dtype": "float32",
+        "shape": [
+          2
+        ],
+        "names": {
+          "motors": [
+            "motor_0",
+            "motor_1"
+          ]
+        },
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "action": {
+        "dtype": "float32",
+        "shape": [
+          2
+        ],
+        "names": {
+          "motors": [
+            "motor_0",
+            "motor_1"
+          ]
+        },
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "episode_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "frame_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "timestamp": {
+        "dtype": "float32",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "next.reward": {
+        "dtype": "float32",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "next.done": {
+        "dtype": "bool",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "next.success": {
+        "dtype": "bool",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "task_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      }
+    },
+    "scope": "Parsed public info.json and repository metadata only; no Parquet rows, images, video, full download or training run."
+  },
+  {
+    "sample_id": "so100",
+    "repo_id": "lerobot/svla_so100_pickplace",
+    "revision": "728583b5eaf9e739a7f119e2def466fa1d552402",
+    "verified_date": "2026-12-09",
+    "source_url": "[本地路径已移除]",
+    "local_file": "tooling_snapshots/so100_info.json",
+    "sha256": "aec8d0c7bd3d2dc693c160bd58f9fb6aabcbb24d4b28e2f09950a3aa6b246eef",
+    "bytes": 2623,
+    "root_keys": [
+      "codebase_version",
+      "robot_type",
+      "total_episodes",
+      "total_frames",
+      "total_tasks",
+      "chunks_size",
+      "fps",
+      "splits",
+      "data_path",
+      "video_path",
+      "features",
+      "data_files_size_in_mb",
+      "video_files_size_in_mb"
+    ],
+    "codebase_version": "v3.0",
+    "robot_type": "so100",
+    "fps": 30,
+    "total_episodes": 50,
+    "total_frames": 19631,
+    "features": {
+      "action": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "main_shoulder_pan",
+          "main_shoulder_lift",
+          "main_elbow_flex",
+          "main_wrist_flex",
+          "main_wrist_roll",
+          "main_gripper"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "observation.state": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "main_shoulder_pan",
+          "main_shoulder_lift",
+          "main_elbow_flex",
+          "main_wrist_flex",
+          "main_wrist_roll",
+          "main_gripper"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "observation.images.top": {
+        "dtype": "video",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "channels"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "info"
+        ]
+      },
+      "observation.images.wrist": {
+        "dtype": "video",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "channels"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "info"
+        ]
+      },
+      "timestamp": {
+        "dtype": "float32",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "frame_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "episode_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      },
+      "task_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "fps"
+        ]
+      }
+    },
+    "scope": "Parsed public info.json and repository metadata only; no Parquet rows, images, video, full download or training run."
+  },
+  {
+    "sample_id": "unitree",
+    "repo_id": "unitreerobotics/G1_WBT_Brainco_Collect_Plates_Into_Dishwasher",
+    "revision": "fa3ebd465e861388ab5f0a8ea1435f38ff66c989",
+    "verified_date": "2026-12-09",
+    "source_url": "[本地路径已移除]",
+    "local_file": "tooling_snapshots/unitree_info.json",
+    "sha256": "45d332477ba583e15ae7a779fe7a213e18693a45431106aa402a189c618eb21f",
+    "bytes": 16653,
+    "root_keys": [
+      "codebase_version",
+      "robot_type",
+      "total_episodes",
+      "total_frames",
+      "total_tasks",
+      "chunks_size",
+      "data_files_size_in_mb",
+      "video_files_size_in_mb",
+      "fps",
+      "splits",
+      "data_path",
+      "video_path",
+      "features"
+    ],
+    "codebase_version": "v3.0",
+    "robot_type": "unitree_g1_brainco",
+    "fps": 30,
+    "total_episodes": 300,
+    "total_frames": 426897,
+    "features": {
+      "observation.images.head_stereo_left": {
+        "dtype": "video",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "channel"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "info"
+        ]
+      },
+      "observation.images.head_stereo_right": {
+        "dtype": "video",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "channel"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "info"
+        ]
+      },
+      "observation.images.wrist_left": {
+        "dtype": "video",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "channel"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "info"
+        ]
+      },
+      "observation.images.wrist_right": {
+        "dtype": "video",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "channel"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names",
+          "info"
+        ]
+      },
+      "observation.state.lower_body": {
+        "dtype": "float32",
+        "shape": [
+          15
+        ],
+        "names": [
+          "left_hip_pitch",
+          "left_hip_roll",
+          "left_hip_yaw",
+          "left_knee",
+          "left_ankle_pitch",
+          "left_ankle_roll",
+          "right_hip_pitch",
+          "right_hip_roll",
+          "right_hip_yaw",
+          "right_knee",
+          "right_ankle_pitch",
+          "right_ankle_roll",
+          "waist_yaw",
+          "waist_roll",
+          "waist_pitch"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.left_arm": {
+        "dtype": "float32",
+        "shape": [
+          7
+        ],
+        "names": [
+          "shoulder_pitch",
+          "shoulder_roll",
+          "shoulder_yaw",
+          "elbow",
+          "wrist_yaw",
+          "wrist_roll",
+          "wrist_pitch"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.right_arm": {
+        "dtype": "float32",
+        "shape": [
+          7
+        ],
+        "names": [
+          "shoulder_pitch",
+          "shoulder_roll",
+          "shoulder_yaw",
+          "elbow",
+          "wrist_yaw",
+          "wrist_roll",
+          "wrist_pitch"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.left_leg": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "hip_pitch",
+          "hip_roll",
+          "hip_yaw",
+          "knee",
+          "ankle_pitch",
+          "ankle_roll"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.right_leg": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "hip_pitch",
+          "hip_roll",
+          "hip_yaw",
+          "knee",
+          "ankle_pitch",
+          "ankle_roll"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.hand_state": {
+        "dtype": "float32",
+        "shape": [
+          12
+        ],
+        "names": [
+          "finger_0",
+          "finger_1",
+          "finger_2",
+          "finger_3",
+          "finger_4",
+          "finger_5",
+          "finger_6",
+          "finger_7",
+          "finger_8",
+          "finger_9",
+          "finger_10",
+          "finger_11"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.left_ee_pose_gripper_base": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.right_ee_pose_gripper_base": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.state_torso": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.state_d435": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.left_ee_pose_gripper_torso": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.right_ee_pose_gripper_torso": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.state_base_pose": {
+        "dtype": "float32",
+        "shape": [
+          7
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "qx",
+          "qy",
+          "qz",
+          "qw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.waist_state_joint": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "names": [
+          "yaw",
+          "roll",
+          "pitch"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.left_fig6d": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "thumb_oc",
+          "thumb_lat",
+          "index",
+          "middle",
+          "ring",
+          "little"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.right_fig6d": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "thumb_oc",
+          "thumb_lat",
+          "index",
+          "middle",
+          "ring",
+          "little"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.recomputed_ee_valid": {
+        "dtype": "int8",
+        "shape": [
+          1
+        ],
+        "names": [
+          "valid"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.lower_body": {
+        "dtype": "float32",
+        "shape": [
+          15
+        ],
+        "names": [
+          "left_hip_pitch",
+          "left_hip_roll",
+          "left_hip_yaw",
+          "left_knee",
+          "left_ankle_pitch",
+          "left_ankle_roll",
+          "right_hip_pitch",
+          "right_hip_roll",
+          "right_hip_yaw",
+          "right_knee",
+          "right_ankle_pitch",
+          "right_ankle_roll",
+          "waist_yaw",
+          "waist_roll",
+          "waist_pitch"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.left_arm": {
+        "dtype": "float32",
+        "shape": [
+          7
+        ],
+        "names": [
+          "shoulder_pitch",
+          "shoulder_roll",
+          "shoulder_yaw",
+          "elbow",
+          "wrist_yaw",
+          "wrist_roll",
+          "wrist_pitch"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.right_arm": {
+        "dtype": "float32",
+        "shape": [
+          7
+        ],
+        "names": [
+          "shoulder_pitch",
+          "shoulder_roll",
+          "shoulder_yaw",
+          "elbow",
+          "wrist_yaw",
+          "wrist_roll",
+          "wrist_pitch"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.left_leg": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "hip_pitch",
+          "hip_roll",
+          "hip_yaw",
+          "knee",
+          "ankle_pitch",
+          "ankle_roll"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.right_leg": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "hip_pitch",
+          "hip_roll",
+          "hip_yaw",
+          "knee",
+          "ankle_pitch",
+          "ankle_roll"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.hand_cmd": {
+        "dtype": "float32",
+        "shape": [
+          12
+        ],
+        "names": [
+          "finger_0",
+          "finger_1",
+          "finger_2",
+          "finger_3",
+          "finger_4",
+          "finger_5",
+          "finger_6",
+          "finger_7",
+          "finger_8",
+          "finger_9",
+          "finger_10",
+          "finger_11"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.left_ee_pose_gripper_base": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.right_ee_pose_gripper_base": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.action_torso": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.action_d435": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.left_ee_pose_gripper_torso": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.right_ee_pose_gripper_torso": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.action_base_pose": {
+        "dtype": "float32",
+        "shape": [
+          7
+        ],
+        "names": [
+          "x",
+          "y",
+          "z",
+          "qx",
+          "qy",
+          "qz",
+          "qw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.base_command": {
+        "dtype": "float32",
+        "shape": [
+          4
+        ],
+        "names": [
+          "vx",
+          "vy",
+          "angle_z",
+          "height"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.waist_action_joint": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "names": [
+          "yaw",
+          "roll",
+          "pitch"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.left_fig6d": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "thumb_oc",
+          "thumb_lat",
+          "index",
+          "middle",
+          "ring",
+          "little"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.right_fig6d": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "thumb_oc",
+          "thumb_lat",
+          "index",
+          "middle",
+          "ring",
+          "little"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "timestamp": {
+        "dtype": "float32",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "frame_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "episode_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "task_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.state_base_rot": {
+        "dtype": "float32",
+        "shape": [
+          6
+        ],
+        "names": [
+          "gx",
+          "gy",
+          "gz",
+          "wx",
+          "wy",
+          "wz"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "observation.state.state_base_rot_quat": {
+        "dtype": "float32",
+        "shape": [
+          4
+        ],
+        "names": [
+          "qx",
+          "qy",
+          "qz",
+          "qw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      },
+      "action.action_base_rot": {
+        "dtype": "float32",
+        "shape": [
+          4
+        ],
+        "names": [
+          "qx",
+          "qy",
+          "qz",
+          "qw"
+        ],
+        "metadata_keys": [
+          "dtype",
+          "shape",
+          "names"
+        ]
+      }
+    },
+    "scope": "Parsed public info.json and repository metadata only; no Parquet rows, images, video, full download or training run."
+  }
+]

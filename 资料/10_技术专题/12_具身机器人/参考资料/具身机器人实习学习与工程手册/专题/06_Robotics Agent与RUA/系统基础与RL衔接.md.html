@@ -1,0 +1,426 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>系统基础与RL衔接</title><link rel="stylesheet" href="../../../../../../../assets/site.css"></head><body><nav><a href="../../../../../../../index.html">具身机器人学习资料</a><a href="../../../../../../../%E7%9B%AE%E5%BD%95.html">全部目录</a><a href="../../../../../../../%E8%AF%B4%E6%98%8E.html">公开版说明</a></nav><main><h1 id="从-vla-到-robotics-agent系统基础与-rl-衔接">从 VLA 到 Robotics Agent：系统基础与 RL 衔接</h1>
+<p>本章面向学过VLA和少量RL、希望读懂并搭建机器人Agent的研究者。内容是教学解释与工程设计建议；示例数值、接口、日志均为示意，不是论文实测。已有论文的版本、成绩与局限仍以03、04两部分为准。</p>
+<h2 id="读完本章应能回答什么">读完本章，应能回答什么</h2>
+<ul>
+<li>能画出模型输出到机器人运动、再返回观察的完整链路。</li>
+<li>能解释同一组坐标为什么可能控制错方向，及什么时候需要重新观察。</li>
+<li>能区分工具完成、技能终止与任务成功。</li>
+<li>能把“选择技能、执行技能、检查结果”分别对应到可学习的对象。</li>
+<li>能设计规则基线，判断Agent的收益是否超过增加重试和反馈带来的收益。</li>
+</ul>
+<p>建议按“执行接口→运行回路→失败与恢复→RL衔接→最小实验”阅读。已经熟悉运动学时，可快速浏览坐标部分，仍逐篇检查论文的坐标约定。</p>
+<h2 id="1-执行链大模型给出目标后谁在工作">1. 执行链：大模型给出目标后，谁在工作</h2>
+<pre><code class="language-text">任务与观察
+    ↓
+模型：选择动作 / 技能 / 程序
+    ↓
+工具层：解析、检查字段、关联当前状态
+    ↓
+几何层：坐标转换、TCP偏置、逆运动学
+    ↓
+执行层：轨迹、控制器、夹爪、接触终止
+    ↓
+回执：实际状态、图像、执行误差、停止原因
+    ↓
+验证与决策：继续、重试、换策略、结束
+</code></pre>
+<p>这里把模块拆开是为了定位责任；实际系统可能合并多个模块。VLA也可以替代其中一段动作生成过程。“直接控制”通常指模型负责动作目标，不意味着模型绕过运动学、控制器直接驱动电机。</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>典型输入→输出</th>
+<th>它知道什么</th>
+<th>它通常不能单独证明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型</td>
+<td>观察/目标→动作、技能或代码</td>
+<td>语义和上下文中的执行信息</td>
+<td>真实接触、硬件是否已到位</td>
+</tr>
+<tr>
+<td>工具层</td>
+<td>结构化请求→执行请求</td>
+<td>参数格式、权限、状态版本</td>
+<td>物体是否已抓住</td>
+</tr>
+<tr>
+<td>IK</td>
+<td>末端目标→候选关节位置</td>
+<td>运动学模型与求解约束</td>
+<td>动态可行、无碰撞或抓取成功</td>
+</tr>
+<tr>
+<td>轨迹/控制器</td>
+<td>路径/目标→实际运动</td>
+<td>执行误差和本地反馈</td>
+<td>自然语言任务已完成</td>
+</tr>
+<tr>
+<td>验证器</td>
+<td>执行后证据→完成/未完成/不确定</td>
+<td>已实现的判断依据</td>
+<td>所有未覆盖的失败类型</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-坐标单位与tcp最容易被论文接口隐藏的前提">1.1 坐标、单位与TCP：最容易被论文接口隐藏的前提</h3>
+<p>至少辨认四个坐标系：世界/任务坐标、机器人基座、相机、工具中心点TCP。TCP可以是夹爪中心、指尖接触点或工具尖端，不一定等于末端法兰。坐标转换应使用与观测对应的时间；ROS2的tf2文档也将随时间变化的坐标关系作为核心内容。<a href="https://github.com/ros2/ros2_documentation/blob/jazzy/source/Concepts/Intermediate/About-Tf2.rst">tf2官方文档源码</a></p>
+<p>设<code>T_BC</code>把相机坐标变换到基座坐标，则齐次坐标满足<code>p_B = T_BC · p_C</code>。教学例：相机与基座轴向完全相同、平移为<code>[0.30, 0, 0.20] m</code>，相机中的点<code>[0.10, 0.10, 0.05] m</code>对应基座中的<code>[0.40, 0.10, 0.25] m</code>。这只是算术示例，不是实际相机标定。</p>
+<p>若工具目标是TCP而执行器控制法兰F，要使用<code>T_BF = T_BTCP · inverse(T_FTCP)</code>。忽略工具偏置，会让“法兰到达正确位置”与“夹爪接触点到达目标”产生系统差异。</p>
+<table>
+<thead>
+<tr>
+<th>接口字段</th>
+<th>必须明确的约定</th>
+<th>常见误读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>position</td>
+<td>哪个坐标系、米还是厘米</td>
+<td>把相机坐标当基座坐标</td>
+</tr>
+<tr>
+<td>orientation</td>
+<td>欧拉角/四元数、顺序、角度/弧度</td>
+<td>将xyzw按wxyz读取</td>
+</tr>
+<tr>
+<td>absolute / delta</td>
+<td>绝对目标或增量；增量在哪个系表达</td>
+<td>连续重复绝对动作与累计增量混同</td>
+</tr>
+<tr>
+<td>gripper</td>
+<td>宽度、归一化开合、位置或力目标</td>
+<td>把“关闭指令已发出”当“物体已夹住”</td>
+</tr>
+<tr>
+<td>horizon</td>
+<td>模型给的目标数量、控制帧数或最长执行时间</td>
+<td>把8帧理解成8个独立决策</td>
+</tr>
+<tr>
+<td>timestamp / state_version</td>
+<td>观测时间和动作基于的状态版本</td>
+<td>使用移动前的腕部相机外参解释移动后的图像</td>
+</tr>
+</tbody>
+</table>
+<p><strong>小练习：</strong> 从SOLVE、PEAR、Show-Harness各抽一个动作，填写本表。无法确认的字段写“待查”，不要用自己的默认约定替论文补齐。</p>
+<h3 id="12-动作块控制步与观察轮次">1.2 动作块、控制步与观察轮次</h3>
+<p>一个模型调用可输出多个目标；一个目标可运行多个控制步；执行器也可在中途插值。分别记为<code>N_targets</code>、<code>N_control_steps</code>和<code>N_model_calls</code>，不要共用一个“步数”。</p>
+<p>VLA的动作块预测长度与实际开放执行长度也可能不同：一次预测较长轨迹，只执行前段，再观察重算。缩短开放执行可提高纠错频率，同时改变推理调用成本。比较harness时应同时保留动作定义和重新观察时机。<a href="https://arxiv.org/abs/2611.16009">JustRUA</a>、<a href="https://arxiv.org/abs/2611.31201">Embo-Harness</a></p>
+<h2 id="2-agent-回路消息状态与控制权">2. Agent 回路：消息、状态与控制权</h2>
+<p>把Agent看成围绕目标维护状态并发起工具调用的决策过程。它至少需要知道：当前阶段、最近一次有效观察、正在执行的请求、已确认事实、仍不确定的判断、剩余预算。</p>
+<table>
+<thead>
+<tr>
+<th>信息层</th>
+<th>示例</th>
+<th>更新方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始观察</td>
+<td>图像、关节、力、时间戳</td>
+<td>传感器/执行器提供</td>
+</tr>
+<tr>
+<td>已确认事实</td>
+<td>请求已停止，某目标已到位</td>
+<td>用相应回执确认</td>
+</tr>
+<tr>
+<td>场景估计</td>
+<td>积木可能在夹爪内</td>
+<td>感知与验证器输出，保留不确定性</td>
+</tr>
+<tr>
+<td>计划</td>
+<td>先抬升，再移到碗上方</td>
+<td>可被新证据修订</td>
+</tr>
+<tr>
+<td>历史经验</td>
+<td>此布局曾出现夹空</td>
+<td>检索后检查适用条件，不自动当当前事实</td>
+</tr>
+</tbody>
+</table>
+<p>这里的状态摘要并不保证满足MDP的完全可观测/马尔可夫假设。相机有遮挡、接触有隐变量；保留历史有帮助，也可能引入过期判断。</p>
+<h3 id="21-一次工具调用不只是一段json">2.1 一次工具调用不只是一段JSON</h3>
+<p>教学接口可以分成请求、反馈和最终结果。ROS2 Action提供长运行操作的目标、反馈、结果以及取消/抢占机制，可作为理解这种组织方式的具体参考；并非所有harness都必须用ROS2。<a href="https://github.com/ros2/ros2_documentation/blob/jazzy/source/Concepts/Basic/About-Actions.rst">ROS2 Action官方源码</a></p>
+<pre><code class="language-json">{
+  "request_id": "demo-017",
+  "tool": "move_tcp",
+  "based_on_observation": "obs-041",
+  "state_version": 12,
+  "frame": "robot_base",
+  "target_unit": "m",
+  "target_position": [0.40, 0.10, 0.25],
+  "execution_policy": "illustrative_bounded_motion"
+}
+</code></pre>
+<p>该JSON未定义完整朝向、轨迹或硬件适配，不能用于实机执行。它强调的是动作必须关联观察、约定和请求身份。</p>
+<pre><code class="language-text">accepted：请求进入执行系统
+running：正在执行，可能带进度/实测位姿
+completed：该动作执行结束
+cancel_requested：请求取消，尚未确认停下
+cancelled：执行器确认取消/停止
+failed / rejected：执行失败或请求未被接受
+</code></pre>
+<p>以上状态名为教学接口自定义，不宣称逐字对应ROS2状态枚举。尤其不能把<code>completed</code>直接映射成“抓取成功”或“整个任务成功”。</p>
+<h3 id="22-超时重复请求与观察过期">2.2 超时、重复请求与观察过期</h3>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>容易产生的问题</th>
+<th>建议的处理责任</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网络响应超时</td>
+<td>同一增量动作被重发并执行两次</td>
+<td>先按request_id查询状态；执行层实现明确的去重语义</td>
+</tr>
+<tr>
+<td>取消请求已发出</td>
+<td>机器人仍在动，又发下一动作</td>
+<td>等待停止确认，再重新观察</td>
+</tr>
+<tr>
+<td>模型思考期间场景改变</td>
+<td>对旧目标位置继续抓取</td>
+<td>检查观测时间/版本，必要时作废并重新观察</td>
+</tr>
+<tr>
+<td>旧回执晚到</td>
+<td>覆盖新状态或错误结束当前技能</td>
+<td>用episode/request/version关联回执</td>
+</tr>
+<tr>
+<td>工具只回“成功”</td>
+<td>上层无法判断是到位、夹持还是任务完成</td>
+<td>返回分层状态与可核对证据</td>
+</tr>
+</tbody>
+</table>
+<p>时间阈值应按设备、运动和任务验证，没有通用的“图像超过多少毫秒必过期”。状态版本也不能替代时间戳与场景变化检测。</p>
+<h3 id="23-三种等待方式与真实时间">2.3 三种等待方式与真实时间</h3>
+<ul>
+<li>暂停式：模型思考时仿真暂停，或真机停在某姿态；方便推理，但无法代表持续变化环境。</li>
+<li>局部继续式：模型等待时本地技能继续执行；需要明确谁能中止、旧计划什么时候失效。</li>
+<li>异步式：观察、模型与控制并发；必须处理延迟回执与过期提案。</li>
+</ul>
+<p>报告墙钟时间、机器人实际运动时间和模型等待。并发时三者可能重叠，不能简单相加。应记录起止时间线，按实际关键路径计算总时长。</p>
+<h2 id="3-成功验证与失败恢复">3. 成功验证与失败恢复</h2>
+<p>把判断分成三个层级：命令层“有没有执行”、技能层“局部目标有没有完成”、任务层“用户要求有没有完成”。夹爪到位、夹住物体、物体被放入碗中分别需要不同证据。</p>
+<h3 id="31-证据不等于结论">3.1 证据不等于结论</h3>
+<table>
+<thead>
+<tr>
+<th>证据</th>
+<th>可支持的判断</th>
+<th>仍不能单独确定的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>夹爪关闭位置/宽度</td>
+<td>夹爪运动与可能接触</td>
+<td>物体材质、是否稳定夹持</td>
+</tr>
+<tr>
+<td>抬升后物体随夹爪移动</td>
+<td>夹持成功的较强证据</td>
+<td>后续运输是否会滑落</td>
+</tr>
+<tr>
+<td>碗附近检测到物体</td>
+<td>放置位置的线索</td>
+<td>是否位于容器内部、是否已释放</td>
+</tr>
+<tr>
+<td>电流/力读数变化</td>
+<td>接触或负载变化线索</td>
+<td>未标定时的精确接触力</td>
+</tr>
+<tr>
+<td>模型文字“完成”</td>
+<td>模型作出该判断</td>
+<td>真实任务已经完成</td>
+</tr>
+</tbody>
+</table>
+<p>允许验证结果为“证据不足”，随后补观察；不要迫使每一帧都二分类为成功或失败。ForceHarness与ToaSt可用来读传感器证据如何变成状态，但其硬件、训练和真机证据不同。<a href="https://arxiv.org/abs/2611.21099">ForceHarness</a>、<a href="https://arxiv.org/abs/2612.10533">ToaSt</a></p>
+<h3 id="32-失败分类表观察到什么与推测原因分开">3.2 失败分类表：观察到什么与推测原因分开</h3>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>可观察事件</th>
+<th>候选原因</th>
+<th>恢复方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>感知/几何</td>
+<td>目标投影或实测位姿不一致</td>
+<td>遮挡、标定、深度、坐标约定</td>
+<td>换视角、重新定位、检查转换</td>
+</tr>
+<tr>
+<td>计划/前置条件</td>
+<td>选择的下一技能无法启动</td>
+<td>顺序错误、目标绑定错误</td>
+<td>修订计划或先完成前置条件</td>
+</tr>
+<tr>
+<td>执行</td>
+<td>空抓、滑落、目标未到位</td>
+<td>轨迹、接触、执行器偏差</td>
+<td>调整局部动作、重新抓取</td>
+</tr>
+<tr>
+<td>验证</td>
+<td>报完成但独立评估未完成</td>
+<td>判据不足、旧图、误检测</td>
+<td>增加证据，修订终止判断</td>
+</tr>
+<tr>
+<td>恢复</td>
+<td>重复无效动作或破坏已有进展</td>
+<td>错误归因、状态未更新</td>
+<td>改策略或停止当前回路</td>
+</tr>
+</tbody>
+</table>
+<p>一次失败可以有多个标签，原因还可能未知。先保留观察与回执，再给原因置信度；不要从“抓失败”直接标成“大模型推理错误”。</p>
+<h3 id="33-恢复是一段可检查的策略">3.3 恢复是一段可检查的策略</h3>
+<p>恢复至少包括：确认当前执行是否已停止→获得新观察→选择修复→执行→检查局部和任务进度→决定继续或交回VLA。交回条件应包括当前姿态、目标和接触状态是否仍在VLA适用范围，而不只是“Agent说修好了”。<a href="https://arxiv.org/abs/2610.14117">PICA</a>、<a href="https://arxiv.org/abs/2611.01112">Auriga</a></p>
+<p><strong>练习：</strong> 对一次夹空日志，写出原始观察、可确认事实、两个候选原因、各自需要的新证据，以及如何发现“恢复反而把物体推出工作区”。</p>
+<h2 id="4-从-rl-理解技能与-agent">4. 从 RL 理解技能与 Agent</h2>
+<h3 id="41-先把四类学习对象分开">4.1 先把四类学习对象分开</h3>
+<table>
+<thead>
+<tr>
+<th>学习对象</th>
+<th>输入→输出</th>
+<th>数据/反馈可能来自哪里</th>
+<th>与现有论文的联系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动作策略</td>
+<td>图像/状态/任务→动作</td>
+<td>示范或环境奖励</td>
+<td>VLA；ZAP、PEAR的后训练</td>
+</tr>
+<tr>
+<td>高层调度/触发器</td>
+<td>当前证据/历史→技能、接管或交回</td>
+<td>监督标签、规则或RL</td>
+<td>可用PICA思考触发问题；不能据此称其CALL是RL</td>
+</tr>
+<tr>
+<td>成功/失败判断器</td>
+<td>执行后证据→状态/置信度</td>
+<td>独立标注、传感器或训练标签</td>
+<td>需要测误报、漏报和泛化</td>
+</tr>
+<tr>
+<td>程序与记忆</td>
+<td>轨迹/失败→代码或经验</td>
+<td>执行验证、搜索与回归</td>
+<td>COAP、URAI、ASPIRE；不一定更新模型参数</td>
+</tr>
+</tbody>
+</table>
+<p>RL、程序搜索和经验检索可以共同存在，但不是同一件事。“自改进”应写清修改的是权重、工具、程序、记忆还是世界资产。</p>
+<h3 id="42-options把持续一段时间的技能放进决策框架">4.2 Options：把持续一段时间的技能放进决策框架</h3>
+<p>Options框架用启动集合I、内部策略π和终止规则β描述时间上扩展的行动，可由高层策略选择。这是理解技能边界的理论工具，并不表示每个Agent都已实现或学习这些组件。<a href="https://people.cs.umass.edu/~barto/courses/cs687/Sutton-Precup-Singh-AIJ99.pdf">Sutton等，1999，§2</a></p>
+<p>工程类比：<code>grasp</code>的启动条件是目标可达且姿态适合；内部执行器可以是VLA；终止可能是成功、失败、超时或离开适用范围。因此<strong>技能终止不等于技能成功</strong>。在部分可观测系统里，这些条件依据的是估计和历史，不要直接假设有真实完整状态。</p>
+<h3 id="43-可变时长动作与奖励为什么普通每步直觉不够">4.3 可变时长动作与奖励：为什么普通“每步”直觉不够</h3>
+<p>技能耗时不同，高层转移可写成<code>(s_t, option, R, s_{t+k}, k)</code>。教学上的折扣目标可写为<code>R + gamma^k * V(s_{t+k})</code>，其中<code>R = sum(j=0..k-1, gamma^j * r_{t+j+1})</code>是技能执行期间已折扣的累计奖励，k按所定义的基础时间步计数；不能把一帧动作与整段技能都无条件折扣一次。若目标关心真实延迟，还需让时间成本与计时单位一致，而不是用模型调用次数代替墙钟。</p>
+<p>这段是对时间抽象的教学解释。它不规定所有Agent都要用某个RL算法，也不是PICA等方法的训练公式。</p>
+<h3 id="44-grpo监督触发与搜索读论文时各问什么">4.4 GRPO、监督触发与搜索，读论文时各问什么</h3>
+<table>
+<thead>
+<tr>
+<th>方法描述</th>
+<th>精读问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用GRPO后训练模型</td>
+<td>更新哪些参数？每组候选怎样采样？奖励、失败轨迹和任务分布是什么？</td>
+</tr>
+<tr>
+<td>训练CALL/成功判断器</td>
+<td>标签如何来？类别是否失衡？误报和漏报分别有什么执行代价？</td>
+</tr>
+<tr>
+<td>搜索并保留程序改动</td>
+<td>谁给反馈？验证集是否参与选版本？冻结测试是否独立？</td>
+</tr>
+<tr>
+<td>增加记忆</td>
+<td>保存什么？检索是否使用任务身份？如何处理错误或过期记忆？</td>
+</tr>
+</tbody>
+</table>
+<p>你有少量RL基础时，可以先掌握状态/观察、动作粒度、奖励和时间尺度，再读训练细节。是否需要完整训练27B模型，应由你的实验问题和资源决定。</p>
+<h2 id="5-学习路径与自测">5. 学习路径与自测</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>产出</th>
+<th>对照论文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接口</td>
+<td>一张动作字段/坐标/单位表</td>
+<td>Show-Harness、SOLVE、PEAR</td>
+</tr>
+<tr>
+<td>执行回路</td>
+<td>一份带时间戳、请求与状态版本的日志</td>
+<td>OpenRUA、AMP1、JustRUA</td>
+</tr>
+<tr>
+<td>失败与恢复</td>
+<td>一张证据—原因—修复表</td>
+<td>Auriga、ForceHarness、PICA</td>
+</tr>
+<tr>
+<td>调度</td>
+<td>三种基线的控制权图</td>
+<td>Harness VLA、Galbot、PICA</td>
+</tr>
+<tr>
+<td>研究</td>
+<td>独立测试下的对照与成本报告</td>
+<td>最小实验方案、Controlled Study、Criteria Exposure</td>
+</tr>
+</tbody>
+</table>
+<p>自测题：同一增量请求超时后能否直接重发？动作completed是否说明夹住？历史经验是否等于当前事实？代码无模型调用是否等于开环？技能终止是否等于成功？</p>
+<p>参考答案依次是：先查询与去重；不能；不是；不是；不是。解释原因比记答案更重要。</p>
+<p>下一步：<a href="%E6%9C%80%E5%B0%8F%E5%AE%9E%E9%AA%8C%E6%96%B9%E6%A1%88.md.html">最小实验方案</a>。离线概念练习：<a href="practice/README.md.html">practice/README.md</a>。</p>
+<h2 id="支持资料的离线副本">支持资料的离线副本</h2>
+<p><a href="../../../../../../../%E8%AF%B4%E6%98%8E.html#papers">Options原论文PDF</a>、<a href="sources/basics/ROS2_Actions_jazzy.rst">ROS2 Action官方文档源码</a>、<a href="sources/basics/ROS2_Tf2_jazzy.rst">ROS2 tf2官方文档源码</a>；下载来源、时间与哈希见<a href="sources/basics/supporting_sources.json">支持资料清单</a>。这些是理论/接口支持资料，不并入03、04的36篇论文库，也不声称复核了它们的所有细节。</p></main></body></html>

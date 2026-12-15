@@ -1,0 +1,6 @@
+RoboMIND2.0合集入口
+来源：https://modelscope.cn/collections/X-Humanoid/RoboMIND20
+抓取：2026-12-09T15:30:32.084089+00:00
+注意：机械抽取快照，可能含导航或遗漏交互内容；访问控制/字段状态应结合核查范围。
+
+RoboMIND2.0
